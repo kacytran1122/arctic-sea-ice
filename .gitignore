@@ -1,0 +1,13 @@
+data/raw/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+web/dist/
+.wrangler/
+.DS_Store
+.dev.vars
+.env
