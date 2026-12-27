@@ -1,7 +1,7 @@
 import { calendar } from "./charts/calendar";
 import { iceMap } from "./charts/map";
 import type { IceMap, MapData, SiteData } from "./data";
-import { byId } from "./dom";
+import { byId, describeChart } from "./dom";
 import { describeSeason, fullDate } from "./format";
 
 const PLAY_STEP_MS = 260;
@@ -21,8 +21,8 @@ export function startExplorer(site: SiteData, maps: MapData): { draw: () => void
 
   const showMap = (ice: IceMap, title: string, text: string): void => {
     const box = byId("map");
-    box.replaceChildren(iceMap(maps, ice, box.clientWidth));
-    box.setAttribute("aria-label", `Ice map, ${fullDate(ice.day)}. ${ice.path ? "There is a way through." : "Ice blocks the route."}`);
+    const state = ice.path ? "There is a way through." : "Ice blocks the route.";
+    box.replaceChildren(describeChart(iceMap(maps, ice, box.clientWidth), `Ice map, ${fullDate(ice.day)}. ${state}`));
     byId("explore-title").textContent = title;
     byId("season-text").textContent = text;
   };
@@ -34,7 +34,9 @@ export function startExplorer(site: SiteData, maps: MapData): { draw: () => void
     showMap(maps.years[year]!, `The route on September 15, ${year}`, describeSeason(season));
     const box = byId("calendar");
     const height = box.clientWidth < 420 ? 420 : 470;
-    box.replaceChildren(calendar(seasons, year, { width: box.clientWidth, height }, pick));
+    const chart = calendar(seasons, year, { width: box.clientWidth, height }, pick);
+    const label = `Open days each summer, ${slider.min} to ${slider.max}. The table under Behind the numbers has every year.`;
+    box.replaceChildren(describeChart(chart, label));
   };
 
   const pick = (next: number): void => {

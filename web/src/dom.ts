@@ -25,3 +25,14 @@ export function table(headings: string[], rows: string[][]): HTMLElement {
     ),
   );
 }
+
+/** Gives a chart one plain description and removes the library's own labels from its parts. */
+export function describeChart(chart: Element, label: string): Element {
+  chart.setAttribute("role", "img");
+  chart.setAttribute("aria-label", label);
+  for (const part of chart.querySelectorAll("[aria-label], [aria-description]")) {
+    part.removeAttribute("aria-label");
+    part.removeAttribute("aria-description");
+  }
+  return chart;
+}

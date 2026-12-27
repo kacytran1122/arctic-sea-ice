@@ -3,7 +3,7 @@ import "./style.css";
 import { prices, type PriceRow } from "./charts/prices";
 import { record } from "./charts/record";
 import { loadAll, type IssueName, type SavedForecast, type SiteData } from "./data";
-import { byId, el, table } from "./dom";
+import { byId, describeChart, el, table } from "./dom";
 import { startExplorer } from "./explorer";
 import { dayAndMonth, days, dollars, fullDate, roughDollars } from "./format";
 import { currentForecast, headline, ISSUE_LABEL, priceWords, recordWords, subline } from "./words";
@@ -18,7 +18,10 @@ function drawPrices(site: SiteData): void {
     ...(forecast ? [{ label: `Going by the ${ISSUE_LABEL[forecast.issue]} forecast`, price: forecast.price }] : []),
   ];
   const box = byId("prices");
-  box.replaceChildren(prices(rows, box.clientWidth));
+  const label = rows
+    .map((r) => `${r.label}: ${roughDollars(r.price.expected)}, range ${roughDollars(r.price.low)} to ${roughDollars(r.price.high)}`)
+    .join(". ");
+  box.replaceChildren(describeChart(prices(rows, box.clientWidth), label));
 }
 
 function drawRecord(site: SiteData): void {
@@ -26,7 +29,11 @@ function drawRecord(site: SiteData): void {
   const { skill, years } = site.tests[issue];
   byId("record-words").replaceChildren(...paragraphs(recordWords(issue, skill, site.luck[issue])));
   const box = byId("record");
-  box.replaceChildren(record(years, site.contract.strikeDays, box.clientWidth), recordLegend());
+  const label = `Open days each year from ${years[0]!.year} to ${years.at(-1)!.year}, next to what the trend line and the ice forecast said beforehand.`;
+  box.replaceChildren(
+    describeChart(record(years, site.contract.strikeDays, box.clientWidth), label),
+    recordLegend(),
+  );
 }
 
 function recordLegend(): HTMLElement {
