@@ -1,0 +1,18 @@
+{
+  "june": {
+    "gain": 1.26,
+    "gainBeforeRecent": -0.01,
+    "gainRecent": 4.23,
+    "recentFrom": 2021,
+    "shuffles": 1000,
+    "shuffledAsGoodPercent": 5.4
+  },
+  "july": {
+    "gain": 1.72,
+    "gainBeforeRecent": -0.2,
+    "gainRecent": 6.19,
+    "recentFrom": 2021,
+    "shuffles": 1000,
+    "shuffledAsGoodPercent": 2.6
+  }
+}

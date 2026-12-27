@@ -1,10 +1,9 @@
-import base64
 from datetime import date
 
 import numpy as np
 
 from seaice.grid import Grid
-from seaice.maps import LAND_CLASS, classify, make_map
+from seaice.maps import LAND_CLASS, classify, make_map, run_lengths
 
 
 def small_grid() -> Grid:
@@ -32,9 +31,13 @@ def test_map_carries_the_path_when_the_route_is_open():
     ice = np.zeros((1, 3), dtype=np.uint8)
     result = make_map(date(2020, 9, 15), ice, small_grid())
     assert result.path == [(0, 0), (0, 1), (0, 2)]
-    assert base64.b64decode(result.cells) == bytes([0, 0, 0])
+    assert result.cells == "a3"
 
 
 def test_map_has_no_path_when_ice_blocks_the_middle():
     ice = np.array([[0, 80, 0]], dtype=np.uint8)
     assert make_map(date(1990, 9, 15), ice, small_grid()).path is None
+
+
+def test_run_lengths_join_equal_neighbours_across_rows():
+    assert run_lengths(np.array([[0, 0, 4], [4, 5, 5]], dtype=np.uint8)) == "a2e2f2"

@@ -1,6 +1,5 @@
 """Makes and refreshes the daily table from satellite files."""
 
-import os
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
@@ -18,6 +17,7 @@ from seaice.download import (
 from seaice.grid import load_grid
 
 LONGEST_GAP_DAYS = 7
+WORKERS = 4
 
 
 def rows_from_file(path: Path, final: bool = True) -> list[DayRow]:
@@ -33,7 +33,7 @@ def build_history() -> list[DayRow]:
         fetch(f"{FINAL_YEARLY_URL}/{name}", paths.YEARLY / name)
         for name in list_yearly_files().values()
     ]
-    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 2)) as pool:
+    with ProcessPoolExecutor(WORKERS) as pool:
         rows = [row for part in pool.map(rows_from_file, files) for row in part]
     table = fill_gaps(merge([], rows))
     write_table(table, paths.DAILY_TABLE)

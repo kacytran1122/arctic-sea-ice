@@ -62,4 +62,5 @@ Season lengths under several definitions of "open", the miss of a trend line fit
 
 ## Changes since
 
-None.
+- 2026-12-27, before any result was used: for seasons after 2027, the 20 test years move along with the season being forecast (2008 to 2027 for 2028, and so on).
+- 2026-12-27, after the first result: added a luck check (`scripts/luck_check.py`). It shuffles the ice inputs between years and counts how often shuffled data beats the trend line by as much as the real data. It is shown on the page but does not decide anything.

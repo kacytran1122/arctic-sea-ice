@@ -4,6 +4,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from seaice.evaluate import ninety_percent_range
+from seaice.forecast import LONGEST_SEASON
+
 STRIKE_DAYS = 60
 DOLLARS_PER_DAY = 10_000
 
@@ -11,6 +14,8 @@ DOLLARS_PER_DAY = 10_000
 @dataclass(frozen=True)
 class Price:
     expected: float  # average payout, dollars. No profit margin or interest added
+    low: float  # 90% range from redrawing the years
+    high: float
     chance_of_payout: float
 
 
@@ -26,4 +31,11 @@ def price(possible_seasons: np.ndarray) -> Price:
     if seasons.size == 0:
         raise ValueError("cannot price a contract without any possible seasons")
     paid = payout(seasons)
-    return Price(expected=float(paid.mean()), chance_of_payout=float((paid > 0).mean()))
+    low, high = ninety_percent_range(paid)
+    return Price(float(paid.mean()), low, high, float((paid > 0).mean()))
+
+
+def seasons_around(forecast: float, actual: np.ndarray, forecasts: np.ndarray) -> np.ndarray:
+    """What the season could be if this forecast misses the way past ones did."""
+    misses = np.asarray(actual, dtype=float) - np.asarray(forecasts, dtype=float)
+    return np.clip(forecast + misses, 0, LONGEST_SEASON)

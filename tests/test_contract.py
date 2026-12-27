@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from seaice.contract import payout, price
+from seaice.contract import payout, price, seasons_around
 
 
 def test_pays_nothing_at_or_above_sixty_days():
@@ -25,3 +25,13 @@ def test_price_is_the_average_payout():
 def test_price_needs_at_least_one_season():
     with pytest.raises(ValueError, match="without any"):
         price(np.array([]))
+
+
+def test_price_range_surrounds_the_price():
+    result = price(np.arange(20, 80, 3))
+    assert result.low < result.expected < result.high
+
+
+def test_possible_seasons_repeat_past_misses_around_the_forecast():
+    around = seasons_around(60, actual=np.array([50, 70, 0]), forecasts=np.array([40, 90, 80]))
+    assert around.tolist() == [70, 40, 0]

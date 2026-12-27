@@ -86,22 +86,28 @@ def _inputs_for_year(
     return (*spring, float(survivors))
 
 
-def _distance_from_trend(inputs: Inputs, year: int) -> list[float]:
+def distance_from_trend(inputs: Inputs, year: int) -> tuple[float, ...]:
     """Rounded, so that rounding noise in a flat series is not scaled up into a signal."""
     columns = range(len(inputs[year]))
-    return [
+    return tuple(
         round(inputs[year][c] - trend_line({y: row[c] for y, row in inputs.items()}, year), 6)
         for c in columns
-    ]
+    )
 
 
 def ridge_forecast(inputs: Inputs, open_days: Mapping[int, float], year: int) -> float:
     """Trend line plus the miss that ridge regression expects, from earlier years only."""
-    training = [y for y in range(FIRST_TRAINING_YEAR, year) if y in inputs and y in open_days]
-    x = np.array([_distance_from_trend(inputs, y) for y in training])
+    years = [y for y in range(FIRST_TRAINING_YEAR, year + 1) if y in inputs]
+    return forecast_from_distances(
+        {y: distance_from_trend(inputs, y) for y in years}, open_days, year
+    )
+
+
+def forecast_from_distances(distances: Inputs, open_days: Mapping[int, float], year: int) -> float:
+    training = [y for y in distances if y < year and y in open_days]
     miss = np.array([open_days[y] - season_trend(open_days, y) for y in training])
     model = make_pipeline(
         StandardScaler(with_mean=False), RidgeCV(alphas=PENALTIES, fit_intercept=False)
-    ).fit(x, miss)
-    expected_miss = float(model.predict([_distance_from_trend(inputs, year)])[0])
+    ).fit(np.array([distances[y] for y in training]), miss)
+    expected_miss = float(model.predict([distances[year]])[0])
     return _in_season(season_trend(open_days, year) + expected_miss)
