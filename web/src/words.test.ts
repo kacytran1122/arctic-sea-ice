@@ -34,6 +34,11 @@ describe("headline", () => {
     expect(headline(later)).toContain("about 48 days");
     expect(subline(later)).toMatch(/^Forecast saved on June 1\. .*off by 22 days/);
   });
+  it("speaks of the next forecast once some have been saved", () => {
+    const later = { ...site, next: { year: 2028, trend: 64 }, saved: [saved] };
+    expect(subline(later)).toContain("The next forecast");
+    expect(subline(site)).toContain("The first forecast");
+  });
   it("ignores forecasts for seasons that are over", () => {
     expect(headline({ ...site, next: { year: 2028, trend: 64 }, saved: [saved] })).toContain("about 64 days");
   });
@@ -44,6 +49,9 @@ describe("recordWords", () => {
     const text = recordWords("june", skill, luck).join(" ");
     expect(text).toContain("Only just.");
     expect(text).toContain("5 times in 100");
+  });
+  it("leaves out the luck check when it is for other years", () => {
+    expect(recordWords("june", skill, undefined)).toHaveLength(1);
   });
   it("says so when the ice adds nothing", () => {
     const text = recordWords("june", { ...skill, ridgeIsBetter: false }, luck).join(" ");

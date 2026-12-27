@@ -76,8 +76,10 @@ def main() -> None:
                 "shuffles": len(shuffled),
                 "shuffledAsGoodPercent": round(100 * float((shuffled >= real.mean()).mean()), 1),
             }
-    paths.LUCK_CHECK.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result, indent=2))
+    # The page shows these only while it forecasts this same season.
+    text = json.dumps({"target": TEST_YEARS[-1] + 1, "checks": result}, indent=2)
+    paths.LUCK_CHECK.write_text(text + "\n")
+    print(text)
 
 
 if __name__ == "__main__":

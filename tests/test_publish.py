@@ -1,6 +1,7 @@
 """Runs on the real daily table that is kept in git."""
 
 import json
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -12,7 +13,7 @@ from seaice.ledger import load_all
 from seaice.publish import complete_open_days, make_forecast, open_spells, score, site_data
 from seaice.season import all_seasons
 
-LUCK = {"june": {}, "july": {}}
+LUCK = {"target": 2027, "checks": {"june": {"gain": 1.0}}}
 
 
 @pytest.fixture(scope="module")
@@ -81,6 +82,20 @@ def test_site_data_is_plain_json_and_complete(rows, june_2026):
     assert data["prices"]["burn"]["expected"] > data["prices"]["warming"]["expected"]
     assert [y["year"] for y in data["tests"]["june"]["years"]] == list(range(2007, 2027))
     assert data["saved"][0]["score"]["final"]
+
+
+def test_luck_check_is_dropped_once_the_test_years_move_on(rows):
+    seasons = all_seasons(rows)
+    assert site_data(rows, seasons, [], LUCK)["luck"] == LUCK["checks"]
+    assert site_data(rows, seasons, [], LUCK | {"target": 2026})["luck"] == {}
+
+
+def test_a_new_year_before_its_season_starts(rows):
+    january = [*rows, *(replace(r, day=r.day.replace(year=2027)) for r in rows[-5:])]
+    seasons = all_seasons(january)
+    data = site_data(january, seasons, [], LUCK)
+    assert data["next"]["year"] == 2027
+    assert data["seasons"][-1] == {"year": 2027, "openDays": 0, "complete": False, "spells": []}
 
 
 def test_forecast_command_saves_once(rows, tmp_path, monkeypatch, capsys):

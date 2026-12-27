@@ -21,7 +21,7 @@ export function subline(site: SiteData): string {
   const miss = Math.round(usesIce ? skill.ridge_miss : skill.trend_miss);
   const usual = `Estimates like this have been off by ${days(miss)} on average, so treat it as a rough guide.`;
   if (forecast) return `Forecast saved on ${ISSUE_LABEL[forecast.issue]}. ${usual}`;
-  return `That is where the trend of the last 20 summers points. The first forecast that reads the ice comes on June 1. ${usual}`;
+  return `That is where the trend of the last 20 summers points. The ${site.saved.length ? "next" : "first"} forecast that reads the ice comes on June 1. ${usual}`;
 }
 
 export function priceWords(site: SiteData): string[] {
@@ -35,12 +35,14 @@ export function priceWords(site: SiteData): string[] {
   ];
 }
 
-export function recordWords(issue: IssueName, skill: Skill, luck: Luck): string[] {
+/** The luck check covers one set of test years, so it is left out once the years move on. */
+export function recordWords(issue: IssueName, skill: Skill, luck: Luck | undefined): string[] {
   const numbers = `Forecasts made on ${ISSUE_LABEL[issue]} missed by ${skill.ridge_miss.toFixed(1)} days on average. The plain trend line missed by ${skill.trend_miss.toFixed(1)}.`;
   if (!skill.ridgeIsBetter) {
     return [`Not that we can measure. ${numbers}`, "So the published forecast is the trend line."];
   }
   const verdict = skill.gain < CLEAR_GAIN_DAYS ? "Only just." : "Yes.";
+  if (!luck) return [`${verdict} ${numbers}`];
   const recent =
     luck.gainBeforeRecent < 0.5
       ? `All of the gain comes from ${luck.recentFrom} on. Before that, reading the ice did not help.`

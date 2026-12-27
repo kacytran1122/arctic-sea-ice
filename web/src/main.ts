@@ -53,7 +53,9 @@ function showTable(site: SiteData): void {
   const rows = [...site.seasons].reverse().map((s) => {
     const first = s.spells[0]?.[0];
     const last = s.spells.at(-1)?.[1];
-    return [String(s.year), String(s.openDays), first ? dayAndMonth(first) : "Never", last ? dayAndMonth(last) : ""];
+    const never = s.complete ? "Never" : "Not yet";
+    const lastCell = last ? (s.complete ? dayAndMonth(last) : "Season not over") : "";
+    return [String(s.year), String(s.openDays), first ? dayAndMonth(first) : never, lastCell];
   });
   byId("table").replaceChildren(table(["Year", "Days open", "First open day", "Last open day"], rows));
 }

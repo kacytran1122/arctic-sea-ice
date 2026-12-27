@@ -68,7 +68,7 @@ export interface SiteData {
   next: { year: number; trend: number };
   prices: { burn: Price; warming: Price };
   tests: Record<IssueName, { skill: Skill; years: PastYear[] }>;
-  luck: Record<IssueName, Luck>;
+  luck: Partial<Record<IssueName, Luck>>;
   saved: SavedForecast[];
 }
 

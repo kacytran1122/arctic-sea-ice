@@ -144,7 +144,7 @@ def site_data(
             "warming": asdict(warming_price(open_days, past, target)),
         },
         "tests": {name: _test_json(*test) for name, test in tests.items()},
-        "luck": luck,
+        "luck": luck["checks"] if luck["target"] == target else {},
         "saved": [asdict(f) | {"days": f.days, "score": score(f, rows)} for f in saved],
     }
 
