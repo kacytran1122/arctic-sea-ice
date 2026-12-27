@@ -11,7 +11,10 @@ WINDOW_ROWS = slice(120, 262)
 WINDOW_COLUMNS = slice(55, 262)
 
 OCEAN = 50  # code for ocean in the grid file's surface_type
-NORTH_LIMIT = 78.0  # ships use the straits near 77-78N, not the way round Severnaya Zemlya
+NORTH_LIMIT = 78.0  # keeps the path off the open-ocean way round Severnaya Zemlya
+# Vilkitsky Strait, the one way past Cape Chelyuskin, straddles 78N. Without this box the
+# limit above would cut the strait to half its real width.
+STRAIT_WEST, STRAIT_EAST, STRAIT_NORTH_LIMIT = 98.0, 108.0, 78.5
 SOUTH_LIMIT = 65.9
 WEST_LIMIT = 68.0  # official western edge of the Northern Sea Route
 EAST_LIMIT = 192.0  # Bering Strait, counted eastward from Greenwich
@@ -36,10 +39,12 @@ class Grid:
     @property
     def navigable(self) -> np.ndarray:
         """Ocean cells a transit may use."""
+        in_strait = (self.longitude >= STRAIT_WEST) & (self.longitude <= STRAIT_EAST)
+        north_limit = np.where(in_strait, STRAIT_NORTH_LIMIT, NORTH_LIMIT)
         return (
             self.ocean
             & (self.latitude >= SOUTH_LIMIT)
-            & (self.latitude < NORTH_LIMIT)
+            & (self.latitude < north_limit)
             & (self.longitude >= WEST_LIMIT)
             & (self.longitude <= EAST_LIMIT)
         )
