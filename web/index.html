@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arctic sea ice: how long will the northern route open?</title>
+    <meta name="description" content="A yearly forecast of how many days the sea route north of Russia is open, and the price of a contract that pays when the season is short." />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="name">Arctic sea ice</p>
+        <h1 id="headline">Loading the ice maps</h1>
+        <p id="subline" class="lead"></p>
+      </header>
+
+      <section aria-labelledby="explore-title" class="explore">
+        <div class="map-side">
+          <h2 id="explore-title">The route in September</h2>
+          <div id="map" role="img" aria-label="Ice map of the Arctic coast of Russia"></div>
+          <ul class="legend" aria-label="Map colours">
+            <li><i class="c0"></i>Open water</li>
+            <li><i class="c2"></i>Broken ice</li>
+            <li><i class="c4"></i>Solid ice</li>
+            <li><i class="c5"></i>Land</li>
+            <li><i class="course"></i>A way through</li>
+          </ul>
+        </div>
+        <div class="calendar-side">
+          <h2>Days open, every summer</h2>
+          <div id="calendar"></div>
+        </div>
+        <div class="controls">
+          <button id="play" type="button">Play all years</button>
+          <label for="year">Year</label>
+          <input id="year" type="range" step="1" />
+          <button id="latest" type="button"></button>
+          <p id="season-text" role="status"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="price-title">
+        <h2 id="price-title">What the contract is worth</h2>
+        <div class="split">
+          <div id="price-words" class="words"></div>
+          <div id="prices"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="record-title">
+        <h2 id="record-title">Does reading the ice beat a straight line?</h2>
+        <div class="split">
+          <div class="words">
+            <div id="record-words"></div>
+            <fieldset class="toggle">
+              <legend>Forecast made on</legend>
+              <label><input type="radio" name="issue" value="june" checked /> June 1</label>
+              <label><input type="radio" name="issue" value="july" /> July 1</label>
+            </fieldset>
+          </div>
+          <div id="record"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="saved-title">
+        <h2 id="saved-title">Saved forecasts</h2>
+        <div id="saved"></div>
+      </section>
+
+      <section aria-labelledby="more-title" class="more">
+        <h2 id="more-title">Behind the numbers</h2>
+        <details>
+          <summary>What counts as an open day</summary>
+          <p>A day counts when open water links the Kara Sea to the Bering Strait. Open water means less than 15% ice, on a satellite map with 25 km squares. The way through must pass Vilkitsky Strait, as most ships do, and be about 25 km wide everywhere.</p>
+          <p>The ice north of Russia did not leave such a gap in any summer from 1979 to 1994.</p>
+        </details>
+        <details>
+          <summary>How the forecast is made</summary>
+          <p>First, a straight line through the last 20 seasons is extended by one year. Then a small model, ridge regression, estimates how far that line will miss. It looks at ice cover in the four seas along the route in late spring, and at how much ice was left in two of them the September before.</p>
+          <p>There are only 47 earlier summers to learn from, too few for a larger model. The rules were written down before the first model was run.</p>
+        </details>
+        <details>
+          <summary>What this cannot tell you</summary>
+          <p>It is not sailing advice. Thin or scattered ice can still damage a ship, and the satellite squares are too coarse to see it. Ships with icebreakers also sail on days this page counts as closed.</p>
+          <p>The contract is a study. Nobody is selling it, and the prices leave out profit and interest.</p>
+          <p>The answer depends on what counts as open. A looser rule, where 80% of the route has less than half ice cover, cuts the 20-year price by more than half. But a ship cannot sail 80% of a route.</p>
+        </details>
+        <details>
+          <summary>Why it does not predict shipping costs</summary>
+          <p>Too few ships use the route. In 2026 there were 175 full crossings. The Suez Canal averaged about 20,300 a year from 2019 to 2024, so a longer Arctic season barely moves world shipping prices.</p>
+        </details>
+        <details>
+          <summary>Every season as a table</summary>
+          <div id="table"></div>
+        </details>
+        <details>
+          <summary>Sources</summary>
+          <ul>
+            <li>Ice maps: Meier and others, <a href="https://doi.org/10.7265/b18j-z797">NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, version 6</a>, and its <a href="https://doi.org/10.7265/tm2n-1m33">near-real-time version</a> for the latest days.</li>
+            <li>Arctic crossings: <a href="https://chnl.no/news/key-results-of-nsr-transit-navigation-in-2026/">Centre for High North Logistics, December 2026</a>.</li>
+            <li>Suez Canal: <a href="https://en.amwalalghad.com/?p=198641">121,902 ships from 2019 to 2024, Amwal Al Ghad</a>.</li>
+          </ul>
+        </details>
+      </section>
+
+      <footer><p id="updated"></p></footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

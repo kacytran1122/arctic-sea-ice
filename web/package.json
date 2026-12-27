@@ -9,11 +9,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@observablehq/plot": "^0.6.19",
-    "d3-geo": "^3.1.2"
+    "@fontsource-variable/encode-sans": "^6.0.1",
+    "@observablehq/plot": "^0.6.19"
   },
   "devDependencies": {
-    "@types/d3-geo": "^3.1.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

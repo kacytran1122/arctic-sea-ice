@@ -1,0 +1,57 @@
+name: Weekly update
+
+# New ice data every Monday. The extra runs on June 1 and July 1 save that year's forecasts.
+# If one of those runs is missed, the next Monday run still saves the forecast, up to a week late.
+on:
+  schedule:
+    - cron: "17 15 * * 1"
+    - cron: "17 15 1 6,7 *"
+  workflow_dispatch:
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CAN_DEPLOY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --no-dev
+      - name: Fetch new ice data and save any forecast that is due
+        run: uv run --no-dev seaice weekly
+      - name: Commit the new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily.csv data/maps.json forecasts
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "data: weekly ice update"
+            git push
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Build the page
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Put the page online
+        if: env.CAN_DEPLOY == 'true'
+        run: npx --yes wrangler@4.177.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Say so when the page was not deployed
+        if: env.CAN_DEPLOY != 'true'
+        run: echo "::warning::The data was updated but the page was not. Add the CLOUDFLARE_API_TOKEN secret to deploy from here."
