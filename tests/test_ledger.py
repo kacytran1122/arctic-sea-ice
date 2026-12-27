@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 
 from seaice.contract import Price
-from seaice.ledger import SavedForecast, due_now, load_all, save
+from seaice.ledger import SavedForecast, due_now, load_all, missed, save
 
 FORECAST = SavedForecast(
     year=2027,
@@ -43,13 +43,14 @@ def test_june_comes_before_july(tmp_path):
     [
         (date(2027, 5, 31), []),
         (date(2027, 6, 1), ["june"]),
-        (date(2027, 6, 8), ["june"]),
-        (date(2027, 6, 9), []),
-        (date(2027, 7, 1), ["july"]),
+        (date(2027, 6, 20), ["june"]),
+        (date(2027, 7, 1), ["june", "july"]),
+        (date(2027, 7, 31), ["june", "july"]),
+        (date(2027, 8, 1), []),
         (date(2027, 12, 27), []),
     ],
 )
-def test_forecasts_are_due_for_one_week(tmp_path, today, expected):
+def test_a_late_forecast_can_be_saved_until_the_end_of_july(tmp_path, today, expected):
     assert [i.name for i in due_now(tmp_path, today)] == expected
 
 
@@ -61,3 +62,13 @@ def test_a_forecast_already_saved_is_not_due_again(tmp_path):
 def test_the_published_number_follows_the_rule():
     assert FORECAST.days == 58.5
     assert replace(FORECAST, published="trend").days == 62.0
+
+
+def test_a_missed_forecast_is_reported(tmp_path):
+    save(tmp_path, FORECAST)
+    assert missed(tmp_path, date(2027, 7, 31)) == []
+    assert missed(tmp_path, date(2027, 8, 2)) == ["july"]
+
+
+def test_years_before_the_project_do_not_count_as_missed(tmp_path):
+    assert missed(tmp_path, date(2026, 12, 27)) == []

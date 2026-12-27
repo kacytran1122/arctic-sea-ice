@@ -1,6 +1,6 @@
 # Method, fixed before any forecast model was fitted
 
-Written 2026-12-27. The commit that adds this file comes before the first model fit, so the order can be checked. Any later change goes in the list at the bottom, with its reason.
+Written 2026-12-27. The git history shows this file was added before the forecast code. Any later change goes in the list at the bottom, with its reason.
 
 ## What counts as open
 
@@ -48,13 +48,13 @@ It pays $10,000 for each day the season falls short of 60, so at most $600,000. 
 
 - **Last 20 years:** the average payout over 2007 to 2026, as if nothing were changing.
 - **With warming:** next year's trend line value, plus each of the 20 misses the trend line made in the test, averaged. Using real misses keeps the size of past surprises.
-- **With the forecast:** the same, using the ridge forecast and its own misses.
+- **With the forecast:** the same, using the published forecast and its own misses.
 
 Ranges come from redrawing the 20 years 10,000 times (5th to 95th percentile).
 
 ## Scoring
 
-Forecasts are saved on June 1 and July 1 and never edited. A provisional score appears from November 15. The final score comes once November 30 is in the final data, in the first week or so of December.
+Forecasts are saved on June 1 and July 1 and never edited. If a run is missed, the forecast can still be saved until July 31, using only the ice data it would have had on time, and the page marks it late. If the satellite missed half or more of the days an input needs, the forecast is the trend line. A provisional score appears from November 15. The final score comes once November 30 is in the final data, in the first week or so of December.
 
 ## What had been seen before this was written
 
@@ -64,3 +64,4 @@ Season lengths under several definitions of "open", the miss of a trend line fit
 
 - 2026-12-27, before any result was used: for seasons after 2027, the 20 test years move along with the season being forecast (2008 to 2027 for 2028, and so on).
 - 2026-12-27, after the first result: added a luck check (`scripts/luck_check.py`). It shuffles the ice inputs between years and counts how often shuffled data beats the trend line by as much as the real data. It is shown on the page but does not decide anything.
+- 2026-12-27, after an independent review: added the late-saving and missing-data rules under Scoring. They change no past result.

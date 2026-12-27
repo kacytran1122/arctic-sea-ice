@@ -16,7 +16,7 @@ dependencies = [
 seaice = "seaice.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "matplotlib>=3.9"]
+dev = ["scipy>=1.14", "pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
 
 [build-system]
 requires = ["hatchling"]

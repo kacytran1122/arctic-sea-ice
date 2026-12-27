@@ -2,13 +2,16 @@
 
 import json
 from dataclasses import asdict, dataclass
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from seaice.contract import Price
 from seaice.forecast import ISSUE_DATES, IssueDate
 
-GRACE_DAYS = 7  # how late a missed run may still save. The inputs are the same either way
+# A missed run can still save its forecast until this day, using only the ice data it would have
+# had on time. After that the route may already be open, so it would no longer be a forecast.
+LAST_SAVE = (7, 31)
+FIRST_FORECAST_YEAR = 2027
 
 
 @dataclass(frozen=True)
@@ -34,13 +37,21 @@ def file_for(folder: Path, year: int, issue: str) -> Path:
 
 
 def due_now(folder: Path, today: date) -> list[IssueDate]:
-    """Forecasts that should be saved today: due within the last week and not saved yet."""
+    """Forecasts that should be saved today: due, not saved yet and not too late."""
     return [
         issue
         for issue in ISSUE_DATES
-        if issue.day(today.year) <= today <= issue.day(today.year) + timedelta(days=GRACE_DAYS)
+        if issue.day(today.year) <= today <= date(today.year, *LAST_SAVE)
         and not file_for(folder, today.year, issue.name).exists()
     ]
+
+
+def missed(folder: Path, today: date) -> list[str]:
+    """Forecasts of this year that were never saved and no longer can be."""
+    if today <= date(today.year, *LAST_SAVE) or today.year < FIRST_FORECAST_YEAR:
+        return []
+    names = (i.name for i in ISSUE_DATES)
+    return [n for n in names if not file_for(folder, today.year, n).exists()]
 
 
 def save(folder: Path, forecast: SavedForecast) -> Path:

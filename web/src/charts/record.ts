@@ -5,6 +5,7 @@ import type { PastYear } from "../data";
 export function record(years: PastYear[], strikeDays: number, width: number): SVGSVGElement | HTMLElement {
   const last = years.at(-1)!;
   const small = width < 520;
+  const tallest = Math.max(110, ...years.flatMap((y) => [y.actual, y.trend, y.ridge])) + 2;
   return Plot.plot({
     width,
     height: small ? 280 : 340,
@@ -12,7 +13,7 @@ export function record(years: PastYear[], strikeDays: number, width: number): SV
     marginRight: small ? 14 : 106,
     marginTop: 24,
     x: { tickFormat: "d", ticks: small ? 5 : 10, label: null },
-    y: { domain: [0, 110], ticks: 5, grid: true, label: "Open days", labelArrow: "none" },
+    y: { domain: [0, tallest], ticks: 5, grid: true, label: "Open days", labelArrow: "none" },
     marks: [
       Plot.ruleY([strikeDays], { stroke: "var(--ink-soft)", strokeDasharray: "2 4" }),
       Plot.text([strikeDays], {

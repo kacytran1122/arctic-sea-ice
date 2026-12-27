@@ -17,11 +17,11 @@ The first notes do not say what "open" meant. Several rules were tried before th
 | Rule | Shortfall | At $10,000 a day |
 |---|---|---|
 | A connected path with less than 15% ice (used here) | 18.1 days | $181,000 |
-| 80% of a fixed lane has less than 15% ice | 19.9 days | $199,000 |
-| 80% of a fixed lane has less than 50% ice | 8.2 days | $82,000 |
-| Average ice along the lane is below 20% | 5.5 days | $55,000 |
+| 80% of a fixed lane has less than 15% ice | 18.8 days | $188,000 |
+| 80% of a fixed lane has less than 50% ice | 7.3 days | $73,000 |
+| Average ice along the lane is below 20% | 5.2 days | $52,000 |
 
-The third rule comes near $86,000, but it counts days when no ship could get through. The strict rule was kept because it is what "open" means.
+The looser rules land much closer to $86,000, but they count days when no ship could get through. The strict rule was kept because it is what "open" means. The exact lane matters too: another way of drawing it gave 8.2 days for the third rule.
 
 ## Forecast test
 
@@ -36,6 +36,10 @@ The third rule comes near $86,000, but it counts days when no ship could get thr
 | Shuffled ice data does as well | 5.4% of the time | 2.6% of the time |
 
 By the rule set in advance, the range leaves out zero, so the ridge forecast is the published number. The gain is still small, and it comes from one stretch of years. If neighbouring years are redrawn together in blocks of four, the July range just touches zero (-0.1 to 3.9).
+
+Second look, 1999 to 2026: the trend line misses by 19.6 days, the June 1 forecast by 18.7 (gain 0.9, range 0.3 to 1.6) and the July 1 forecast by 18.4 (gain 1.2, range 0.1 to 2.4).
+
+`scripts/results_check.py` prints the second look, the block ranges and the other rules. `scripts/luck_check.py` does the shuffling.
 
 ## Checks on the definition
 

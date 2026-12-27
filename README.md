@@ -2,7 +2,7 @@
 
 Predicts how many days the sea route north of Russia will be open each summer, then prices a contract that pays $10,000 for each day the season falls short of 60.
 
-## Results so far
+## Results on December 27, 2026
 
 | | |
 |---|---|
@@ -37,7 +37,7 @@ npm --prefix web run dev          # open the page
 
 uv run pytest                     # tests
 npm --prefix web test
-uv run python scripts/luck_check.py
+uv run python scripts/results_check.py   # extra figures in docs/results.md
 ```
 
 `uv run seaice build` remakes the whole table from 1978. It downloads about 4 GB, and is only needed if the definition of an open day changes.

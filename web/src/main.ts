@@ -5,7 +5,7 @@ import { record } from "./charts/record";
 import { loadAll, type IssueName, type SavedForecast, type SiteData } from "./data";
 import { byId, describeChart, el, table } from "./dom";
 import { startExplorer } from "./explorer";
-import { dayAndMonth, days, dollars, fullDate, roughDollars } from "./format";
+import { dayAndMonth, days, dollars, fullDate, roughDollars, utc } from "./format";
 import { currentForecast, headline, ISSUE_LABEL, priceWords, recordWords, subline } from "./words";
 
 const paragraphs = (texts: string[]): HTMLElement[] => texts.map((text) => el("p", {}, text));
@@ -41,19 +41,33 @@ function recordLegend(): HTMLElement {
   return el("ul", { class: "legend" }, item("dot", "What happened"), item("ridge", "Ice forecast"), item("trend", "Trend line"));
 }
 
+const LATE_AFTER_DAYS = 7;
+
+function savedOn(f: SavedForecast): string {
+  const late = (utc(f.saved_on).getTime() - utc(f.due).getTime()) / 86_400_000 > LATE_AFTER_DAYS;
+  return `${dayAndMonth(f.saved_on)}${late ? " (late)" : ""}`;
+}
+
 function savedRow(f: SavedForecast): string[] {
   const result = f.score
     ? [`${f.score.openDays}${f.score.final ? "" : " so far"}`, days(Math.abs(Math.round(f.score.miss))), dollars(f.score.payout)]
-    : ["Waiting", "", ""];
-  return [`${f.year}, ${ISSUE_LABEL[f.issue]}`, String(Math.round(f.days)), String(Math.round(f.trend)), roughDollars(f.price.expected), ...result];
+    : ["Not scored yet", "", ""];
+  return [`${f.year}, ${ISSUE_LABEL[f.issue]}`, savedOn(f), String(Math.round(f.days)), String(Math.round(f.trend)), roughDollars(f.price.expected), ...result];
 }
 
 function showSaved(site: SiteData): void {
   const promise = "Each forecast is saved once and never edited. It is scored in November, when the season is over.";
   const content = site.saved.length
-    ? table(["Made for", "Forecast days", "Trend line", "Price", "Days open", "Missed by", "Contract pays"], site.saved.map(savedRow))
-    : el("p", { class: "empty" }, `None yet. The first is due on June 1, ${site.next.year}, and the second on July 1.`);
+    ? table("Forecasts and scores", ["Forecast", "Saved on", "Forecast days", "Trend line", "Price", "Days open", "Missed by", "Contract pays"], site.saved.map(savedRow))
+    : el("p", { class: "empty" }, `None yet. The first ones are due in ${site.next.year}, on June 1 and July 1.`);
   byId("saved").replaceChildren(el("p", {}, promise), content);
+}
+
+/** What the back-test said for a year, or blanks for years outside it. */
+function forecastCells(site: SiteData, year: number): string[] {
+  const june = site.tests.june.years.find((y) => y.year === year);
+  const july = site.tests.july.years.find((y) => y.year === year);
+  return [june?.trend, june?.ridge, july?.ridge].map((v) => (v === undefined ? "" : String(Math.round(v))));
 }
 
 function showTable(site: SiteData): void {
@@ -62,9 +76,9 @@ function showTable(site: SiteData): void {
     const last = s.spells.at(-1)?.[1];
     const never = s.complete ? "Never" : "Not yet";
     const lastCell = last ? (s.complete ? dayAndMonth(last) : "Season not over") : "";
-    return [String(s.year), String(s.openDays), first ? dayAndMonth(first) : never, lastCell];
+    return [String(s.year), String(s.openDays), first ? dayAndMonth(first) : never, lastCell, ...forecastCells(site, s.year)];
   });
-  byId("table").replaceChildren(table(["Year", "Days open", "First open day", "Last open day"], rows));
+  byId("table").replaceChildren(table("Every season", ["Year", "Days open", "First open day", "Last open day", "Trend line", "June 1", "July 1"], rows));
 }
 
 async function start(): Promise<void> {

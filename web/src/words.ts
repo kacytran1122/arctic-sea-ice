@@ -1,4 +1,4 @@
-import type { IssueName, Luck, SavedForecast, SiteData, Skill } from "./data";
+import type { IssueName, Luck, SavedForecast, Season, SiteData, Skill } from "./data";
 import { days, dollars, payout } from "./format";
 
 export const ISSUE_LABEL: Record<IssueName, string> = { june: "June 1", july: "July 1" };
@@ -9,7 +9,16 @@ export function currentForecast(site: SiteData): SavedForecast | undefined {
   return site.saved.filter((f) => f.year === site.next.year).at(-1);
 }
 
+/** This summer's season, from its first open day until November 30. */
+export function runningSeason(site: SiteData): Season | undefined {
+  return site.seasons.find((s) => s.year === site.next.year && !s.complete && s.openDays > 0);
+}
+
 export function headline(site: SiteData): string {
+  const running = runningSeason(site);
+  if (running) {
+    return `In ${running.year}, the sea route north of Russia has been open for ${days(running.openDays)} so far.`;
+  }
   const expected = Math.round(currentForecast(site)?.days ?? site.next.trend);
   return `In ${site.next.year}, the sea route north of Russia should be open for about ${days(expected)}.`;
 }
@@ -20,8 +29,13 @@ export function subline(site: SiteData): string {
   const skill = site.tests[forecast?.issue ?? "june"].skill;
   const miss = Math.round(usesIce ? skill.ridge_miss : skill.trend_miss);
   const usual = `Estimates like this have been off by ${days(miss)} on average, so treat it as a rough guide.`;
-  if (forecast) return `Forecast saved on ${ISSUE_LABEL[forecast.issue]}. ${usual}`;
-  return `That is where the trend of the last 20 summers points. The ${site.saved.length ? "next" : "first"} forecast that reads the ice comes on June 1. ${usual}`;
+  if (runningSeason(site)) {
+    const expected = days(Math.round(forecast?.days ?? site.next.trend));
+    const source = forecast ? `The forecast saved for ${ISSUE_LABEL[forecast.issue]} was` : "The trend line pointed to";
+    return `${source} ${expected} for the whole season. The final count comes in early December.`;
+  }
+  if (forecast) return `Forecast saved for ${ISSUE_LABEL[forecast.issue]}. ${usual}`;
+  return `That is where the trend of the last 20 summers points. Forecasts that read the ice come on June 1 and July 1. ${usual}`;
 }
 
 export function priceWords(site: SiteData): string[] {
@@ -30,7 +44,9 @@ export function priceWords(site: SiteData): string[] {
   const paid = payout(last.openDays, strikeDays, dollarsPerDay);
   return [
     `The contract pays ${dollars(dollarsPerDay)} for each day the season falls short of ${strikeDays}. The ${last.year} season lasted ${days(last.openDays)}, so it would have paid ${paid ? dollars(paid) : "nothing"}.`,
-    "Look only at the last 20 years and it seems expensive. But summers have been getting longer, so a short season is less likely now, and the fair price is lower.",
+    site.prices.warming.expected < site.prices.burn.expected
+      ? "Look only at the last 20 years and it seems expensive. But the trend is toward longer seasons, so a short one is less likely now, and the fair price is lower."
+      : "Counting the trend does not make it cheaper this time, because recent short seasons have pulled the trend line down.",
     "The pale bars show where each price could land by luck alone. Twenty years is a short record, so they are wide.",
   ];
 }

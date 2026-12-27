@@ -62,6 +62,8 @@ h2 { margin: 0 0 0.9rem; font-size: 1.5rem; font-weight: 650; font-stretch: 85%;
 .controls input { flex: 1 1 200px; accent-color: var(--open); min-height: 2.75rem; }
 #season-text { flex-basis: 100%; margin: 0; font-weight: 600; font-size: 1.15rem; min-height: 1.8rem; }
 
+[hidden] { display: none; }
+
 button {
   min-height: 2.75rem;
   padding: 0 1.1rem;

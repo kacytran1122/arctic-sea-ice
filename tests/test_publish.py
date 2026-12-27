@@ -90,12 +90,48 @@ def test_luck_check_is_dropped_once_the_test_years_move_on(rows):
     assert site_data(rows, seasons, [], LUCK | {"target": 2026})["luck"] == {}
 
 
-def test_a_new_year_before_its_season_starts(rows):
-    january = [*rows, *(replace(r, day=r.day.replace(year=2027)) for r in rows[-5:])]
-    seasons = all_seasons(january)
-    data = site_data(january, seasons, [], LUCK)
-    assert data["next"]["year"] == 2027
-    assert data["seasons"][-1] == {"year": 2027, "openDays": 0, "complete": False, "spells": []}
+def moved(rows, year, to):
+    """The rows of one year, dated as if they came from another."""
+    return [replace(r, day=r.day.replace(year=to)) for r in rows if r.day.year == year]
+
+
+def without_ice(rows, start, end):
+    blank = {"open": False, "kara": None, "laptev": None, "east_siberian": None, "chukchi": None}
+    return [replace(r, **blank, final=False) if start <= r.day <= end else r for r in rows]
+
+
+def year_2027(rows, last_day):
+    whole = [r for r in rows if r.day.year < 2026] + moved(rows, 2025, 2026)
+    return [r for r in whole + moved(rows, 2025, 2027) if r.day <= last_day]
+
+
+def test_a_new_year_is_not_listed_before_its_season_starts(rows):
+    data = site_data(january := year_2027(rows, date(2027, 1, 9)), all_seasons(january), [], LUCK)
+    assert (data["next"]["year"], data["seasons"][-1]["year"]) == (2027, 2026)
+
+
+def test_a_running_season_is_listed_but_not_complete(rows):
+    august = year_2027(rows, date(2027, 8, 20))
+    last = site_data(august, all_seasons(august), [], LUCK)["seasons"][-1]
+    assert (last["year"], last["complete"]) == (2027, False)
+    assert last["openDays"] > 0
+
+
+def test_a_satellite_gap_in_the_window_saves_the_trend_line(rows):
+    table = without_ice(year_2027(rows, date(2027, 6, 1)), date(2027, 5, 16), date(2027, 5, 22))
+    past = complete_open_days(all_seasons(table))
+    forecast = make_forecast(table, past, JUNE, date(2027, 6, 1))
+    assert forecast.published == "trend"
+    assert forecast.ridge == forecast.trend
+    assert forecast.inputs == {}
+    assert not forecast.inputs_final
+
+
+def test_a_satellite_gap_does_not_break_the_page(rows):
+    table = without_ice(rows, date(2025, 9, 1), date(2025, 9, 20))
+    data = site_data(table, all_seasons(table), [], LUCK)
+    last = data["tests"]["june"]["years"][-1]
+    assert last["year"] == 2026 and last["ridge"] == last["trend"]
 
 
 def test_forecast_command_saves_once(rows, tmp_path, monkeypatch, capsys):

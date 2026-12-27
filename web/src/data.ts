@@ -53,6 +53,7 @@ export interface Score {
 export interface SavedForecast {
   year: number;
   issue: IssueName;
+  due: string;
   saved_on: string;
   trend: number;
   days: number;

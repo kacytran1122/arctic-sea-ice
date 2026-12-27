@@ -65,11 +65,13 @@ def make_forecast(
     known = [r for r in rows if r.day <= end]
     past_days = {y: d for y, d in open_days.items() if y < year}
     inputs = ice_inputs(known, issue)
-    if year not in inputs:
+    if known[-1].day < end:
         raise ValueError(f"ice data does not reach {end} yet, so no forecast can be made")
     past, skill = track_record(inputs, past_days, year)
     trend, ridge = season_trend(past_days, year), ridge_forecast(inputs, past_days, year)
-    published = "ridge" if skill.ridge_is_better else "trend"
+    has_inputs = year in inputs
+    published = "ridge" if skill.ridge_is_better and has_inputs else "trend"
+    distances = distance_from_trend(inputs, year) if has_inputs else ()
     actual = np.array([p.actual for p in past])
     around = np.array([getattr(p, published) for p in past])
     chosen = ridge if published == "ridge" else trend
@@ -85,7 +87,7 @@ def make_forecast(
         price=price(seasons_around(chosen, actual, around)),
         inputs={
             f"{name}_vs_trend": round(value, 2)
-            for name, value in zip(names, distance_from_trend(inputs, year), strict=True)
+            for name, value in zip(names, distances, strict=False)
         },
         inputs_final=all(r.final for r in known if start <= r.day <= end),
     )

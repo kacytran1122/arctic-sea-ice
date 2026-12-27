@@ -35,7 +35,7 @@
           <button id="play" type="button">Play all years</button>
           <label for="year">Year</label>
           <input id="year" type="range" step="1" />
-          <button id="latest" type="button"></button>
+          <button id="latest" type="button" hidden></button>
           <p id="season-text" role="status"></p>
         </div>
       </section>
@@ -78,7 +78,7 @@
         <details>
           <summary>How the forecast is made</summary>
           <p>First, a straight line through the last 20 seasons is extended by one year. Then a small model, ridge regression, estimates how far that line will miss. It looks at ice cover in the four seas along the route in late spring, and at how much ice was left in two of them the September before.</p>
-          <p>There are only 47 earlier summers to learn from, too few for a larger model. The rules were written down before the first model was run.</p>
+          <p>Satellites have watched this ice for only about 50 summers, too few for a larger model. The rules were written down before the first model was run.</p>
         </details>
         <details>
           <summary>What this cannot tell you</summary>

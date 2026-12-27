@@ -1,5 +1,5 @@
 // Static files on Cloudflare Workers, free plan. No code runs on a server.
-// By hand: uv run seaice site && npm --prefix web run build && npx wrangler@4 deploy
+// By hand: uv run seaice site && npm --prefix web run build && web/node_modules/.bin/wrangler deploy
 {
   "name": "arctic-sea-ice",
   "compatibility_date": "2026-12-01",

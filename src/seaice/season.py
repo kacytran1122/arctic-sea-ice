@@ -39,6 +39,6 @@ def season(rows: Iterable[DayRow], year: int) -> Season:
 
 def all_seasons(rows: list[DayRow]) -> list[Season]:
     """Every season from 1979 on that has started."""
-    last_year = rows[-1].day.year
-    seasons = (season(rows, year) for year in range(FIRST_YEAR, last_year + 1))
-    return [s for s in seasons if s.complete or s.year == last_year]
+    last_day = rows[-1].day
+    years = range(FIRST_YEAR, last_day.year + 1)
+    return [season(rows, year) for year in years if last_day >= date(year, *SEASON_START)]

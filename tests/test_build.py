@@ -1,7 +1,5 @@
 from datetime import date
 
-import pytest
-
 from seaice.build import files_needed, fill_gaps
 from seaice.daily import DayRow
 from seaice.download import DailyFile
@@ -38,6 +36,12 @@ def test_a_blank_day_is_replaced_when_its_file_turns_up():
     assert files_needed(filled, [file(2)]) == [file(2)]
 
 
-def test_a_long_outage_stops_the_update():
-    with pytest.raises(ValueError, match="10 days missing after 2026-06-01"):
-        fill_gaps([row(1), row(12)])
+def test_a_blank_day_is_filled_by_a_quick_file_too():
+    filled = fill_gaps([row(1), row(3)])
+    assert files_needed(filled, [file(2, final=False)]) == [file(2, final=False)]
+
+
+def test_a_long_outage_is_left_blank_so_later_runs_still_work():
+    filled = fill_gaps([row(1), row(20)])
+    assert len(filled) == 20
+    assert all(r.kara is None for r in filled[1:-1])

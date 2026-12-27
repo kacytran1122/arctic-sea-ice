@@ -50,12 +50,14 @@ export function startExplorer(site: SiteData, maps: MapData): { draw: () => void
     window.clearInterval(timer);
     timer = undefined;
     play.textContent = "Play all years";
+    byId("season-text").setAttribute("aria-live", "polite");
   };
 
   const start = (): void => {
     year = Math.min(...mapYears);
     draw();
     play.textContent = "Stop";
+    byId("season-text").setAttribute("aria-live", "off"); // too fast to read out
     timer = window.setInterval(() => {
       if (year >= Number(slider.max)) return stop();
       year += 1;

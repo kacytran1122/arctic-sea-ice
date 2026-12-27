@@ -22,6 +22,10 @@ SURVIVOR_SEAS = ("laptev", "east_siberian")  # where last September's ice matter
 Inputs = Mapping[int, tuple[float, ...]]
 
 
+class NotEnoughData(ValueError):
+    """The satellite missed too many of the days an input is measured on."""
+
+
 @dataclass(frozen=True)
 class IssueDate:
     """A day of the year on which forecasts are saved."""
@@ -65,24 +69,28 @@ def mean_ice(by_day: Mapping[date, DayRow], sea: str, start: date, end: date) ->
     rows = (by_day.get(start + timedelta(days=n)) for n in range(length))
     values = [v for r in rows if r is not None and (v := getattr(r, sea)) is not None]
     if len(values) <= length / 2:
-        raise ValueError(f"only {len(values)} of {length} days have data from {start} to {end}")
+        raise NotEnoughData(f"only {len(values)} of {length} days have data, {start} to {end}")
     return float(np.mean(values))
 
 
 def ice_inputs(rows: Iterable[DayRow], issue: IssueDate) -> Inputs:
-    """The five raw inputs for every year whose measuring window is complete."""
+    """The five raw inputs for each year. Years with too little satellite data are left out."""
     by_day = {r.day: r for r in rows}
     last_year = max(by_day).year
     years = [y for y in range(FIRST_YEAR + 1, last_year + 1) if issue.window(y)[1] in by_day]
-    return {y: _inputs_for_year(by_day, issue, y) for y in years}
+    measured = {y: _inputs_for_year(by_day, issue, y) for y in years}
+    return {y: values for y, values in measured.items() if values is not None}
 
 
 def _inputs_for_year(
     by_day: Mapping[date, DayRow], issue: IssueDate, year: int
-) -> tuple[float, ...]:
-    spring = [mean_ice(by_day, sea, *issue.window(year)) for sea in INPUT_SEAS]
+) -> tuple[float, ...] | None:
     september = (date(year - 1, 9, 1), date(year - 1, 9, 30))
-    survivors = np.mean([mean_ice(by_day, sea, *september) for sea in SURVIVOR_SEAS])
+    try:
+        spring = [mean_ice(by_day, sea, *issue.window(year)) for sea in INPUT_SEAS]
+        survivors = np.mean([mean_ice(by_day, sea, *september) for sea in SURVIVOR_SEAS])
+    except NotEnoughData:
+        return None
     return (*spring, float(survivors))
 
 
@@ -96,7 +104,12 @@ def distance_from_trend(inputs: Inputs, year: int) -> tuple[float, ...]:
 
 
 def ridge_forecast(inputs: Inputs, open_days: Mapping[int, float], year: int) -> float:
-    """Trend line plus the miss that ridge regression expects, from earlier years only."""
+    """Trend line plus the miss that ridge regression expects, from earlier years only.
+
+    Without ice inputs for the year there is nothing to add, so it is the trend line.
+    """
+    if year not in inputs:
+        return season_trend(open_days, year)
     years = [y for y in range(FIRST_TRAINING_YEAR, year + 1) if y in inputs]
     return forecast_from_distances(
         {y: distance_from_trend(inputs, y) for y in years}, open_days, year

@@ -13,10 +13,10 @@ export function byId<T extends HTMLElement = HTMLElement>(id: string): T {
   return node as T;
 }
 
-export function table(headings: string[], rows: string[][]): HTMLElement {
+export function table(name: string, headings: string[], rows: string[][]): HTMLElement {
   return el(
     "div",
-    { class: "scroll", tabindex: "0" },
+    { class: "scroll", tabindex: "0", role: "region", "aria-label": name },
     el(
       "table",
       {},

@@ -16,7 +16,6 @@ from seaice.download import (
 )
 from seaice.grid import load_grid
 
-LONGEST_GAP_DAYS = 7
 WORKERS = 4
 
 
@@ -41,9 +40,9 @@ def build_history() -> list[DayRow]:
 
 
 def files_needed(table: list[DayRow], available: list[DailyFile]) -> list[DailyFile]:
-    """Days not in the table yet, plus quick days that now have a final version."""
-    have = {row.day: row.final for row in table}
-    return [f for f in available if f.day not in have or (f.final and not have[f.day])]
+    """Days not in the table yet, blank days, and quick days that now have a final version."""
+    have = {row.day: row for row in table if row.final or row.kara is not None}
+    return [f for f in available if f.day not in have or (f.final and not have[f.day].final)]
 
 
 def update(today: date) -> list[DayRow]:
@@ -72,13 +71,6 @@ def fill_gaps(table: list[DayRow]) -> list[DayRow]:
     blanks = [
         DayRow(a.day + timedelta(days=n), False, None, None, None, None, final=False)
         for a, b in zip(table, table[1:], strict=False)
-        for n in range(1, _gap_length(a, b) + 1)
+        for n in range(1, (b.day - a.day).days)
     ]
     return merge(table, blanks)
-
-
-def _gap_length(before: DayRow, after: DayRow) -> int:
-    gap = (after.day - before.day).days - 1
-    if gap > LONGEST_GAP_DAYS:
-        raise ValueError(f"{gap} days missing after {before.day}, too many to leave blank")
-    return gap

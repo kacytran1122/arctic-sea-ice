@@ -8,9 +8,11 @@ from seaice import map_store, paths
 from seaice.build import build_history, update
 from seaice.daily import read_table
 from seaice.download import list_daily_files
-from seaice.ledger import due_now, load_all, save
+from seaice.ledger import due_now, load_all, missed, save
 from seaice.publish import complete_open_days, make_forecast, site_data, write_site
 from seaice.season import all_seasons
+
+RECENT_DAYS = 14
 
 
 def cmd_build() -> None:
@@ -23,13 +25,21 @@ def cmd_build() -> None:
 def cmd_update(today: date) -> None:
     before = read_table(paths.DAILY_TABLE)[-1].day
     table = update(today)
-    files = list_daily_files(table[-1].day.year)
+    year = table[-1].day.year
+    files = list_daily_files(year)
+    if not files:
+        raise RuntimeError(f"NSIDC lists no ice files for {year}. Has the data moved?")
+    blank = [r.day for r in table[-RECENT_DAYS:] if r.kara is None]
+    if blank:
+        print(f"::warning::{len(blank)} days without ice data lately, first {blank[0]}")
     map_store.store(map_store.refresh(map_store.load(paths.MAPS), files), paths.MAPS)
     print(f"data was through {before}, now through {table[-1].day}")
 
 
 def cmd_forecast(today: date) -> None:
     """Save any forecast that is due. Does nothing on most days."""
+    for name in missed(paths.FORECASTS, today):
+        print(f"::warning::the {name} forecast for {today.year} was never saved")
     due = due_now(paths.FORECASTS, today)
     if not due:
         print("no forecast due")
