@@ -54,9 +54,6 @@ export async function showSignals() {
   const passed = results.filter((r) => r.passes).length;
   byId("signals-count").textContent = passed + " of " + results.length + " tests passed";
   byId("signals-head").textContent = passed ? "Possible links need live testing" : "No reliable price signal";
-  byId("market-note").textContent = passed
-    ? "Some historical links need further testing."
-    : "Neither ice model reliably predicted whether freight or gas prices would rise next month.";
   const buttons = document.querySelectorAll<HTMLButtonElement>("#price-leads button");
   function draw(lead: number) {
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.value) === lead)));

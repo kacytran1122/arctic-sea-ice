@@ -62,3 +62,31 @@ investability or live execution are assessed.
 * [TotalEnergies 2025 filing, Yamal investment](https://totalenergies.com/system/files/documents/totalenergies_form-20-f-2025_2026_en.pdf)
 * [Eurostat Comext](https://ec.europa.eu/eurostat/en/web/international-trade-in-goods/database)
 * [IMF PortWatch](https://portwatch.imf.org/)
+
+## Replication
+
+Run `uv run python scripts/yamal_test.py` with the committed
+`data/yamal-directions.json`. The booleans follow the month array, true for
+up. Null means unavailable. Compare web/public/yamal.json to the published file.
+The directions are a frozen snapshot taken 28 December 2026 UTC.
+
+To audit the inputs, save responses locally and pass that directory to
+the script as its only argument. This prints directions without overwriting
+the archive. Later source revisions may yield different values.
+
+* For each ticker save TICKER.json from
+  `https://query1.finance.yahoo.com/v8/finance/chart/TICKER?period1=1483228800&period2=1767225600&interval=1d`.
+  Group timestamps in the exchange time zone.
+* Save [the Comext response](https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=en&freq=M&reporter=EU27_2020&partner=RU&product=27111100&flow=1&sinceTimePeriod=2017-01&untilTimePeriod=2025-12) as eu.json.
+* [PortWatch query](https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query)
+  with portid='port2215', July–October each year, JSON fields date,
+  portname and portcalls_tanker, saved as page*.json.
+
+## Frozen result
+
+PortWatch returned HTTP 429 after retries including smaller requests.
+The eight Sabetta comparisons are unscored and enter Holm at p=1.
+Of 40 completed comparisons, five tied the better constant call and 35
+fell short. None passed. For example, the 3-day ice trend call on Mitsui
+got 12/21 correct, the same as always calling up. The observed direction
+scores do not establish trading performance.

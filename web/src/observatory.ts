@@ -1,3 +1,4 @@
+import { showYamal } from "./yamal";
 import { showSignals } from "./signals";
 import { showReplay } from "./replay";
 import "@fontsource-variable/encode-sans/standard.css";
@@ -357,7 +358,10 @@ async function start() {
   );
   const priceReady = showSignals().catch(() => {
     txt("signals-head", "Price comparison unavailable");
-    txt("market-note", "Reload the page to check price results.");
+  });
+  const yamalReady = showYamal().catch(() => {
+    txt("yamal-count", "Results unavailable");
+    txt("market-note", "Reload to check the Arctic market test.");
   });
   showForecast(data);
   const replayReady = showReplay().catch(() => txt("sample", "Historical data unavailable. Please reload."));
@@ -379,7 +383,7 @@ async function start() {
     map.replaceChildren(describeChart(iceMap(maps, maps.latest!, width), "Satellite ice map · " + last.day));
     draw(data, mode);
   }).observe(map);
-  await Promise.all([priceReady, replayReady]);
+  await Promise.all([priceReady, replayReady, yamalReady]);
   const section = document.getElementById(location.hash.slice(1));
   if (section && window.scrollY === 0) section.scrollIntoView();
 }

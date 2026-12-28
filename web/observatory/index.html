@@ -13,16 +13,17 @@
         <h1>Arctic shipping observatory</h1>
         <p id="stamp" role="status">Loading satellite observations…</p>
         <div class="links">
-          <a href="#signals">Price signals</a><a href="#outlook">Ice outlook</a
-          ><a href="#live">Live accuracy</a><a href="#markets-panel">Market levels</a
-          ><a href="#backtest">Ice backtest</a><a href="#traffic">Ports</a>
+          <a href="#yamal">Arctic markets</a><a href="#signals">Broad markets</a
+          ><a href="#outlook">Ice outlook</a><a href="#live">Live accuracy</a
+          ><a href="#markets-panel">Market levels</a><a href="#backtest">Ice backtest</a
+          ><a href="#traffic">Ports</a>
         </div>
       </div>
     </header>
     <main class="wrap" hidden>
       <aside id="takeaway">
         <b>Investor summary</b><span id="market-note">Loading the price test…</span
-        ><a href="#signals">See results ↓</a>
+        ><a href="#yamal">See results ↓</a>
       </aside>
       <div class="pair overview" id="outlook">
         <article>
@@ -57,6 +58,65 @@
           </div>
         </article>
       </div>
+      <section id="yamal" aria-labelledby="yamal-head">
+        <div class="signal-heading">
+          <div>
+            <span class="eyebrow">YAMAL LNG · AUG–OCT 2019–2025</span>
+            <h2 id="yamal-head">Did Arctic ice predict the market?</h2>
+          </div>
+          <b id="yamal-count">Checking results…</b>
+        </div>
+        <p id="yamal-verdict"></p>
+        <article class="signal-panel">
+          <div class="row">
+            <h3>Correct monthly calls out of 21</h3>
+            <div id="yamal-leads" role="group" aria-label="Yamal ice forecast length">
+              <button value="1" aria-pressed="true">1 day</button
+              ><button value="3" aria-pressed="false">3 days</button
+              ><button value="7" aria-pressed="false">7 days</button
+              ><button value="14" aria-pressed="false">14 days</button>
+            </div>
+          </div>
+          <p id="yamal-caption" aria-live="polite"></p>
+          <div id="yamal-rows"></div>
+          <p>
+            Baseline uses whichever guess scored higher over all 21 months, always up or always flat/down. We
+            picked that benchmark with hindsight. More correct calls alone can be luck.
+          </p>
+          <details>
+            <summary>What the markets measure and how we tested them</summary>
+            <p>
+              Dynagas and Mitsui O.S.K. Lines have carried Yamal LNG. TotalEnergies has a stake in the
+              project. We measured each stock from the first to last adjusted close of the month in local
+              currency. Other businesses, long charters and sanctions can all affect shares.
+            </p>
+            <p>
+              Eurostat covers EU imports of Russian LNG from all terminals. Euros per tonne measure average
+              import value. IMF PortWatch counts tanker visits at Sabetta. We compared each measure with the
+              previous month. These data cannot tell us spot LNG prices, charter rates or which ships used the
+              route.
+            </p>
+            <p>
+              At each month-end from July to September, above-normal opening odds predicted an increase except
+              for import tonnes, where we expected diversion to Asia. Below normal reversed the call. Ties
+              predicted up.
+            </p>
+            <p>
+              A pass required beating the baseline, getting more than half right in each period and an
+              adjusted probability below 5% in a year-shuffle test across 48 comparisons. Seven summers give
+              little power to detect small effects. We did not test profits or trading costs.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-test.md"
+              >Rules and sources ↗</a
+            >
+            · <a href="/yamal.json" download>Download monthly directions and results ↓</a>
+          </details>
+          <details>
+            <summary>All model scores and statistical checks</summary>
+            <div id="yamal-audit"></div>
+          </details>
+        </article>
+      </section>
       <section id="signals" aria-labelledby="signals-head">
         <div class="signal-heading">
           <div>
