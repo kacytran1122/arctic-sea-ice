@@ -1,0 +1,5 @@
+# Historical AIS coverage and replay
+
+Frozen before matching positions. Start with the 33 unmatched ship-months in web/data/yamal-delivery.json at 95c7b35. Report coverage, not a new forecast rule. Search public archives for timestamped vessel positions from July through November 2026. Record geographic and date gaps. Screen by IMO or full vessel name. Retain only verified identities and coordinates, deduplicate repeated messages and require an independently dated departure and a consistent eastbound voyage before attributing a track to a shipment. A partial route can illustrate only its observed segment. Break lines for gaps over 30 minutes or implied speed over 30 knots. Never join ports across missing positions. Do not fill coordinates with a simulated route.
+
+Use the existing yamal-duration.md criteria, unchanged ice predictor and historical reference for actual terminal arrivals. Require an independently linked terminal date. Never infer arrival from a strait crossing, last AIS ping or port geofence. Dated deliveries belong only in the separate yamal-delivery.md test. Report unavailable detection with no slow trips.
