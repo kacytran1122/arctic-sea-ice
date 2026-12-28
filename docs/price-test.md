@@ -56,6 +56,10 @@ Reading the date off the forecast season length was tried first, during the revi
 
 One more attempt is fixed here before it is run: the same ridge regression, with the same five inputs, predicting how far the average date will miss. It trains on opened summers from 1995 on and is tested on 2008 to 2026. As with the season length, it is used only if the 90% range of its gain leaves out zero.
 
+**Result of that attempt:** it did worse than the plain average on both dates (13.4 and 11.9 days against 11.3).
+
+One last attempt, written down before it is run: a forecast on August 1, about three weeks before a typical opening. Same five inputs and same model, with the ice measured from July 15 to 24. Summers that had opened by July 24 are left out, because there is nothing left to forecast. Same rule for using it. If it fails, the page gives the plain average and says so.
+
 ## Ships
 
 Full crossings per year, 2010 to 2026, are read off a chart by the Centre for High North Logistics (`data/voyages.csv`). They had been seen next to the season lengths before this was written, so that comparison is a description and not a test. The 2013 count includes 31 voyages that did not cross both ends of the route.
