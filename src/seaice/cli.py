@@ -9,7 +9,13 @@ from seaice.build import build_history, update
 from seaice.daily import read_table
 from seaice.download import list_daily_files
 from seaice.ledger import due_now, load_all, missed, save
-from seaice.publish import complete_open_days, make_forecast, site_data, write_site
+from seaice.publish import (
+    complete_open_days,
+    make_forecast,
+    read_voyages,
+    site_data,
+    write_site,
+)
 from seaice.season import all_seasons
 
 RECENT_DAYS = 14
@@ -54,7 +60,9 @@ def cmd_forecast(today: date) -> None:
 def cmd_site() -> None:
     rows = read_table(paths.DAILY_TABLE)
     luck = json.loads(paths.LUCK_CHECK.read_text())
-    data = site_data(rows, all_seasons(rows), load_all(paths.FORECASTS), luck)
+    price_test = json.loads(paths.PRICE_TEST.read_text())
+    voyages = read_voyages(paths.VOYAGES)
+    data = site_data(rows, all_seasons(rows), load_all(paths.FORECASTS), luck, price_test, voyages)
     write_site(data, map_store.load(paths.MAPS))
     print(f"wrote {paths.SITE_DATA}")
 

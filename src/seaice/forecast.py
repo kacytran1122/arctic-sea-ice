@@ -118,9 +118,13 @@ def ridge_forecast(inputs: Inputs, open_days: Mapping[int, float], year: int) ->
 
 def forecast_from_distances(distances: Inputs, open_days: Mapping[int, float], year: int) -> float:
     training = [y for y in distances if y < year and y in open_days]
-    miss = np.array([open_days[y] - season_trend(open_days, y) for y in training])
+    miss = {y: open_days[y] - season_trend(open_days, y) for y in training}
+    return _in_season(season_trend(open_days, year) + expected_miss(distances, miss, year))
+
+
+def expected_miss(distances: Inputs, past_miss: Mapping[int, float], year: int) -> float:
+    """How far the plain estimate for `year` should be off, learned from its past misses."""
     model = make_pipeline(
         StandardScaler(with_mean=False), RidgeCV(alphas=PENALTIES, fit_intercept=False)
-    ).fit(np.array([distances[y] for y in training]), miss)
-    expected_miss = float(model.predict([distances[year]])[0])
-    return _in_season(season_trend(open_days, year) + expected_miss)
+    ).fit(np.array([distances[y] for y in past_miss]), np.array(list(past_miss.values())))
+    return float(model.predict([distances[year]])[0])

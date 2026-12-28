@@ -10,10 +10,26 @@ from seaice import cli, paths
 from seaice.daily import read_table, write_table
 from seaice.forecast import JULY, JUNE, ice_inputs, ridge_forecast, season_trend
 from seaice.ledger import load_all
-from seaice.publish import complete_open_days, make_forecast, open_spells, score, site_data
-from seaice.season import all_seasons
+from seaice.publish import (
+    Voyages,
+    complete_open_days,
+    make_forecast,
+    open_spells,
+    opening_json,
+    read_voyages,
+    score,
+    ships_json,
+    site_data,
+)
+from seaice.season import Season, all_seasons
 
 LUCK = {"target": 2027, "checks": {"june": {"gain": 1.0}}}
+PRICE_TEST = json.loads(paths.PRICE_TEST.read_text())
+VOYAGES = read_voyages(paths.VOYAGES)
+
+
+def page(rows, saved=(), luck=LUCK):
+    return site_data(rows, all_seasons(rows), saved, luck, PRICE_TEST, VOYAGES)
 
 
 @pytest.fixture(scope="module")
@@ -76,7 +92,7 @@ def test_open_spells_add_up_to_the_season(rows, open_days):
 
 
 def test_site_data_is_plain_json_and_complete(rows, june_2026):
-    data = json.loads(json.dumps(site_data(rows, all_seasons(rows), [june_2026], LUCK)))
+    data = json.loads(json.dumps(page(rows, [june_2026])))
     assert data["next"]["year"] == 2027
     assert len(data["seasons"]) == 48
     assert data["prices"]["burn"]["expected"] > data["prices"]["warming"]["expected"]
@@ -85,9 +101,28 @@ def test_site_data_is_plain_json_and_complete(rows, june_2026):
 
 
 def test_luck_check_is_dropped_once_the_test_years_move_on(rows):
-    seasons = all_seasons(rows)
-    assert site_data(rows, seasons, [], LUCK)["luck"] == LUCK["checks"]
-    assert site_data(rows, seasons, [], LUCK | {"target": 2026})["luck"] == {}
+    assert page(rows)["luck"] == LUCK["checks"]
+    assert page(rows, luck=LUCK | {"target": 2026})["luck"] == {}
+
+
+def test_the_page_gets_every_price_and_says_which_the_forecast_called(rows):
+    links = page(rows)["priceTest"]["links"]
+    assert [k["name"] for k in links] == ["gas_europe", "gas_gap", "bulk_freight", "sea_freight"]
+    assert all(not k["forecastFound"] or k["found"] for k in links)
+
+
+def test_usual_opening_date_ignores_the_season_being_forecast(rows):
+    opening = opening_json(all_seasons(rows), 2027)
+    assert opening["day"] == "2027-08-19"
+    running = Season(2027, 1, date(2027, 7, 1), date(2027, 7, 1), False)
+    assert opening_json([*all_seasons(rows), running], 2027) == opening
+
+
+def test_ships_use_the_latest_year():
+    ships = ships_json([Voyages(2025, 103, 3.2), Voyages(2026, 175, 6.15)])
+    assert ships["latest"] == 2026
+    assert ships["crossings"] == {"2025": 103, "2026": 175}
+    assert ships["cargoShare"] == pytest.approx(0.0005)
 
 
 def moved(rows, year, to):
@@ -106,13 +141,13 @@ def year_2027(rows, last_day):
 
 
 def test_a_new_year_is_not_listed_before_its_season_starts(rows):
-    data = site_data(january := year_2027(rows, date(2027, 1, 9)), all_seasons(january), [], LUCK)
+    data = page(year_2027(rows, date(2027, 1, 9)))
     assert (data["next"]["year"], data["seasons"][-1]["year"]) == (2027, 2026)
 
 
 def test_a_running_season_is_listed_but_not_complete(rows):
     august = year_2027(rows, date(2027, 8, 20))
-    last = site_data(august, all_seasons(august), [], LUCK)["seasons"][-1]
+    last = page(august)["seasons"][-1]
     assert (last["year"], last["complete"]) == (2027, False)
     assert last["openDays"] > 0
 
@@ -129,7 +164,7 @@ def test_a_satellite_gap_in_the_window_saves_the_trend_line(rows):
 
 def test_a_satellite_gap_does_not_break_the_page(rows):
     table = without_ice(rows, date(2025, 9, 1), date(2025, 9, 20))
-    data = site_data(table, all_seasons(table), [], LUCK)
+    data = page(table)
     last = data["tests"]["june"]["years"][-1]
     assert last["year"] == 2026 and last["ridge"] == last["trend"]
 

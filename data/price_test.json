@@ -1,0 +1,407 @@
+{
+ "through": 2026,
+ "links": [
+  {
+   "name": "gas_europe",
+   "first_year": 2018,
+   "direction": 1,
+   "summers": 9,
+   "link": -0.2833,
+   "luck": 0.7833,
+   "luck_corrected": 1.0,
+   "worst_without_a_year": 0.9943,
+   "placebo_luck": 0.9947,
+   "needed": 0.75,
+   "found": false,
+   "forecast": {
+    "june": {
+     "link": -0.34,
+     "luck_corrected": 1.0
+    },
+    "july": {
+     "link": -0.16,
+     "luck_corrected": 1.0
+    }
+   },
+   "forecast_found": false,
+   "smallest_effect": 0.22,
+   "years": [
+    {
+     "year": 2018,
+     "signal": 15.4,
+     "change": 0.156
+    },
+    {
+     "year": 2019,
+     "signal": 8.9,
+     "change": -0.2999
+    },
+    {
+     "year": 2020,
+     "signal": 38.1,
+     "change": 0.9134
+    },
+    {
+     "year": 2021,
+     "signal": -44.3,
+     "change": 0.8766
+    },
+    {
+     "year": 2022,
+     "signal": -41.8,
+     "change": 0.4518
+    },
+    {
+     "year": 2023,
+     "signal": -31.5,
+     "change": 0.1679
+    },
+    {
+     "year": 2024,
+     "signal": -35.6,
+     "change": 0.1901
+    },
+    {
+     "year": 2025,
+     "signal": 11.6,
+     "change": -0.059
+    },
+    {
+     "year": 2026,
+     "signal": -14.7,
+     "change": 0.4291
+    }
+   ]
+  },
+  {
+   "name": "gas_gap",
+   "first_year": 2018,
+   "direction": -1,
+   "summers": 9,
+   "link": 0.2,
+   "luck": 0.3047,
+   "luck_corrected": 0.9141,
+   "worst_without_a_year": 0.648,
+   "placebo_luck": 0.9024,
+   "needed": 0.75,
+   "found": false,
+   "forecast": {
+    "june": {
+     "link": 0.15,
+     "luck_corrected": 0.688
+    },
+    "july": {
+     "link": -0.44,
+     "luck_corrected": 0.889
+    }
+   },
+   "forecast_found": false,
+   "smallest_effect": 0.07,
+   "years": [
+    {
+     "year": 2018,
+     "signal": 15.4,
+     "change": 0.0482
+    },
+    {
+     "year": 2019,
+     "signal": 8.9,
+     "change": 0.3068
+    },
+    {
+     "year": 2020,
+     "signal": 38.1,
+     "change": -0.0798
+    },
+    {
+     "year": 2021,
+     "signal": -44.3,
+     "change": 0.0027
+    },
+    {
+     "year": 2022,
+     "signal": -41.8,
+     "change": 0.188
+    },
+    {
+     "year": 2023,
+     "signal": -31.5,
+     "change": 0.1289
+    },
+    {
+     "year": 2024,
+     "signal": -35.6,
+     "change": 0.0016
+    },
+    {
+     "year": 2025,
+     "signal": 11.6,
+     "change": 0.018
+    },
+    {
+     "year": 2026,
+     "signal": -14.7,
+     "change": -0.0778
+    }
+   ]
+  },
+  {
+   "name": "bulk_freight",
+   "first_year": 2010,
+   "direction": -1,
+   "summers": 17,
+   "link": -0.2377,
+   "luck": 0.8243,
+   "luck_corrected": 1.0,
+   "worst_without_a_year": 0.9194,
+   "placebo_luck": 0.3223,
+   "needed": 0.54,
+   "found": false,
+   "forecast": {
+    "june": {
+     "link": -0.45,
+     "luck_corrected": 0.965
+    },
+    "july": {
+     "link": 0.1,
+     "luck_corrected": 0.707
+    }
+   },
+   "forecast_found": false,
+   "smallest_effect": 0.14,
+   "years": [
+    {
+     "year": 2010,
+     "signal": 12.4,
+     "change": -0.3837
+    },
+    {
+     "year": 2011,
+     "signal": 50.1,
+     "change": 0.2525
+    },
+    {
+     "year": 2012,
+     "signal": 28.2,
+     "change": -0.3222
+    },
+    {
+     "year": 2013,
+     "signal": -35.5,
+     "change": 0.5724
+    },
+    {
+     "year": 2014,
+     "signal": -1.0,
+     "change": 0.0618
+    },
+    {
+     "year": 2015,
+     "signal": 19.6,
+     "change": 0.4237
+    },
+    {
+     "year": 2016,
+     "signal": 6.1,
+     "change": 0.236
+    },
+    {
+     "year": 2017,
+     "signal": -9.8,
+     "change": 0.3045
+    },
+    {
+     "year": 2018,
+     "signal": 15.4,
+     "change": 0.1909
+    },
+    {
+     "year": 2019,
+     "signal": 8.9,
+     "change": 0.6661
+    },
+    {
+     "year": 2020,
+     "signal": 38.1,
+     "change": 1.1226
+    },
+    {
+     "year": 2021,
+     "signal": -44.3,
+     "change": 0.345
+    },
+    {
+     "year": 2022,
+     "signal": -41.8,
+     "change": -0.6448
+    },
+    {
+     "year": 2023,
+     "signal": -31.5,
+     "change": 0.012
+    },
+    {
+     "year": 2024,
+     "signal": -35.6,
+     "change": -0.0624
+    },
+    {
+     "year": 2025,
+     "signal": 11.6,
+     "change": 0.4142
+    },
+    {
+     "year": 2026,
+     "signal": -14.7,
+     "change": -0.0043
+    }
+   ]
+  },
+  {
+   "name": "sea_freight",
+   "first_year": 2010,
+   "direction": -1,
+   "summers": 17,
+   "link": 0.5613,
+   "luck": 0.0107,
+   "luck_corrected": 0.0429,
+   "worst_without_a_year": 0.034,
+   "placebo_luck": 0.2771,
+   "needed": 0.54,
+   "found": true,
+   "forecast": {
+    "june": {
+     "link": 0.27,
+     "luck_corrected": 0.232
+    },
+    "july": {
+     "link": 0.31,
+     "luck_corrected": 0.232
+    }
+   },
+   "forecast_found": false,
+   "smallest_effect": 0.02,
+   "years": [
+    {
+     "year": 2010,
+     "signal": 12.4,
+     "change": 0.0395
+    },
+    {
+     "year": 2011,
+     "signal": 50.1,
+     "change": -0.0887
+    },
+    {
+     "year": 2012,
+     "signal": 28.2,
+     "change": -0.0094
+    },
+    {
+     "year": 2013,
+     "signal": -35.5,
+     "change": 0.0019
+    },
+    {
+     "year": 2014,
+     "signal": -1.0,
+     "change": -0.0072
+    },
+    {
+     "year": 2015,
+     "signal": 19.6,
+     "change": -0.0562
+    },
+    {
+     "year": 2016,
+     "signal": 6.1,
+     "change": 0.0245
+    },
+    {
+     "year": 2017,
+     "signal": -9.8,
+     "change": 0.007
+    },
+    {
+     "year": 2018,
+     "signal": 15.4,
+     "change": 0.0524
+    },
+    {
+     "year": 2019,
+     "signal": 8.9,
+     "change": -0.0201
+    },
+    {
+     "year": 2020,
+     "signal": 38.1,
+     "change": 0.0003
+    },
+    {
+     "year": 2021,
+     "signal": -44.3,
+     "change": 0.0693
+    },
+    {
+     "year": 2022,
+     "signal": -41.8,
+     "change": 0.0609
+    },
+    {
+     "year": 2023,
+     "signal": -31.5,
+     "change": -0.0079
+    },
+    {
+     "year": 2024,
+     "signal": -35.6,
+     "change": 0.01
+    },
+    {
+     "year": 2025,
+     "signal": 11.6,
+     "change": 0.0043
+    },
+    {
+     "year": 2026,
+     "signal": -14.7,
+     "change": 0.1695
+    }
+   ]
+  }
+ ],
+ "described": {
+  "gas_asia": {
+   "link": -0.33,
+   "luck": 0.82
+  },
+  "gas_us": {
+   "link": -0.1,
+   "luck": 0.612
+  }
+ },
+ "opening": {
+  "average": 79.1,
+  "target": 2027,
+  "june": {
+   "trend_miss": 11.287324530474685,
+   "ridge_miss": 13.374409318476642,
+   "gain": -2.0870847880019583,
+   "gain_low": -6.47202029775869,
+   "gain_high": 0.5218842429875634,
+   "years_ridge_closer": 12,
+   "years": 19,
+   "ridgeIsBetter": false
+  },
+  "july": {
+   "trend_miss": 11.287324530474685,
+   "ridge_miss": 11.878173402107391,
+   "gain": -0.5908488716327082,
+   "gain_low": -3.5153776619097794,
+   "gain_high": 2.3893185356274915,
+   "years_ridge_closer": 8,
+   "years": 19,
+   "ridgeIsBetter": false
+  }
+ }
+}

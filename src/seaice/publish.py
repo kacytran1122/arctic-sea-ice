@@ -1,10 +1,12 @@
 """Works out everything the page shows and writes it as one JSON file."""
 
+import csv
 import json
 from collections.abc import Mapping, Sequence
-from dataclasses import asdict
-from datetime import date
+from dataclasses import asdict, dataclass
+from datetime import date, timedelta
 from itertools import groupby
+from pathlib import Path
 
 import numpy as np
 
@@ -23,11 +25,21 @@ from seaice.forecast import (
     season_trend,
 )
 from seaice.ledger import SavedForecast
+from seaice.opening import average_opening, opening_days
 from seaice.route import smooth
 from seaice.season import SEASON_END, SEASON_START, Season, season
 
 TEST_LENGTH = 20  # seasons, counted back from the one being forecast
 PROVISIONAL_FROM = (11, 15)  # the route has never been open this late
+FIRST_OPENING_TEST = 2008
+WORLD_SEA_CARGO_MILLION_TONS = 12_300  # 2025, UNCTAD Review of Maritime Transport 2026
+
+
+@dataclass(frozen=True)
+class Voyages:
+    year: int
+    crossings: int
+    cargo_million_tons: float
 
 
 def complete_open_days(seasons: Sequence[Season]) -> dict[int, float]:
@@ -121,8 +133,55 @@ def open_spells(rows: Sequence[DayRow], year: int) -> list[list[str]]:
     return [[s[0].isoformat(), s[-1].isoformat()] for s in spells]
 
 
+def read_voyages(path: Path) -> list[Voyages]:
+    with path.open(newline="") as source:
+        return [
+            Voyages(int(r["year"]), int(r["voyages"]), float(r["cargo_million_tons"]))
+            for r in csv.DictReader(source)
+        ]
+
+
+def opening_json(seasons: Sequence[Season], target: int) -> dict:
+    """The usual opening date, and how far off that has been. Rules: docs/price-test.md."""
+    openings = opening_days(s for s in seasons if s.year < target)
+    tested = [y for y in openings if y >= FIRST_OPENING_TEST]
+    misses = [abs(openings[y] - average_opening(openings, y)) for y in tested]
+    day = date(target, *SEASON_START) + timedelta(days=round(average_opening(openings, target)))
+    return {"day": day.isoformat(), "miss": round(float(np.mean(misses)), 1)}
+
+
+def ships_json(voyages: Sequence[Voyages]) -> dict:
+    latest = max(voyages, key=lambda v: v.year)
+    return {
+        "crossings": {str(v.year): v.crossings for v in voyages},
+        "latest": latest.year,
+        "cargoShare": latest.cargo_million_tons / WORLD_SEA_CARGO_MILLION_TONS,
+    }
+
+
+def price_test_json(result: dict) -> dict:
+    keys = ("name", "first_year", "summers", "link", "luck_corrected", "needed", "found")
+    return {
+        "through": result["through"],
+        "links": [
+            {k: link[k] for k in keys}
+            | {
+                "forecast": link["forecast"],
+                "forecastFound": link["forecast_found"],
+                "smallestEffect": link["smallest_effect"],
+            }
+            for link in result["links"]
+        ],
+    }
+
+
 def site_data(
-    rows: Sequence[DayRow], seasons: Sequence[Season], saved: Sequence[SavedForecast], luck: dict
+    rows: Sequence[DayRow],
+    seasons: Sequence[Season],
+    saved: Sequence[SavedForecast],
+    luck: dict,
+    price_test: dict,
+    voyages: Sequence[Voyages],
 ) -> dict:
     open_days = complete_open_days(seasons)
     target = max(open_days) + 1
@@ -141,6 +200,9 @@ def site_data(
             for s in seasons
         ],
         "next": {"year": target, "trend": round(season_trend(open_days, target), 1)},
+        "opening": opening_json(seasons, target),
+        "ships": ships_json(voyages),
+        "priceTest": price_test_json(price_test),
         "prices": {
             "burn": asdict(burn_price(open_days, target)),
             "warming": asdict(warming_price(open_days, past, target)),
