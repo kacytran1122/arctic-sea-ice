@@ -583,3 +583,22 @@ nav.links summary {
     font-size: 8px;
   }
 }
+#lab .ais-check {
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  padding: 13px 0;
+}
+#lab .ais-check summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+#lab .ais-check a {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.sample strong {
+  color: #116862;
+}

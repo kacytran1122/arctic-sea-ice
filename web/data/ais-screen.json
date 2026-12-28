@@ -1,0 +1,44 @@
+{
+  "voyages": 33,
+  "ships": {
+    "9768526": "NIKOLAY ZUBOV",
+    "9768382": "GEORGIY BRUSILOV",
+    "9768394": "BORIS DAVYDOV",
+    "9768370": "FEDOR LITKE",
+    "9768368": "BORIS VILKITSKY",
+    "9750672": "YAKOV GAKKEL",
+    "9750696": "EDUARD TOLL",
+    "9750713": "RUDOLF SAMOYLOVICH",
+    "9750749": "GEORGIY USHAKOV",
+    "9750658": "VLADIMIR VIZE",
+    "9750660": "NIKOLAY URVANTSEV",
+    "9750701": "VLADIMIR RUSANOV",
+    "9750737": "VLADIMIR VORONIN",
+    "9629598": "LENA RIVER",
+    "9637507": "CLEAN PLANET",
+    "9655456": "CLEAN VISION"
+  },
+  "files": [
+    {
+      "day": "2026-07-15",
+      "source": "https://noaaocm.blob.core.windows.net/ais/csv2/csv2026/ais-2026-07-15.csv.zst",
+      "messages": 9973274,
+      "bering": 0,
+      "candidates": []
+    },
+    {
+      "day": "2026-08-15",
+      "source": "https://noaaocm.blob.core.windows.net/ais/csv2/csv2026/ais-2026-08-15.csv.zst",
+      "messages": 10029495,
+      "bering": 0,
+      "candidates": []
+    },
+    {
+      "day": "2026-09-30",
+      "source": "https://noaaocm.blob.core.windows.net/ais/csv2/csv2026/ais-2026-09-30.csv.zst",
+      "messages": 8831881,
+      "bering": 0,
+      "candidates": []
+    }
+  ]
+}

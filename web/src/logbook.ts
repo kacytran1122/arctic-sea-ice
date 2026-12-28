@@ -1,3 +1,4 @@
+import ais from "../data/ais-screen.json";
 import mapURL from "./aeolus.svg";
 import delivery from "../data/yamal-delivery.json";
 import supplement from "../data/ais-supplement.json";
@@ -33,7 +34,10 @@ const log = replay.rows.map((r, index) => {
     kind,
     month: Number(r.voyage.slice(5, 7)) - 6,
     name: r.voyage.slice(8),
-    imo: extra?.imo ?? a.leads[0]?.imo,
+    imo:
+      extra?.imo ??
+      a.leads[0]?.imo ??
+      Object.entries(ais.ships).find(([, name]) => name === r.voyage.slice(8).toUpperCase())?.[0],
   };
 });
 const names: Record<string, string> = {
@@ -49,6 +53,8 @@ const start = Math.max(
   0,
   log.findIndex((x) => x.kind === "cargo"),
 );
+const unresolved = log.filter((x) => delivery.unmatched.includes(x.r.voyage));
+const leads = unresolved.filter((x) => x.dates.length).length;
 const { score } = delivery;
 const policy = repo + "docs/yamal-delivery.md";
 export function deliverySummary() {
@@ -62,7 +68,7 @@ function featured() {
     `<a href="${link}"><span>${label} · ${day(date)}</span>${port} ↗</a>`;
   return `<article class="expedition">
 <div class="route-figure">
-<div class="sea-chart"><img src="${mapURL}" alt="Illustrative Northern Sea Route from Sabetta around Russia through the Bering Strait to Yeosu and Yuedong"><span>Illustrative route · 2026</span></div>
+<div class="sea-chart"><img src="${mapURL}" alt="Aeolus at three reported ports, Sabetta, Yeosu and Yuedong"><span>Reported ports · No AIS track</span></div>
 <div class="port-track">${place("Left", "Sabetta", t.day, e!.source)}${place("Call", e!.via!, e!.call!, e!.source)}${place("Delivered", e!.terminal!, t.delivery, e!.cargo!)}</div>
 </div>
 <div class="dispatch">
@@ -78,8 +84,12 @@ function featured() {
 <p>We compared the delivery date with arrival times for China in 2020–24. Delivery can include time spent waiting or unloading. The actual berth arrival is unknown.</p>
 <a href="${policy}">Test rules ↗</a> · <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth ↗</a></details>
 </div></article>
-<div class="sample"><div class="kicker">Missing arrivals</div><div class="ticks" aria-hidden="true">${Array.from({ length: delivery.eligible }, (_, i) => `<span class="${i < delivery.matches.length ? "found" : ""}"></span>`).join("")}</div>
-<div><strong>${delivery.matches.length} of ${delivery.eligible} had a delivery date.</strong> Detection untested.</div></div>`;
+<div class="sample"><div class="kicker">Other ${ais.voyages} shipments</div><div class="ticks" aria-hidden="true">${unresolved.map((x) => `<span class="${x.dates.length ? "found" : ""}"></span>`).join("")}</div>
+<div><strong>${leads} possible departures</strong> · ${unresolved.length - leads} without dates</div></div>
+<details class="ais-check"><summary>0 verified AIS tracks · Detection untested</summary>
+<p>We checked ${Object.keys(ais.ships).length} ships on three days in NOAA’s US coastal archive. No signals in the Bering Strait search area. No confirmed arrivals.</p>
+${ais.files.map((f) => `<a href="${f.source}" download>${day(f.day)} 2026 <span>${f.messages.toLocaleString("en-US")} messages ↓</span></a>`).join("")}
+<a href="${repo}docs/yamal-tracks.md">Coverage &amp; test rules ↗</a></details>`;
 }
 function entry(i: number) {
   const { name, month, dates, extra: e, imo, r, kind } = log[i]!;
