@@ -49,3 +49,29 @@ over nine comparisons. Require positive lower bounds against both comparators
 to claim incremental ice skill. Approximate intervals assume exchangeable
 years, can be unstable with sparse differences and do not correct pretraining
 leakage or previous research selection. No additional periods or models.
+
+## Reproduction
+
+Use the project's locked environment for the ice reconstruction. From
+the repository root run `uv run python scripts/gas_inputs.py` and compare
+stdout to data/gas-ice.json. The 84 earlier forecasts match. To replay
+the price models, put config.json and model.safetensors from the pinned
+Hugging Face revision in a separate local directory. The weights have
+SHA-256 ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42.
+Use a separate Python 3.12 environment with chronos-forecasting 2.3.2,
+torch 2.16.0, transformers 4.57.6, scikit-learn 1.10.0 and NumPy 2.5.5.
+Run `python scripts/gas_models.py /path/to/local/weights` to regenerate
+web/public/gas-models.json. True means up in the monthly call arrays.
+No inference runs on the site. The deployed page reads static scores.
+
+## Results
+
+| Model | Gas only | Gas with ice | Net change |
+|---|---:|---:|---:|
+| Chronos-2 | 33/69 | 37/69 | +4 |
+| Ridge | 32/69 | 36/69 | +4 |
+| Random forest | 31/69 | 37/69 | +6 |
+
+The seasonal majority scored 45/69. All ice gains have intervals crossing
+zero. None of the models passed. These scores are specific to the monthly
+direction target and the stated gas publication lag.

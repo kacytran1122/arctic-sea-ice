@@ -1,3 +1,4 @@
+import { showModels } from "./gasModels";
 import { showGas } from "./gas";
 import { showCombined } from "./combined";
 import { showShips } from "./vessels";
@@ -417,6 +418,7 @@ document.addEventListener("keydown", (e) => {
     menu.querySelector("summary")!.focus();
   }
 });
+showModels().catch(() => txt("model-status", "Model study unavailable. Refresh to retry."));
 showGas().catch(() => txt("gas-status", "Gas replay unavailable. Refresh to retry."));
 showCombined().catch(() => txt("blend-status", "Comparison unavailable. Refresh to retry."));
 showShips().catch(() => txt("ship-title", "Voyage data unavailable. Refresh to retry."));

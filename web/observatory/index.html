@@ -42,35 +42,68 @@
     </header>
     <main class="wrap">
       <section id="test" aria-labelledby="test-title">
-        <span class="period">European gas &nbsp; / &nbsp; 7-day ice trend · Aug–Oct</span>
-        <h2 id="test-title">Did the 71% result hold up?</h2>
-        <div id="gas-status" role="status">Checking 28 summers…</div>
-        <div id="gas-body" hidden>
-          <div id="gas-bars"></div>
-          <div id="gas-changes"></div>
+        <span class="period">European gas &nbsp; / &nbsp; Aug–Oct 2004–2026</span>
+        <h2 id="test-title">Does Arctic ice improve the forecast?</h2>
+        <div id="model-status" role="status">Comparing 23 summers…</div>
+        <div id="model-body" hidden>
+          <div id="model-chart"></div>
           <details>
-            <summary>Could it be luck?</summary>
-            <p id="gas-luck"></p>
+            <summary>How much did ice help?</summary>
+            <div id="model-uncertainty"></div>
             <p>
-              The original result stood out among 96 tests. Its adjusted p-value was 0.57. The earlier years
-              cover a different gas market and predate Yamal LNG. Only three additional calls come from 2026.
+              Each range shows the change in accuracy in percentage points. All include zero. We resampled 23
+              summers 100,000 times and adjusted for nine comparisons.
             </p>
-            <p>
-              The calendar uses the previous five years of same-month changes. We added the seven-day opening
-              probability minus normal to predict next month’s gas direction. This historical replay uses
-              revised monthly data and excludes trading costs.
-            </p>
-            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-validation.md"
-              >Rules &amp; research ↗</a
-            >
-            · <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF via FRED ↗</a>
           </details>
           <details>
-            <summary>All 84 calls · 1999–2026</summary>
-            <div id="gas-audit"></div>
-            <a href="/gas-validation.json" download>Download replay ↓</a>
+            <summary>Methods &amp; monthly calls</summary>
+            <p>
+              We predicted whether the next monthly EU gas price would rise. The calendar follows the majority
+              of the last five changes for that month.
+            </p>
+            <p>
+              Each model used gas history through the last completed month before the issue month. The second
+              run added the seven-day Arctic opening forecast relative to normal. We used revised prices.
+              Chronos-2 may have seen historical data during pretraining.
+            </p>
+            <div id="model-calls"></div>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-models.md"
+              >Models &amp; rules ↗</a
+            >
+            · <a href="/gas-models.json" download>Download calls ↓</a>
           </details>
         </div>
+        <details id="past-gas">
+          <summary>Earlier 71% study · 1999–2026 replay</summary>
+          <div id="gas-status" role="status">Checking 28 summers…</div>
+          <div id="gas-body" hidden>
+            <div id="gas-bars"></div>
+            <div id="gas-changes"></div>
+            <details>
+              <summary>Could it be luck?</summary>
+              <p id="gas-luck"></p>
+              <p>
+                The original result stood out among 96 tests. Its adjusted p-value was 0.57. The earlier years
+                cover a different gas market and predate Yamal LNG. Only three additional calls come from
+                2026.
+              </p>
+              <p>
+                The calendar uses the previous five years of same-month changes. We added the seven-day
+                opening probability minus normal to predict next month’s gas direction. This historical replay
+                uses revised monthly data and excludes trading costs.
+              </p>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-validation.md"
+                >Rules &amp; research ↗</a
+              >
+              · <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF via FRED ↗</a>
+            </details>
+            <details>
+              <summary>All 84 calls · 1999–2026</summary>
+              <div id="gas-audit"></div>
+              <a href="/gas-validation.json" download>Download replay ↓</a>
+            </details>
+          </div>
+        </details>
         <details id="all-markets">
           <summary>All markets &amp; ice models</summary>
           <div id="blend-status" role="status">Checking the calendar comparison…</div>
