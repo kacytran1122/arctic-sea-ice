@@ -1,0 +1,208 @@
+#lab .labhead {
+  margin-bottom: 20px;
+}
+#lab .labhead h2 {
+  font-size: clamp(25px, 3vw, 32px);
+}
+#lab .picker {
+  display: flex;
+  padding: 3px;
+  background: #e5ecf6;
+  border-radius: 10px;
+}
+#lab .picker button {
+  border: none;
+  color: #445a78;
+  background: none;
+  padding: 7px 13px;
+  font: 600 13px system-ui;
+  min-height: 32px;
+}
+#lab .picker button[aria-pressed="true"] {
+  color: #194dc8;
+  background: white;
+  box-shadow: 0 1px 4px #22335520;
+  border-radius: 8px;
+}
+#lab [data-view][hidden] {
+  display: none;
+}
+#lab [data-view="ports"]:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+#calls-panel,
+#arctic-status {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 16px;
+  min-width: 0;
+}
+#lab #calls-panel small,
+#lab #arctic-status small {
+  font-size: 12px;
+  color: #516785;
+  margin: 0;
+}
+#lab #calls-panel .warning {
+  color: #914515;
+}
+#lab #arctic-status {
+  background: linear-gradient(140deg, #102950, #133775);
+  color: white;
+  border: none;
+}
+#lab #arctic-status strong,
+#lab #arctic-status summary,
+#lab #arctic-status a {
+  color: white;
+}
+#lab #arctic-status small {
+  color: #c4dcff;
+}
+#lab #arctic-status p {
+  color: #e5eeff;
+  font-size: 14px;
+}
+#lab [data-view="ports"] details {
+  font-size: 13px;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+#lab [data-view="ports"] summary {
+  padding: 12px 0;
+  font-size: 13px;
+}
+#lab .totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 22px 0 18px;
+  font-size: 29px;
+  font-weight: 680;
+  line-height: 1.25;
+}
+#lab .totals > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 15px;
+}
+.totals > div:first-child {
+  color: #2256d7;
+}
+#lab .totals small,
+#lab .call small {
+  display: block;
+  font-weight: 450;
+}
+#lab .call summary,
+.callhead {
+  display: grid;
+  grid-template-columns: 36% 25% 23% 16%;
+  align-items: center;
+  font-size: 12px;
+  color: #516785;
+  list-style: none;
+}
+#lab #calls-panel .call summary {
+  border-top: 1px solid var(--line);
+  font-weight: 450;
+  color: var(--ink);
+  font-size: 13px;
+}
+#lab .call summary::-webkit-details-marker {
+  display: none;
+}
+#lab .call summary:hover,
+#lab .call[open] summary {
+  background: #f3f7ff;
+}
+#lab .call summary span:first-child {
+  font-weight: 640;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  padding-right: 6px;
+}
+#lab .call summary span:last-child,
+.callhead span:last-child {
+  text-align: right;
+  color: #566985;
+}
+#lab .call div {
+  padding: 6px 0 14px;
+  color: #445a78;
+}
+#lab .callhead {
+  padding: 10px 0;
+}
+#lab #port-source {
+  border-top: 1px solid var(--line);
+}
+#lab #port-source summary {
+  padding-bottom: 0;
+}
+.season {
+  display: flex;
+  gap: 4px;
+  margin: 25px 0 10px;
+}
+.season span {
+  flex: 1;
+  text-align: center;
+  border-top: 7px solid #48618d;
+  font-size: 11px;
+  color: #c6daf7;
+  padding-top: 5px;
+}
+.season .inseason {
+  border-color: #62e7cf;
+  color: white;
+}
+@media (max-width: 860px) {
+  #lab [data-view="ports"]:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+  #calls-panel,
+  #arctic-status {
+    padding: 15px;
+  }
+}
+@media (max-width: 550px) {
+  #lab .picker {
+    width: 100%;
+  }
+  #lab .picker button {
+    flex: 1;
+    padding: 6px;
+  }
+  #lab .call summary,
+  .callhead {
+    grid-template-columns: 35% 23% 21% 21%;
+  }
+  #lab #calls-panel .call summary,
+  #lab .call summary span:first-child,
+  .callhead,
+  #lab #calls-panel small {
+    font-size: 11px;
+  }
+  #lab .call summary span:nth-child(2),
+  #lab .call summary span:nth-child(3) {
+    max-width: 45px;
+  }
+  #lab .totals > div + div {
+    padding-left: 8px;
+  }
+}
+#arctic-status .prior-rate {
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  margin-top: 18px;
+}
+#arctic-status .prior-rate span {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}

@@ -7,7 +7,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
-from seaice import paths
+from seaice import arrivals, paths
 
 
 def route(speed, west, east):
@@ -53,6 +53,7 @@ def build(maps):
 
 def publish():
     result = build(json.loads(paths.MAPS.read_text()))
+    result["arrivals"] = arrivals.public()
     result["live"] = json.loads((paths.ROOT / "data/observatory/gas-live.json").read_text())
     paths.SITE_DATA.mkdir(exist_ok=True, parents=True)
     (paths.SITE_DATA / "lab.json").write_text(

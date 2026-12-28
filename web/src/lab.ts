@@ -1,3 +1,4 @@
+import { board, bindViews, type Arrivals } from "./arrivals";
 import { bindImpact, impact, type Impact, type Filter, type Audit } from "./impact";
 import { summers, bindSummers, type Summer } from "./summers";
 import { decade, bindDecade, type Decade } from "./decade";
@@ -24,6 +25,7 @@ type Track = {
   primary: Score;
 };
 type Lab = {
+  arrivals: Arrivals;
   routes: Record<string, Record<string, { days: number; path: [number, number][] } | null>>;
   backup: number[][];
   capacity: number;
@@ -62,7 +64,7 @@ function plot(q: [string, number][]) {
 export async function showLab(maps: MapData) {
   const response = await fetch("/data/lab.json");
   if (!response.ok) throw Error("Missing simulation");
-  const { routes, live, backup, capacity }: Lab = await response.json();
+  const { routes, live, backup, capacity, arrivals }: Lab = await response.json();
   const network: Network = await (await fetch("/network.json")).json();
   const flows: Observed | null = await fetch("/observed.json")
     .then((r) => (r.ok ? r.json() : null))
@@ -101,9 +103,11 @@ export async function showLab(maps: MapData) {
   );
   const root = document.getElementById("lab")!;
   root.innerHTML = `
-<div class="labhead"><h2>LNG voyage alerts</h2><small>Yamal → Asia · 2021–24</small></div>
+<div class="labhead"><h2>LNG voyages</h2><div class="picker"><button data-open="ports" aria-pressed="true">Arrivals</button><button data-open="history" aria-pressed="false">Ice test</button><button data-open="sim" aria-pressed="false">Simulator</button></div></div>
+<div data-view="ports">${arrivals ? board(arrivals) : "Arrival feed unavailable"}</div>
+<div data-view="history" hidden><small>Yamal → Asia · 2021–24</small>
 ${impacts ? impact(impacts, filter, audit) : "Shipping tests unavailable"}
-<details id="archive"><summary>Gas &amp; pipeline studies</summary><details id="gas-replay"><summary>European gas · Yamal cargoes &amp; pipelines</summary>${yamal ? summers(!!nine) : ""}</details>
+</div><div data-view="sim" hidden><details id="archive"><summary>Gas &amp; pipeline studies</summary><details id="gas-replay"><summary>European gas · Yamal cargoes &amp; pipelines</summary>${yamal ? summers(!!nine) : ""}</details>
 ${longer ? '<details id="past"><summary>Pipeline history · 2004–26</summary>' + decade(longer) + "</details>" : ""}
 <details id="oldflows"><summary>Original 12 calls · Flows &amp; LNG destinations</summary>
 ${flows ? observed(flows) : "<p>Observed flows unavailable</p>"}</details>
@@ -151,7 +155,8 @@ ${
 <p><a href="https://nsidc.org/data/g02202/versions/6">NOAA/NSIDC</a> and <a href="https://nsidc.org/data/g10016/versions/4">near-real-time ice</a> · The map stays observed. The line uses <a href="https://bas-logist.github.io/PolarRoute/">PolarRoute</a> research ship speeds, 1 m ice at 900 kg/m³, band midpoints and a 25 km grid. Above 80% is blocked. Static gate-to-gate path, no weather or escorts. Not for navigation.</p>
 <p>Europe · <a href="https://zenodo.org/records/4767098">SciGRID_gas IGGIELGN 1.1.2</a> (Diettrich, Pluta &amp; Medjroubi, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted geometry. ${network.nodes.toLocaleString("en-US")} nodes, ${network.terminals} terminals, ${network.sites} German demand sites. Fixed 10% spare pipe and terminal capacity. Simulated flows only, no historical utilisation or pressure physics.</p>
 <p>Germany only · <a href="https://github.com/PyPSA/pypsa-eur">PyPSA-Eur</a> · German operating LNG terminals from Global Energy Monitor, May 2024 (${(capacity / 1000).toFixed(1)} GW). Reduced single-market PyPSA dispatch. Assume 1 TWh per cargo if a path exists, backup at a 30% premium over the displayed German quote. No diversion means zero extra cost. This is a scenario, not a gas price forecast.</p>
-<p><a href="https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/_svg/Gaspreise/Gaspreise.html">Bundesnetzagentur</a> · German working-day prices. Seven-day calls overlap. The calendar uses earlier years. Ice adds the difference between the satellite-trained Extra Trees opening probability and seasonal norms. <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas</a> updates monthly. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-gas.md">Scoring rules ↗</a></p></details>`;
+<p><a href="https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/_svg/Gaspreise/Gaspreise.html">Bundesnetzagentur</a> · German working-day prices. Seven-day calls overlap. The calendar uses earlier years. Ice adds the difference between the satellite-trained Extra Trees opening probability and seasonal norms. <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas</a> updates monthly. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-gas.md">Scoring rules ↗</a></p></details></div>`;
+  bindViews(root);
   if (impacts) bindImpact(root, impacts, filter, audit);
   if (yamal) bindSummers(root, nine ? [...yamal, nine] : yamal);
   if (longer) bindDecade(root, longer);

@@ -4,9 +4,10 @@ import csv
 import json
 import sys
 from collections import Counter
-from datetime import UTC, date, datetime, timedelta
+from datetime import date
 from pathlib import Path
 
+from seaice.bookings import label
 from seaice.paths import ROOT
 
 WEB = ROOT / "web/public"
@@ -41,33 +42,6 @@ def extract(source):
             dict(imo=t["imo"], day=t["day"], terminal=r["to_terminal"], end=r["end_date"])
         )
     return result
-
-
-def utc(s):
-    t = datetime.fromisoformat(s)
-    if t.utcoffset() != timedelta(0) or "T" not in s:
-        raise ValueError("UTC timestamp required")
-    return t.astimezone(UTC)
-
-
-def label(row):
-    if not row.get("booking"):
-        return None
-    b = row["booking"]
-    dep = utc(b["departure"])
-    if (
-        dep.date().isoformat() != row["day"]
-        or utc(b["published"]) > dep
-        or utc(b["scheduled"]) <= dep
-        or not b["source"]
-    ):
-        raise ValueError("Invalid original berth schedule")
-    if not row.get("arrival"):
-        return None
-    a = row["arrival"]
-    if not a["source"] or a["source"] == b["source"] or utc(a["time"]) <= dep:
-        raise ValueError("Invalid arrival")
-    return utc(a["time"]) - utc(b["scheduled"]) > timedelta(hours=48)
 
 
 def replay():

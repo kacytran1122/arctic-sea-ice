@@ -9,3 +9,9 @@ Every six hours check the publicly listed LNG tankers at [Nantes–Saint-Nazaire
 ## Arctic test
 
 Freeze the daily seven-day Ice trend prediction against the prior 20-year seasonal normal (±7 days, final data through issue minus eight days, Laplace smoothing), below normal signals slow. Retain issue and collection timestamps, no backfills. Require the two-day input lag, no fallback, July–November departure from Sabetta for China, Japan, South Korea, Taiwan or Hong Kong and same UTC day prediction captured before departure. Use the [scheduled delay rules](scheduled-delay.md) for a separate prospective comparison with original terminal booking and actual berth time. Require verified IMO, terminal and source documentation. Never substitute a port ETA, regional escort report, westbound call or duration for a booked delay. Count all eligible matched trips. Report detection and false alarms with denominators. The 88.2% historical slow-duration detection is a reference, not prior evidence of booked-delay skill. Do not adjust cutoffs or claim validation from sparse data.
+
+## Operation
+
+The update job runs `uv run python -m seaice.arrivals` after the ice issue. The arrival ledger retains first estimates, observations and changes. The public page excludes detail lookup links. The signal directory is write-once by UTC date. A missing source never creates an arrival. The dashboard flags a partial or stale feed. First observations include seven future ETAs and no linked actual arrival.
+
+No automatic source of original Sabetta-to-Asia bookings is connected. Only independently reviewed, publishable evidence may go in data/observatory/arrival-evidence, one JSON document per departure using the scheduled-delay fields and origin Sabetta plus country. The scorer matches by UTC departure date to the fixed daily signal and excludes missing, late or out-of-window predictions. No application, credential or personal record is used.
