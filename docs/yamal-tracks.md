@@ -19,3 +19,7 @@ uv run --python 3.14 python scripts/ais_screen.py /path/to/sample/ais-*.csv.zst
 ```
 
 Review any candidate messages before publication. Matching a name alone is insufficient.
+
+## Season extension protocol
+
+Before the extended scan, freeze the same vessels, test and exclusions. Check all 153 dates from 1 July through 30 November 2026 against the archive index. Scan every published daily file in that interval, recording unavailable or failed dates separately. Count broadcasts, Bering area rows and raw identity candidates by date. Cross-check additional free satellite sources against the same criteria. Do not pool delivery dates with verified arrivals or use AIS silence as an outcome.
