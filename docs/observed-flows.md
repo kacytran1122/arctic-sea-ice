@@ -12,3 +12,9 @@ Use the fixed seven-day-of-month opening probability p and seasonal normal u fro
 This reconstruction uses revised observations and retrospective vessel classifications. It cannot establish real-time availability, the cause of destination changes, confirmed rerouting or investment returns.
 
 Sources include the [Bruegel European natural gas imports dataset](https://www.bruegel.org/dataset/european-natural-gas-imports) (ENTSOG, [daily chart download](https://beach.bruegel.org/graphs/downloads/gas-imports-daily)), Chuanlong Zhou's [LNG-T3](https://doi.org/10.5281/zenodo.19571058) (CC BY 4.0, adapted to arrival counts), and [IMF via FRED](https://fred.stlouisfed.org/series/PNGASEUUSDM).
+
+## Results and reproduction
+
+Across four summers the calendar and the flow-plus-destination rule each called all 12 months higher, getting nine right. Adding ice to either changed only September 2024, correctly calling a fall. Ice got one of 12 Asia-share directions right. The data do not support the proposed diversion mechanism.
+
+Run `uv run python scripts/observed_flows.py` to reproduce the dashboard with the committed monthly inputs. To reconstruct those inputs, append paths to the Bruegel daily chart JSON and LNG_tanker_voyage.csv in that order. The chart may be revised. The 492 days and 258 arrivals count distinct input months from May through August in each summer, not independent forecast trials.
