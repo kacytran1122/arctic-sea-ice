@@ -1,0 +1,206 @@
+[
+ {
+  "year": 2020,
+  "source": "Oxford",
+  "ice": [
+   68.372,
+   62.718
+  ],
+  "opening": [
+   217,
+   198
+  ],
+  "asia": [
+   3,
+   4.2
+  ],
+  "europe": [
+   15,
+   14.5
+  ],
+  "imports": [
+   14037.918,
+   12715.899
+  ],
+  "ttf": -4.9838,
+  "spread": 1.0742,
+  "hits": [
+   true,
+   true,
+   true,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "year": 2021,
+  "source": "LNG-T3",
+  "ice": [
+   62.718,
+   72.624
+  ],
+  "opening": [
+   198,
+   234
+  ],
+  "asia": [
+   19,
+   30
+  ],
+  "europe": [
+   153,
+   156
+  ],
+  "imports": [
+   12715.899,
+   12019.815
+  ],
+  "ttf": 37.6069,
+  "spread": 3.1587,
+  "hits": [
+   null,
+   null,
+   false,
+   null,
+   true,
+   false
+  ]
+ },
+ {
+  "year": 2022,
+  "source": "LNG-T3",
+  "ice": [
+   72.624,
+   70.613
+  ],
+  "opening": [
+   234,
+   235
+  ],
+  "asia": [
+   30,
+   11
+  ],
+  "europe": [
+   156,
+   182
+  ],
+  "imports": [
+   12019.815,
+   17094.774
+  ],
+  "ttf": 85.0595,
+  "spread": -29.0875,
+  "hits": [
+   false,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "year": 2023,
+  "source": "LNG-T3",
+  "ice": [
+   70.613,
+   79.723
+  ],
+  "opening": [
+   235,
+   226
+  ],
+  "asia": [
+   11,
+   41
+  ],
+  "europe": [
+   182,
+   205
+  ],
+  "imports": [
+   17094.774,
+   19178.044
+  ],
+  "ttf": -90.8766,
+  "spread": 25.0385,
+  "hits": [
+   null,
+   true,
+   false,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "year": 2024,
+  "source": "LNG-T3",
+  "ice": [
+   79.723,
+   79.36
+  ],
+  "opening": [
+   226,
+   235
+  ],
+  "asia": [
+   41,
+   28
+  ],
+  "europe": [
+   205,
+   202
+  ],
+  "imports": [
+   19178.044,
+   20048.875
+  ],
+  "ttf": -6.8494,
+  "spread": 0.6197,
+  "hits": [
+   false,
+   null,
+   null,
+   false,
+   null,
+   null
+  ]
+ },
+ {
+  "year": 2025,
+  "source": "CHNL",
+  "ice": [
+   79.36,
+   71.342
+  ],
+  "opening": [
+   235,
+   213
+  ],
+  "asia": [
+   41,
+   38
+  ],
+  "europe": [
+   227,
+   203
+  ],
+  "imports": [
+   20048.875,
+   12731.32
+  ],
+  "ttf": 1.8139,
+  "spread": -2.279,
+  "hits": [
+   true,
+   false,
+   null,
+   true,
+   true,
+   true
+  ]
+ }
+]

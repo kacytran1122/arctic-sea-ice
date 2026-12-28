@@ -1,3 +1,4 @@
+import { showChain } from "./chain";
 import {showSpread} from "./spread";
 import { showLab } from "./lab";
 import { showModels } from "./gasModels";
@@ -407,6 +408,7 @@ async function start() {
   }).observe(byId("icePlot").parentElement!);
   await Promise.all([priceReady, replayReady, yamalReady]);
 }
+showChain(byId("chain"));
 const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".links a"));
 function navigate() {
   const active = links.find((a) => a.hash === location.hash) ?? links[0]!;
