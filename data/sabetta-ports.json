@@ -1,0 +1,356 @@
+[
+ {
+  "imo": "9768394",
+  "day": "2021-07-03",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2021-07-20"
+ },
+ {
+  "imo": "9768526",
+  "day": "2021-07-12",
+  "terminal": "Guangxi LNG Terminal",
+  "end": "2021-07-30"
+ },
+ {
+  "imo": "9834301",
+  "day": "2021-07-16",
+  "terminal": "Wuhaogou LNG Storage Facility",
+  "end": "2021-08-20"
+ },
+ {
+  "imo": "9750672",
+  "day": "2021-07-17",
+  "terminal": "Dalian LNG Terminal",
+  "end": "2021-08-04"
+ },
+ {
+  "imo": "9750660",
+  "day": "2021-07-27",
+  "terminal": "Chaozhou LNG Terminal (Huaying)",
+  "end": "2021-08-13"
+ },
+ {
+  "imo": "9750749",
+  "day": "2021-07-28",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2021-08-14"
+ },
+ {
+  "imo": "9750696",
+  "day": "2021-08-07",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2021-08-24"
+ },
+ {
+  "imo": "9655444",
+  "day": "2021-08-16",
+  "terminal": "Chaozhou LNG Terminal (Huaying)",
+  "end": "2021-09-04"
+ },
+ {
+  "imo": "9750672",
+  "day": "2021-08-28",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2021-09-15"
+ },
+ {
+  "imo": "9768368",
+  "day": "2021-08-31",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2021-09-22"
+ },
+ {
+  "imo": "9750660",
+  "day": "2021-09-03",
+  "terminal": "Tianjin LNG Terminal (Sinopec)",
+  "end": "2021-09-23"
+ },
+ {
+  "imo": "9750713",
+  "day": "2021-09-12",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2021-09-29"
+ },
+ {
+  "imo": "9750749",
+  "day": "2021-09-13",
+  "terminal": "Dalian LNG Terminal",
+  "end": "2021-10-01"
+ },
+ {
+  "imo": "9768382",
+  "day": "2021-09-26",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2021-10-14"
+ },
+ {
+  "imo": "9750672",
+  "day": "2021-10-04",
+  "terminal": "Guangxi LNG Terminal",
+  "end": "2021-10-25"
+ },
+ {
+  "imo": "9834296",
+  "day": "2021-10-08",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2021-11-12"
+ },
+ {
+  "imo": "9768394",
+  "day": "2021-10-19",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2021-11-05"
+ },
+ {
+  "imo": "9750713",
+  "day": "2021-10-20",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2021-11-06"
+ },
+ {
+  "imo": "9637507",
+  "day": "2021-11-05",
+  "terminal": "Zhoushan LNG Terminal",
+  "end": "2021-12-18"
+ },
+ {
+  "imo": "9629598",
+  "day": "2021-11-13",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2021-12-26"
+ },
+ {
+  "imo": "9750660",
+  "day": "2022-07-17",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2022-08-03"
+ },
+ {
+  "imo": "9750725",
+  "day": "2022-07-31",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2022-08-19"
+ },
+ {
+  "imo": "9655456",
+  "day": "2022-09-10",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2022-09-29"
+ },
+ {
+  "imo": "9750658",
+  "day": "2022-09-12",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2022-09-27"
+ },
+ {
+  "imo": "9750713",
+  "day": "2022-09-23",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2022-10-11"
+ },
+ {
+  "imo": "9768394",
+  "day": "2022-10-13",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2022-11-03"
+ },
+ {
+  "imo": "9750737",
+  "day": "2022-10-28",
+  "terminal": "Wenzhou LNG Terminal",
+  "end": "2022-11-14"
+ },
+ {
+  "imo": "9737187",
+  "day": "2023-07-10",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2023-08-01"
+ },
+ {
+  "imo": "9629598",
+  "day": "2023-07-18",
+  "terminal": "Guangxi LNG Terminal",
+  "end": "2023-08-12"
+ },
+ {
+  "imo": "9768370",
+  "day": "2023-07-19",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2023-08-13"
+ },
+ {
+  "imo": "9768368",
+  "day": "2023-07-29",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2023-07-30"
+ },
+ {
+  "imo": "9750713",
+  "day": "2023-07-30",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2023-08-15"
+ },
+ {
+  "imo": "9637492",
+  "day": "2023-08-08",
+  "terminal": "Chaozhou LNG Terminal (Huaying)",
+  "end": "2023-09-08"
+ },
+ {
+  "imo": "9750672",
+  "day": "2023-08-13",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2023-09-03"
+ },
+ {
+  "imo": "9768368",
+  "day": "2023-09-09",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2023-10-01"
+ },
+ {
+  "imo": "9768370",
+  "day": "2023-09-14",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2023-09-21"
+ },
+ {
+  "imo": "9750701",
+  "day": "2023-09-15",
+  "terminal": "Yung-An LNG Terminal",
+  "end": "2023-09-21"
+ },
+ {
+  "imo": "9768382",
+  "day": "2023-10-03",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2023-10-29"
+ },
+ {
+  "imo": "9834301",
+  "day": "2023-10-09",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2023-11-22"
+ },
+ {
+  "imo": "9737187",
+  "day": "2023-10-13",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2023-10-13"
+ },
+ {
+  "imo": "9768394",
+  "day": "2023-10-13",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2023-10-30"
+ },
+ {
+  "imo": "9750696",
+  "day": "2023-10-23",
+  "terminal": "Dalian LNG Terminal",
+  "end": "2023-11-09"
+ },
+ {
+  "imo": "9750749",
+  "day": "2023-10-31",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2023-11-18"
+ },
+ {
+  "imo": "9834313",
+  "day": "2023-11-04",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2023-12-05"
+ },
+ {
+  "imo": "9768382",
+  "day": "2023-11-14",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2023-11-30"
+ },
+ {
+  "imo": "9655444",
+  "day": "2023-11-18",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2023-12-26"
+ },
+ {
+  "imo": "9737187",
+  "day": "2024-07-12",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2024-07-27"
+ },
+ {
+  "imo": "9768368",
+  "day": "2024-07-29",
+  "terminal": "Yung-An LNG Terminal",
+  "end": "2024-08-07"
+ },
+ {
+  "imo": "9750672",
+  "day": "2024-07-31",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2024-08-11"
+ },
+ {
+  "imo": "9750701",
+  "day": "2024-08-07",
+  "terminal": "Zhoushan LNG Terminal",
+  "end": "2024-08-15"
+ },
+ {
+  "imo": "9750713",
+  "day": "2024-08-28",
+  "terminal": "Xintian Tangshan LNG Terminal",
+  "end": "2024-09-08"
+ },
+ {
+  "imo": "9768394",
+  "day": "2024-09-02",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2024-09-14"
+ },
+ {
+  "imo": "9768382",
+  "day": "2024-09-11",
+  "terminal": "Qidong LNG Terminal",
+  "end": "2024-09-26"
+ },
+ {
+  "imo": "9750737",
+  "day": "2024-10-03",
+  "terminal": "Incheon LNG Terminal",
+  "end": "2024-10-11"
+ },
+ {
+  "imo": "9768526",
+  "day": "2024-10-13",
+  "terminal": "Yung-An LNG Terminal",
+  "end": "2024-10-14"
+ },
+ {
+  "imo": "9834296",
+  "day": "2024-10-26",
+  "terminal": "Guangxi LNG Terminal",
+  "end": "2024-12-06"
+ },
+ {
+  "imo": "9750725",
+  "day": "2024-10-27",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2024-11-02"
+ },
+ {
+  "imo": "9834313",
+  "day": "2024-10-28",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2024-12-05"
+ },
+ {
+  "imo": "9834301",
+  "day": "2024-11-04",
+  "terminal": "Jieyang LNG Terminal (PipeChina)",
+  "end": "2024-12-16"
+ }
+]

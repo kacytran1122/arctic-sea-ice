@@ -12,6 +12,7 @@ import "@fontsource-variable/encode-sans/standard.css";
 import "./style.css";
 import "./observatory.css";
 import "./journal.css";
+import "./ocean.css";
 import * as Plot from "@observablehq/plot";
 import { iceMap } from "./charts/map";
 import { loadAll } from "./data";
