@@ -206,3 +206,127 @@
   font-weight: 500;
   letter-spacing: 0;
 }
+#east,
+#examples,
+#lab #europe {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+}
+#lab #examples,
+#lab #europe {
+  grid-column: 1/-1;
+}
+#lab #europe {
+  padding: 4px 20px;
+}
+#europe #calls-panel {
+  border: 0;
+  padding: 10px 0;
+}
+#east .east-total {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin-top: 10px;
+}
+#east .east-total span {
+  font: 500 14px system-ui;
+  letter-spacing: normal;
+  color: var(--ink-soft);
+}
+#east-bars {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  margin: 8px 0;
+}
+#lab #east-bars button {
+  border: 0;
+  background: white;
+  color: #476085;
+  font-size: 12px;
+  flex: 1;
+  padding: 3px;
+  min-width: 0;
+}
+#lab #east-bars button span {
+  display: block;
+  color: var(--ink);
+  font-weight: 650;
+}
+#lab #east-bars i {
+  display: block;
+  background: #bcd2ff;
+  margin: 4px auto;
+  width: 78%;
+  border-radius: 5px 5px 0 0;
+}
+#lab #east-bars button[aria-pressed="true"] i,
+#lab #east-bars button:hover i {
+  background: #2457dc;
+}
+#lab #east-list {
+  min-height: 59px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#lab #east-list a {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+#lab #east small,
+#lab #examples small {
+  color: #536789;
+  font-size: 12px;
+  margin: 0;
+}
+#east .tw-head {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 12px;
+}
+#lab #east p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+#lab #east summary {
+  padding-bottom: 0;
+}
+.entry small,
+.ea-row small {
+  display: block;
+}
+.ea-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.ea-row:nth-child(2) {
+  border: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+.ea-row > :not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 550px) {
+  #east,
+  #examples {
+    padding: 15px;
+  }
+  .ea-row {
+    font-size: 12px;
+    grid-template-columns: 1fr 58px 58px;
+  }
+  #lab #east-list {
+    min-height: 0;
+  }
+}

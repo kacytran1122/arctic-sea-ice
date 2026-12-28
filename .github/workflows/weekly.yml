@@ -32,6 +32,8 @@ jobs:
         run: uv run --no-dev python -m seaice.paired
       - name: Record LNG estimates, arrivals and prospective ice calls
         run: uv run --no-dev python -m seaice.arrivals
+      - name: Check Taiwan LNG entries for direct Sabetta calls
+        run: uv run --no-dev python -m seaice.taiwan
       - name: Refresh independent port and market feeds once daily
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *'
         run: uv run --no-dev python -m seaice.feeds
