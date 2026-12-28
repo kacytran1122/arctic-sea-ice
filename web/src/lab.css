@@ -1,0 +1,189 @@
+#lab {
+  padding: 0 0 3rem;
+  margin: 0;
+  line-height: 1.45;
+}
+#lab .labhead,
+#lab .labrow,
+#lab label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#lab .labhead {
+  margin: 26px 0 16px;
+}
+#lab h2,
+#lab h3 {
+  margin: 0;
+  font:
+    normal clamp(25px, 3vw, 36px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+#lab h3 {
+  font-size: 28px;
+}
+#lab .labgrid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 6%;
+  align-items: start;
+}
+#lab .livepanel {
+  padding: 20px 0 10px;
+  border-top: 1px solid var(--line);
+}
+#lab .caption {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #326848;
+  font-weight: 650;
+}
+#lab .quote {
+  font:
+    500 34px/1.25 Georgia,
+    serif;
+  margin: 5px 0;
+}
+#lab small,
+#lab summary,
+#lab a,
+#lab label,
+#lab p {
+  font: 400 14px/1.5 system-ui;
+  color: #49574f;
+}
+#lab a,
+#lab output,
+#lab strong {
+  color: #286442;
+}
+#lab small {
+  font-size: 13px;
+}
+#lab .livepanel svg {
+  display: block;
+  width: 100%;
+  height: 72px;
+}
+#lab .calls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0 8px;
+  font-size: 14px;
+}
+#lab b {
+  display: block;
+  font-size: clamp(15px, 2vw, 21px);
+  font-weight: 550;
+}
+#lab .verdict {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+  font-weight: 550;
+}
+#lab details {
+  margin: 14px 0;
+  border: solid var(--line);
+  border-width: 1px 0;
+  padding: 12px 0;
+  background: white;
+}
+#lab summary {
+  cursor: pointer;
+  color: #286442;
+}
+#lab select {
+  font: inherit;
+  font-size: 14px;
+  max-width: 100%;
+  color: inherit;
+  background: white;
+  border: 1px solid #c6d0c9;
+  border-radius: 5px;
+  padding: 6px;
+}
+#polar {
+  margin: 10px 0;
+  overflow: hidden;
+  border-radius: 5px;
+  aspect-ratio: 207/142;
+}
+#lab .icekey {
+  display: inline-block;
+  width: 65px;
+  height: 10px;
+  background: linear-gradient(90deg, var(--ice-0), var(--ice-2), var(--ice-4));
+}
+#lab input {
+  width: 100%;
+  display: block;
+  accent-color: #286442;
+  margin: 5px 0 12px;
+  height: 24px;
+  padding: 0;
+}
+#lab output {
+  font-weight: 650;
+}
+#lab .impact {
+  background: #eff5ef;
+  padding: 15px 20px;
+  border-radius: 6px;
+}
+#lab .supply {
+  height: 9px;
+  background: #dae4da;
+  display: flex;
+  margin: 10px 0 6px;
+}
+#lab i {
+  background: #327455;
+}
+#lab i + i {
+  background: #ca7328;
+}
+#lab #premium {
+  color: #944b10;
+}
+@media (max-width: 720px) {
+  #lab .labgrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  #lab .labhead {
+    margin: 18px 0 12px;
+  }
+  #lab .livepanel {
+    padding-top: 12px;
+  }
+  #lab .calls {
+    margin: 6px 0;
+  }
+  #lab .verdict {
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+  #lab .livepanel svg {
+    height: 55px;
+  }
+  #lab .impact {
+    padding: 12px;
+  }
+}
+#lab .livepanel > div > small:last-child {
+  display: block;
+  margin-top: 6px;
+}
+#lab .labhead:first-child {
+  margin-top: 0;
+}
+#lab .livepanel {
+  padding-bottom: 0;
+}

@@ -1,3 +1,4 @@
+import { showLab } from "./lab";
 import { showModels } from "./gasModels";
 import { showGas } from "./gas";
 import { showCombined } from "./combined";
@@ -340,6 +341,10 @@ async function start() {
     fetch("/data/observatory.json").then((r) => r.json() as Promise<Data>),
   ]);
   const last = data.ice.at(-1)!;
+  showLab(maps).catch((error) => {
+    console.error(error);
+    txt("lab", "Simulation unavailable. Refresh to retry.");
+  });
   if (!maps.latest || maps.latest.day !== last.day) throw Error("Observation mismatch");
 
   txt(

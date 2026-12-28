@@ -33,6 +33,8 @@ jobs:
       - name: Refresh independent port and market feeds once daily
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *'
         run: uv run --no-dev python -m seaice.feeds
+      - name: Check German gas and settle frozen comparisons
+        run: uv run --no-dev python -m seaice.live_gas
       - name: Save any forecast that is due
         run: uv run --no-dev seaice forecast
       - run: uv run --no-dev python -m seaice.monitor --record

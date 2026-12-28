@@ -1,6 +1,6 @@
 # Arctic sea ice and shipping costs
 
-[Open the Arctic shipping observatory](https://arctic-sea-ice.career-kitchen.workers.dev/observatory/) · [Live model comparison](docs/live-comparison.md) · [Daily outlook rules](docs/short-range.md)
+[Open the Arctic shipping observatory](https://arctic-sea-ice.career-kitchen.workers.dev/observatory/) · [Gas simulator and live scoring](docs/live-gas.md) · [Live model comparison](docs/live-comparison.md) · [Daily outlook rules](docs/short-range.md)
 
 Forecasts when the sea route north of Russia opens each summer, then tests whether that predicts freight or gas prices. For shippers and insurers.
 

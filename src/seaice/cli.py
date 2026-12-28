@@ -4,7 +4,7 @@ import argparse
 import json
 from datetime import UTC, date, datetime
 
-from seaice import map_store, outlook, paths
+from seaice import map_store, outlook, paths, simulation
 from seaice.build import build_history, update
 from seaice.daily import read_table
 from seaice.download import list_daily_files
@@ -67,6 +67,7 @@ def cmd_site() -> None:
     (paths.SITE_DATA / "observatory.json").write_text(
         json.dumps(outlook.dashboard(rows), allow_nan=False, separators=(",", ":"))
     )
+    simulation.publish()
     print(f"wrote {paths.SITE_DATA}")
 
 
