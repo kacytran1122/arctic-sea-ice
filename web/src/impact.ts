@@ -72,9 +72,9 @@ function overview(t: Test, a: Audit) {
    .join("")}</div>
  <small>${a.matched} of ${a.total} scheduled arrivals verified</small>
  <details><summary>Voyage evidence</summary>
- ${track ? `<p><a href="${track.source}">Boris Davydov ↗</a> · 6 July 2021</p><div class="milestones">${track.events.map(([ts, event]) => `<span>${ts!.slice(-5)}<br>${event}</span>`).join("")}</div><p>Heavy ice, yet 17 days versus 20 usual. Arrival schedule unknown.</p>` : ""}
- <p><a href="https://arctic-lio.com/the-first-lng-to-the-east-after-the-winter-break/">Sibir escort ↗</a> · 16 June 2022, outside the July–November sample.</p>
- <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/scheduled-delay.md">Evidence rules ↗</a> · <a href="/scheduled-delay.json">Data ↗</a></details></div></div>`;
+ ${track ? `<p><a href="${track.source}">Boris Davydov</a> · 6 July 2021</p><div class="milestones">${track.events.map(([ts, event]) => `<span>${ts!.slice(-5)}<br>${event}</span>`).join("")}</div><p>Heavy ice, yet 17 days versus 20 usual. Arrival schedule unknown.</p>` : ""}
+ <p><a href="https://arctic-lio.com/the-first-lng-to-the-east-after-the-winter-break/">Sibir escort</a> · 16 June 2022, outside the July–November sample.</p>
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/scheduled-delay.md">Evidence rules</a> · <a href="/scheduled-delay.json">Data</a></details></div></div>`;
 }
 function comparison(t: Test, f: Filter) {
   const bar = (n: number, total: number) =>
@@ -95,7 +95,7 @@ function comparison(t: Test, f: Filter) {
  <p>Keep ice only. Detection fell from 15 to 12 of 17. Only 40% of filtered alerts were right. The one extra correct call could be luck (four summers, p = 0.50).</p>
  <p>Slow means over two days longer than usual. No booked ETAs. The filter checks Arc7 class, ice thickness, wind and eastward current near Vilkitsky Strait two days before departure. Revised weather and ocean data. Missing thickness on 22 trips kept alerts unchanged.</p>
  <p>Five departures followed a recent icebreaker report. Individual escorts and actual routes are unknown.</p>
- <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/voyage-alerts.md">Rules &amp; sources ↗</a> · <a href="/voyage-alerts.json">Trip data ↗</a></details></section>`;
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/voyage-alerts.md">Rules &amp; sources</a> · <a href="/voyage-alerts.json">Trip data</a></details></section>`;
 }
 export function impact(data: Impact, filter: Filter | null, audit: Audit | null) {
   return `${audit ? overview(data.duration, audit) : ""}<div id="imp"><div class="labgrid">${filter ? comparison(data.duration, filter) : ""}<div id="i-detail"></div></div>
@@ -118,7 +118,7 @@ ${keys
 <p><a href="https://doi.org/10.5281/zenodo.19571058">LNG-T3</a> · Slow means over two days longer than the median of at least three prior-year Yamal trips to the same country within 31 seasonal days. No scheduled arrival times. We held out ${data.duration.skipped} trips with insufficient history. Three scored durations of zero or one day are implausible. Treat this as a data-quality warning.</p>
 <p><a href="https://www.gecf.org/Publications-Data/Monthly-Gas-Market-Report">GECF</a> · Global steam LNG spot hire and a modelled one-way Northwest Europe to Northeast Asia shipping cost. Neither is an Arctic tanker invoice. Spreads use the difference between <a href="https://fred.stlouisfed.org/series/PNGASJPUSDM">Asian LNG</a>, <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">EU gas</a> or <a href="https://fred.stlouisfed.org/series/PNGASUSUSDM">US gas</a> monthly benchmarks in USD/MMBtu.</p>
 <p>The seven-day Ice trend forecast is compared with normal opening conditions. Market tests call August–October changes versus the prior month. Their baseline uses the same month's direction in up to five previous years. The voyage baseline always predicts ordinary duration.</p>
-<a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/ice-impact.md">Locked rules ↗</a> · <a href="/ice-impact.json">Data ↗</a></details></div>`;
+<a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/ice-impact.md">Locked rules</a> · <a href="/ice-impact.json">Data</a></details></div>`;
 }
 export function bindImpact(root: HTMLElement, data: Impact, filter: Filter | null, audit: Audit | null) {
   const panel = root.querySelector<HTMLElement>("#i-detail")!;
@@ -153,7 +153,7 @@ export function bindImpact(root: HTMLElement, data: Impact, filter: Filter | nul
       : k === "charter"
         ? "Global steam LNG spot hire · USD/day"
         : k === "cost"
-          ? "NW Europe → NE Asia · Modelled only"
+          ? "NW Europe to NE Asia · Modelled only"
           : "Monthly price difference · USD/MMBtu";
     panel.innerHTML = `<div class="labrow"><strong>${labels[k]}</strong><small>${test.years[0]}–${test.years.at(-1)}</small></div>
  <small>Correct · ${filtered ? "Filtered" : "Ice"} ${test.hits}/${n} · ${voyage ? "Always usual" : "Seasonality"} ${test.base}/${n}</small>
@@ -177,7 +177,7 @@ export function bindImpact(root: HTMLElement, data: Impact, filter: Filter | nul
       const info = voyage
         ? `${audit?.rows[i]?.terminal ?? r.country} · ${r.days} days vs usual ${r.usual}${r.days! <= 1 ? " · suspect" : ""}`
         : r.levels
-          ? r.levels.map((x) => x.toFixed(2)).join(" → ")
+          ? r.levels.map((x) => x.toFixed(2)).join(" to ")
           : "";
       const read = panel.querySelector<HTMLElement>("#i-read")!;
       read.textContent = `${day} · ${filtered ? "Filtered" : "Ice"} ${directions(r.ice, k)} · Actual ${directions(r.actual, k)}`;

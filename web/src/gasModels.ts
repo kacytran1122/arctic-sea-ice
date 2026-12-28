@@ -103,7 +103,7 @@ function draw(d: Report, blended: boolean) {
     );
     grid.replaceChildren();
     const cells: HTMLElement[] = [];
-    const dir = (v: boolean) => (v ? "↑ Up" : "↘ Flat/down");
+    const dir = (v: boolean) => (v ? "Up" : "Flat/down");
     function inspect(i: number) {
       active = i;
       cells.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
@@ -121,7 +121,7 @@ function draw(d: Report, blended: boolean) {
           "span",
           {},
           m + " · $/MMBtu",
-          el("b", {}, a.toFixed(3) + " → " + b.toFixed(3) + " (" + fmt((b / a - 1) * 100) + "%)"),
+          el("b", {}, a.toFixed(3) + " to " + b.toFixed(3) + " (" + fmt((b / a - 1) * 100) + "%)"),
         ),
         call("Season", d.calendar[i]!),
         call("No ice", r.plain.calls[i]!),

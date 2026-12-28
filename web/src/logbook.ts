@@ -64,7 +64,7 @@ function featured() {
   const t = delivery.matches.find((v) => v.voyage === r.voyage)!;
   const cutoff = t.usual + 2;
   const place = (label: string, port: string, date: string, link: string) =>
-    `<a href="${link}"><span>${label} · ${day(date)}</span>${port} ↗</a>`;
+    `<a href="${link}"><span>${label} · ${day(date)}</span>${port}</a>`;
   return `<article class="expedition">
 <div class="route-figure">
 <div class="sea-chart"><img src="${mapURL}" alt="Aeolus at three reported ports, Sabetta, Yeosu and Yuedong"><span>Reported ports · No AIS track</span></div>
@@ -81,7 +81,7 @@ function featured() {
 <details><summary>Why the alert?</summary>
 <p>The model put the chance of open water in seven days at ${(100 * t.probability).toFixed(2)}%, below the usual ${(100 * t.normal).toFixed(2)}%. That triggered the alert.</p>
 <p>We compared the delivery date with arrival times for China in 2020–24. Delivery can include time spent waiting or unloading. The actual berth arrival is unknown.</p>
-<a href="${policy}">Test rules ↗</a> · <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth ↗</a></details>
+<a href="${policy}">Test rules</a> · <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth</a></details>
 </div></article>
 `;
 }
@@ -91,7 +91,7 @@ function entry(i: number) {
   const visit = visitFor(r.voyage);
   const satellite =
     imo && Object.hasOwn(ais.ships, imo) && !visit
-      ? ` · <a href="${gaspeil(imo)}">Satellite visits ↗</a>`
+      ? ` · <a href="${gaspeil(imo)}">Satellite visits</a>`
       : "";
   const end = visit?.visit ?? e?.delivery ?? r.arrival;
   const info = visit
@@ -108,7 +108,7 @@ function entry(i: number) {
               ? "Departure candidate only. No linked arrival or delivery."
               : "No linked departure or delivery.";
   return `<details class="record"><summary><span>${months[month]}</span><strong>${name}</strong><span>${dates.map(day).join(" / ") || "—"}</span><span class="${kind}">${end ? day(end) + " · " : ""}${visit ? "Port visit" : names[kind]}</span></summary>
-<div>${info} <a href="${link}">${imo ? "IMO " + imo : "Record"} ↗</a>${end ? ` · <a href="${visit ? gaspeil(visit.imo) : (e?.cargo ?? r.source)}">Source ↗</a>` : ""}${satellite}</div></details>`;
+<div>${info} <a href="${link}">${imo ? "IMO " + imo : "Record"}</a>${end ? ` · <a href="${visit ? gaspeil(visit.imo) : (e?.cargo ?? r.source)}">Source</a>` : ""}${satellite}</div></details>`;
 }
 export function logbook() {
   return `${portVisits()}

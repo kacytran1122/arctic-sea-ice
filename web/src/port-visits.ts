@@ -23,7 +23,7 @@ function calendar() {
     })
     .join("")}</span></summary>
 <p>NOAA · ${checked.length} of ${days.length} days · ${count(0)} US coastal messages · ${count(1)} in the Bering search area · ${count(2)} vessel candidates. Grey means no file or no listed event. Satellite visits include return trips and anchorages.</p>
-<p><a href="https://noaaocm.blob.core.windows.net/ais/csv2/csv2026/index.html">NOAA archive ↗</a> · <a href="${source}web/data/ais-season.json">Daily counts ↗</a></p></details>`;
+<p><a href="https://noaaocm.blob.core.windows.net/ais/csv2/csv2026/index.html">NOAA archive</a> · <a href="${source}web/data/ais-season.json">Daily counts</a></p></details>`;
 }
 
 function figure(i: number) {
@@ -41,9 +41,9 @@ function figure(i: number) {
 <svg viewBox="0 0 660 480" aria-hidden="true">
 ${anchor ? '<g transform="translate(415.22 102)"><path d="M0 -8 L8 0 0 8 -8 0Z" fill="#ffde93"/><text x="-17" y="7" text-anchor="end">Anchorage</text></g>' : ""}
 ${marker ? `<g transform="translate(${project(marker)})">` : '<g visibility="hidden">'}<circle r="17" fill="#62e3cd" fill-opacity=".24"/><circle r="8" fill="#79f4dc" stroke="#0b2b36" stroke-width="3"/><text x="20" y="7">${t.port}</text></g></svg>
-</div><div class="visit-dates"><a href="https://tankermap.com/vessel/${t.imo}"><small>${stamp(t.day)} · Left</small>Sabetta ↗</a>
-${anchor ? `<a href="${url}"><small>23 Oct · Korea</small>Anchorage ↗</a>` : ""}
-<a href="${url}"><small>${stamp(t.visit)} · Visit</small>${t.port} ↗</a></div>`;
+</div><div class="visit-dates"><a href="https://tankermap.com/vessel/${t.imo}"><small>${stamp(t.day)} · Left</small>Sabetta</a>
+${anchor ? `<a href="${url}"><small>23 Oct · Korea</small>Anchorage</a>` : ""}
+<a href="${url}"><small>${stamp(t.visit)} · Visit</small>${t.port}</a></div>`;
 }
 
 export function portVisits() {
@@ -71,8 +71,8 @@ export function portVisits() {
 <div class="scope"><strong>88% detection remains unverified.</strong> No confirmed terminal arrivals among these 33.</div>
 <details class="visit-notes"><summary>Port visit test · ${visits.score.detected} of ${visits.score.slow} detected</summary>
 <p>Neither trip triggered an alert. Georgiy Brusilov crossed the cutoff by half a day. A one-day date difference could change that result. The marker on each bar is the historical arrival median plus two days. A port visit alone cannot confirm delivery.</p>
-<p>${visits.visits} reported events across ${visits.ships} ships, starting ${stamp(visits.first)}. Only two matched a single departure and a named port under the <a href="${source}docs/yamal-tracks.md">test rules ↗</a>. Baseline assumes ordinary duration.</p>
-<p><a href="${source}data/yamal-visits.json">Gaspeil records ↗</a> · Powered by <a href="https://globalfishingwatch.org/">Global Fishing Watch</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></p></details>
+<p>${visits.visits} reported events across ${visits.ships} ships, starting ${stamp(visits.first)}. Only two matched a single departure and a named port under the <a href="${source}docs/yamal-tracks.md">test rules</a>. Baseline assumes ordinary duration.</p>
+<p><a href="${source}data/yamal-visits.json">Gaspeil records</a> · Powered by <a href="https://globalfishingwatch.org/">Global Fishing Watch</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></p></details>
 ${calendar()}`;
 }
 

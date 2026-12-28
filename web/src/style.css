@@ -136,3 +136,13 @@ footer { margin: 3rem 0 4rem; color: var(--ink-soft); font-size: 0.95rem; }
   .stops li::after { top: 4px; }
   .stops span { max-width: none; }
 }
+
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:where(details:not(#more, .call, .record) > summary:not(.zone-row, [data-view="ports"] > details > summary))::before {
+  content: "+";
+  margin-right: 0.5em;
+}
+:where(details[open]:not(#more, .call, .record) > summary:not(.zone-row, [data-view="ports"] > details > summary))::before {
+  content: "−";
+}

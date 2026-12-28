@@ -54,7 +54,7 @@ ${labels
 <small id="call-info" aria-live="polite">Select a month to see the actual price.</small></div></div>
 <details><summary>Model &amp; evidence</summary><p><a href="https://huggingface.co/amazon/chronos-2">Chronos-2</a>, a pretrained general time-series model, forecasts four seas from satellite ice. A classifier trained on ${n.train} earlier months estimates day-seven opening. Ice probability error (Brier, lower is better) fell from ${n.brier[0]!.toFixed(3)} to ${n.brier[1]!.toFixed(3)}.</p>
 <p>We compare monthly <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas</a> direction with five-year seasonality, adding ice, then replacing the ice adjustment with simulated backup demand. The 95% interval resamples whole years. Modern weights and a fixed network were applied retrospectively. Diversions are assumed. No evidence of causation or trading profit.</p>
-<a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/network-test.md">Locked rules ↗</a></details>`;
+<a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/network-test.md">Locked rules</a></details>`;
 }
 export function inspect(root: HTMLElement, n: Network) {
   root.querySelectorAll<HTMLButtonElement>("[data-month]").forEach((b) => {
@@ -62,7 +62,7 @@ export function inspect(root: HTMLElement, n: Network) {
     function select() {
       root.querySelector(".month-matrix [aria-pressed=true]")?.removeAttribute("aria-pressed");
       b.setAttribute("aria-pressed", "true");
-      const arrow = (v: boolean) => (v ? "↑" : "↓");
+      const arrow = (v: boolean) => (v ? "up" : "down");
       root.querySelector("#call-info")!.textContent =
         `${r.month} · $${r.price.toFixed(2)}/MMBtu ${arrow(r.up)} · Calendar ${arrow(r.calls[0]!)} · Ice ${arrow(r.calls[1]!)} · Network ${arrow(r.calls[2]!)}`;
     }

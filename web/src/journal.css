@@ -88,7 +88,7 @@ nav.links a[aria-current],
   display: none;
 }
 #more summary:after {
-  content: "⌄";
+  content: "+";
   margin-left: 0.4rem;
   transform: translateY(-2px);
 }
@@ -912,3 +912,4 @@ body:has(#test:not([hidden])) .wrap {
     padding: 0 0.6rem;
   }
 }
+#more[open] summary:after { content: "−"; }

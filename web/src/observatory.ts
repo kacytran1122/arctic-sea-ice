@@ -211,7 +211,7 @@ function markets(data: Data) {
       return el(
         "a",
         { href: "https://fred.stlouisfed.org/series/" + id },
-        name + " ↗",
+        name,
         el("b", {}, d ? data.feeds[id]![d]!.toFixed(2) : "—"),
         el("small", {}, d ? unit + " · " + months(d) : "Awaiting data"),
         el("span", { class: "change" }, change),
@@ -341,7 +341,7 @@ function draw(data: Data, mode: Mode) {
 }
 function offlineLab() {
   const root = byId("lab");
-  root.innerHTML = logbook() + '<p>Live feeds unavailable. <a href="">Reload ↻</a></p>';
+  root.innerHTML = logbook() + '<p>Live feeds unavailable. <a href="">Reload</a></p>';
   bindLog(root);
 }
 async function start() {

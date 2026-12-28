@@ -85,7 +85,7 @@ function monitoring(w: Watch) {
   const line = (t: Passage) =>
     `<div class="route-row"><a href="https://tankermap.com/vessel/${esc(t.imo)}">${esc(t.name)}</a><span>${clock(t.departed)}</span><span>${t.port ? esc(t.port.replace("-lng", "")) : "—"}</span><span>${clock(t.eta)}</span><span>${clock(t.arrival)}</span></div>`;
   return `<div id="screen">
- <div class="labrow"><strong>Sabetta → Asia</strong><small>${health ? "Checked" : "Partial feeds"} · ${clock(checked)} UTC</small></div>
+ <div class="labrow"><strong>Sabetta to Asia</strong><small>${health ? "Checked" : "Partial feeds"} · ${clock(checked)} UTC</small></div>
  <div class="stats"><div>${w.trips.length}<small>All sailings · 30d</small></div><div>${w.matches.filter((m) => w.trips.some((t) => t.imo === m.imo && t.departed === m.departed)).length}<small>Asia links*</small></div><div>${ok}/${ports.length}<small>Boards read</small></div></div>
  <details id="recent"><summary>Sabetta departures</summary>
  <div class="route-scroll"><div class="route-row"><span>Ship</span><span>Left</span><span>Port</span><span>First ETA</span><span>Arrival</span></div>
@@ -105,12 +105,12 @@ function monitoring(w: Watch) {
          )
          .join(
            " · ",
-         )}</div>${r.area === "Japan" ? `<p><a href="https://www.port.city.yokohama.lg.jp/APP/Pcom0010OpenIndex_acce">Yokohama berth board ↗</a> · ${w.japan.every(ready) ? "Checked" : "Partial"}</p>${w.berths.map((b) => `<p>${esc(b.name)} · Plan ${clock(b.planned)} · Actual ${clock(b.actual)} JST</p>`).join("")}` : ""}</details>`,
+         )}</div>${r.area === "Japan" ? `<p><a href="https://www.port.city.yokohama.lg.jp/APP/Pcom0010OpenIndex_acce">Yokohama berth board</a> · ${w.japan.every(ready) ? "Checked" : "Partial"}</p>${w.berths.map((b) => `<p>${esc(b.name)} · Plan ${clock(b.planned)} · Actual ${clock(b.actual)} JST</p>`).join("")}` : ""}</details>`,
    )
    .join("")}
  <small>*Possible vessel matches only. Port data are incomplete.</small>
  <details><summary>Sources &amp; limits</summary><p><a href="https://tankermap.com/port/yamal-lng">TankerMap</a> · Ship IDs link Yamal departures to the next reported port within 1–60 days. First observed ETAs can change. The country rows cover all LNG carriers. Online counts include responsive boards with no records.</p>
- <p>Yokohama’s planned and actual berthing times are separate from port entry. Only original schedules saved by departure qualify for the delay test. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/east-ports.md">Method ↗</a></p></details>
+ <p>Yokohama’s planned and actual berthing times are separate from port entry. Only original schedules saved by departure qualify for the delay test. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/east-ports.md">Method</a></p></details>
  </div>`;
 }
 export function durationStrip() {
@@ -124,7 +124,7 @@ export function durationStrip() {
  <small>${label}</small>
  <details><summary>Provisional arrival · ${provisional.n} trip</summary>
  <p>${provisional.slow} slow · ${provisional.falseAlarms} false alarms · Ice ${provisional.correct}/${provisional.n} correct · Seasonal median ${provisional.baseline}/${provisional.n}</p>
- <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/web/data/yamal-duration.json">All 37 records ↗</a></details></div>`;
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/web/data/yamal-duration.json">All 37 records</a></details></div>`;
 }
 
 function eastBoard(a: Arrivals) {
@@ -138,8 +138,8 @@ function eastBoard(a: Arrivals) {
     .sort()[0];
 
   return `<div id="east">
- <div class="labrow"><strong>Monthly sources</strong><a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-duration.md">Audit ↗</a></div>
- <p>${a.east.map((r) => `<a href="${r.url}">${r.month} ↗</a>`).join(" · ")}</p>
+ <div class="labrow"><strong>Monthly sources</strong><a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-duration.md">Audit</a></div>
+ <p>${a.east.map((r) => `<a href="${r.url}">${r.month}</a>`).join(" · ")}</p>
  <p>Separate berth test · ${audit.filter((r) => r.late !== null).length}/${audit.length} paired. ${a.latest ? "Ice signal saved " + a.latest.saved.slice(0, 10) : "No signal yet"}.</p>
  ${a.arctic.calls ? `<p>Live · ${a.arctic.detected} detected of ${a.arctic.late} late · ${a.arctic.falseAlarms} false alarms</p>` : ""}
  <div class="labrow tw-head"><strong>Taiwan arrivals</strong><small>${stale ? "Feed delayed" : "Checked"} · ${when(checked)} UTC</small></div>
@@ -155,17 +155,17 @@ function eastBoard(a: Arrivals) {
          .join("")
      : `<p>${stale ? "No saved matches. Check feed status." : "No Sabetta calls recorded yet."}</p>`
  }
- <details><summary>Coverage &amp; sources</summary><p>Bellona counts departures via the Northern Sea Route. Five October shipments around Africa are excluded. June falls outside the test. Ship and month alone cannot confirm an arrival. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-2026.md">Berth audit ↗</a></p>
+ <details><summary>Coverage &amp; sources</summary><p>Bellona counts departures via the Northern Sea Route. Five October shipments around Africa are excluded. June falls outside the test. Ship and month alone cannot confirm an arrival. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-2026.md">Berth audit</a></p>
  <p>Taiwan International Ports Corporation · <a href="https://data.gov.tw/en/datasets/8157">Kaohsiung &amp; Yung An</a> and <a href="https://data.gov.tw/dataset/20684">Taichung</a>. Every six hours we check port estimates and actual entries for LNG vessels listing Sabetta as the previous port. Cargo and route need verification.</p>
- <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/asia-watch.md">Matching rules ↗</a></details></div>`;
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/asia-watch.md">Matching rules</a></details></div>`;
 }
 function examples() {
   return `<div id="examples">
  <div class="labrow"><strong>Reported Yamal arrivals</strong><small>Selected voyages · In-transit estimates</small></div>
  <div class="ea-row"><span>Ship</span><span>ETA</span><span>Arrival</span></div>
- <div class="ea-row"><span>Vladimir Rusanov<small>Jiangsu · 2018</small></span><span>—</span><a href="https://www.mol.co.jp/en/pr/2018/18048.html">17 Jul ↗</a></div>
- <div class="ea-row"><span>Christophe de Margerie<small>Jiangsu · 2020</small></span><a href="https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/060220-yamal-lng-cargo-completes-ice-covered-transit-of-northern-sea-route-novatek">10 Jun ↗</a><a href="https://www.thebarentsobserver.com/industry-and-energy/arctic-shipments-to-asia-grow-as-lng-carriers-shuttle-to-eastern-markets/137958">9 Jun ↗</a></div>
- <div class="ea-row"><span>Vladimir Rusanov<small>Tokyo Bay · 2020</small></span><span>—</span><a href="https://www.mol.co.jp/en/pr/2020/20038.html">23 Jul ↗</a></div>
+ <div class="ea-row"><span>Vladimir Rusanov<small>Jiangsu · 2018</small></span><span>—</span><a href="https://www.mol.co.jp/en/pr/2018/18048.html">17 Jul</a></div>
+ <div class="ea-row"><span>Christophe de Margerie<small>Jiangsu · 2020</small></span><a href="https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/060220-yamal-lng-cargo-completes-ice-covered-transit-of-northern-sea-route-novatek">10 Jun</a><a href="https://www.thebarentsobserver.com/industry-and-energy/arctic-shipments-to-asia-grow-as-lng-carriers-shuttle-to-eastern-markets/137958">9 Jun</a></div>
+ <div class="ea-row"><span>Vladimir Rusanov<small>Tokyo Bay · 2020</small></span><span>—</span><a href="https://www.mol.co.jp/en/pr/2020/20038.html">23 Jul</a></div>
  <small>No original berth bookings verified for these trips.</small></div>`;
 }
 export function board(a: Arrivals) {

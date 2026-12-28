@@ -1,3 +1,4 @@
+import { study, bindStudy } from "./acer";
 import "./spread.css";
 import { shortDate, fullDate } from "./format";
 type Call = {
@@ -27,8 +28,8 @@ function branch(r: Report, hub: Hub) {
     asof = q?.asof ?? r.asof?.[hub];
   return `<div><span>${west ? "Westward" : "Eastward"}</span><h3>${west ? "Europe" : "Asia"}</h3>
 <div>${west ? "Year-round navigation" : "Ice-dependent Arctic route"}</div>
-<div class="flow-target">↓ &nbsp; ${west ? "European" : "Asian"} gas supply</div>
-<a href="${url + (west ? "dutch-ttf-gas-price" : "jkm-lng-price")}">${west ? "Dutch TTF" : "Asian JKM"} ↗</a>
+<div class="flow-target">${west ? "European" : "Asian"} gas supply</div>
+<a href="${url + (west ? "dutch-ttf-gas-price" : "jkm-lng-price")}">${west ? "Dutch TTF" : "Asian JKM"}</a>
 ${q ? `<b>${west ? "€" : "$"}${q.value.toFixed(2)} <small>/${west ? "MWh" : "MMBtu"}</small></b>` : ""}
 <small>${asof ? "Quote · " + shortDate(asof.slice(0, 10)) : "Check source"}</small></div>`;
 }
@@ -72,15 +73,32 @@ function calls(r: Report) {
     );
     return `<tr><th>${season ? "Jul–Nov" : "Off-season"}</th>${(["correct", "up", "down"] as const).map((k) => `<td>${rows.length ? rows.filter(([, c]) => c[k]).length + "/" + rows.length : "—"}</td>`).join("")}</tr>`;
   };
-  return `<div class="prediction26"><strong>7-day ice test</strong>${latest ? `<span>${latest[1].higher ? "↗ Higher" : "↘ Lower"} spread · ${fullDate(latest[1].target)}${["07", "08", "09", "10", "11"].includes(latest[0].slice(5, 7)) ? "" : " · Off-season"}</span>` : "No forecast yet"}</div>
+  return `<div class="prediction26"><strong>7-day ice test</strong>${latest ? `<span>${latest[1].higher ? "Higher" : "Lower"} spread · ${fullDate(latest[1].target)}${["07", "08", "09", "10", "11"].includes(latest[0].slice(5, 7)) ? "" : " · Off-season"}</span>` : "No forecast yet"}</div>
 <details><summary>Forecasts &amp; results</summary>
 <table><thead><tr><th>Correct</th><th>Ice</th><th>Always up</th><th>Always down</th></tr></thead><tbody>${score(true)}${score(false)}</tbody></table>
 <p>Above-normal opening odds predict a smaller JKM − TTF spread. We compare the first paired date 7–10 days ahead with the last pair before issue. A dash means no scored calls.</p>
 ${latest ? `<p>Issued ${fullDate(latest[0])} · Base ${shortDate(latest[1].base)} · Open odds ${(latest[1].p * 100).toFixed(2)}% vs ${(latest[1].normal * 100).toFixed(2)}% usual.</p>` : ""}
-<a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-spread.md">Frozen test rules ↗</a></details>`;
+<a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-spread.md">Frozen test rules</a></details>`;
 }
-export async function showSpread() {
+export function showSpread() {
   const root = document.getElementById("spread")!;
+  if (!root.querySelector(".period-switch")) {
+    root.innerHTML = `<div class="spread-top"><h2>JKM − TTF</h2><div class="period-switch"><button data-span="backtest">Backtest</button><button data-span="daily">Daily</button></div></div>
+ <div id="backtest-panel">${study()}</div><div id="daily-panel" hidden>Checking prices…</div>`;
+    bindStudy(root);
+    const choices = root.querySelectorAll<HTMLButtonElement>("[data-span]");
+    function switchTo(name: string) {
+      choices.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.span === name)));
+      root.querySelector<HTMLElement>("#backtest-panel")!.hidden = name !== "backtest";
+      const daily = root.querySelector<HTMLElement>("#daily-panel")!;
+      daily.hidden = name !== "daily";
+      if (!daily.hidden) void refreshDaily(daily);
+    }
+    choices.forEach((b) => (b.onclick = () => switchTo(b.dataset.span!)));
+    switchTo(location.port === "8797" || location.search === "?view=daily" ? "daily" : "backtest");
+  }
+}
+async function refreshDaily(root: HTMLElement) {
   try {
     const resp = await fetch("/data/gas-spread.json", { cache: "no-store" });
     if (!resp.ok) throw Error();
@@ -88,8 +106,8 @@ export async function showSpread() {
     const last = Object.keys(r.series).sort().at(-1);
     const stale =
       !last || Date.now() - Date.parse(last) > 3 * 86400000 || Date.now() - Date.parse(r.checked) > 86400000;
-    root.innerHTML = `<div class="spread-top"><h2>JKM − TTF</h2><span>${r.failed ? "Feed interrupted" : stale ? "Delayed data" : "Daily · Matched dates"}</span></div>
-<div class="spread-layout"><div class="split26"><div class="origin26">Yamal LNG <strong>⌖ Sabetta</strong></div><div class="fork26" aria-hidden="true"></div><div class="legs26">${branch(r, "ttf")}${branch(r, "jkm")}</div></div>
+    root.innerHTML = `<div class="daily-caption"><span>${r.failed ? "Feed interrupted" : stale ? "Delayed data" : "Daily · Matched dates"}</span></div>
+<div class="spread-layout"><div class="split26"><div class="origin26">Yamal LNG <strong>Sabetta</strong></div><div class="fork26" aria-hidden="true"></div><div class="legs26">${branch(r, "ttf")}${branch(r, "jkm")}</div></div>
 <div class="compare26"><div class="kicker">Asia minus Europe · Matched dates</div><div class="bars26"></div></div></div>
 <div class="question26">Does an easier eastbound route narrow Asia’s premium?</div>
 ${calls(r)}
@@ -98,9 +116,10 @@ ${calls(r)}
     chart(root.querySelector(".bars26")!, r.series);
   } catch {
     root.innerHTML = "<p>Gas data unavailable. <button>Retry</button></p>";
-    root.querySelector("button")!.onclick = showSpread;
+    root.querySelector("button")!.onclick = () => void refreshDaily(root);
   }
 }
 setInterval(() => {
-  if (!document.hidden && location.hash === "#spread") void showSpread();
+  const daily = document.getElementById("daily-panel");
+  if (!document.hidden && location.hash === "#spread" && daily && !daily.hidden) void refreshDaily(daily);
 }, 3600000);

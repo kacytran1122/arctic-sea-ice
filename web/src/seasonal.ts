@@ -121,7 +121,7 @@ export async function seasonalView() {
         { class: "fine" },
         share
           ? "Asia share measures destinations. Rerouting is unknown."
-          : "Every year · August ↓   September ↑   October ↑",
+          : "Every year · August down   September up   October up",
       ),
     );
     byId("season-details").querySelector("summary")!.textContent = share

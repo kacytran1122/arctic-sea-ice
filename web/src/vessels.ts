@@ -119,7 +119,7 @@ export async function showShips() {
     );
     byId("ship-note").textContent = asia
       ? "Destinations only. Actual rerouting is unknown."
-      : "Every summer August ↓ · September ↑ · October ↑";
+      : "Every summer August down · September up · October up";
     byId("ship-audit").replaceChildren(
       table(
         "Annual hits out of three",
