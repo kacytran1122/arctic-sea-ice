@@ -1,3 +1,4 @@
+import {showReplay} from "./replay";
 import "@fontsource-variable/encode-sans/standard.css";
 import "./style.css";
 import "./observatory.css";
@@ -92,7 +93,7 @@ function showForecast(data: Data) {
             ];
           }),
         )
-      : el("p", {}, "No final outcomes yet. Accuracy is pending."),
+      : el("p", {}, "Live scores are pending final observations."),
   );
 }
 const series = [
@@ -256,6 +257,7 @@ async function start() {
   );
   txt("state", last.open === null ? "Unavailable" : last.open ? "Path detected" : "No open path");
   showForecast(data);
+  showReplay().catch(()=>txt("sample","Historical data unavailable. Please reload."));
   markets(data);
   let mode: Mode = "Daily";
   const buttons = document.querySelectorAll("#switch button");

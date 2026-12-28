@@ -38,7 +38,7 @@
             Ships may encounter dangerous ice even then.
           </p>
           <details>
-            <summary>Forecast method &amp; accuracy</summary>
+            <summary>Live forecast method &amp; scores</summary>
             <p id="basis"></p>
             <p>
               We look back 20 years for similar dates and ice conditions. The daily target uses the raw
@@ -60,6 +60,41 @@
           </details>
         </article>
       </div>
+      <section id="backtest" aria-labelledby="history-heading">
+        <div class="row">
+          <h2 id="history-heading">Historical forecast accuracy</h2>
+          <div class="filters">
+            <select id="test-year" aria-label="Target year">
+              <option value="all">2006–2025</option>
+            </select>
+            <select id="test-period" aria-label="Target months">
+              <option value="season">June–November</option>
+              <option value="year">All months</option>
+            </select>
+          </div>
+        </div>
+        <p id="sample" role="status">Loading the historical replay…</p>
+        <div id="comparison"></div>
+        <p id="finding" aria-live="polite"></p>
+        <details>
+          <summary>Probability scores, missed openings &amp; assumptions</summary>
+          <p>
+            The Brier score measures average squared probability error. Lower is better. Accuracy counts an
+            open prediction at 50% or higher. “Repeat” assumes the last observed state continues.
+          </p>
+          <div id="brier"></div>
+          <p id="base-rate"></p>
+          <p>
+            We replayed the daily model with archived maps, assuming a two-day reporting lag and an eight-day
+            delay for final training data. Original releases may have differed. Nearby dates share ice
+            conditions, and winter closures can inflate accuracy. Live scores are tracked separately above.
+          </p>
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/daily-backtest.md"
+            >Test protocol ↗</a
+          >
+          · <a href="/daily-backtest.json" download>Download yearly counts ↓</a>
+        </details>
+      </section>
       <section>
         <div class="row">
           <h2>Ice &amp; shipping activity</h2>
