@@ -1,0 +1,1583 @@
+{
+ "years": {
+  "2006": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 0.44559303710214077
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 0.5428559354427019
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 1.3021027911454428
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 4.435242694186965
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 0.44559303710214077
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 0.5428559354427019
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 1.3021027911454428
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 4.435242694186965
+    }
+   }
+  },
+  "2007": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 0.18987209002176908
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 0.0956691203447826
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 2.073559362649831
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 5.590750989504403
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 0.18987209002176908
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 0.09566414925829628
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 2.073559362649831
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 0,
+     "hits": 0,
+     "falseOpens": 0,
+     "repeatErrors": 0,
+     "squaredError": 5.590748887528359
+    }
+   }
+  },
+  "2008": {
+   "year": {
+    "1": {
+     "days": 366,
+     "n": 366,
+     "opens": 34,
+     "hits": 31,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 5.083453294739599
+    },
+    "3": {
+     "days": 366,
+     "n": 366,
+     "opens": 34,
+     "hits": 29,
+     "falseOpens": 2,
+     "repeatErrors": 10,
+     "squaredError": 8.332535398729814
+    },
+    "7": {
+     "days": 366,
+     "n": 366,
+     "opens": 34,
+     "hits": 20,
+     "falseOpens": 1,
+     "repeatErrors": 18,
+     "squaredError": 14.122150786539505
+    },
+    "14": {
+     "days": 366,
+     "n": 366,
+     "opens": 34,
+     "hits": 11,
+     "falseOpens": 0,
+     "repeatErrors": 32,
+     "squaredError": 19.239685225257524
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 34,
+     "hits": 31,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 5.083453294739599
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 34,
+     "hits": 29,
+     "falseOpens": 2,
+     "repeatErrors": 10,
+     "squaredError": 8.332535398729814
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 34,
+     "hits": 20,
+     "falseOpens": 1,
+     "repeatErrors": 18,
+     "squaredError": 14.122150786539505
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 34,
+     "hits": 11,
+     "falseOpens": 0,
+     "repeatErrors": 32,
+     "squaredError": 19.239685225257524
+    }
+   }
+  },
+  "2009": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 33,
+     "hits": 27,
+     "falseOpens": 6,
+     "repeatErrors": 12,
+     "squaredError": 9.229188291485745
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 33,
+     "hits": 25,
+     "falseOpens": 8,
+     "repeatErrors": 16,
+     "squaredError": 11.330232254997075
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 33,
+     "hits": 21,
+     "falseOpens": 5,
+     "repeatErrors": 24,
+     "squaredError": 12.248135207285978
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 33,
+     "hits": 14,
+     "falseOpens": 2,
+     "repeatErrors": 32,
+     "squaredError": 15.359402107586211
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 27,
+     "falseOpens": 6,
+     "repeatErrors": 12,
+     "squaredError": 9.229188291485745
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 25,
+     "falseOpens": 8,
+     "repeatErrors": 16,
+     "squaredError": 11.330232254997075
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 21,
+     "falseOpens": 5,
+     "repeatErrors": 24,
+     "squaredError": 12.248135207285978
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 14,
+     "falseOpens": 2,
+     "repeatErrors": 32,
+     "squaredError": 15.359402107586211
+    }
+   }
+  },
+  "2010": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 31,
+     "hits": 27,
+     "falseOpens": 4,
+     "repeatErrors": 8,
+     "squaredError": 5.754626021295693
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 31,
+     "hits": 26,
+     "falseOpens": 5,
+     "repeatErrors": 10,
+     "squaredError": 7.980398853899681
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 31,
+     "hits": 23,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 11.709946458722216
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 31,
+     "hits": 16,
+     "falseOpens": 13,
+     "repeatErrors": 32,
+     "squaredError": 17.979951618996147
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 31,
+     "hits": 27,
+     "falseOpens": 4,
+     "repeatErrors": 8,
+     "squaredError": 5.754626021295693
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 31,
+     "hits": 26,
+     "falseOpens": 5,
+     "repeatErrors": 10,
+     "squaredError": 7.980398853899681
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 31,
+     "hits": 23,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 11.709946458722216
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 31,
+     "hits": 16,
+     "falseOpens": 13,
+     "repeatErrors": 32,
+     "squaredError": 17.979951618996147
+    }
+   }
+  },
+  "2011": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 73,
+     "hits": 68,
+     "falseOpens": 3,
+     "repeatErrors": 10,
+     "squaredError": 8.818828160265877
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 73,
+     "hits": 68,
+     "falseOpens": 1,
+     "repeatErrors": 12,
+     "squaredError": 7.417160388062827
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 73,
+     "hits": 62,
+     "falseOpens": 0,
+     "repeatErrors": 18,
+     "squaredError": 10.60769142166793
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 73,
+     "hits": 54,
+     "falseOpens": 0,
+     "repeatErrors": 32,
+     "squaredError": 20.21550476122348
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 73,
+     "hits": 68,
+     "falseOpens": 3,
+     "repeatErrors": 10,
+     "squaredError": 8.818828160265877
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 73,
+     "hits": 68,
+     "falseOpens": 1,
+     "repeatErrors": 12,
+     "squaredError": 7.417160388062827
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 73,
+     "hits": 62,
+     "falseOpens": 0,
+     "repeatErrors": 18,
+     "squaredError": 10.60769142166793
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 73,
+     "hits": 54,
+     "falseOpens": 0,
+     "repeatErrors": 32,
+     "squaredError": 20.21550476122348
+    }
+   }
+  },
+  "2012": {
+   "year": {
+    "1": {
+     "days": 366,
+     "n": 366,
+     "opens": 60,
+     "hits": 57,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 4.73799125014608
+    },
+    "3": {
+     "days": 366,
+     "n": 366,
+     "opens": 60,
+     "hits": 52,
+     "falseOpens": 2,
+     "repeatErrors": 10,
+     "squaredError": 6.980127435057746
+    },
+    "7": {
+     "days": 366,
+     "n": 366,
+     "opens": 60,
+     "hits": 42,
+     "falseOpens": 3,
+     "repeatErrors": 18,
+     "squaredError": 11.79928486631665
+    },
+    "14": {
+     "days": 366,
+     "n": 366,
+     "opens": 60,
+     "hits": 45,
+     "falseOpens": 3,
+     "repeatErrors": 32,
+     "squaredError": 12.763374142504903
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 60,
+     "hits": 57,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 4.73799125014608
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 60,
+     "hits": 52,
+     "falseOpens": 2,
+     "repeatErrors": 10,
+     "squaredError": 6.980127435057746
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 60,
+     "hits": 42,
+     "falseOpens": 3,
+     "repeatErrors": 18,
+     "squaredError": 11.79928486631665
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 60,
+     "hits": 45,
+     "falseOpens": 3,
+     "repeatErrors": 32,
+     "squaredError": 12.763374142504903
+    }
+   }
+  },
+  "2013": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 4,
+     "hits": 1,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 4.977339769377176
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 4,
+     "hits": 0,
+     "falseOpens": 4,
+     "repeatErrors": 8,
+     "squaredError": 6.532248808697524
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 4,
+     "hits": 0,
+     "falseOpens": 4,
+     "repeatErrors": 8,
+     "squaredError": 6.406694407025071
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 4,
+     "hits": 0,
+     "falseOpens": 3,
+     "repeatErrors": 8,
+     "squaredError": 6.805401119359713
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 4,
+     "hits": 1,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 4.977339769377176
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 4,
+     "hits": 0,
+     "falseOpens": 4,
+     "repeatErrors": 8,
+     "squaredError": 6.532248808697524
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 4,
+     "hits": 0,
+     "falseOpens": 4,
+     "repeatErrors": 8,
+     "squaredError": 6.406694407025071
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 4,
+     "hits": 0,
+     "falseOpens": 3,
+     "repeatErrors": 8,
+     "squaredError": 6.805401119359713
+    }
+   }
+  },
+  "2014": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 34,
+     "hits": 24,
+     "falseOpens": 10,
+     "repeatErrors": 20,
+     "squaredError": 15.324996899867207
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 34,
+     "hits": 23,
+     "falseOpens": 12,
+     "repeatErrors": 22,
+     "squaredError": 15.259033723667079
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 34,
+     "hits": 25,
+     "falseOpens": 12,
+     "repeatErrors": 26,
+     "squaredError": 14.398027441003617
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 34,
+     "hits": 19,
+     "falseOpens": 12,
+     "repeatErrors": 36,
+     "squaredError": 17.626120295287325
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 34,
+     "hits": 24,
+     "falseOpens": 10,
+     "repeatErrors": 20,
+     "squaredError": 15.324996899867207
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 34,
+     "hits": 23,
+     "falseOpens": 12,
+     "repeatErrors": 22,
+     "squaredError": 15.259033723667079
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 34,
+     "hits": 25,
+     "falseOpens": 12,
+     "repeatErrors": 26,
+     "squaredError": 14.398027441003617
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 34,
+     "hits": 19,
+     "falseOpens": 12,
+     "repeatErrors": 36,
+     "squaredError": 17.626120295287325
+    }
+   }
+  },
+  "2015": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 56,
+     "hits": 53,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 4.200197019126836
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 56,
+     "hits": 51,
+     "falseOpens": 1,
+     "repeatErrors": 10,
+     "squaredError": 5.692253290202312
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 56,
+     "hits": 47,
+     "falseOpens": 2,
+     "repeatErrors": 18,
+     "squaredError": 7.476958424038062
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 56,
+     "hits": 41,
+     "falseOpens": 2,
+     "repeatErrors": 32,
+     "squaredError": 9.496201836228327
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 56,
+     "hits": 53,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 4.200197019126836
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 56,
+     "hits": 51,
+     "falseOpens": 1,
+     "repeatErrors": 10,
+     "squaredError": 5.692253290202312
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 56,
+     "hits": 47,
+     "falseOpens": 2,
+     "repeatErrors": 18,
+     "squaredError": 7.476958424038062
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 56,
+     "hits": 41,
+     "falseOpens": 2,
+     "repeatErrors": 32,
+     "squaredError": 9.496201836228327
+    }
+   }
+  },
+  "2016": {
+   "year": {
+    "1": {
+     "days": 366,
+     "n": 366,
+     "opens": 54,
+     "hits": 51,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 4.623157144722163
+    },
+    "3": {
+     "days": 366,
+     "n": 366,
+     "opens": 54,
+     "hits": 46,
+     "falseOpens": 4,
+     "repeatErrors": 10,
+     "squaredError": 7.829997694819189
+    },
+    "7": {
+     "days": 366,
+     "n": 366,
+     "opens": 54,
+     "hits": 37,
+     "falseOpens": 3,
+     "repeatErrors": 18,
+     "squaredError": 10.083854076297888
+    },
+    "14": {
+     "days": 366,
+     "n": 366,
+     "opens": 54,
+     "hits": 41,
+     "falseOpens": 0,
+     "repeatErrors": 32,
+     "squaredError": 9.463985127501713
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 54,
+     "hits": 51,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 4.623157144722163
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 54,
+     "hits": 46,
+     "falseOpens": 4,
+     "repeatErrors": 10,
+     "squaredError": 7.829997694819189
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 54,
+     "hits": 37,
+     "falseOpens": 3,
+     "repeatErrors": 18,
+     "squaredError": 10.083854076297888
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 54,
+     "hits": 41,
+     "falseOpens": 0,
+     "repeatErrors": 32,
+     "squaredError": 9.463985127501713
+    }
+   }
+  },
+  "2017": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 43,
+     "hits": 40,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 3.949648005149815
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 43,
+     "hits": 38,
+     "falseOpens": 2,
+     "repeatErrors": 10,
+     "squaredError": 4.787444979645869
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 43,
+     "hits": 38,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 8.304618137120482
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 43,
+     "hits": 41,
+     "falseOpens": 13,
+     "repeatErrors": 32,
+     "squaredError": 11.668133769345307
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 43,
+     "hits": 40,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 3.949648005149815
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 43,
+     "hits": 38,
+     "falseOpens": 2,
+     "repeatErrors": 10,
+     "squaredError": 4.787444979645869
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 43,
+     "hits": 38,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 8.304618137120482
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 43,
+     "hits": 41,
+     "falseOpens": 13,
+     "repeatErrors": 32,
+     "squaredError": 11.668133769345307
+    }
+   }
+  },
+  "2018": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 70,
+     "hits": 67,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 5.217710882280788
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 70,
+     "hits": 64,
+     "falseOpens": 4,
+     "repeatErrors": 10,
+     "squaredError": 6.692899831843311
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 70,
+     "hits": 61,
+     "falseOpens": 2,
+     "repeatErrors": 18,
+     "squaredError": 10.075255731058649
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 70,
+     "hits": 50,
+     "falseOpens": 1,
+     "repeatErrors": 32,
+     "squaredError": 15.70505009175815
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 70,
+     "hits": 67,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 5.217710882280788
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 70,
+     "hits": 64,
+     "falseOpens": 4,
+     "repeatErrors": 10,
+     "squaredError": 6.692899831843311
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 70,
+     "hits": 61,
+     "falseOpens": 2,
+     "repeatErrors": 18,
+     "squaredError": 10.075255731058649
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 70,
+     "hits": 50,
+     "falseOpens": 1,
+     "repeatErrors": 32,
+     "squaredError": 15.70505009175815
+    }
+   }
+  },
+  "2019": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 70,
+     "hits": 67,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 3.004957888755383
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 70,
+     "hits": 65,
+     "falseOpens": 4,
+     "repeatErrors": 10,
+     "squaredError": 5.089430582906695
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 70,
+     "hits": 64,
+     "falseOpens": 4,
+     "repeatErrors": 18,
+     "squaredError": 6.698488203252262
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 70,
+     "hits": 64,
+     "falseOpens": 1,
+     "repeatErrors": 32,
+     "squaredError": 7.652884613316048
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 70,
+     "hits": 67,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 3.004957888755383
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 70,
+     "hits": 65,
+     "falseOpens": 4,
+     "repeatErrors": 10,
+     "squaredError": 5.089430582906695
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 70,
+     "hits": 64,
+     "falseOpens": 4,
+     "repeatErrors": 18,
+     "squaredError": 6.698488203252262
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 70,
+     "hits": 64,
+     "falseOpens": 1,
+     "repeatErrors": 32,
+     "squaredError": 7.652878307387915
+    }
+   }
+  },
+  "2020": {
+   "year": {
+    "1": {
+     "days": 366,
+     "n": 366,
+     "opens": 105,
+     "hits": 97,
+     "falseOpens": 0,
+     "repeatErrors": 6,
+     "squaredError": 5.655313158822544
+    },
+    "3": {
+     "days": 366,
+     "n": 366,
+     "opens": 105,
+     "hits": 96,
+     "falseOpens": 0,
+     "repeatErrors": 10,
+     "squaredError": 7.594512652323942
+    },
+    "7": {
+     "days": 366,
+     "n": 366,
+     "opens": 105,
+     "hits": 92,
+     "falseOpens": 0,
+     "repeatErrors": 18,
+     "squaredError": 12.716429475796865
+    },
+    "14": {
+     "days": 366,
+     "n": 366,
+     "opens": 105,
+     "hits": 77,
+     "falseOpens": 0,
+     "repeatErrors": 32,
+     "squaredError": 21.061755647385464
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 105,
+     "hits": 97,
+     "falseOpens": 0,
+     "repeatErrors": 6,
+     "squaredError": 5.655313158822544
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 105,
+     "hits": 96,
+     "falseOpens": 0,
+     "repeatErrors": 10,
+     "squaredError": 7.594461153910856
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 105,
+     "hits": 92,
+     "falseOpens": 0,
+     "repeatErrors": 18,
+     "squaredError": 12.716429475796865
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 105,
+     "hits": 77,
+     "falseOpens": 0,
+     "repeatErrors": 32,
+     "squaredError": 21.061739167893272
+    }
+   }
+  },
+  "2021": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 33,
+     "hits": 30,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 5.917435365435218
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 33,
+     "hits": 27,
+     "falseOpens": 6,
+     "repeatErrors": 12,
+     "squaredError": 9.623017766869353
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 33,
+     "hits": 26,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 11.924604909895434
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 33,
+     "hits": 22,
+     "falseOpens": 16,
+     "repeatErrors": 32,
+     "squaredError": 17.62744908955238
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 30,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 5.917435365435218
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 27,
+     "falseOpens": 6,
+     "repeatErrors": 12,
+     "squaredError": 9.623017766869353
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 26,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 11.924604909895434
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 22,
+     "falseOpens": 16,
+     "repeatErrors": 32,
+     "squaredError": 17.62744908955238
+    }
+   }
+  },
+  "2022": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 32,
+     "hits": 29,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 5.774444564253299
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 32,
+     "hits": 27,
+     "falseOpens": 5,
+     "repeatErrors": 10,
+     "squaredError": 8.517886362369238
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 32,
+     "hits": 23,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 13.734250338247229
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 32,
+     "hits": 27,
+     "falseOpens": 23,
+     "repeatErrors": 32,
+     "squaredError": 19.182418049095066
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 32,
+     "hits": 29,
+     "falseOpens": 3,
+     "repeatErrors": 6,
+     "squaredError": 5.774444564253299
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 32,
+     "hits": 27,
+     "falseOpens": 5,
+     "repeatErrors": 10,
+     "squaredError": 8.517886362369238
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 32,
+     "hits": 23,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 13.734250338247229
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 32,
+     "hits": 27,
+     "falseOpens": 23,
+     "repeatErrors": 32,
+     "squaredError": 19.182418049095066
+    }
+   }
+  },
+  "2023": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 42,
+     "hits": 37,
+     "falseOpens": 5,
+     "repeatErrors": 10,
+     "squaredError": 7.942043350499906
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 42,
+     "hits": 36,
+     "falseOpens": 6,
+     "repeatErrors": 12,
+     "squaredError": 8.650228721013693
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 42,
+     "hits": 36,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 9.468305915344297
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 42,
+     "hits": 34,
+     "falseOpens": 16,
+     "repeatErrors": 32,
+     "squaredError": 15.555743828608406
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 42,
+     "hits": 37,
+     "falseOpens": 5,
+     "repeatErrors": 10,
+     "squaredError": 7.942043350499906
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 42,
+     "hits": 36,
+     "falseOpens": 6,
+     "repeatErrors": 12,
+     "squaredError": 8.650228721013693
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 42,
+     "hits": 36,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 9.468305915344297
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 42,
+     "hits": 34,
+     "falseOpens": 16,
+     "repeatErrors": 32,
+     "squaredError": 15.555743828608406
+    }
+   }
+  },
+  "2024": {
+   "year": {
+    "1": {
+     "days": 366,
+     "n": 366,
+     "opens": 33,
+     "hits": 29,
+     "falseOpens": 4,
+     "repeatErrors": 8,
+     "squaredError": 6.069873585246701
+    },
+    "3": {
+     "days": 366,
+     "n": 366,
+     "opens": 33,
+     "hits": 27,
+     "falseOpens": 6,
+     "repeatErrors": 12,
+     "squaredError": 7.17966397772082
+    },
+    "7": {
+     "days": 366,
+     "n": 366,
+     "opens": 33,
+     "hits": 26,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 8.77007841949906
+    },
+    "14": {
+     "days": 366,
+     "n": 366,
+     "opens": 33,
+     "hits": 27,
+     "falseOpens": 7,
+     "repeatErrors": 32,
+     "squaredError": 12.048685206803965
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 29,
+     "falseOpens": 4,
+     "repeatErrors": 8,
+     "squaredError": 6.069873585246701
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 27,
+     "falseOpens": 6,
+     "repeatErrors": 12,
+     "squaredError": 7.17966397772082
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 26,
+     "falseOpens": 9,
+     "repeatErrors": 18,
+     "squaredError": 8.77007841949906
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 33,
+     "hits": 27,
+     "falseOpens": 7,
+     "repeatErrors": 32,
+     "squaredError": 12.048685206803965
+    }
+   }
+  },
+  "2025": {
+   "year": {
+    "1": {
+     "days": 365,
+     "n": 365,
+     "opens": 68,
+     "hits": 56,
+     "falseOpens": 9,
+     "repeatErrors": 20,
+     "squaredError": 17.27538601451718
+    },
+    "3": {
+     "days": 365,
+     "n": 365,
+     "opens": 68,
+     "hits": 46,
+     "falseOpens": 5,
+     "repeatErrors": 20,
+     "squaredError": 17.98146212751312
+    },
+    "7": {
+     "days": 365,
+     "n": 365,
+     "opens": 68,
+     "hits": 38,
+     "falseOpens": 7,
+     "repeatErrors": 32,
+     "squaredError": 24.06966275258735
+    },
+    "14": {
+     "days": 365,
+     "n": 365,
+     "opens": 68,
+     "hits": 38,
+     "falseOpens": 6,
+     "repeatErrors": 44,
+     "squaredError": 25.95153231105426
+    }
+   },
+   "season": {
+    "1": {
+     "days": 183,
+     "n": 183,
+     "opens": 68,
+     "hits": 56,
+     "falseOpens": 9,
+     "repeatErrors": 20,
+     "squaredError": 17.27538601451718
+    },
+    "3": {
+     "days": 183,
+     "n": 183,
+     "opens": 68,
+     "hits": 46,
+     "falseOpens": 5,
+     "repeatErrors": 20,
+     "squaredError": 17.98146212751312
+    },
+    "7": {
+     "days": 183,
+     "n": 183,
+     "opens": 68,
+     "hits": 38,
+     "falseOpens": 7,
+     "repeatErrors": 32,
+     "squaredError": 24.06966275258735
+    },
+    "14": {
+     "days": 183,
+     "n": 183,
+     "opens": 68,
+     "hits": 38,
+     "falseOpens": 6,
+     "repeatErrors": 44,
+     "squaredError": 25.95153231105426
+    }
+   }
+  }
+ },
+ "ranges": {
+  "1": [
+   0.0,
+   0.11723446893787576
+  ],
+  "3": [
+   -0.012571608265947888,
+   0.14254253933575606
+  ],
+  "7": [
+   0.0072284812326228,
+   0.17760998139287607
+  ],
+  "14": [
+   0.09703910133110914,
+   0.22880374626743497
+  ]
+ },
+ "fallbacks": 0
+}

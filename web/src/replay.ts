@@ -32,10 +32,104 @@ export function pool(rows: Counts[]) {
   };
 }
 
+type Variant = { years: Replay; ranges: Record<number, [number, number]> };
+type Metrics = ReturnType<typeof pool>;
+const signed = (n: number) => (n > 0 ? "+" + n : String(n));
+const points = (x: number) => signed(Number((x * 100).toFixed(1)));
+export function improved(a: Metrics, b: Metrics) {
+  return b.hits > a.hits && b.accuracy >= a.accuracy && b.brier <= a.brier;
+}
+function pairedChart(a: Metrics, b: Metrics, label: string) {
+  function line(name: string, r: Metrics) {
+    const fill = el("i", {});
+    fill.style.width = pct(r.recall ?? 0);
+    return el(
+      "div",
+      { class: "pairLine" },
+      el("span", {}, name),
+      el("span", { class: "meter" }, fill),
+      el("b", {}, r.recall === null ? "—" : pct(r.recall)),
+    );
+  }
+  return el(
+    "div",
+    { class: "pairItem" },
+    el("b", {}, label),
+    line("Current", a),
+    line("Ice trend", b),
+    el(
+      "span",
+      {},
+      signed(b.hits - a.hits) + " detected · " + signed(b.falseOpens - a.falseOpens) + " false alarms",
+    ),
+  );
+}
+function metrics(label: string, name: string, r: Metrics) {
+  const calls = r.hits + r.falseOpens;
+  return [
+    label,
+    name,
+    String(r.hits),
+    String(r.opens - r.hits),
+    String(r.falseOpens),
+    calls ? pct(r.hits / calls) : "—",
+    pct(r.accuracy),
+    r.brier.toFixed(5),
+  ];
+}
+function compare(
+  historyForRanges: Replay,
+  current: (Metrics & { label: string })[],
+  test: Variant,
+  keys: string[],
+  group: "season" | "year",
+) {
+  const pairs = current.map((a, i) => {
+    const lead = [1, 3, 7, 14][i]!;
+    const b = pool(keys.map((y) => test.years[y]![group][lead]!));
+    return { a, b, lead };
+  });
+  byId("paired").replaceChildren(...pairs.map(({ a, b }) => pairedChart(a, b, a.label)));
+  const wins = pairs.filter(({ a, b }) => improved(a, b)).length;
+  const overall = keys.length === 20 && group === "season";
+  byId("verdict").textContent = !current[0]!.opens
+    ? "No open days in this selection. Detection rates are undefined."
+    : (overall ? "Registered test" : "Selected dates") +
+      " · " +
+      wins +
+      " of 4 leads detected more open days while matching or improving accuracy and probability error.";
+  byId("paired-metrics").replaceChildren(
+    table(
+      "Current and experimental forecasts",
+      ["Lead", "Model", "Detected", "Missed", "False opens", "Precision", "Accuracy", "Brier"],
+      pairs.flatMap(({ a, b }) => [metrics(a.label, "Current", a), metrics(a.label, "Ice trend", b)]),
+    ),
+  );
+  byId("uncertainty").replaceChildren(
+    el("h3", {}, "Detection gains · June–November 2006–2025"),
+    table(
+      "Full seasonal test, percentage points",
+      ["Lead", "Gain (pp)", "95% range (pp)"],
+      pairs.map(({ a, lead }) => {
+        const [low, high] = test.ranges[lead]!;
+        const recall = (rows: Replay) => pool(Object.values(rows).map((v) => v.season[lead]!)).recall!;
+        return [
+          a.label,
+          points(recall(test.years) - recall(historyForRanges)),
+          points(low) + " to " + points(high),
+        ];
+      }),
+    ),
+  );
+}
+
 export async function showReplay() {
   const response = await fetch("/daily-backtest.json");
   if (!response.ok) throw Error("Replay unavailable");
   const history: Replay = await response.json();
+  const experiment: Variant | null = await fetch("/ice-trend.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
   const year = byId<HTMLSelectElement>("test-year"),
     period = byId<HTMLSelectElement>("test-period");
   for (const y of Object.keys(history).sort().reverse()) year.add(new Option(y, y));
@@ -46,6 +140,15 @@ export async function showReplay() {
       label: h + (h === 1 ? " day" : " days"),
       ...pool(years.map(([, v]) => v[group][h]!)),
     }));
+    if (experiment)
+      compare(
+        history,
+        results,
+        experiment,
+        years.map(([y]) => y),
+        group,
+      );
+    else byId("paired").textContent = "Comparison unavailable. Reload to retry.";
     const first = results[0]!;
     byId("sample").textContent =
       "Historical replay · " +

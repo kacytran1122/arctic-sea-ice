@@ -74,6 +74,36 @@
           </div>
         </div>
         <p id="sample" role="status">Loading the historical replay…</p>
+        <article id="challenger">
+          <h3>Open days detected</h3>
+          <p>Current forecast vs. experimental ice-trend model · Historical results only</p>
+          <div id="paired"></div>
+          <p id="verdict" aria-live="polite"></p>
+          <details>
+            <summary>Compare errors, false alarms &amp; uncertainty</summary>
+            <div id="paired-metrics"></div>
+            <p>
+              Precision is the share of predicted openings that were open. Lower Brier scores mean better
+              probability estimates. Both models use the same 50% cutoff.
+            </p>
+            <div id="uncertainty"></div>
+            <p>
+              We resampled whole years together for both models. The middle 95% of changes in detection across
+              those draws describes sensitivity to the years included. The ranges allow for neither dependence
+              between years nor testing four leads.
+            </p>
+            <p>
+              The experimental model combines recent ice changes in four seas with the route's recent open or
+              closed state. We knew the current model’s historical results before designing this comparison.
+              Live performance is unverified.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/ice-trend-test.md"
+              >Registered comparison ↗</a
+            >
+            · <a href="/ice-trend.json" download>Download experimental results ↓</a>
+          </details>
+        </article>
+        <h3 class="current-label">Current model vs. repeating the last observation</h3>
         <div id="comparison"></div>
         <p id="finding" aria-live="polite"></p>
         <details>

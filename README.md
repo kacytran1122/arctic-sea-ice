@@ -73,3 +73,11 @@ Meier, W. N., Fetterer, F., Windnagel, A. K., Stewart, J. S. and Stafford, T. (2
 ## Operations and research
 
 [Monitoring and annual review](docs/operations.md) · [Free data sources and interview guide](docs/fieldwork.md) · [Prospective transit test](docs/transit-test.md)
+
+### Open-day detection
+
+The [ice-trend comparison](docs/ice-trend-test.md) is a historical experiment.
+Run `uv run python scripts/ice_trend_test.py` against the pinned observations
+and baseline to reproduce web/public/ice-trend.json. The live model and both
+forecast archives are separate. See the [paired results](https://arctic-sea-ice.career-kitchen.workers.dev/observatory/#backtest)
+for missed openings, false alarms and the uncertainty in the gains.

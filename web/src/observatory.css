@@ -303,3 +303,71 @@ footer p {
     font-size: 0.85rem;
   }
 }
+#paired {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.2rem 0;
+}
+#challenger p {
+  max-width: none;
+  margin: 0.5rem 0;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+.pairItem > span {
+  font-size: 0.83rem;
+  color: #415e6a;
+}
+.pairLine {
+  display: grid;
+  grid-template-columns: 4rem 1fr 3rem;
+  align-items: center;
+  font-size: 0.89rem;
+  gap: 6px;
+  margin: 0.5rem 0;
+}
+.pairLine b {
+  text-align: right;
+}
+.meter,
+.meter i {
+  height: 9px;
+  border-radius: 3px;
+  background: #e6eef2;
+  display: block;
+}
+.meter i {
+  background: #667f94;
+}
+.pairLine + .pairLine i {
+  background: #008578;
+}
+.current-label,
+#uncertainty h3 {
+  margin: 1.3rem 0 0.8rem;
+}
+#challenger details {
+  margin-top: 1rem;
+}
+#paired-metrics tr:nth-child(even) {
+  background: #edf7f6;
+}
+#paired-metrics,
+#uncertainty {
+  font-size: 0.92rem;
+}
+@media (max-width: 1050px) {
+  #paired {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 570px) {
+  #paired {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .pairLine {
+    margin: 0.25rem 0;
+  }
+}
