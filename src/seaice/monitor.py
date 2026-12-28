@@ -1,0 +1,109 @@
+"""Read-only comparison of the live page with committed observations and forecasts."""
+
+import json
+import time
+from datetime import UTC, date, datetime
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+from seaice import paths
+from seaice.daily import DayRow, read_table
+from seaice.forecast import ISSUE_DATES
+from seaice.ledger import FIRST_FORECAST_YEAR, load_all
+from seaice.publish import opening_json, score
+from seaice.season import all_seasons, season
+
+URL = "https://arctic-sea-ice.career-kitchen.workers.dev"
+PLANS = paths.ROOT / "data" / "planning"
+
+
+def record_plan(today: date, rows: list[DayRow], folder: Path) -> None:
+    if not (2027 <= today.year <= 2036 and (today.month, today.day) == (6, 1)):
+        return
+    path = folder / f"{today.year}.json"
+    if not path.exists():
+        estimate = opening_json(all_seasons(rows), today.year)["day"]
+        with path.open("x") as out:
+            json.dump({"issued": today.isoformat(), "opening": estimate}, out)
+            out.write("\n")
+    print("Transit planning record:", path.read_text())
+
+
+def verify(today, rows, site, maps, saved, plans, max_age):
+    latest = rows[-1]
+    if not 0 <= (today - latest.day).days <= max_age or latest.kara is None:
+        raise ValueError(f"Check satellite feed: latest row {latest.day}, limit {max_age} days")
+    if (
+        site["dataThrough"] != latest.day.isoformat()
+        or maps["latest"]["day"] != site["dataThrough"]
+    ):
+        raise ValueError("Live observations or map out of sync with daily.csv")
+    year = today.year
+    if latest.day >= date(year, 6, 1):
+        observed = season(rows, year)
+        live = next(s for s in site["seasons"] if s["year"] == year)
+        if live["openDays"] != observed.open_days:
+            raise ValueError("Live open-day count differs from daily observations")
+        print(f"{year}: first opening {observed.first_open}, {observed.open_days} days so far")
+    records = {(f.year, f.issue): f for f in saved}
+    for issue in ISSUE_DATES:
+        if year >= FIRST_FORECAST_YEAR and today >= issue.day(year):
+            if (year, issue.name) not in records:
+                raise ValueError(f"Missing {year} {issue.name} forecast. Check Weekly update.")
+    if 2027 <= year <= 2036 and today >= date(year, 6, 1):
+        if not (plans / f"{year}.json").exists():
+            print("::warning::June 1 planning record missing. Do not backfill.")
+    for f in saved:
+        live = next(
+            (s for s in site["saved"] if (s["year"], s["issue"]) == (f.year, f.issue)), None
+        )
+        if not live or live["days"] != f.days or live["score"] != score(f, rows):
+            raise ValueError(f"Live forecast or score mismatch for {f.year} {f.issue}")
+        if f.year == year:
+            print(f"{f.issue}: saved {f.saved_on}, {f.days} days, score {live['score']}")
+            if today >= date(year, 12, 15) and not (live["score"] or {}).get("final"):
+                raise ValueError("Check November 30 final data and scoring")
+    if year >= 2027 and today.month == 12 and site["priceTest"]["through"] < year:
+        print("::warning::Annual review pending. See docs/operations.md before publication.")
+    print(f"Live data verified through {latest.day}")
+
+
+def fetch(path):
+    with urlopen(
+        Request(URL + path, headers={"User-Agent": "ArcticSeaIceMonitor/1.0"}), timeout=20
+    ) as response:
+        return response.read()
+
+
+def main():
+    import sys
+
+    rows = read_table(paths.DAILY_TABLE)
+    today = datetime.now(UTC).date()
+    if "--record" in sys.argv:
+        record_plan(today, rows, PLANS)
+        return
+    for attempt in range(3):
+        try:
+            if b"<html" not in fetch("/").lower():
+                raise ValueError("Homepage unavailable")
+            site = json.loads(fetch("/data/site.json"))
+            maps = json.loads(fetch("/data/maps.json"))
+            verify(
+                today,
+                rows,
+                site,
+                maps,
+                load_all(paths.FORECASTS),
+                PLANS,
+                5 if "--after-update" in sys.argv else 10,
+            )
+            return
+        except (OSError, ValueError, KeyError, StopIteration):
+            if attempt == 2:
+                raise
+            time.sleep(15)
+
+
+if __name__ == "__main__":
+    main()
