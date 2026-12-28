@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Luck, PriceLink, SiteData, Skill } from "./data";
-import { headline, linksTitle, linksWords, nextSavedWords, priceWords, recordWords, stops, subline } from "./words";
+import { effectWords, headline, linksTitle, linksWords, priceWords, recordWords, savingWords, stops, subline } from "./words";
 
 const skill: Skill = {
   trend_miss: 23.05, ridge_miss: 21.78, gain: 1.26, gain_low: 0.4, gain_high: 2.2,
@@ -83,6 +83,13 @@ describe("price links", () => {
   });
 });
 
+describe("effectWords", () => {
+  it("gives a percent for prices and points for the bulk index", () => {
+    expect(effectWords(noLink)).toBe("Gas in Europe: 25%");
+    expect(effectWords({ ...noLink, name: "bulk_freight", smallestEffect: 0.14 })).toBe("Bulk freight: 14 points");
+  });
+});
+
 describe("priceWords", () => {
   const paidIn = (openDays: number): string =>
     priceWords({ ...site, seasons: [{ year: 2026, openDays, complete: true, spells: [] }] }).join(" ");
@@ -104,6 +111,7 @@ describe("recordWords", () => {
   });
 });
 
-it("names the next forecast dates", () => {
-  expect(nextSavedWords(site)).toContain("June 1 and July 1, 2027");
+it("says when forecasts start only until the first one is saved", () => {
+  expect(savingWords(site)).toContain("July 1, starting in 2027.");
+  expect(savingWords({ ...site, saved: [saved] })).toContain("July 1. They are");
 });

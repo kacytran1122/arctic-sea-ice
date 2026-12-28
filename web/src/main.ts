@@ -15,10 +15,10 @@ import {
   ISSUE_LABEL,
   linksTitle,
   linksWords,
-  nextSavedWords,
   PRICE_LABEL,
   priceWords,
   recordWords,
+  savingWords,
   stops,
   subline,
 } from "./words";
@@ -102,7 +102,7 @@ function savedRow(f: SavedForecast): string[] {
 }
 
 function showSaved(site: SiteData): void {
-  byId("saved-next").textContent = nextSavedWords(site);
+  byId("saving").textContent = savingWords(site);
   byId("saved-section").hidden = site.saved.length === 0;
   const headings = ["Forecast", "Saved on", "Forecast days", "Trend line", "Price", "Days open", "Missed by", "Contract pays"];
   byId("saved").replaceChildren(table("Forecasts and scores", headings, site.saved.map(savedRow)));

@@ -89,9 +89,11 @@ export function linksWords(links: PriceLink[]): string[] {
   return [...each, small];
 }
 
+/** The bulk index is already in percent of its own trend, so it moves in points. */
 export function effectWords(link: PriceLink): string {
-  const percent = 100 * Math.expm1(link.smallestEffect);
-  return `${PRICE_LABEL[link.name]}: ${percent.toFixed(0)}%`;
+  const isIndex = link.name === "bulk_freight";
+  const size = 100 * (isIndex ? link.smallestEffect : Math.expm1(link.smallestEffect));
+  return `${PRICE_LABEL[link.name]}: ${size.toFixed(0)}${isIndex ? " points" : "%"}`;
 }
 
 export const bestDayWords = (best: DayOdds): string =>
@@ -115,5 +117,7 @@ export function recordWords(issue: IssueName, skill: Skill, luck: Luck | undefin
   return [numbers, allRecent ? `All of that gain is since ${luck.recentFrom}, so it may be luck.` : "The gain may still be luck."];
 }
 
-export const nextSavedWords = (site: SiteData): string =>
-  `The next forecasts are saved on June 1 and July 1, ${site.next.year}, scored that November and never edited.`;
+export function savingWords(site: SiteData): string {
+  const start = site.saved.length ? "" : `, starting in ${site.next.year}`;
+  return `Forecasts are saved each June 1 and July 1${start}. They are scored in November and never edited.`;
+}
