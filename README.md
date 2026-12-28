@@ -81,3 +81,13 @@ Run `uv run python scripts/ice_trend_test.py` against the pinned observations
 and baseline to reproduce web/public/ice-trend.json. The live model and both
 forecast archives are separate. See the [paired results](https://arctic-sea-ice.career-kitchen.workers.dev/observatory/#backtest)
 for missed openings, false alarms and the uncertainty in the gains.
+
+### Short-range ice and next-month prices
+
+[View the price comparison](https://arctic-sea-ice.career-kitchen.workers.dev/observatory/#signals).
+Neither model passed the [registered market screen](docs/monthly-signal.md).
+The strongest hit rate was 31 of 48 months for US deep-sea freight with the
+14-day ice-trend model. The unadjusted whole-year shuffle p-value was 0.1422.
+This historical direction test does not estimate investment returns.
+Reproduction uses `uv run python scripts/monthly_signal.py` with data from
+8fcb7b7. Results in web/public/monthly-signal.json stay fixed during live updates.

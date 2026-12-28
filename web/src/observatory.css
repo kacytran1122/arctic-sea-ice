@@ -484,3 +484,167 @@ section {
     font-size: 0.82rem;
   }
 }
+#takeaway {
+  margin: 0 0 1.25rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#takeaway b {
+  flex: 0 0 auto;
+}
+#takeaway a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+#signals {
+  scroll-margin-top: 1.2rem;
+}
+.signal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  display: block;
+  font-size: 0.76rem;
+  color: #17655e;
+  letter-spacing: 0.09em;
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+#signals-count {
+  border: 1px solid #c5d4df;
+  padding: 0.38rem 0.75rem;
+  border-radius: 20px;
+  color: #244a5e;
+  font-size: 0.9rem;
+  background: #fff;
+}
+#price-leads {
+  display: flex;
+  background: #eaf1f4;
+  gap: 0.1rem;
+  border-radius: 10px;
+  padding: 4px;
+}
+#price-leads button {
+  padding: 0 0.92rem;
+}
+.signal-panel p {
+  max-width: none;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin: 0.7rem 0 1rem;
+}
+.signal-row {
+  display: grid;
+  grid-template-columns: 1.14fr 1fr 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.85rem 0.3rem;
+  border-bottom: 1px solid #dfe8ec;
+}
+.signal-key {
+  background: #f3f7f9;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-block: 0.55rem;
+}
+.signal-row small {
+  display: block;
+  margin: 0;
+  font-size: 0.79rem;
+}
+.hit-rate {
+  display: grid;
+  grid-template-columns: 3.8rem 1fr;
+  gap: 0.18rem 0.38rem;
+  align-items: center;
+}
+.hit-rate small {
+  grid-column: 1/-1;
+}
+.signal-track,
+.signal-track i {
+  display: block;
+  height: 0.5rem;
+  border-radius: 5px;
+  background: #e7eef1;
+}
+.signal-track i {
+  background: #778996;
+}
+.hit-rate:nth-child(3) i {
+  background: #266893;
+}
+.hit-rate:nth-child(4) i {
+  background: #008578;
+}
+.callout {
+  border-left: 3px solid #ba8134;
+  padding: 0.85rem 1rem;
+  background: #fcf7ec;
+  margin-bottom: 1rem;
+}
+.callout p {
+  margin: 0.2rem 0 0;
+  color: #56462f;
+}
+#signal-audit {
+  font-size: 0.87rem;
+}
+@media (max-width: 900px) {
+  .signal-panel > .row {
+    flex-direction: column;
+    align-items: start;
+  }
+  .signal-row {
+    gap: 0.75rem;
+  }
+  .hit-rate {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  #takeaway a {
+    display: block;
+    margin-top: 0.4rem;
+  }
+  #price-leads {
+    width: 100%;
+  }
+  #price-leads button {
+    padding: 0;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+  .signal-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.8rem 0;
+  }
+  .signal-key {
+    padding: 0.4rem 0;
+    text-align: left;
+    font-size: 0.8rem;
+  }
+  .signal-key span:first-child {
+    display: none;
+  }
+  .market-label {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.91rem;
+  }
+  .signal-row small {
+    font-size: 0.72rem;
+  }
+  .signal-track {
+    margin: 0.16rem 0;
+  }
+}

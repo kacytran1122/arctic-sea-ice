@@ -13,13 +13,18 @@
         <h1>Arctic shipping observatory</h1>
         <p id="stamp" role="status">Loading satellite observations…</p>
         <div class="links">
-          <a href="#live">Live accuracy</a><a href="#markets-panel">Markets</a
-          ><a href="#backtest">Historical test</a><a href="#traffic">Port activity</a>
+          <a href="#signals">Price signals</a><a href="#outlook">Ice outlook</a
+          ><a href="#live">Live accuracy</a><a href="#markets-panel">Market levels</a
+          ><a href="#backtest">Ice backtest</a><a href="#traffic">Ports</a>
         </div>
       </div>
     </header>
     <main class="wrap" hidden>
-      <div class="pair overview">
+      <aside id="takeaway">
+        <b>Investor summary</b><span id="market-note">Loading the price test…</span
+        ><a href="#signals">See results ↓</a>
+      </aside>
+      <div class="pair overview" id="outlook">
         <article>
           <h2>Chance of an open route</h2>
           <p id="issued"></p>
@@ -52,7 +57,79 @@
           </div>
         </article>
       </div>
-      <aside id="takeaway"><b>What this means for markets</b><span id="market-note"></span></aside>
+      <section id="signals" aria-labelledby="signals-head">
+        <div class="signal-heading">
+          <div>
+            <span class="eyebrow">FREIGHT &amp; GAS · HISTORICAL TEST</span>
+            <h2 id="signals-head">Checking the price results…</h2>
+          </div>
+          <b id="signals-count"></b>
+        </div>
+        <p>
+          We used July–September ice forecasts to predict whether the next month’s price or index would rise.
+          We tested direction only. Trading returns and costs were outside the test.
+        </p>
+        <article class="signal-panel">
+          <div class="row">
+            <h3>How often was the direction right?</h3>
+            <div id="price-leads" role="group" aria-label="Ice forecast length">
+              <button value="1" aria-pressed="true">1 day</button
+              ><button value="3" aria-pressed="false">3 days</button
+              ><button value="7" aria-pressed="false">7 days</button
+              ><button value="14" aria-pressed="false">14 days</button>
+            </div>
+          </div>
+          <p id="signal-caption" aria-live="polite"></p>
+          <div class="signal-row signal-key">
+            <span>Market</span><span>Calendar</span><span>Original</span><span>Ice trend</span>
+          </div>
+          <div id="signal-rows"></div>
+          <p class="explain">
+            The calendar predicts a rise if that month rose in at least three of the previous five years. The
+            other two columns use ice forecasts. Parentheses show how many more or fewer calls each model got
+            right.
+          </p>
+          <div class="callout">
+            <b>US freight at 14 days · Why 64.6% wasn’t enough</b>
+            <p>
+              The 14-day ice-trend forecast got US freight right 31 times out of 48, compared with 20 for the
+              calendar. Shuffling whole years matched or beat 31 correct calls about 14% of the time. That
+              result could be luck.
+            </p>
+          </div>
+          <details>
+            <summary>How we tested all 40 combinations</summary>
+            <p>
+              On July 31, August 31 and September 30 we compared each model’s chance of an open route with the
+              historical norm. We tested the next month’s level against the issue month’s level. The test used
+              monthly observations, so a 1-day ice forecast still has a monthly price target.
+            </p>
+            <p>
+              We expected unusually open conditions to point to higher European gas prices and lower Asian
+              LNG, Asia-to-Europe gas ratios and freight indicators. The bulk measure tracks global economic
+              activity using dry bulk shipping rates. The ratio divides the Asian LNG price by the European
+              gas price.
+            </p>
+            <p>
+              We used 16 summers for freight and 8 for gas. We kept the three months of each summer together
+              when shuffling years. A candidate needed over 50% correct calls, a win over the calendar in both
+              halves and overall, and a Holm-adjusted p-value below 0.05 across all 40 tests.
+            </p>
+            <div id="signal-audit"></div>
+            <p>
+              ¹ Extra correct calls versus the calendar in each half. Gaps use percentage points. Small
+              samples, changing markets and revised data limit this comparison. The ice replay assumes a
+              two-day satellite reporting delay. The test uses no transaction costs or real-time price
+              releases.
+            </p>
+            <p id="seasonal-price"></p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/monthly-signal.md"
+              >Registered rules ↗</a
+            >
+            · <a href="/monthly-signal.json" download>Download results and ice inputs ↓</a>
+          </details>
+        </article>
+      </section>
       <section id="live">
         <div class="row">
           <h2>Live forecast accuracy</h2>

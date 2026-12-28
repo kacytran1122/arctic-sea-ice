@@ -1,3 +1,4 @@
+import { showSignals } from "./signals";
 import { showReplay } from "./replay";
 import "@fontsource-variable/encode-sans/standard.css";
 import "./style.css";
@@ -167,9 +168,9 @@ function showForecast(data: Data) {
 }
 const series = [
   ["PCU483111483111", "US deep sea freight", "Index"],
-  ["IGREA", "Bulk freight proxy", "% from trend"],
+  ["IGREA", "Bulk freight proxy", "Index"],
   ["PNGASEUUSDM", "European gas", "USD / MMBtu"],
-  ["PNGASJPUSDM", "Japan LNG", "USD / MMBtu"],
+  ["PNGASJPUSDM", "Asian LNG", "USD / MMBtu"],
 ] as const;
 function markets(data: Data) {
   const dates = Array.from(new Set(series.flatMap(([id]) => Object.keys(data.feeds[id] ?? {}))))
@@ -345,17 +346,21 @@ async function start() {
   const links = site.priceTest.links;
   const matches = links.filter((l) => l.forecastFound).length;
   txt(
-    "market-note",
-    "The seasonal ice forecast predicted " +
+    "seasonal-price",
+    "The separate seasonal study predicted " +
       matches +
       " of " +
       links.length +
       " freight and gas price changes tested through " +
       site.priceTest.through +
-      ". The daily forecasts estimate ice conditions. We have no evidence that they predict prices.",
+      ".",
   );
+  const priceReady = showSignals().catch(() => {
+    txt("signals-head", "Price comparison unavailable");
+    txt("market-note", "Reload the page to check price results.");
+  });
   showForecast(data);
-  showReplay().catch(() => txt("sample", "Historical data unavailable. Please reload."));
+  const replayReady = showReplay().catch(() => txt("sample", "Historical data unavailable. Please reload."));
   markets(data);
   let mode: Mode = "Daily";
   const buttons = document.querySelectorAll("#switch button");
@@ -374,6 +379,9 @@ async function start() {
     map.replaceChildren(describeChart(iceMap(maps, maps.latest!, width), "Satellite ice map · " + last.day));
     draw(data, mode);
   }).observe(map);
+  await Promise.all([priceReady, replayReady]);
+  const section = document.getElementById(location.hash.slice(1));
+  if (section && window.scrollY === 0) section.scrollIntoView();
 }
 start().catch((e) => {
   console.error(e);
