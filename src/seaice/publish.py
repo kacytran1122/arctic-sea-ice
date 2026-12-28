@@ -169,6 +169,7 @@ def price_test_json(result: dict) -> dict:
                 "forecast": link["forecast"],
                 "forecastFound": link["forecast_found"],
                 "smallestEffect": link["smallest_effect"],
+                "changePer10Days": link["change_per_10_days"],
             }
             for link in result["links"]
         ],

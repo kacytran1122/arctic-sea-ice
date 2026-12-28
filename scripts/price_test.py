@@ -78,6 +78,7 @@ def link_json(result, table, signal, forecasts) -> dict:
         "found": result.found,
         "forecast": forecast,
         "forecast_found": result.found and called,
+        "change_per_10_days": round(10 * float(np.polyfit(ice, change, 1)[0]), 4),
         "smallest_effect": round(smallest_effect(ice, change, result.direction), 2),
         "years": [
             {"year": y, "signal": round(signal[y], 1), "change": round(float(c), 4)}

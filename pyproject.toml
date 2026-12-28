@@ -1,7 +1,7 @@
 [project]
 name = "seaice"
 version = "0.1.0"
-description = "Forecasts how many days the Northern Sea Route is open each summer, and prices a contract on it"
+description = "Forecasts when the Northern Sea Route opens, and tests whether that predicts freight or gas prices"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

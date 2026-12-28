@@ -24,6 +24,7 @@
     }
    },
    "forecast_found": false,
+   "change_per_10_days": -0.0179,
    "smallest_effect": 0.22,
    "years": [
     {
@@ -96,6 +97,7 @@
     }
    },
    "forecast_found": false,
+   "change_per_10_days": -0.0066,
    "smallest_effect": 0.07,
    "years": [
     {
@@ -168,6 +170,7 @@
     }
    },
    "forecast_found": false,
+   "change_per_10_days": 0.0449,
    "smallest_effect": 0.14,
    "years": [
     {
@@ -280,6 +283,7 @@
     }
    },
    "forecast_found": false,
+   "change_per_10_days": -0.0094,
    "smallest_effect": 0.02,
    "years": [
     {

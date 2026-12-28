@@ -1,6 +1,7 @@
 import type { Season } from "./data";
 
 const LONG = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+const SHORT = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const FULL = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 const DOLLARS = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -10,6 +11,7 @@ const DOLLARS = new Intl.NumberFormat("en-US", {
 
 export const utc = (iso: string): Date => new Date(`${iso}T00:00:00Z`);
 export const dayAndMonth = (iso: string): string => LONG.format(utc(iso));
+export const shortDate = (iso: string): string => SHORT.format(utc(iso));
 export const fullDate = (iso: string): string => FULL.format(utc(iso));
 export const dollars = (value: number): string => DOLLARS.format(value);
 /** Prices are uncertain by tens of thousands, so extra digits would be false precision. */
@@ -21,6 +23,9 @@ export function seasonDay(iso: string): number {
   const date = utc(iso);
   return Math.round((date.getTime() - Date.UTC(date.getUTCFullYear(), 5, 1)) / 86_400_000);
 }
+
+/** The reverse of seasonDay, for days that belong to no single year. */
+export const seasonDate = (day: number): string => LONG.format(new Date(Date.UTC(2001, 5, 1 + day)));
 
 export function describeSeason(season: Season): string {
   const first = season.spells[0]?.[0];

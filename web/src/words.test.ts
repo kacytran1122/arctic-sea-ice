@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Luck, SiteData, Skill } from "./data";
-import { headline, priceWords, recordWords, subline } from "./words";
+import type { Luck, PriceLink, SiteData, Skill } from "./data";
+import { headline, linksTitle, linksWords, nextSavedWords, priceWords, recordWords, stops, subline } from "./words";
 
 const skill: Skill = {
   trend_miss: 23.05, ridge_miss: 21.78, gain: 1.26, gain_low: 0.4, gain_high: 2.2,
@@ -8,11 +8,22 @@ const skill: Skill = {
 };
 const luck: Luck = { gainBeforeRecent: 0, gainRecent: 4.2, recentFrom: 2021, shuffledAsGoodPercent: 5.4 };
 const price = { expected: 1, low: 0, high: 2, chance_of_payout: 0.5 };
+const weak = { link: 0.2, luck_corrected: 0.8 };
+const noLink: PriceLink = {
+  name: "gas_europe", first_year: 2018, summers: 9, link: -0.28, luck_corrected: 1, needed: 0.75, found: false,
+  forecast: { june: weak, july: weak }, forecastFound: false, smallestEffect: 0.22, changePer10Days: 0.01,
+};
+const freight: PriceLink = {
+  ...noLink, name: "sea_freight", summers: 17, link: 0.56, luck_corrected: 0.043, needed: 0.54, found: true, changePer10Days: -0.0094,
+};
 const site: SiteData = {
   dataThrough: "2026-12-26",
   contract: { strikeDays: 60, dollarsPerDay: 10_000 },
   seasons: [],
   next: { year: 2027, trend: 62 },
+  opening: { day: "2027-08-19", miss: 11.3 },
+  ships: { crossings: { 2025: 103, 2026: 175 }, latest: 2026, cargoShare: 0.00051 },
+  priceTest: { through: 2026, links: [noLink, freight] },
   prices: { burn: price, warming: price },
   tests: { june: { skill, years: [] }, july: { skill, years: [] } },
   luck: { june: luck, july: luck },
@@ -24,54 +35,75 @@ const saved = {
 };
 
 describe("headline", () => {
-  it("uses the trend line until a forecast is saved", () => {
-    expect(headline(site)).toContain("In 2027");
-    expect(headline(site)).toContain("about 62 days");
-    expect(subline(site)).toContain("off by 23 days");
+  it("says no when the forecast called nothing, even if a price moved with the real season", () => {
+    expect(headline([noLink, freight])).toBe("Arctic ice did not predict freight or gas prices.");
   });
-  it("switches to the saved forecast", () => {
-    const later = { ...site, saved: [saved] };
-    expect(headline(later)).toContain("about 48 days");
-    expect(subline(later)).toMatch(/^Forecast saved for June 1\. .*off by 22 days/);
+  it("counts the prices the forecast did call", () => {
+    expect(headline([noLink, { ...freight, forecastFound: true }])).toContain("predicted 1 of 2");
   });
-  it("counts the days so far once the route has opened", () => {
+  it("gives the longest record tested", () => {
+    expect(subline([noLink, freight])).toMatch(/^Up to 17 summers .* two prices\.$/);
+  });
+});
+
+describe("stops", () => {
+  it("runs from the usual opening to the prices", () => {
+    expect(stops(site).map((s) => s.value)).toEqual(["Aug 19", "62 days", "175 crossings", "0 of 2 prices"]);
+    expect(stops(site)[2]!.note).toBe("in 2026, 0.05% of sea cargo");
+  });
+  it("switches to the saved forecast and its own usual miss", () => {
+    const [, length] = stops({ ...site, saved: [saved] });
+    expect(length).toEqual({ value: "48 days", note: "open in 2027, ±22" });
+  });
+  it("shows the real season once the route has opened", () => {
     const seasons = [{ year: 2027, openDays: 12, complete: false, spells: [["2027-08-10", "2027-08-21"]] as [string, string][] }];
-    const summer = { ...site, seasons, saved: [saved] };
-    expect(headline(summer)).toBe("In 2027, the sea route north of Russia has been open for 12 days so far.");
-    expect(subline(summer)).toContain("The forecast saved for June 1 was 48 days");
-    expect(subline({ ...summer, saved: [] })).toContain("The trend line pointed to 62 days");
+    const [opened, length] = stops({ ...site, seasons, saved: [saved] });
+    expect(opened).toEqual({ value: "Aug 10", note: "the route opened in 2027" });
+    expect(length).toEqual({ value: "12 days", note: "open so far" });
   });
   it("keeps the forecast up while the route is still shut", () => {
     const seasons = [{ year: 2027, openDays: 0, complete: false, spells: [] }];
-    expect(headline({ ...site, seasons, saved: [saved] })).toContain("should be open for about 48 days");
+    expect(stops({ ...site, seasons, saved: [saved] })[1]!.value).toBe("48 days");
   });
   it("ignores forecasts for seasons that are over", () => {
-    expect(headline({ ...site, next: { year: 2028, trend: 64 }, saved: [saved] })).toContain("about 64 days");
+    expect(stops({ ...site, next: { year: 2028, trend: 64 }, saved: [saved] })[1]!.value).toBe("64 days");
+  });
+});
+
+describe("price links", () => {
+  it("does not oversell a link that only just passes", () => {
+    expect(linksTitle([noLink, freight])).toBe("One price moved with the season, barely");
+    expect(linksTitle([noLink])).toBe("No price moved with the season");
+  });
+  it("gives the size, the direction and the catch", () => {
+    const text = linksWords([noLink, freight]).join(" ");
+    expect(text).toContain("US deep sea freight was about 1% cheaper for every 10 extra open days.");
+    expect(text).toContain("Our forecast could not call it");
+    expect(text).toContain("small effects would not show");
   });
 });
 
 describe("priceWords", () => {
-  const seasons = [{ year: 2026, openDays: 51, complete: true, spells: [] }];
-  const at = (burn: number, warming: number): string =>
-    priceWords({ ...site, seasons, prices: { burn: { ...price, expected: burn }, warming: { ...price, expected: warming } } }).join(" ");
-  it("says the price is lower only when it is", () => {
-    expect(at(181_000, 103_000)).toContain("the fair price is lower");
-    expect(at(181_000, 193_000)).toContain("does not make it cheaper");
+  const paidIn = (openDays: number): string =>
+    priceWords({ ...site, seasons: [{ year: 2026, openDays, complete: true, spells: [] }] }).join(" ");
+  it("says what the last season would have paid", () => {
+    expect(paidIn(51)).toContain("In 2026 it would have paid $90,000.");
+    expect(paidIn(73)).toContain("would have paid nothing.");
   });
 });
 
 describe("recordWords", () => {
   it("does not oversell a small gain", () => {
-    const text = recordWords("june", skill, luck).join(" ");
-    expect(text).toContain("Only just.");
-    expect(text).toContain("5 times in 100");
+    expect(recordWords("june", skill, luck).join(" ")).toContain("since 2021, so it may be luck");
   });
   it("leaves out the luck check when it is for other years", () => {
     expect(recordWords("june", skill, undefined)).toHaveLength(1);
   });
   it("says so when the ice adds nothing", () => {
-    const text = recordWords("june", { ...skill, ridgeIsBetter: false }, luck).join(" ");
-    expect(text).toContain("Not that we can measure.");
-    expect(text).toContain("published forecast is the trend line");
+    expect(recordWords("june", { ...skill, ridgeIsBetter: false }, luck).join(" ")).toContain("we publish the trend line");
   });
+});
+
+it("names the next forecast dates", () => {
+  expect(nextSavedWords(site)).toContain("June 1 and July 1, 2027");
 });

@@ -60,6 +60,47 @@ One more attempt is fixed here before it is run: the same ridge regression, with
 
 One last attempt, written down before it is run: a forecast on August 1, about three weeks before a typical opening. Same five inputs and same model, with the ice measured from July 15 to 24. Summers that had opened by July 24 are left out, because there is nothing left to forecast. Same rule for using it. If it fails, the page gives the plain average and says so.
 
+**Result:** also worse, 11.1 days against 9.6 for the average. The page gives the plain average.
+
 ## Ships
 
 Full crossings per year, 2010 to 2026, are read off a chart by the Centre for High North Logistics (`data/voyages.csv`). They had been seen next to the season lengths before this was written, so that comparison is a description and not a test. The 2013 count includes 31 voyages that did not cross both ends of the route.
+
+# Results
+
+Run on 2026-12-27, once, under the rules above. Prices downloaded the same day.
+
+| Price | Summers | Link with the real season | Needed | Chance of luck, corrected | Link found |
+|---|---|---|---|---|---|
+| Gas in Europe | 9 | -0.28 | 0.75 | 100% | No |
+| Gas in Asia compared with Europe | 9 | 0.20 | 0.75 | 91% | No |
+| Bulk freight | 17 | -0.24 | 0.54 | 100% | No |
+| Deep sea freight (US) | 17 | 0.56 | 0.54 | 4.3% | Yes, barely |
+
+**The forecasts called none of them.** Only deep sea freight reached the second stage. There the June 1 forecast has a link of 0.27 and the July 1 forecast 0.31, and luck does as well 23% of the time after the correction.
+
+Reported only: gas in Asia on its own -0.33, gas in the United States -0.10. Neither is a link.
+
+## How far to trust the freight result
+
+It passes all three parts of the rule (the worst chance with one summer left out is 3.4%, and the summer before shows nothing, 28%). Deep sea freight was about 0.9% lower for every 10 extra open days. These checks were run afterwards, with `scripts/price_checks.py`:
+
+- It holds without 2020 to 2021 (3.7%) and without 2021 to 2024 (4.8%), but weakens without 2021 to 2022 (7.4%).
+- Freight did not follow the number of ships on the route (link 0.06). In 2026 crossings jumped to 175 and freight rose 17%.
+- Those 175 crossings carried 6.3 million tons, about 0.05% of the 12.3 billion tons moved by sea in 2025. That is too little to move a US price index.
+- From 1995 to 2009, before ships used the route, the link ran the other way (-0.43).
+- The size, 0.9%, is under the 2% this test can reliably catch. Results that just pass in a small sample tend to be overstated.
+
+So it is a pattern in hindsight, not a cause and not a forecast. New summers will show whether it lasts.
+
+## What the test would miss
+
+Smallest effect caught 80% of the time, for 10 extra open days: gas in Europe about 25%, gas in Asia compared with Europe about 7%, bulk freight about 14 points, deep sea freight about 2%. Smaller effects are not ruled out, above all for gas.
+
+## Earlier work
+
+The closest study found of ice and energy prices is Zhang and others, [Limited increases in Arctic offshore oil and gas production with climate change](https://doi.org/10.1038/s41598-024-54007-x) (2024), which models production and does not test past prices. The 2021 conference talk on pricing Arctic route access could not be found either.
+
+## Running it again
+
+Each December, once October prices are out: `uv run python scripts/price_test.py`, then read the page text before publishing, because the result may change.

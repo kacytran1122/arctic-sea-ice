@@ -1,28 +1,31 @@
-# Arctic sea ice
+# Arctic sea ice and shipping costs
 
-Predicts how many days the sea route north of Russia will be open each summer, then prices a contract that pays $10,000 for each day the season falls short of 60.
+Forecasts when the sea route north of Russia opens each summer, then tests whether that predicts freight or gas prices. For shippers and insurers.
+
+**Answer so far: no.** The ice forecast called none of the four prices tested.
 
 ## Results on December 27, 2026
 
 | | |
 |---|---|
-| Open days in 2026 | 51 (August 25 to October 14) |
-| Trend line for 2027 | 62 days |
-| Average miss of the trend line, 2007 to 2026 | 23.0 days |
-| Average miss of the June 1 forecast | 21.8 days |
-| Average miss of the July 1 forecast | 21.3 days |
-| Contract price going by the last 20 years | $181,000 |
-| Contract price counting the warming trend | $103,000 (90% range $49,000 to $161,000) |
+| Usual opening date | August 19, give or take 11 days |
+| Trend line for 2027 | 62 open days, give or take 23 |
+| Prices called by the forecast | 0 of 4 |
+| Prices that moved with the real season | 1 of 4, US deep sea freight, barely |
+| Full crossings in 2026 | 175, about 0.05% of world sea cargo |
+| Contract paying $10,000 a day under 60, last 20 years | $181,000 |
+| The same, counting warming | $103,000 (90% range $49,000 to $161,000) |
 
-The forecast beats the trend line, but only just, and all of the gain comes from 2021 on. The first forecasts made in advance are due on June 1 and July 1, 2027. They are the real test.
+The season forecast misses by 21.8 days on June 1 and 21.3 on July 1, against 23.0 for a plain trend line. It does no better than the average at naming the opening date. The first forecasts made in advance are due on June 1 and July 1, 2027.
 
 ## How it works
 
 1. **Ice maps.** Daily satellite maps from NSIDC, free and without a sign-in. A day counts as open when water with less than 15% ice links the Kara Sea to the Bering Strait.
 2. **Forecast.** A straight line through the last 20 seasons, plus a ridge regression that estimates how far that line will miss, from ice cover in late spring and the September before.
 3. **Price.** The average payout over the misses the forecast made in the past.
-4. **Weekly update.** GitHub Actions adds new days every Monday and saves the forecasts on June 1 and July 1. A saved forecast is never overwritten.
-5. **Page.** Vite, TypeScript and Observable Plot, served as static files by Cloudflare.
+4. **Price test.** Do gas and freight prices move with the length of the season, and could the forecast have called it? Rules fixed first, in [docs/price-test.md](docs/price-test.md).
+5. **Weekly update.** GitHub Actions adds new days every Monday and saves the forecasts on June 1 and July 1. A saved forecast is never overwritten.
+6. **Page.** Vite, TypeScript and Observable Plot, served as static files by Cloudflare.
 
 The rules were written down before any model was run: [docs/method.md](docs/method.md). How the results compare with the first project notes: [docs/results.md](docs/results.md).
 
@@ -38,6 +41,8 @@ npm --prefix web run dev          # open the page
 uv run pytest                     # tests
 npm --prefix web test
 uv run python scripts/results_check.py   # extra figures in docs/results.md
+uv run python scripts/price_test.py      # each December: new prices, then the price test
+uv run python scripts/price_checks.py    # extra figures in docs/price-test.md
 ```
 
 `uv run seaice build` remakes the whole table from 1978. It downloads about 4 GB, and is only needed if the definition of an open day changes.
@@ -48,8 +53,11 @@ uv run python scripts/results_check.py   # extra figures in docs/results.md
 |---|---|
 | `data/daily.csv` | One row per day since October 1978: open or not, and ice cover in four seas |
 | `data/maps.json` | Ice maps for every September 15, plus the latest day |
+| `data/prices.csv` | Monthly gas, freight and oil prices from FRED |
+| `data/voyages.csv` | Full crossings and cargo per year, read off a chart by the Centre for High North Logistics |
+| `data/price_test.json` | Result of the price test, shown on the page |
 | `forecasts/` | Saved forecasts, one file each |
-| `src/seaice/` | Download, route finding, forecast, price |
+| `src/seaice/` | Download, route finding, forecast, contract price, price test |
 | `web/` | The page |
 
 ## Limits

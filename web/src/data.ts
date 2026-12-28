@@ -62,11 +62,40 @@ export interface SavedForecast {
   score: Score | null;
 }
 
+export interface ForecastLink {
+  link: number;
+  luck_corrected: number;
+}
+
+/** How one price moved with the season. Written by scripts/price_test.py. */
+export interface PriceLink {
+  name: "gas_europe" | "gas_gap" | "bulk_freight" | "sea_freight";
+  first_year: number;
+  summers: number;
+  link: number;
+  luck_corrected: number;
+  needed: number;
+  found: boolean;
+  forecast: Record<IssueName, ForecastLink>;
+  forecastFound: boolean;
+  smallestEffect: number;
+  changePer10Days: number;
+}
+
+export interface Ships {
+  crossings: Record<string, number>;
+  latest: number;
+  cargoShare: number;
+}
+
 export interface SiteData {
   dataThrough: string;
   contract: { strikeDays: number; dollarsPerDay: number };
   seasons: Season[];
   next: { year: number; trend: number };
+  opening: { day: string; miss: number };
+  ships: Ships;
+  priceTest: { through: number; links: PriceLink[] };
   prices: { burn: Price; warming: Price };
   tests: Record<IssueName, { skill: Skill; years: PastYear[] }>;
   luck: Partial<Record<IssueName, Luck>>;
