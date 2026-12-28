@@ -7,7 +7,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
-from seaice import arrivals, paths, taiwan
+from seaice import arrivals, east_ports, paths, taiwan
 
 
 def route(speed, west, east):
@@ -54,6 +54,7 @@ def build(maps):
 def publish():
     result = build(json.loads(paths.MAPS.read_text()))
     result["arrivals"] = arrivals.public()
+    result["arrivals"]["watch"] = east_ports.public()
     result["arrivals"]["taiwan"] = taiwan.public()
     result["arrivals"]["east"] = json.loads(
         (paths.SITE_DATA.parent / "yamal-east.json").read_text()

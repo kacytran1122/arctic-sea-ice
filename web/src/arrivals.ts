@@ -11,7 +11,19 @@ type Call = {
   status: string;
   changes: { eta: string }[];
 };
+type Health = { checked?: string; failed: boolean };
+type Passage = { imo: string; name: string; departed: string; port?: string; eta?: string; arrival?: string };
+type Watch = {
+  areas: { area: string; ports: Record<string, Health>; eta: number; entries: number }[];
+  matches: Passage[];
+  trips: Passage[];
+  origin: Health;
+  historyFailed: number;
+  japan: Health[];
+  berths: { name: string; prior: string; planned?: string; actual?: string }[];
+};
 export type Arrivals = {
+  watch: Watch;
   calls: Call[];
   east: { month: string; url: string; ships: string[] }[];
   taiwan: {
@@ -56,6 +68,47 @@ function row(c: Call) {
   return `<details class="call"><summary><span>${esc(c.name)}<small>${c.port === "FR" ? "Montoir" : "Milford Haven"}</small></span><span>${when(c.eta)}</span><span>${when(c.actual)}</span><span>${diff}</span></summary>
  <div>From ${esc(c.origin)} · First seen ${when(c.seen)} UTC<br>Latest ETA ${when(c.changes.at(-1)?.eta ?? c.eta)} · ${c.changes.length} revisions${c.port === "FR" ? " · Berthed " + when(c.berth) : ""}</div></details>`;
 }
+function monitoring(w: Watch) {
+  const ports = w.areas.flatMap((x) => Object.values(x.ports));
+  const ready = (v: Health) => !v.failed && !!v.checked && Date.now() - Date.parse(v.checked) < 43200000;
+  const ok = ports.filter(ready).length;
+  const checked = ports
+    .map((v) => v.checked)
+    .filter(Boolean)
+    .sort()[0];
+  const health = ok === ports.length && ready(w.origin) && !w.historyFailed && w.japan.every(ready);
+  const clock = (s?: string) => (s ? when(s) : "—");
+  const line = (t: Passage) =>
+    `<div class="route-row"><a href="https://tankermap.com/vessel/${esc(t.imo)}">${esc(t.name)}</a><span>${clock(t.departed)}</span><span>${t.port ? esc(t.port.replace("-lng", "")) : "—"}</span><span>${clock(t.eta)}</span><span>${clock(t.arrival)}</span></div>`;
+  return `<div id="screen">
+ <div class="labrow"><strong>Sabetta → Asia</strong><small>${health ? "Checked" : "Partial feeds"} · ${clock(checked)} UTC</small></div>
+ <div class="stats"><div>${w.trips.length}<small>All sailings · 30d</small></div><div>${w.matches.filter((m) => w.trips.some((t) => t.imo === m.imo && t.departed === m.departed)).length}<small>Asia links*</small></div><div>${ok}/${ports.length}<small>Boards read</small></div></div>
+ <details id="recent"><summary>Sabetta departures</summary>
+ <div class="route-scroll"><div class="route-row"><span>Ship</span><span>Left</span><span>Port</span><span>First ETA</span><span>Arrival</span></div>
+ ${w.trips.map((t) => line(w.matches.find((m) => m.imo === t.imo && m.departed === t.departed) ?? t)).join("")}</div>
+ <p>A dash means unknown. Listed departures include all routes.</p></details>
+ ${w.matches.length ? `<details><summary>All possible matches · ${w.matches.length}</summary><div class="route-scroll"><div class="route-row"><span>Ship</span><span>Left</span><span>Port</span><span>First ETA</span><span>Arrival</span></div>${w.matches.map(line).join("")}</div></details>` : ""}
+ <div class="zone-row"><span>All LNG ships</span><span>Feeds</span><span>ETAs</span><span>Entries · 30d</span></div>
+ ${w.areas
+   .map(
+     (r) =>
+       `<details><summary class="zone-row"><span>${r.area}</span><span>${Object.values(r.ports).filter(ready).length}/${Object.keys(r.ports).length}</span><span>${r.eta}</span><span>${r.entries}</span></summary><div class="port-links">${Object.entries(
+         r.ports,
+       )
+         .map(
+           ([p, h]) =>
+             `<a href="https://tankermap.com/port/${p}">${p.replace("-lng", "")}${ready(h) ? "" : " (stale)"}</a>`,
+         )
+         .join(
+           " · ",
+         )}</div>${r.area === "Japan" ? `<p><a href="https://www.port.city.yokohama.lg.jp/APP/Pcom0010OpenIndex_acce">Yokohama berth board ↗</a> · ${w.japan.every(ready) ? "Checked" : "Partial"}</p>${w.berths.map((b) => `<p>${esc(b.name)} · Plan ${clock(b.planned)} · Actual ${clock(b.actual)} JST</p>`).join("")}` : ""}</details>`,
+   )
+   .join("")}
+ <small>*Possible vessel matches only. Port data are incomplete.</small>
+ <details><summary>Sources &amp; limits</summary><p><a href="https://tankermap.com/port/yamal-lng">TankerMap</a> · Ship IDs link Yamal departures to the next reported port within 1–60 days. First observed ETAs can change. The country rows cover all LNG carriers. Online counts include responsive boards with no records.</p>
+ <p>Yokohama’s planned and actual berthing times are separate from port entry. Only original schedules saved by departure qualify for the delay test. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/east-ports.md">Method ↗</a></p></details>
+ </div>`;
+}
 function eastBoard(a: Arrivals) {
   const feeds = Object.values(a.taiwan.feeds);
   const stale =
@@ -85,7 +138,7 @@ function eastBoard(a: Arrivals) {
      : `<p>${stale ? "No saved matches. Check feed status." : "No Sabetta calls recorded yet."}</p>`
  }
  <details><summary>Coverage &amp; sources</summary><p>Bellona counts departures via the Northern Sea Route. Five October shipments around Africa are excluded. The chart is historical.</p>
- <p>Taiwan International Ports Corporation · <a href="https://data.gov.tw/en/datasets/8157">Kaohsiung &amp; Yung An</a> and <a href="https://data.gov.tw/dataset/20684">Taichung</a>. Every six hours we check port estimates and actual entries for LNG vessels listing Sabetta as the previous port. Cargo and route need verification. No live China, Japan or Korea feed.</p>
+ <p>Taiwan International Ports Corporation · <a href="https://data.gov.tw/en/datasets/8157">Kaohsiung &amp; Yung An</a> and <a href="https://data.gov.tw/dataset/20684">Taichung</a>. Every six hours we check port estimates and actual entries for LNG vessels listing Sabetta as the previous port. Cargo and route need verification.</p>
  <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/asia-watch.md">Matching rules ↗</a></details></div>`;
 }
 function examples() {
@@ -114,18 +167,14 @@ export function board(a: Arrivals) {
  <details id="port-source"><summary>Port clocks · Sources</summary>
  <p>First observed estimate versus arrival. Port estimates can change. Times use each port’s clock. All pending and the last 12 closed records are shown. Expand a vessel for revisions.</p>
  <p><a href="https://swing.nantes.port.fr/fr/liste/128/arrivees">Nantes–Saint-Nazaire</a> · Anchorage and separate berth time. <a href="https://vts.mhpa.co.uk/">Milford Haven</a> · Port arrival. Six-hour checks can miss calls. Research only, never for commercial use or planning.</p></details></div>`;
-  return `${eastBoard(a)}<div id="arctic-status"><div class="labrow"><strong>Ice test</strong><small>${n.calls ? n.calls + " verified" : "Awaiting verified bookings"}</small></div>
+  return `${monitoring(a.watch)}<div id="arctic-status"><div class="labrow"><strong>Ice test</strong><small>${n.calls ? n.calls + " verified" : "Awaiting verified bookings"}</small></div>
  <div class="prior-rate">88.2% <span>15 of 17 slow trips</span></div>
  <small>Historical detection · 2021–24</small>
- <p>Live score requires original bookings and actual berth times.</p>
- <div class="season" aria-label="Eligible months July through November">${"JFMAMJJASOND"
-   .split("")
-   .map((x, i) => `<span class="${i >= 6 && i <= 10 ? "inseason" : ""}">${x}</span>`)
-   .join("")}</div>
+ <p>Live delays need verified berth bookings.</p>
  <small>${a.latest ? "Ice signal saved " + a.latest.saved.slice(0, 10) : "No signal yet"} · Jul–Nov departures</small>
  ${n.calls ? `<p>Detected ${n.detected}/${n.late} late arrivals · ${n.falseAlarms} false alarms in ${n.calls - n.late} on-time trips</p>` : ""}
  <details><summary>How we score delays</summary><p>88.2% refers to unusually long voyages in 2021–24. A booked delay requires an arrival more than 48 hours after the original scheduled berth time and an ice prediction saved before departure. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-arrivals.md">Rules ↗</a></p></details></div>
- ${examples()}<details id="europe"><summary>European arrivals · ${waiting} expected</summary>${europe}</details>`;
+ <details class="extra"><summary>Earlier shipments &amp; Taiwan watch</summary>${eastBoard(a)}${examples()}</details><details id="europe"><summary>European arrivals · ${waiting} expected</summary>${europe}</details>`;
 }
 export function bindViews(root: HTMLElement) {
   const months = root.querySelectorAll<HTMLButtonElement>("[data-east]");
