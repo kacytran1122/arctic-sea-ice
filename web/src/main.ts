@@ -28,7 +28,7 @@ const paragraphs = (texts: string[]): HTMLElement[] => texts.map((text) => el("p
 function showTop(site: SiteData): void {
   const { links } = site.priceTest;
   byId("headline").textContent = headline(links);
-  byId("subline").textContent = subline(links);
+  byId("subline").textContent = subline(site.priceTest);
   byId("stops").replaceChildren(
     ...stops(site).map((s) => el("li", {}, el("strong", {}, s.value), el("span", {}, s.note))),
   );

@@ -11,7 +11,7 @@
    "luck_corrected": 1.0,
    "worst_without_a_year": 0.9943,
    "placebo_luck": 0.9947,
-   "needed": 0.75,
+   "needed": 0.77,
    "found": false,
    "forecast": {
     "june": {
@@ -84,7 +84,7 @@
    "luck_corrected": 0.9141,
    "worst_without_a_year": 0.648,
    "placebo_luck": 0.9024,
-   "needed": 0.75,
+   "needed": 0.77,
    "found": false,
    "forecast": {
     "june": {
@@ -157,7 +157,7 @@
    "luck_corrected": 1.0,
    "worst_without_a_year": 0.9194,
    "placebo_luck": 0.3223,
-   "needed": 0.54,
+   "needed": 0.55,
    "found": false,
    "forecast": {
     "june": {
@@ -270,7 +270,7 @@
    "luck_corrected": 0.0429,
    "worst_without_a_year": 0.034,
    "placebo_luck": 0.2771,
-   "needed": 0.54,
+   "needed": 0.55,
    "found": true,
    "forecast": {
     "june": {

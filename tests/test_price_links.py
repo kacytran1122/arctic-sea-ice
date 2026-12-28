@@ -7,6 +7,7 @@ from seaice.price_links import (
     check_links,
     holm,
     luck,
+    needed_link,
     rank_link,
     season_signal,
     smallest_effect,
@@ -74,6 +75,18 @@ def test_luck_is_tiny_for_a_perfect_link_and_large_for_the_wrong_way_round():
     values = np.arange(17.0)
     assert luck(values, values, 1) < 0.001
     assert luck(values, values, -1) > 0.999
+
+
+@pytest.mark.parametrize("summers", [9, 17])
+def test_the_needed_link_passes_and_the_next_weaker_one_does_not(summers):
+    chance, ranks = 0.0125, np.arange(float(summers))
+    orders = np.random.default_rng(4).permuted(np.tile(ranks, (50_000, 1)), axis=1)
+    by_link = {round(rank_link(ranks, order, 1), 6): order for order in orders[:20_000]}
+    needed = round(needed_link(summers, chance), 6)
+    weaker = max(link for link in by_link if link < needed)
+    noise = 0.001  # what 100,000 shuffles can be off by
+    assert luck(ranks, by_link[needed], 1) < chance + noise
+    assert luck(ranks, by_link[weaker], 1) > chance - noise
 
 
 def test_holm_multiplies_the_smallest_most_and_never_goes_back_down():

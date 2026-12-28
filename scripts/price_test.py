@@ -13,7 +13,7 @@ import numpy as np
 
 from seaice import paths
 from seaice.daily import read_table
-from seaice.evaluate import PastForecast, measure_skill
+from seaice.evaluate import PastForecast, measure_skill, past_forecasts
 from seaice.forecast import FIRST_TRAINING_YEAR, ISSUE_DATES, distance_from_trend, ice_inputs
 from seaice.opening import average_opening, opening_days, ridge_opening
 from seaice.price_links import (
@@ -32,7 +32,7 @@ from seaice.price_links import (
     years_for,
 )
 from seaice.prices import download_prices, read_prices, write_prices
-from seaice.publish import complete_open_days, track_record
+from seaice.publish import complete_open_days
 from seaice.season import all_seasons
 
 FIRST_OPENING_TEST = 2008
@@ -127,7 +127,7 @@ def main() -> None:
     signal = season_signal(open_days, range(FIRST_SIGNAL_YEAR, max(open_days) + 1))
     forecasts = {}
     for issue in ISSUE_DATES:
-        past, _ = track_record(ice_inputs(rows, issue), open_days, max(open_days) + 1)
+        past = past_forecasts(ice_inputs(rows, issue), open_days, sorted(signal))
         ice = {p.year: float(round(p.ridge - p.trend)) for p in past}
         forecasts[issue.name] = ice
     result = {

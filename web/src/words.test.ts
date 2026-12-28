@@ -39,10 +39,10 @@ describe("headline", () => {
     expect(headline([noLink, freight])).toBe("Arctic ice did not predict freight or gas prices.");
   });
   it("counts the prices the forecast did call", () => {
-    expect(headline([noLink, { ...freight, forecastFound: true }])).toContain("predicted 1 of 2");
+    expect(headline([noLink, { ...freight, forecastFound: true }])).toContain("matched 1 of 2");
   });
   it("gives the longest record tested", () => {
-    expect(subline([noLink, freight])).toMatch(/^Up to 17 summers .* two prices\.$/);
+    expect(subline(site.priceTest)).toBe("Up to 17 summers of satellite ice maps, through 2026, tested against two prices.");
   });
 });
 
@@ -53,13 +53,17 @@ describe("stops", () => {
   });
   it("switches to the saved forecast and its own usual miss", () => {
     const [, length] = stops({ ...site, saved: [saved] });
-    expect(length).toEqual({ value: "48 days", note: "open in 2027, ±22" });
+    expect(length).toEqual({ value: "48 days", note: "open in 2027, off by 22 on average" });
   });
   it("shows the real season once the route has opened", () => {
     const seasons = [{ year: 2027, openDays: 12, complete: false, spells: [["2027-08-10", "2027-08-21"]] as [string, string][] }];
     const [opened, length] = stops({ ...site, seasons, saved: [saved] });
     expect(opened).toEqual({ value: "Aug 10", note: "the route opened in 2027" });
     expect(length).toEqual({ value: "12 days", note: "open so far" });
+  });
+  it("does not promise an opening date that has passed", () => {
+    expect(stops(site)[0]!.note).toBe("usual opening, off by 11 days on average");
+    expect(stops({ ...site, dataThrough: "2027-08-25" })[0]).toEqual({ value: "Not open yet", note: "usually open by Aug 19" });
   });
   it("keeps the forecast up while the route is still shut", () => {
     const seasons = [{ year: 2027, openDays: 0, complete: false, spells: [] }];
@@ -79,7 +83,13 @@ describe("price links", () => {
     const text = linksWords([noLink, freight]).join(" ");
     expect(text).toContain("US deep sea freight was about 1% cheaper for every 10 extra open days.");
     expect(text).toContain("Our forecast could not call it");
-    expect(text).toContain("small effects would not show");
+    expect(text).toContain("Only big effects would show. For gas in Europe, that means 25% for every 10 days.");
+  });
+  it("uses points for the bulk index and blames ships only for freight", () => {
+    const bulk = linksWords([{ ...freight, name: "bulk_freight", changePer10Days: -0.03 }, noLink])[0];
+    expect(bulk).toContain("about 3 points cheaper");
+    const gas = linksWords([{ ...noLink, found: true }])[0];
+    expect(gas).not.toContain("ships");
   });
 });
 

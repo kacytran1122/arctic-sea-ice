@@ -16,6 +16,7 @@ LUCK_LIMIT = 0.05
 LUCK_LIMIT_WITHOUT_A_YEAR = 0.10
 MAY = 5
 LATE_SUMMER = (8, 9, 10)
+ROUNDING = 1e-8  # so that equal links count as equal
 
 EFFECT_STEP = 0.01  # log price change per 10 open days
 LARGEST_EFFECT = 3.0
@@ -105,7 +106,7 @@ def luck(signal: np.ndarray, change: np.ndarray, direction: int) -> float:
     """How often shuffled summers line up at least as well as the real ones."""
     real = rank_link(signal, change, direction)
     by_chance = direction * _correlation(_shuffled(_ranks(signal), SHUFFLES), _ranks(change)[None])
-    return float((1 + (by_chance >= real - 1e-9).sum()) / (1 + SHUFFLES))
+    return float((1 + (by_chance >= real - ROUNDING).sum()) / (1 + SHUFFLES))
 
 
 def holm(chances: Sequence[float]) -> list[float]:
@@ -161,8 +162,10 @@ def check_links(table: PriceTable, signal: Signal, base_month: int = MAY) -> lis
 def needed_link(summers: int, chance: float) -> float:
     """The weakest rank link that shuffled summers reach less often than `chance`."""
     ranks = np.arange(summers, dtype=float)
-    by_chance = _correlation(_shuffled(ranks, SHUFFLES), ranks[None])
-    return float(np.quantile(by_chance, 1 - chance))
+    by_chance = np.round(_correlation(_shuffled(ranks, SHUFFLES), ranks[None]), 9)
+    links, times = np.unique(by_chance, return_counts=True)
+    reached = (1 + times[::-1].cumsum()[::-1]) / (1 + SHUFFLES)
+    return float(links[reached < chance].min())
 
 
 def smallest_effect(signal: np.ndarray, change: np.ndarray, direction: int) -> float:
@@ -172,15 +175,15 @@ def smallest_effect(signal: np.ndarray, change: np.ndarray, direction: int) -> f
     """
     summers = len(signal)
     need_all = needed_link(summers, LUCK_LIMIT / len(QUESTIONS))
-    need_without = needed_link(summers - 1, LUCK_LIMIT_WITHOUT_A_YEAR)
+    need = needed_link(summers - 1, LUCK_LIMIT_WITHOUT_A_YEAR) - ROUNDING
     planted = _shuffled(signal, EFFECT_SHUFFLES)
 
     def caught(effect: float) -> float:
         moved = change + direction * effect / 10 * planted
-        ok = direction * _correlation(_ranks(planted), _ranks(moved)) > need_all
+        ok = direction * _correlation(_ranks(planted), _ranks(moved)) >= need_all - ROUNDING
         for i in range(summers):
             rest = (np.delete(planted, i, axis=1), np.delete(moved, i, axis=1))
-            ok &= direction * _correlation(_ranks(rest[0]), _ranks(rest[1])) > need_without
+            ok &= direction * _correlation(_ranks(rest[0]), _ranks(rest[1])) >= need
         return float(ok.mean())
 
     steps = np.arange(1, round(LARGEST_EFFECT / EFFECT_STEP) + 1) * EFFECT_STEP

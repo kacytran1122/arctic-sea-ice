@@ -32,12 +32,12 @@ export function headline(links: PriceLink[]): string {
   const count = predicted(links);
   return count === 0
     ? "Arctic ice did not predict freight or gas prices."
-    : `Arctic ice predicted ${count} of ${links.length} freight and gas prices.`;
+    : `The ice forecast matched ${count} of ${links.length} freight and gas prices.`;
 }
 
-export function subline(links: PriceLink[]): string {
+export function subline({ links, through }: SiteData["priceTest"]): string {
   const most = Math.max(...links.map((l) => l.summers));
-  return `Up to ${most} summers of satellite ice maps, tested against ${NUMBER[links.length]!.toLowerCase()} prices.`;
+  return `Up to ${most} summers of satellite ice maps, through ${through}, tested against ${NUMBER[links.length]!.toLowerCase()} prices.`;
 }
 
 /** The chain from ice to prices, one stop for each link. */
@@ -65,9 +65,16 @@ function seasonStops(site: SiteData): Stop[] {
   const skill = site.tests[forecast?.issue ?? "june"].skill;
   const miss = Math.round(forecast?.published === "ridge" ? skill.ridge_miss : skill.trend_miss);
   return [
-    { value: shortDate(site.opening.day), note: `usual opening, ±${Math.round(site.opening.miss)} days` },
-    { value: days(Math.round(forecast?.days ?? trend)), note: `open in ${year}, ±${miss}` },
+    openingStop(site),
+    { value: days(Math.round(forecast?.days ?? trend)), note: `open in ${year}, off by ${miss} on average` },
   ];
+}
+
+function openingStop({ opening, dataThrough }: SiteData): Stop {
+  const usual = shortDate(opening.day);
+  return dataThrough > opening.day
+    ? { value: "Not open yet", note: `usually open by ${usual}` }
+    : { value: usual, note: `usual opening, off by ${Math.round(opening.miss)} days on average` };
 }
 
 export function linksTitle(links: PriceLink[]): string {
@@ -76,25 +83,35 @@ export function linksTitle(links: PriceLink[]): string {
   return `${NUMBER[count]} price${count > 1 ? "s" : ""} moved with the season${barely ? ", barely" : ""}`;
 }
 
-export function linksWords(links: PriceLink[]): string[] {
-  const found = links.filter((l) => l.found);
-  const fewest = Math.min(...links.map((l) => l.summers));
-  const small = `With ${fewest} to ${Math.max(...links.map((l) => l.summers))} summers, small effects would not show.`;
-  const each = found.map((l) => {
-    const size = Math.abs(l.changePer10Days * 100).toFixed(0);
-    const way = l.changePer10Days < 0 ? "cheaper" : "dearer";
-    const called = l.forecastFound ? "Our forecast called it." : "Our forecast could not call it, and too few ships use the route to explain it.";
-    return `${PRICE_LABEL[l.name]} was about ${size}% ${way} for every 10 extra open days. ${called}`;
-  });
-  return [...each, small];
-}
+const isIndex = (link: PriceLink): boolean => link.name === "bulk_freight";
 
 /** The bulk index is already in percent of its own trend, so it moves in points. */
-export function effectWords(link: PriceLink): string {
-  const isIndex = link.name === "bulk_freight";
-  const size = 100 * (isIndex ? link.smallestEffect : Math.expm1(link.smallestEffect));
-  return `${PRICE_LABEL[link.name]}: ${size.toFixed(0)}${isIndex ? " points" : "%"}`;
+function sizeWords(link: PriceLink, change: number): string {
+  const size = 100 * Math.abs(isIndex(link) ? change : Math.expm1(change));
+  return `${size.toFixed(0)}${isIndex(link) ? " points" : "%"}`;
 }
+
+export function linksWords(links: PriceLink[]): string[] {
+  return [...links.filter((l) => l.found).map(foundWords), limitWords(links)];
+}
+
+function foundWords(link: PriceLink): string {
+  const way = link.changePer10Days < 0 ? "cheaper" : "dearer";
+  const size = `${PRICE_LABEL[link.name]} was about ${sizeWords(link, link.changePer10Days)} ${way} for every 10 extra open days.`;
+  const called = link.forecastFound ? "Our forecast matched it" : "Our forecast could not call it";
+  const isFreight = !link.name.startsWith("gas");
+  return `${size} ${called}${isFreight ? ", and too few ships use the route to explain it" : ""}.`;
+}
+
+/** The test is blunt, and bluntest for the price that jumps around most. */
+function limitWords(links: PriceLink[]): string {
+  const prices = links.filter((l) => !isIndex(l));
+  const hardest = prices.reduce((a, b) => (b.smallestEffect > a.smallestEffect ? b : a));
+  const name = PRICE_LABEL[hardest.name];
+  return `Only big effects would show. For ${name.charAt(0).toLowerCase()}${name.slice(1)}, that means ${sizeWords(hardest, hardest.smallestEffect)} for every 10 days.`;
+}
+
+export const effectWords = (link: PriceLink): string => `${PRICE_LABEL[link.name]}: ${sizeWords(link, link.smallestEffect)}`;
 
 export const bestDayWords = (best: DayOdds): string =>
   `Best odds: ${seasonDate(best.day)}, open in ${best.open} of the last ${best.summers} summers.`;

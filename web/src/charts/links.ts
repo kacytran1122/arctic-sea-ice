@@ -65,7 +65,7 @@ export function priceLinks(links: PriceLink[], width: number): SVGSVGElement | H
       }),
       Plot.text(["No link"], { x: 0, frameAnchor: "bottom", dy: 22, fontSize: 13, fill: "var(--ink-soft)" }),
       Plot.text(["Opposite way"], { frameAnchor: "bottom-left", dy: 22, fontSize: 13, fill: "var(--ink-soft)" }),
-      Plot.text(["Moves with the ice"], { frameAnchor: "bottom-right", dy: 22, fontSize: 13, fill: "var(--ink-soft)" }),
+      Plot.text(["With the ice"], { frameAnchor: "bottom-right", dy: 22, fontSize: 13, fill: "var(--ink-soft)" }),
       Plot.tip(
         links,
         Plot.pointer({

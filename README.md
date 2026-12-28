@@ -2,14 +2,14 @@
 
 Forecasts when the sea route north of Russia opens each summer, then tests whether that predicts freight or gas prices. For shippers and insurers.
 
-**Answer so far: no.** The ice forecast called none of the four prices tested.
+**Answer so far: no.** The ice forecast called none of the four prices tested. The record is short, so only big effects would have shown.
 
 ## Results on December 27, 2026
 
 | | |
 |---|---|
-| Usual opening date | August 19, give or take 11 days |
-| Trend line for 2027 | 62 open days, give or take 23 |
+| Usual opening date | August 19, off by 11 days on average and by 37 at worst |
+| Trend line for 2027 | 62 open days, off by 23 on average |
 | Prices called by the forecast | 0 of 4 |
 | Prices that moved with the real season | 1 of 4, US deep sea freight, barely |
 | Full crossings in 2026 | 175, about 0.05% of world sea cargo |

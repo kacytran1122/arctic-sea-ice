@@ -38,7 +38,7 @@ Only then are the forecasts tested for that price: June 1 against the change fro
 
 ## What the test can and cannot see
 
-After the correction, 9 summers need a rank link of about 0.73 and 17 summers about 0.55. To turn that into prices, an effect of known size is added to the real price changes, using shuffled seasons, and the first two parts of the rule are run on it. The page reports the smallest effect caught 80% of the time.
+After the correction, 9 summers need a rank link of about 0.73 and 17 summers about 0.55 (worked out exactly afterwards: 0.77 and 0.55). To turn that into prices, an effect of known size is added to the real price changes, using shuffled seasons, and the first two parts of the rule are run on it. The page reports the smallest effect caught 80% of the time.
 
 ## Reported, but not deciding anything
 
@@ -54,7 +54,7 @@ Shippers need a date as well as a length. The plain estimate is the average open
 
 Reading the date off the forecast season length was tried first, during the review. It missed by 11 to 12 days and the plain average by about 11, so it was dropped.
 
-One more attempt is fixed here before it is run: the same ridge regression, with the same five inputs, predicting how far the average date will miss. It trains on opened summers from 1995 on and is tested on 2008 to 2026. As with the season length, it is used only if the 90% range of its gain leaves out zero.
+One more attempt is fixed here before it is run: the same ridge regression, with the same five inputs, predicting how far the average date will miss. It trains on opened summers from 1995 on (in practice from 1999, the first with an earlier opening to average) and is tested on 2008 to 2026. As with the season length, it is used only if the 90% range of its gain leaves out zero.
 
 **Result of that attempt:** it did worse than the plain average on both dates (13.4 and 11.9 days against 11.3).
 
@@ -72,10 +72,10 @@ Run on 2026-12-27, once, under the rules above. Prices downloaded the same day.
 
 | Price | Summers | Link with the real season | Needed | Chance of luck, corrected | Link found |
 |---|---|---|---|---|---|
-| Gas in Europe | 9 | -0.28 | 0.75 | 100% | No |
-| Gas in Asia compared with Europe | 9 | 0.20 | 0.75 | 91% | No |
-| Bulk freight | 17 | -0.24 | 0.54 | 100% | No |
-| Deep sea freight (US) | 17 | 0.56 | 0.54 | 4.3% | Yes, barely |
+| Gas in Europe | 9 | -0.28 | 0.77 | 100% | No |
+| Gas in Asia compared with Europe | 9 | 0.20 | 0.77 | 91% | No |
+| Bulk freight | 17 | -0.24 | 0.55 | 100% | No |
+| Deep sea freight (US) | 17 | 0.56 | 0.55 | 4.3% | Yes, barely |
 
 **The forecasts called none of them.** Only deep sea freight reached the second stage. There the June 1 forecast has a link of 0.27 and the July 1 forecast 0.31, and luck does as well 23% of the time after the correction.
 
@@ -85,8 +85,9 @@ Reported only: gas in Asia on its own -0.33, gas in the United States -0.10. Nei
 
 It passes all three parts of the rule (the worst chance with one summer left out is 3.4%, and the summer before shows nothing, 28%). Deep sea freight was about 0.9% lower for every 10 extra open days. These checks were run afterwards, with `scripts/price_checks.py`:
 
-- It holds without 2020 to 2021 (3.7%) and without 2021 to 2024 (4.8%), but weakens without 2021 to 2022 (7.4%).
-- Freight did not follow the number of ships on the route (link 0.06). In 2026 crossings jumped to 175 and freight rose 17%.
+- It leans on a few summers. Before any correction, the chance of luck is 1.1% with all of them, 3.7% without 2020 to 2021, 4.8% without 2021 to 2024 and 7.4% without 2021 to 2022. None of the last three would survive the correction for four tests.
+- It is weaker in halves (7.5% for the first 8 summers, 12.7% for the last 9) and when the change is measured from July instead of May (6.7%).
+- Freight did not follow the number of ships on the route (link 0.06). In 2026 crossings jumped to 175 and freight rose 18.5%.
 - Those 175 crossings carried 6.3 million tons, about 0.05% of the 12.3 billion tons moved by sea in 2025. That is too little to move a US price index.
 - From 1995 to 2009, before ships used the route, the link ran the other way (-0.43).
 - The size, 0.9%, is under the 2% this test can reliably catch. Results that just pass in a small sample tend to be overstated.
@@ -95,7 +96,7 @@ So it is a pattern in hindsight, not a cause and not a forecast. New summers wil
 
 ## What the test would miss
 
-Smallest effect caught 80% of the time, for 10 extra open days: gas in Europe about 25%, gas in Asia compared with Europe about 7%, bulk freight about 14 points, deep sea freight about 2%. Smaller effects are not ruled out, above all for gas.
+Smallest effect caught 80% of the time, for 10 extra open days: gas in Europe about 25%, gas in Asia compared with Europe about 7%, bulk freight about 14 points, deep sea freight about 2%. A season usually lands about 24 days from its trend line, so for gas in Europe a typical season would have to move the price by about 70% to be caught. This test rules out only very large effects, above all for gas.
 
 ## Earlier work
 
