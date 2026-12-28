@@ -28,7 +28,7 @@
   height: 100%;
   background: #91a7a0;
 }
-#summers .sy-line:last-child i {
+#summers .sy-line:nth-child(4) i {
   background: #246a8a;
 }
 #lab #summers .sy-line b {
@@ -99,4 +99,18 @@
   #lab #summer-grid small {
     font-size: 11px;
   }
+}
+#summers .sy-line:nth-child(5) {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+#summers .sy-line:nth-child(5) i {
+  background: #776b54;
+}
+#lab #rebuild-key {
+  font-size: 12px;
+}
+#lab #rebuild-key:not(:empty) {
+  display: block;
+  margin-top: 6px;
 }

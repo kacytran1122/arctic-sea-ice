@@ -11,3 +11,13 @@ Sum reported cells only. Missing partner entries contribute nothing. Check all p
 ### Total reconciliation before scoring
 
 The first source extraction halted before price scoring because Cyprus lacks four 2019 total gas cells. Eurostat's monthly balance [nrg_cb_gasm, imports](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_gasm?unit=MIO_M3&nrg_bal=IMP&sinceTimePeriod=2019-01&untilTimePeriod=2020-12) explicitly records zero in all four. Use these published totals and require agreement within 0.01 million m³ for every other country-month across both tables. All 216 totals must be observed. No scoring rules change.
+
+## Results and assessment
+
+Calendar 14/27, plus pipelines 12/27, plus cargo 14/27, plus ice 16/27. The ice adjustment changed six cargo-stage directions. Against seasonality the full model corrected five and lost three. The one-sided summer swap probability was 216/512 (0.421875). The 2019 calls were all wrong under both rules. In 2020 the full forecast was right three times versus zero for seasonality. The other seven summers remain 13/21 versus 14/21. Prices rose 19 times, so a constant up call beat both models in hindsight.
+
+The evidence does not justify using this to trade. The added years have substantial influence, the cargo measure changes definition, and the archived price target is a monthly average, not a price available for execution at issue time. Evaluate untouched forecasts against a fixed contract, including contract rolls and realistic costs, before assessing economic value.
+
+## Reproduce
+
+Run `uv run python scripts/eu_nine.py` from committed data. To rebuild the eight monthly inputs, append a fresh download directory. The script requests Eurostat monthly imports in MIO_M3, by month for the two reconstructed summers and by partner for verification, plus the national gas balance. Data vintage 21 December 2026. A live revision can affect reconciliation. Each pair in data/eu-rebuilt.json is [total natural gas, LNG]. The other inputs are documented in [Yamal summers](yamal-summers.md). The two older panels retain their original rules and dates.

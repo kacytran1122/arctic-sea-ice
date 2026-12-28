@@ -72,8 +72,10 @@ def sign(x):
     return (x > 0) - (x < 0)
 
 
-def replay(panel):
+def replay(panel, extra_eu=None):
     eu = read(DATA / "pipeline-history.json")["eu"]
+    if extra_eu is not None:
+        eu.update(extra_eu)
     ice = {r["month"]: r for r in read(DATA / "network-ice.json")["rows"]}
     with (DATA / "prices.csv").open() as f:
         gas = {r["month"]: float(r["gas_europe"]) for r in csv.DictReader(f) if r["gas_europe"]}
@@ -82,7 +84,7 @@ def replay(panel):
         rows = []
         diffs = []
         for y in YEARS:
-            if broad and y in (2019, 2020):
+            if broad and extra_eu is None and y in (2019, 2020):
                 continue
             diff = 0
             for m in (8, 9, 10):
