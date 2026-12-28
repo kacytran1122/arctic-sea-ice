@@ -99,7 +99,7 @@ Smallest effect caught 80% of the time, for 10 extra open days: gas in Europe ab
 
 ## Earlier work
 
-The closest study found of ice and energy prices is Zhang and others, [Limited increases in Arctic offshore oil and gas production with climate change](https://doi.org/10.1038/s41598-024-54007-x) (2024), which models production and does not test past prices. The 2021 conference talk on pricing Arctic route access could not be found either.
+A search found no study that tests past freight or gas prices against Arctic ice. The nearest title is Zhang and others, [Limited increases in Arctic offshore oil and gas production with climate change and the implications for energy markets](https://doi.org/10.1038/s41598-024-54007-x) (2024). Its text could not be opened here, so what it says about prices is unchecked. A 2021 conference talk on pricing Arctic route access, mentioned in the project brief, did not turn up either.
 
 ## Running it again
 
