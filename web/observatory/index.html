@@ -43,12 +43,16 @@
     <main class="wrap">
       <section id="test" aria-labelledby="test-title">
         <span class="period">European gas &nbsp; / &nbsp; Aug–Oct 2004–2026</span>
-        <h2 id="test-title">Does Arctic ice improve the forecast?</h2>
+        <h2 id="test-title">Can models beat seasonality?</h2>
         <div id="model-status" role="status">Comparing 23 summers…</div>
         <div id="model-body" hidden>
-          <div id="model-chart"></div>
+          <div id="model-mode" role="group" aria-label="Forecast combination">
+            <button value="blend" aria-pressed="true">Season + model</button>
+            <button value="alone" aria-pressed="false">Model alone</button>
+          </div>
+          <div id="model-chart" aria-live="polite"></div>
           <details>
-            <summary>How much did ice help?</summary>
+            <summary>Gains, losses &amp; uncertainty</summary>
             <div id="model-uncertainty"></div>
             <p>
               Each range shows the change in accuracy in percentage points. All include zero. We resampled 23
@@ -66,11 +70,17 @@
               run added the seven-day Arctic opening forecast relative to normal. We used revised prices.
               Chronos-2 may have seen historical data during pretraining.
             </p>
+            <p>
+              In the blend, each past year gets one vote and the model gets two. The model can overturn a 3–2
+              seasonal split only.
+            </p>
             <div id="model-calls"></div>
-            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-models.md"
+            <a
+              id="model-rules"
+              href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-blends.md"
               >Models &amp; rules ↗</a
             >
-            · <a href="/gas-models.json" download>Download calls ↓</a>
+            · <a id="model-file" href="/gas-blends.json" download>Download calls ↓</a>
           </details>
         </div>
         <details id="past-gas">

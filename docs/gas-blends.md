@@ -24,3 +24,21 @@ versus the corresponding no-ice blend. Report raw gains separately.
 This assumes exchangeable summers. Sparse differences, prior selection,
 revised data and possible Chronos pretraining overlap limit inference.
 No profit, intramonth or live trading evaluation.
+
+## Results
+
+Run `uv run python scripts/gas_blends.py` to rebuild web/public/gas-blends.json.
+The vote calculation only needs the existing model predictions. No large
+weights or network calls are needed. In the download true means up.
+
+| Seasonal blend | Without ice | With ice | Change adding ice |
+|---|---:|---:|---:|
+| Chronos-2 | 45/69 | 47/69 | +2 |
+| Ridge | 52/69 | 51/69 | −1 |
+| Random forest | 49/69 | 49/69 | 0 |
+
+The calendar scored 45/69. Five blends scored higher and one tied.
+Ridge without ice corrected 10 calendar errors and introduced three.
+The adjusted interval for its gain spans −2.9 to +26.1 percentage points.
+All nine intervals include zero. These historical differences could be
+luck. The leading specification was identified after scoring.
