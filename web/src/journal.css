@@ -583,3 +583,171 @@ footer #stamp {
     font-size: 0.8rem;
   }
 }
+body:has(#test:not([hidden])) .wrap {
+  max-width: 800px;
+}
+#blend-status,
+.blend-tools,
+.blend-key,
+#blend-leads,
+.blend-tools label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+#blend-status,
+.blend-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#blend-status {
+  background: #eff5ed;
+  border-left: 3px solid var(--leaf);
+  padding: 0.7rem 1rem;
+  font-size: 0.92rem;
+}
+.blend-tools {
+  margin: 1rem 0 0.65rem;
+}
+.blend-tools label {
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.blend-tools input {
+  accent-color: var(--leaf);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+#blend-leads {
+  background: #f0f3ef;
+  border-radius: 7px;
+  gap: 2px;
+  padding: 3px;
+}
+#blend-leads button {
+  font: 500 0.88rem system-ui;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 0 0.85rem;
+}
+.matrix {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+.matrix caption {
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.matrix :is(th, td) {
+  padding: 0.32rem 0.2rem;
+  text-align: center;
+  position: static;
+  font-size: 0.9rem;
+  border: 0;
+  white-space: normal;
+}
+.matrix th:first-child {
+  width: 31%;
+  text-align: left;
+}
+.matrix th[scope="row"] {
+  font-weight: 500;
+  line-height: 1.2;
+}
+.matrix th[scope="col"] {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  padding-top: 0.6rem;
+}
+.matrix small {
+  display: block;
+  font-size: 0.7rem;
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+}
+.matrix td {
+  background: #f7f8f6;
+  border-radius: 4px;
+  font-weight: 550;
+}
+.matrix .better,
+.blend-key span:first-child:before {
+  background: #d5ecdc;
+  color: #164c2d;
+}
+.matrix .worse,
+.blend-key span:nth-child(3):before {
+  background: #f9e4d3;
+  color: #843908;
+}
+.matrix .same,
+.blend-key span:nth-child(2):before {
+  background: #ebeeed;
+  color: #54635c;
+}
+.blend-key {
+  margin: 0.55rem 0 1.1rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+.blend-key span:before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.25rem;
+}
+@media (max-width: 600px) {
+  #blend-status {
+    padding: 0.55rem 0.7rem;
+    gap: 0.15rem;
+    font-size: 0.84rem;
+  }
+  #blend-status span {
+    font-size: 0.76rem;
+  }
+  .blend-tools {
+    gap: 0.2rem;
+    margin: 0.6rem 0;
+  }
+  #blend-leads button {
+    padding: 0 0.35rem;
+    font-size: 0.76rem;
+  }
+  .blend-tools label {
+    font-size: 0.74rem;
+    gap: 0.2rem;
+  }
+  .matrix {
+    border-spacing: 2px;
+  }
+  .matrix :is(th, td) {
+    font-size: 0.79rem;
+    padding: 0.3rem 0.02rem;
+  }
+  .matrix th[scope="col"] {
+    font-size: 0.71rem;
+  }
+  .matrix small {
+    font-size: 0.66rem;
+  }
+  .matrix th:first-child {
+    width: 30%;
+  }
+}
+#blend-leads button {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  #blend-leads button {
+    padding-inline: 0.28rem;
+    font-size: 0.73rem;
+  }
+  .blend-tools label {
+    font-size: 0.7rem;
+  }
+}

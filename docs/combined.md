@@ -43,3 +43,15 @@ Require adjusted p < .05, over 50% correct and strictly positive gains
 in both halves. Year exchangeability is uncertain, samples are short and
 the two ice forecasts share inputs. Do not count leads as independent
 evidence. Historical observations may have been revised.
+
+## Replication and results
+
+Run `uv run python scripts/combined.py` to regenerate web/public/combined.json.
+Of 72 market comparisons and 24 voyage comparisons, none passed.
+The 7-day ice trend blend scored 17/24 for European gas against 11/24.
+Its adjusted p was 0.571. This example was selected after comparison.
+The dual-model blend scored 26/48 against 20/48 for US freight at each
+lead, but lagged the bulk proxy calendar at every lead. On Asia share,
+the dual blend added one hit at 1, 3 and 7 days and tied at 14 days.
+All departures comparisons tied the calendar. Identical scores across
+leads do not constitute independent replication.

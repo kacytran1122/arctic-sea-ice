@@ -1,0 +1,1826 @@
+[
+ {
+  "market": "sea_freight",
+  "lead": 1,
+  "model": "original",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 26,
+  "wins": 8,
+  "losses": 2,
+  "halves": [
+   3,
+   3
+  ],
+  "p": 0.13946860531394686,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 1,
+  "model": "trend",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 25,
+  "wins": 8,
+  "losses": 3,
+  "halves": [
+   2,
+   3
+  ],
+  "p": 0.2854571454285457,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 1,
+  "model": "both",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 26,
+  "wins": 8,
+  "losses": 2,
+  "halves": [
+   3,
+   3
+  ],
+  "p": 0.14329856701432986,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 3,
+  "model": "original",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 26,
+  "wins": 8,
+  "losses": 2,
+  "halves": [
+   3,
+   3
+  ],
+  "p": 0.12071879281207187,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 3,
+  "model": "trend",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 25,
+  "wins": 8,
+  "losses": 3,
+  "halves": [
+   2,
+   3
+  ],
+  "p": 0.3097369026309737,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 3,
+  "model": "both",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 26,
+  "wins": 8,
+  "losses": 2,
+  "halves": [
+   3,
+   3
+  ],
+  "p": 0.11843881561184388,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 7,
+  "model": "original",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 26,
+  "wins": 8,
+  "losses": 2,
+  "halves": [
+   3,
+   3
+  ],
+  "p": 0.0966590334096659,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 7,
+  "model": "trend",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 24,
+  "wins": 7,
+  "losses": 3,
+  "halves": [
+   2,
+   2
+  ],
+  "p": 0.6475735242647573,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 7,
+  "model": "both",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 26,
+  "wins": 8,
+  "losses": 2,
+  "halves": [
+   3,
+   3
+  ],
+  "p": 0.1055489445105549,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 14,
+  "model": "original",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 23,
+  "wins": 4,
+  "losses": 1,
+  "halves": [
+   2,
+   1
+  ],
+  "p": 0.21213787862121378,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 14,
+  "model": "trend",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 25,
+  "wins": 7,
+  "losses": 2,
+  "halves": [
+   2,
+   3
+  ],
+  "p": 0.4676553234467655,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "sea_freight",
+  "lead": 14,
+  "model": "both",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 20,
+  "hits": 26,
+  "wins": 7,
+  "losses": 1,
+  "halves": [
+   3,
+   3
+  ],
+  "p": 0.07915920840791592,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 1,
+  "model": "original",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 21,
+  "wins": 6,
+  "losses": 13,
+  "halves": [
+   -3,
+   -4
+  ],
+  "p": 0.24906750932490676,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 1,
+  "model": "trend",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 21,
+  "wins": 7,
+  "losses": 14,
+  "halves": [
+   -4,
+   -3
+  ],
+  "p": 0.2898371016289837,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 1,
+  "model": "both",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 22,
+  "wins": 7,
+  "losses": 13,
+  "halves": [
+   -2,
+   -4
+  ],
+  "p": 0.15747842521574784,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 3,
+  "model": "original",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 20,
+  "wins": 5,
+  "losses": 13,
+  "halves": [
+   -4,
+   -4
+  ],
+  "p": 0.3935560644393556,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 3,
+  "model": "trend",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 21,
+  "wins": 7,
+  "losses": 14,
+  "halves": [
+   -4,
+   -3
+  ],
+  "p": 0.25303746962530377,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 3,
+  "model": "both",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 21,
+  "wins": 6,
+  "losses": 13,
+  "halves": [
+   -3,
+   -4
+  ],
+  "p": 0.25345746542534575,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 7,
+  "model": "original",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 20,
+  "wins": 5,
+  "losses": 13,
+  "halves": [
+   -4,
+   -4
+  ],
+  "p": 0.5541444585554145,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 7,
+  "model": "trend",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 19,
+  "wins": 6,
+  "losses": 15,
+  "halves": [
+   -6,
+   -3
+  ],
+  "p": 0.5408745912540874,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 7,
+  "model": "both",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 19,
+  "wins": 4,
+  "losses": 13,
+  "halves": [
+   -5,
+   -4
+  ],
+  "p": 0.6906730932690673,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 14,
+  "model": "original",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 23,
+  "wins": 2,
+  "losses": 7,
+  "halves": [
+   -2,
+   -3
+  ],
+  "p": 0.5894841051589484,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 14,
+  "model": "trend",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 19,
+  "wins": 6,
+  "losses": 15,
+  "halves": [
+   -7,
+   -2
+  ],
+  "p": 0.6018839811601884,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "bulk_freight",
+  "lead": 14,
+  "model": "both",
+  "start": 2010,
+  "end": 2025,
+  "n": 48,
+  "calendar": 28,
+  "hits": 20,
+  "wins": 3,
+  "losses": 11,
+  "halves": [
+   -4,
+   -4
+  ],
+  "p": 0.6509034909650904,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 1,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 14,
+  "wins": 4,
+  "losses": 1,
+  "halves": [
+   2,
+   1
+  ],
+  "p": 0.39285714285714285,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 1,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 15,
+  "wins": 5,
+  "losses": 1,
+  "halves": [
+   3,
+   1
+  ],
+  "p": 0.14375,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 1,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 15,
+  "wins": 5,
+  "losses": 1,
+  "halves": [
+   3,
+   1
+  ],
+  "p": 0.16071428571428573,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 3,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 14,
+  "wins": 4,
+  "losses": 1,
+  "halves": [
+   2,
+   1
+  ],
+  "p": 0.39285714285714285,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 3,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 15,
+  "wins": 5,
+  "losses": 1,
+  "halves": [
+   3,
+   1
+  ],
+  "p": 0.14375,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 3,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 15,
+  "wins": 5,
+  "losses": 1,
+  "halves": [
+   3,
+   1
+  ],
+  "p": 0.16071428571428573,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 7,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 14,
+  "wins": 4,
+  "losses": 1,
+  "halves": [
+   2,
+   1
+  ],
+  "p": 0.29285714285714287,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 7,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 17,
+  "wins": 6,
+  "losses": 0,
+  "halves": [
+   5,
+   1
+  ],
+  "p": 0.005952380952380952,
+  "adjusted": 0.5714285714285714,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 7,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 15,
+  "wins": 5,
+  "losses": 1,
+  "halves": [
+   3,
+   1
+  ],
+  "p": 0.14375,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 14,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 13,
+  "wins": 2,
+  "losses": 0,
+  "halves": [
+   2,
+   0
+  ],
+  "p": 0.75,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 14,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 15,
+  "wins": 4,
+  "losses": 0,
+  "halves": [
+   4,
+   0
+  ],
+  "p": 0.21428571428571427,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_europe",
+  "lead": 14,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 11,
+  "hits": 15,
+  "wins": 4,
+  "losses": 0,
+  "halves": [
+   4,
+   0
+  ],
+  "p": 0.2857142857142857,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 1,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 14,
+  "wins": 2,
+  "losses": 4,
+  "halves": [
+   -2,
+   0
+  ],
+  "p": 0.8214285714285714,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 1,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 12,
+  "wins": 1,
+  "losses": 5,
+  "halves": [
+   -3,
+   -1
+  ],
+  "p": 0.9839285714285714,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 1,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 14,
+  "wins": 2,
+  "losses": 4,
+  "halves": [
+   -2,
+   0
+  ],
+  "p": 0.8571428571428571,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 3,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 14,
+  "wins": 2,
+  "losses": 4,
+  "halves": [
+   -2,
+   0
+  ],
+  "p": 0.8214285714285714,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 3,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 12,
+  "wins": 1,
+  "losses": 5,
+  "halves": [
+   -3,
+   -1
+  ],
+  "p": 0.9839285714285714,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 3,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 14,
+  "wins": 2,
+  "losses": 4,
+  "halves": [
+   -2,
+   0
+  ],
+  "p": 0.8571428571428571,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 7,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 13,
+  "wins": 1,
+  "losses": 4,
+  "halves": [
+   -2,
+   -1
+  ],
+  "p": 0.9785714285714285,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 7,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 11,
+  "wins": 1,
+  "losses": 6,
+  "halves": [
+   -4,
+   -1
+  ],
+  "p": 0.9794642857142857,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 7,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 13,
+  "wins": 1,
+  "losses": 4,
+  "halves": [
+   -2,
+   -1
+  ],
+  "p": 0.9785714285714285,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 14,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 14,
+  "wins": 0,
+  "losses": 2,
+  "halves": [
+   -2,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 14,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 12,
+  "wins": 1,
+  "losses": 5,
+  "halves": [
+   -3,
+   -1
+  ],
+  "p": 0.9821428571428571,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_asia",
+  "lead": 14,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 16,
+  "hits": 13,
+  "wins": 1,
+  "losses": 4,
+  "halves": [
+   -2,
+   -1
+  ],
+  "p": 0.9785714285714285,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 1,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 3,
+  "losses": 3,
+  "halves": [
+   -1,
+   1
+  ],
+  "p": 0.7321428571428571,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 1,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 11,
+  "wins": 2,
+  "losses": 3,
+  "halves": [
+   0,
+   -1
+  ],
+  "p": 0.9107142857142857,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 1,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 11,
+  "wins": 2,
+  "losses": 3,
+  "halves": [
+   -1,
+   0
+  ],
+  "p": 0.9642857142857143,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 3,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 3,
+  "losses": 3,
+  "halves": [
+   -1,
+   1
+  ],
+  "p": 0.7321428571428571,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 3,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 11,
+  "wins": 2,
+  "losses": 3,
+  "halves": [
+   0,
+   -1
+  ],
+  "p": 0.9107142857142857,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 3,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 11,
+  "wins": 2,
+  "losses": 3,
+  "halves": [
+   -1,
+   0
+  ],
+  "p": 0.9642857142857143,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 7,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 10,
+  "wins": 1,
+  "losses": 3,
+  "halves": [
+   -1,
+   -1
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 7,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 9,
+  "wins": 2,
+  "losses": 5,
+  "halves": [
+   -2,
+   -1
+  ],
+  "p": 0.9848214285714286,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 7,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 10,
+  "wins": 1,
+  "losses": 3,
+  "halves": [
+   -1,
+   -1
+  ],
+  "p": 0.9857142857142858,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 14,
+  "model": "original",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 11,
+  "wins": 1,
+  "losses": 2,
+  "halves": [
+   0,
+   -1
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 14,
+  "model": "trend",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 10,
+  "wins": 2,
+  "losses": 4,
+  "halves": [
+   -1,
+   -1
+  ],
+  "p": 0.9708333333333333,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "gas_gap",
+  "lead": 14,
+  "model": "both",
+  "start": 2018,
+  "end": 2025,
+  "n": 24,
+  "calendar": 12,
+  "hits": 9,
+  "wins": 1,
+  "losses": 4,
+  "halves": [
+   -2,
+   -1
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 1,
+  "model": "original",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 8,
+  "wins": 0,
+  "losses": 1,
+  "halves": [
+   -1,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 1,
+  "model": "trend",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 8,
+  "wins": 0,
+  "losses": 1,
+  "halves": [
+   -1,
+   0
+  ],
+  "p": 0.8833333333333333,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 1,
+  "model": "both",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 8,
+  "wins": 0,
+  "losses": 1,
+  "halves": [
+   -1,
+   0
+  ],
+  "p": 0.9333333333333333,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 3,
+  "model": "original",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 0.7333333333333333,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 3,
+  "model": "trend",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 8,
+  "wins": 0,
+  "losses": 1,
+  "halves": [
+   -1,
+   0
+  ],
+  "p": 0.85,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 3,
+  "model": "both",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 8,
+  "wins": 0,
+  "losses": 1,
+  "halves": [
+   -1,
+   0
+  ],
+  "p": 0.9333333333333333,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 7,
+  "model": "original",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 0.8333333333333334,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 7,
+  "model": "trend",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 0.6666666666666666,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 7,
+  "model": "both",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 0.8333333333333334,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 14,
+  "model": "original",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 0.8333333333333334,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 14,
+  "model": "trend",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 0.7,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "charters",
+  "lead": 14,
+  "model": "both",
+  "start": 2020,
+  "end": 2025,
+  "n": 18,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 0.8333333333333334,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 1,
+  "model": "original",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 1,
+  "model": "trend",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 0.75,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 1,
+  "model": "both",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 3,
+  "model": "original",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 3,
+  "model": "trend",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 0.5,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 3,
+  "model": "both",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 7,
+  "model": "original",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 7,
+  "model": "trend",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 0.75,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 7,
+  "model": "both",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 14,
+  "model": "original",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 10,
+  "wins": 1,
+  "losses": 0,
+  "halves": [
+   1,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 14,
+  "model": "trend",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 1,
+  "losses": 1,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "share",
+  "lead": 14,
+  "model": "both",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 9,
+  "hits": 9,
+  "wins": 1,
+  "losses": 1,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 1,
+  "model": "original",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 1,
+  "model": "trend",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 1,
+  "model": "both",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 3,
+  "model": "original",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 3,
+  "model": "trend",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 3,
+  "model": "both",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 7,
+  "model": "original",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 7,
+  "model": "trend",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 7,
+  "model": "both",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 14,
+  "model": "original",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 14,
+  "model": "trend",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ },
+ {
+  "market": "departures",
+  "lead": 14,
+  "model": "both",
+  "start": 2021,
+  "end": 2024,
+  "n": 12,
+  "calendar": 12,
+  "hits": 12,
+  "wins": 0,
+  "losses": 0,
+  "halves": [
+   0,
+   0
+  ],
+  "p": 1.0,
+  "adjusted": 1.0,
+  "passes": false
+ }
+]

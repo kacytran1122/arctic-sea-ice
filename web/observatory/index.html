@@ -27,19 +27,66 @@
           <a href="/">Seasonal study ↗</a>
         </div>
         <nav class="links" aria-label="Research views">
-          <a href="#lng">LNG shipping</a><a href="#yamal">Markets</a><a href="#outlook">Ice outlook</a>
+          <a href="#test">Ice &amp; prices</a><a href="#lng">LNG shipping</a
+          ><a href="#outlook">Ice outlook</a>
           <details id="more">
             <summary>More</summary>
             <div>
-              <a href="#signals">Freight &amp; gas</a><a href="#markets-panel">Market prices</a
-              ><a href="#live">Live accuracy</a><a href="#backtest">Ice history</a
-              ><a href="#traffic">Port traffic</a>
+              <a href="#yamal">Yamal markets</a><a href="#signals">Freight &amp; gas</a
+              ><a href="#markets-panel">Market prices</a><a href="#live">Live accuracy</a
+              ><a href="#backtest">Ice history</a><a href="#traffic">Port traffic</a>
             </div>
           </details>
         </nav>
       </div>
     </header>
     <main class="wrap">
+      <section id="test" aria-labelledby="test-title">
+        <span class="period">Northern Sea Route &nbsp; / &nbsp; Monthly direction</span>
+        <h2 id="test-title">Does Arctic ice help predict prices?</h2>
+        <div id="blend-status" role="status">Checking the calendar comparison…</div>
+        <div id="blend-body" hidden>
+          <div class="blend-tools">
+            <div id="blend-leads" role="group" aria-label="Ice forecast length">
+              <button value="1" aria-pressed="true">1 day</button
+              ><button value="3" aria-pressed="false">3 days</button
+              ><button value="7" aria-pressed="false">7 days</button
+              ><button value="14" aria-pressed="false">14 days</button>
+            </div>
+            <label><input type="checkbox" id="percent" /> Accuracy %</label>
+          </div>
+          <div id="blend-grid" aria-live="polite"></div>
+          <details>
+            <summary>How the forecasts combine</summary>
+            <p>
+              At each month-end, we used the calendar and ice forecasts to call the next month’s direction.
+              Each year contributes August, September and October.
+            </p>
+            <p>
+              The calendar uses past rises minus declines or flat months, divided by the number of years. We
+              add the change in opening probability versus normal, reversing its sign where more open water
+              should lower prices. Both averages the two ice signals first.
+            </p>
+            <p>
+              Bulk freight uses an activity proxy. Asia share measures recorded LNG destinations. We tested
+              directions, not investment returns. The blends were designed after seeing earlier results.
+            </p>
+            <a href="#backtest">Route forecast accuracy →</a> · <a href="#lng">Voyage history →</a>
+          </details>
+          <details>
+            <summary>All scores &amp; luck checks</summary>
+            <p>
+              We shuffled ice years while keeping months together. A pass required better results in both
+              halves, over 50% correct and an adjusted p below 0.05 across all 96 tests.
+            </p>
+            <div id="blend-audit"></div>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/combined.md"
+              >Rules &amp; sources ↗</a
+            >
+            · <a href="/combined.json" download>Download scores ↓</a>
+          </details>
+        </div>
+      </section>
       <section id="lng" aria-labelledby="ship-title">
         <span class="period">Yamal LNG &nbsp; / &nbsp; Seasonal backtest</span>
         <h2 id="ship-title" aria-live="polite">Loading voyages…</h2>
