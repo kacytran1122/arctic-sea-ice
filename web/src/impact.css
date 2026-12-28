@@ -1,0 +1,128 @@
+#imp {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#imp .labgrid {
+  margin-top: 17px;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4%;
+}
+#lab #imp .ir {
+  display: grid;
+  grid-template-columns: 111px 1fr 51px 51px 49px;
+  gap: 5px;
+  align-items: center;
+  text-align: right;
+  color: var(--ink);
+  font: 14px system-ui;
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  padding: 0 5px;
+  background: white;
+}
+#lab #imp .ir > :first-child {
+  text-align: left;
+}
+#lab #imp button.ir {
+  min-height: 42px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+#lab #imp button.ir:is(:hover, [aria-pressed="true"]) {
+  background: #eff5ef;
+  box-shadow: inset 3px 0 #276848;
+}
+#lab #imp button.ir span:nth-child(4) {
+  color: #156688;
+  font-weight: 600;
+}
+#imp .ir-bars i {
+  display: block;
+  height: 6px;
+  background: #94a59e;
+}
+#imp .ir-bars i + i {
+  background: #196c91;
+  margin-top: 3px;
+}
+#lab #imp .ih {
+  padding-bottom: 5px;
+}
+#lab #imp .im {
+  color: #9b4213;
+}
+#imp .ip {
+  color: #286442;
+}
+#lab #imp small {
+  font-size: 12px;
+}
+#lab #imp .i-cells {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  margin: 10px 0;
+}
+#lab #imp .i-cells button {
+  border-radius: 3px;
+  border: none;
+  font: 13px system-ui;
+  height: 24px;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  cursor: pointer;
+}
+#lab #imp .i-hit {
+  background: #286442;
+  color: white;
+}
+#lab #imp .i-miss {
+  background: #fae8db;
+  color: #943f10;
+}
+#imp .i-cells button:is(:hover, [aria-pressed="true"]) {
+  outline: 2px solid #173943;
+}
+#i-read {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+#i-read small {
+  display: block;
+}
+#lab #imp details {
+  margin-bottom: 0;
+}
+#lab #gas-replay {
+  border-top: 0;
+  margin-top: 0;
+}
+@media (max-width: 850px) {
+  #imp .labgrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+@media (max-width: 500px) {
+  #lab #imp .ir {
+    grid-template-columns: 92px 1fr 41px 41px 39px;
+    font-size: 12px;
+    gap: 3px;
+  }
+  #lab #imp .ih small {
+    font-size: 11px;
+  }
+  #lab #imp button.ir {
+    min-height: 36px;
+  }
+  #lab #imp .i-cells button {
+    height: 22px;
+  }
+  #imp .labgrid {
+    margin-top: 10px;
+  }
+}

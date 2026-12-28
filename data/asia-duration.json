@@ -1,0 +1,502 @@
+[
+ {
+  "day": "2020-07-05",
+  "days": 20,
+  "country": "China"
+ },
+ {
+  "day": "2020-07-15",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2020-07-24",
+  "days": 21,
+  "country": "China"
+ },
+ {
+  "day": "2020-08-17",
+  "days": 18,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2020-08-21",
+  "days": 20,
+  "country": "China"
+ },
+ {
+  "day": "2020-08-28",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2020-09-07",
+  "days": 23,
+  "country": "China"
+ },
+ {
+  "day": "2020-09-08",
+  "days": 17,
+  "country": "Japan"
+ },
+ {
+  "day": "2020-09-23",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2020-09-24",
+  "days": 22,
+  "country": "China"
+ },
+ {
+  "day": "2020-09-28",
+  "days": 15,
+  "country": "Japan"
+ },
+ {
+  "day": "2020-09-30",
+  "days": 20,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2020-10-14",
+  "days": 38,
+  "country": "China"
+ },
+ {
+  "day": "2020-10-19",
+  "days": 22,
+  "country": "China"
+ },
+ {
+  "day": "2020-11-01",
+  "days": 40,
+  "country": "China"
+ },
+ {
+  "day": "2020-11-13",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2021-07-03",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2021-07-08",
+  "days": 18,
+  "country": "Japan"
+ },
+ {
+  "day": "2021-07-11",
+  "days": 18,
+  "country": "Japan"
+ },
+ {
+  "day": "2021-07-12",
+  "days": 18,
+  "country": "China"
+ },
+ {
+  "day": "2021-07-15",
+  "days": 21,
+  "country": "South Korea"
+ },
+ {
+  "day": "2021-07-16",
+  "days": 35,
+  "country": "China"
+ },
+ {
+  "day": "2021-07-17",
+  "days": 18,
+  "country": "China"
+ },
+ {
+  "day": "2021-07-27",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2021-07-28",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2021-08-07",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2021-08-16",
+  "days": 19,
+  "country": "China"
+ },
+ {
+  "day": "2021-08-28",
+  "days": 18,
+  "country": "China"
+ },
+ {
+  "day": "2021-08-31",
+  "days": 22,
+  "country": "China"
+ },
+ {
+  "day": "2021-09-03",
+  "days": 20,
+  "country": "China"
+ },
+ {
+  "day": "2021-09-12",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2021-09-13",
+  "days": 18,
+  "country": "China"
+ },
+ {
+  "day": "2021-09-26",
+  "days": 18,
+  "country": "China"
+ },
+ {
+  "day": "2021-10-03",
+  "days": 18,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2021-10-04",
+  "days": 21,
+  "country": "China"
+ },
+ {
+  "day": "2021-10-08",
+  "days": 35,
+  "country": "China"
+ },
+ {
+  "day": "2021-10-19",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2021-10-20",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2021-10-29",
+  "days": 16,
+  "country": "South Korea"
+ },
+ {
+  "day": "2021-10-31",
+  "days": 58,
+  "country": "Japan"
+ },
+ {
+  "day": "2021-11-03",
+  "days": 37,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2021-11-05",
+  "days": 43,
+  "country": "China"
+ },
+ {
+  "day": "2021-11-07",
+  "days": 18,
+  "country": "South Korea"
+ },
+ {
+  "day": "2021-11-13",
+  "days": 43,
+  "country": "China"
+ },
+ {
+  "day": "2022-07-17",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2022-07-31",
+  "days": 19,
+  "country": "China"
+ },
+ {
+  "day": "2022-09-10",
+  "days": 19,
+  "country": "China"
+ },
+ {
+  "day": "2022-09-12",
+  "days": 15,
+  "country": "China"
+ },
+ {
+  "day": "2022-09-23",
+  "days": 18,
+  "country": "China"
+ },
+ {
+  "day": "2022-10-13",
+  "days": 21,
+  "country": "China"
+ },
+ {
+  "day": "2022-10-28",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2022-11-13",
+  "days": 31,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2023-07-07",
+  "days": 24,
+  "country": "Japan"
+ },
+ {
+  "day": "2023-07-10",
+  "days": 22,
+  "country": "China"
+ },
+ {
+  "day": "2023-07-11",
+  "days": 3,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2023-07-16",
+  "days": 20,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2023-07-18",
+  "days": 25,
+  "country": "China"
+ },
+ {
+  "day": "2023-07-19",
+  "days": 25,
+  "country": "China"
+ },
+ {
+  "day": "2023-07-29",
+  "days": 1,
+  "country": "China"
+ },
+ {
+  "day": "2023-07-30",
+  "days": 16,
+  "country": "China"
+ },
+ {
+  "day": "2023-08-08",
+  "days": 31,
+  "country": "China"
+ },
+ {
+  "day": "2023-08-13",
+  "days": 21,
+  "country": "China"
+ },
+ {
+  "day": "2023-08-30",
+  "days": 26,
+  "country": "Japan"
+ },
+ {
+  "day": "2023-09-09",
+  "days": 22,
+  "country": "China"
+ },
+ {
+  "day": "2023-09-14",
+  "days": 7,
+  "country": "China"
+ },
+ {
+  "day": "2023-09-15",
+  "days": 6,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2023-09-17",
+  "days": 27,
+  "country": "South Korea"
+ },
+ {
+  "day": "2023-09-23",
+  "days": 20,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2023-09-29",
+  "days": 35,
+  "country": "South Korea"
+ },
+ {
+  "day": "2023-10-03",
+  "days": 26,
+  "country": "China"
+ },
+ {
+  "day": "2023-10-09",
+  "days": 44,
+  "country": "China"
+ },
+ {
+  "day": "2023-10-11",
+  "days": 51,
+  "country": "Hong Kong"
+ },
+ {
+  "day": "2023-10-13",
+  "days": 0,
+  "country": "China"
+ },
+ {
+  "day": "2023-10-13",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2023-10-23",
+  "days": 17,
+  "country": "China"
+ },
+ {
+  "day": "2023-10-31",
+  "days": 18,
+  "country": "China"
+ },
+ {
+  "day": "2023-11-04",
+  "days": 31,
+  "country": "China"
+ },
+ {
+  "day": "2023-11-14",
+  "days": 16,
+  "country": "China"
+ },
+ {
+  "day": "2023-11-18",
+  "days": 38,
+  "country": "China"
+ },
+ {
+  "day": "2024-07-12",
+  "days": 15,
+  "country": "China"
+ },
+ {
+  "day": "2024-07-18",
+  "days": 8,
+  "country": "South Korea"
+ },
+ {
+  "day": "2024-07-28",
+  "days": 8,
+  "country": "South Korea"
+ },
+ {
+  "day": "2024-07-29",
+  "days": 9,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2024-07-31",
+  "days": 11,
+  "country": "China"
+ },
+ {
+  "day": "2024-08-07",
+  "days": 8,
+  "country": "China"
+ },
+ {
+  "day": "2024-08-14",
+  "days": 6,
+  "country": "Japan"
+ },
+ {
+  "day": "2024-08-18",
+  "days": 6,
+  "country": "South Korea"
+ },
+ {
+  "day": "2024-08-28",
+  "days": 11,
+  "country": "China"
+ },
+ {
+  "day": "2024-09-01",
+  "days": 4,
+  "country": "South Korea"
+ },
+ {
+  "day": "2024-09-02",
+  "days": 12,
+  "country": "China"
+ },
+ {
+  "day": "2024-09-09",
+  "days": 7,
+  "country": "South Korea"
+ },
+ {
+  "day": "2024-09-11",
+  "days": 15,
+  "country": "China"
+ },
+ {
+  "day": "2024-09-23",
+  "days": 5,
+  "country": "South Korea"
+ },
+ {
+  "day": "2024-10-03",
+  "days": 8,
+  "country": "South Korea"
+ },
+ {
+  "day": "2024-10-05",
+  "days": 42,
+  "country": "Hong Kong"
+ },
+ {
+  "day": "2024-10-13",
+  "days": 1,
+  "country": "Taiwan"
+ },
+ {
+  "day": "2024-10-26",
+  "days": 41,
+  "country": "China"
+ },
+ {
+  "day": "2024-10-27",
+  "days": 6,
+  "country": "China"
+ },
+ {
+  "day": "2024-10-28",
+  "days": 38,
+  "country": "China"
+ },
+ {
+  "day": "2024-11-04",
+  "days": 42,
+  "country": "China"
+ }
+]

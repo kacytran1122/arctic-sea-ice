@@ -1,0 +1,1468 @@
+{
+ "duration": {
+  "rows": [
+   {
+    "day": "2021-07-03",
+    "days": 17,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.006622516556291391
+   },
+   {
+    "day": "2021-07-12",
+    "days": 18,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.034918982165852
+   },
+   {
+    "day": "2021-07-16",
+    "days": 35,
+    "country": "China",
+    "usual": 20,
+    "actual": true,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.07681316205381028
+   },
+   {
+    "day": "2021-07-17",
+    "days": 18,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.07988228848994315
+   },
+   {
+    "day": "2021-07-27",
+    "days": 17,
+    "country": "China",
+    "usual": 20.0,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.0846570900585801
+   },
+   {
+    "day": "2021-07-28",
+    "days": 17,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.06170248189080969
+   },
+   {
+    "day": "2021-08-07",
+    "days": 17,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.0029136405669155097
+   },
+   {
+    "day": "2021-08-16",
+    "days": 19,
+    "country": "China",
+    "usual": 20.5,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.06696964620184825
+   },
+   {
+    "day": "2021-08-28",
+    "days": 18,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.3487600335560548
+   },
+   {
+    "day": "2021-08-31",
+    "days": 22,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.3051349602599731
+   },
+   {
+    "day": "2021-09-03",
+    "days": 20,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.31379416858837905
+   },
+   {
+    "day": "2021-09-12",
+    "days": 17,
+    "country": "China",
+    "usual": 20,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.2881312548042808
+   },
+   {
+    "day": "2021-09-13",
+    "days": 18,
+    "country": "China",
+    "usual": 21.0,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.2958928479038553
+   },
+   {
+    "day": "2021-09-26",
+    "days": 18,
+    "country": "China",
+    "usual": 22.0,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.34038145711042533
+   },
+   {
+    "day": "2021-10-04",
+    "days": 21,
+    "country": "China",
+    "usual": 22.5,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.10446095454082571
+   },
+   {
+    "day": "2021-10-08",
+    "days": 35,
+    "country": "China",
+    "usual": 22.5,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.04695569754874909
+   },
+   {
+    "day": "2021-10-19",
+    "days": 17,
+    "country": "China",
+    "usual": 22.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.03542917011589404
+   },
+   {
+    "day": "2021-10-20",
+    "days": 17,
+    "country": "China",
+    "usual": 22.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.02880665355960265
+   },
+   {
+    "day": "2021-11-05",
+    "days": 43,
+    "country": "China",
+    "usual": 30.0,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.0033112582781456954
+   },
+   {
+    "day": "2021-11-13",
+    "days": 43,
+    "country": "China",
+    "usual": 30.0,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.0033112582781456954
+   },
+   {
+    "day": "2022-07-17",
+    "days": 17,
+    "country": "China",
+    "usual": 18,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.05738005311810155
+   },
+   {
+    "day": "2022-07-31",
+    "days": 19,
+    "country": "China",
+    "usual": 18,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.01928681680660671
+   },
+   {
+    "day": "2022-09-10",
+    "days": 19,
+    "country": "China",
+    "usual": 19.5,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.2617738298496137
+   },
+   {
+    "day": "2022-09-12",
+    "days": 15,
+    "country": "China",
+    "usual": 19.5,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.2796433375709555
+   },
+   {
+    "day": "2022-09-23",
+    "days": 18,
+    "country": "China",
+    "usual": 19.0,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.397614322698721
+   },
+   {
+    "day": "2022-10-13",
+    "days": 21,
+    "country": "China",
+    "usual": 21,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.09244392849751655
+   },
+   {
+    "day": "2022-10-28",
+    "days": 17,
+    "country": "China",
+    "usual": 28.5,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.009933774834437087
+   },
+   {
+    "day": "2023-07-10",
+    "days": 22,
+    "country": "China",
+    "usual": 17.5,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.029801324503311258
+   },
+   {
+    "day": "2023-07-18",
+    "days": 25,
+    "country": "China",
+    "usual": 18,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.061497715278823
+   },
+   {
+    "day": "2023-07-19",
+    "days": 25,
+    "country": "China",
+    "usual": 18,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.04439881730696869
+   },
+   {
+    "day": "2023-07-29",
+    "days": 1,
+    "country": "China",
+    "usual": 18.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.013650763880676459
+   },
+   {
+    "day": "2023-07-30",
+    "days": 16,
+    "country": "China",
+    "usual": 18.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.021440363754622882
+   },
+   {
+    "day": "2023-08-08",
+    "days": 31,
+    "country": "China",
+    "usual": 18,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.1092821158344622
+   },
+   {
+    "day": "2023-08-13",
+    "days": 21,
+    "country": "China",
+    "usual": 18.0,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.007492339510654922
+   },
+   {
+    "day": "2023-09-09",
+    "days": 22,
+    "country": "China",
+    "usual": 19,
+    "actual": true,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.1804383998787844
+   },
+   {
+    "day": "2023-09-14",
+    "days": 7,
+    "country": "China",
+    "usual": 19,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.2187404684297145
+   },
+   {
+    "day": "2023-09-15",
+    "days": 6,
+    "country": "Taiwan",
+    "usual": 18,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.2306092598204429
+   },
+   {
+    "day": "2023-10-03",
+    "days": 26,
+    "country": "China",
+    "usual": 19,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.2323910629286897
+   },
+   {
+    "day": "2023-10-09",
+    "days": 44,
+    "country": "China",
+    "usual": 18.5,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.07416339298032955
+   },
+   {
+    "day": "2023-10-13",
+    "days": 0,
+    "country": "China",
+    "usual": 18,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.06153572537251656
+   },
+   {
+    "day": "2023-10-13",
+    "days": 17,
+    "country": "China",
+    "usual": 18,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.06153572537251656
+   },
+   {
+    "day": "2023-10-23",
+    "days": 17,
+    "country": "China",
+    "usual": 21.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.026490066225165563
+   },
+   {
+    "day": "2023-10-31",
+    "days": 18,
+    "country": "China",
+    "usual": 21.5,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.0033112582781456954
+   },
+   {
+    "day": "2023-11-04",
+    "days": 31,
+    "country": "China",
+    "usual": 21.5,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.0033112582781456954
+   },
+   {
+    "day": "2023-11-14",
+    "days": 16,
+    "country": "China",
+    "usual": 22,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.0033112582781456954
+   },
+   {
+    "day": "2023-11-18",
+    "days": 38,
+    "country": "China",
+    "usual": 19.5,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.0033112582781456954
+   },
+   {
+    "day": "2024-07-12",
+    "days": 15,
+    "country": "China",
+    "usual": 18.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.02532174824089404
+   },
+   {
+    "day": "2024-07-29",
+    "days": 9,
+    "country": "Taiwan",
+    "usual": 18,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.041011159482418805
+   },
+   {
+    "day": "2024-07-31",
+    "days": 11,
+    "country": "China",
+    "usual": 18.5,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.01287430276332388
+   },
+   {
+    "day": "2024-08-07",
+    "days": 8,
+    "country": "China",
+    "usual": 19.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.010994165878271844
+   },
+   {
+    "day": "2024-08-28",
+    "days": 11,
+    "country": "China",
+    "usual": 18.0,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.2819976200331126
+   },
+   {
+    "day": "2024-09-02",
+    "days": 12,
+    "country": "China",
+    "usual": 19,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.2254844596628537
+   },
+   {
+    "day": "2024-09-11",
+    "days": 15,
+    "country": "China",
+    "usual": 19.5,
+    "actual": false,
+    "base": false,
+    "ice": false,
+    "anomaly": 0.11744459062598545
+   },
+   {
+    "day": "2024-10-03",
+    "days": 8,
+    "country": "South Korea",
+    "usual": 27,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.13471388658940397
+   },
+   {
+    "day": "2024-10-13",
+    "days": 1,
+    "country": "Taiwan",
+    "usual": 20.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.09327400662251656
+   },
+   {
+    "day": "2024-10-26",
+    "days": 41,
+    "country": "China",
+    "usual": 21.0,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.016556291390728478
+   },
+   {
+    "day": "2024-10-27",
+    "days": 6,
+    "country": "China",
+    "usual": 21.0,
+    "actual": false,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.013245033112582781
+   },
+   {
+    "day": "2024-10-28",
+    "days": 38,
+    "country": "China",
+    "usual": 21,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.009933774834437087
+   },
+   {
+    "day": "2024-11-04",
+    "days": 42,
+    "country": "China",
+    "usual": 21.0,
+    "actual": true,
+    "base": false,
+    "ice": true,
+    "anomaly": -0.0033112582781456954
+   }
+  ],
+  "base": 42,
+  "hits": 35,
+  "wins": 15,
+  "losses": 22,
+  "years": [
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "p": 0.9375,
+  "skipped": 25,
+  "slow": 17,
+  "detected": 15,
+  "falseAlarms": 22,
+  "adjusted": 1.0
+ },
+ "charter": {
+  "rows": [
+   {
+    "day": "2020-08",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.8707181047817043
+   },
+   {
+    "day": "2020-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.4072847682119205
+   },
+   {
+    "day": "2020-10",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.6291324123672273
+   },
+   {
+    "day": "2021-08",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.019237235096351363
+   },
+   {
+    "day": "2021-09",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.3051349602599731
+   },
+   {
+    "day": "2021-10",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.18097940969907805
+   },
+   {
+    "day": "2022-08",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.01928681680660671
+   },
+   {
+    "day": "2022-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.27441014658458274
+   },
+   {
+    "day": "2022-10",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.28748383734608385
+   },
+   {
+    "day": "2023-08",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.0316929653455678
+   },
+   {
+    "day": "2023-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.2800336084092163
+   },
+   {
+    "day": "2023-10",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.3087530149942842
+   },
+   {
+    "day": "2024-08",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.01287430276332388
+   },
+   {
+    "day": "2024-09",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.2430763227786975
+   },
+   {
+    "day": "2024-10",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.283790232773573
+   },
+   {
+    "day": "2025-08",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.10192707941375675
+   },
+   {
+    "day": "2025-09",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.08786661899341686
+   },
+   {
+    "day": "2025-10",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.004962015943493603
+   },
+   {
+    "day": "2026-08",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": -0.07342903091493216
+   },
+   {
+    "day": "2026-09",
+    "actual": false,
+    "ice": false,
+    "base": false,
+    "anomaly": 0.15625291028559596
+   },
+   {
+    "day": "2026-10",
+    "actual": true,
+    "ice": false,
+    "base": false,
+    "anomaly": 0.3551976188908359
+   }
+  ],
+  "base": 11,
+  "hits": 10,
+  "wins": 5,
+  "losses": 6,
+  "years": [
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "p": 0.671875,
+  "adjusted": 1.0
+ },
+ "asia": {
+  "rows": [
+   {
+    "day": "2018-08",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.014941798207656024,
+    "levels": [
+     2.35121004444945,
+     2.48632070335031
+    ]
+   },
+   {
+    "day": "2018-09",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.47869208993614,
+    "levels": [
+     2.48632070335031,
+     1.57161981658227
+    ]
+   },
+   {
+    "day": "2018-10",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.4477576928409269,
+    "levels": [
+     1.57161981658227,
+     1.43973757470132
+    ]
+   },
+   {
+    "day": "2019-08",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.22310187365838485,
+    "levels": [
+     0.82340391744803,
+     1.01003059587509
+    ]
+   },
+   {
+    "day": "2019-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.43724029165681166,
+    "levels": [
+     1.01003059587509,
+     1.96771922329473
+    ]
+   },
+   {
+    "day": "2019-10",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.6254363897174844,
+    "levels": [
+     1.96771922329473,
+     2.67766705862972
+    ]
+   },
+   {
+    "day": "2020-08",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.8707181047817043,
+    "levels": [
+     0.6460937,
+     1.01414874
+    ]
+   },
+   {
+    "day": "2020-09",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.4072847682119205,
+    "levels": [
+     1.01414874,
+     0.754777153
+    ]
+   },
+   {
+    "day": "2020-10",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.6291324123672273,
+    "levels": [
+     0.754777153,
+     1.307996547
+    ]
+   },
+   {
+    "day": "2021-08",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.019237235096351363,
+    "levels": [
+     1.57257158,
+     1.36483452
+    ]
+   },
+   {
+    "day": "2021-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.3051349602599731,
+    "levels": [
+     1.36483452,
+     1.83012731
+    ]
+   },
+   {
+    "day": "2021-10",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.18097940969907805,
+    "levels": [
+     1.83012731,
+     5.25109521
+    ]
+   },
+   {
+    "day": "2022-08",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.01928681680660671,
+    "levels": [
+     -9.97641252,
+     -15.81973933
+    ]
+   },
+   {
+    "day": "2022-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.27441014658458274,
+    "levels": [
+     -15.81973933,
+     -10.49685467
+    ]
+   },
+   {
+    "day": "2022-10",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.28748383734608385,
+    "levels": [
+     -10.49685467,
+     8.93536315
+    ]
+   },
+   {
+    "day": "2023-08",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.0316929653455678,
+    "levels": [
+     1.269471344,
+     1.03553325
+    ]
+   },
+   {
+    "day": "2023-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.2800336084092163,
+    "levels": [
+     1.03553325,
+     1.72356984
+    ]
+   },
+   {
+    "day": "2023-10",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.3087530149942842,
+    "levels": [
+     1.72356984,
+     1.90456628
+    ]
+   },
+   {
+    "day": "2024-08",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": -0.01287430276332388,
+    "levels": [
+     1.75520759,
+     1.0191541
+    ]
+   },
+   {
+    "day": "2024-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.2430763227786975,
+    "levels": [
+     1.0191541,
+     1.339188
+    ]
+   },
+   {
+    "day": "2024-10",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.283790232773573,
+    "levels": [
+     1.339188,
+     0.358
+    ]
+   },
+   {
+    "day": "2025-08",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": -0.10192707941375675,
+    "levels": [
+     0.79035381,
+     0.54576767
+    ]
+   },
+   {
+    "day": "2025-09",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.08786661899341686,
+    "levels": [
+     0.54576767,
+     0.274
+    ]
+   },
+   {
+    "day": "2025-10",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": -0.004962015943493603,
+    "levels": [
+     0.274,
+     -0.055
+    ]
+   },
+   {
+    "day": "2026-08",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": -0.07342903091493216,
+    "levels": [
+     1.632,
+     1.116
+    ]
+   },
+   {
+    "day": "2026-09",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.15625291028559596,
+    "levels": [
+     1.116,
+     1.143
+    ]
+   },
+   {
+    "day": "2026-10",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": 0.3551976188908359,
+    "levels": [
+     1.143,
+     0.354
+    ]
+   }
+  ],
+  "base": 17,
+  "hits": 8,
+  "wins": 6,
+  "losses": 15,
+  "years": [
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "p": 0.9921875,
+  "adjusted": 1.0
+ },
+ "us": {
+  "rows": [
+   {
+    "day": "2018-08",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.014941798207656024,
+    "levels": [
+     4.827880864641462,
+     5.195853209693173
+    ]
+   },
+   {
+    "day": "2018-09",
+    "actual": true,
+    "ice": true,
+    "base": false,
+    "anomaly": 0.47869208993614,
+    "levels": [
+     5.195853209693173,
+     6.62138018341773
+    ]
+   },
+   {
+    "day": "2018-10",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": 0.4477576928409269,
+    "levels": [
+     6.62138018341773,
+     5.388523294863854
+    ]
+   },
+   {
+    "day": "2019-08",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.22310187365838485,
+    "levels": [
+     1.293769995595452,
+     1.096560313215816
+    ]
+   },
+   {
+    "day": "2019-09",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": 0.43724029165681166,
+    "levels": [
+     1.096560313215816,
+     0.579661729086223
+    ]
+   },
+   {
+    "day": "2019-10",
+    "actual": true,
+    "ice": true,
+    "base": false,
+    "anomaly": 0.6254363897174844,
+    "levels": [
+     0.579661729086223,
+     0.998854680500719
+    ]
+   },
+   {
+    "day": "2020-08",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.8707181047817043,
+    "levels": [
+     -0.123919786695652,
+     0.27108935552381
+    ]
+   },
+   {
+    "day": "2020-09",
+    "actual": true,
+    "ice": true,
+    "base": false,
+    "anomaly": 0.4072847682119205,
+    "levels": [
+     0.27108935552381,
+     1.569995574
+    ]
+   },
+   {
+    "day": "2020-10",
+    "actual": true,
+    "ice": true,
+    "base": false,
+    "anomaly": 0.6291324123672273,
+    "levels": [
+     1.569995574,
+     1.984730725909091
+    ]
+   },
+   {
+    "day": "2021-08",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.019237235096351363,
+    "levels": [
+     8.714701145454544,
+     11.246756392727272
+    ]
+   },
+   {
+    "day": "2021-09",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.3051349602599731,
+    "levels": [
+     11.246756392727272,
+     17.136009058181816
+    ]
+   },
+   {
+    "day": "2021-10",
+    "actual": true,
+    "ice": false,
+    "base": false,
+    "anomaly": -0.18097940969907805,
+    "levels": [
+     17.136009058181816,
+     24.24271431857143
+    ]
+   },
+   {
+    "day": "2022-08",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": -0.01928681680660671,
+    "levels": [
+     44.03686490095238,
+     61.19984802565217
+    ]
+   },
+   {
+    "day": "2022-09",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.27441014658458274,
+    "levels": [
+     61.19984802565217,
+     47.3441274
+    ]
+   },
+   {
+    "day": "2022-10",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": -0.28748383734608385,
+    "levels": [
+     47.3441274,
+     14.712827326190476
+    ]
+   },
+   {
+    "day": "2023-08",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": -0.0316929653455678,
+    "levels": [
+     6.967909612190476,
+     8.069160430434783
+    ]
+   },
+   {
+    "day": "2023-09",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.2800336084092163,
+    "levels": [
+     8.069160430434783,
+     8.72745396952381
+    ]
+   },
+   {
+    "day": "2023-10",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.3087530149942842,
+    "levels": [
+     8.72745396952381,
+     10.222479173636364
+    ]
+   },
+   {
+    "day": "2024-08",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": -0.01287430276332388,
+    "levels": [
+     8.024575018695652,
+     10.0988459
+    ]
+   },
+   {
+    "day": "2024-09",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.2430763227786975,
+    "levels": [
+     10.0988459,
+     9.349859619047619
+    ]
+   },
+   {
+    "day": "2024-10",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": -0.283790232773573,
+    "levels": [
+     9.349859619047619,
+     10.180217391304348
+    ]
+   },
+   {
+    "day": "2025-08",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": -0.10192707941375675,
+    "levels": [
+     8.16064619,
+     8.081422806190476
+    ]
+   },
+   {
+    "day": "2025-09",
+    "actual": false,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.08786661899341686,
+    "levels": [
+     8.081422806190476,
+     7.988
+    ]
+   },
+   {
+    "day": "2025-10",
+    "actual": false,
+    "ice": false,
+    "base": true,
+    "anomaly": -0.004962015943493603,
+    "levels": [
+     7.988,
+     7.543521739130435
+    ]
+   },
+   {
+    "day": "2026-08",
+    "actual": true,
+    "ice": false,
+    "base": true,
+    "anomaly": -0.07342903091493216,
+    "levels": [
+     14.966818181818182,
+     18.155809523809523
+    ]
+   },
+   {
+    "day": "2026-09",
+    "actual": true,
+    "ice": true,
+    "base": false,
+    "anomaly": 0.15625291028559596,
+    "levels": [
+     18.155809523809523,
+     22.5376363636
+    ]
+   },
+   {
+    "day": "2026-10",
+    "actual": true,
+    "ice": true,
+    "base": true,
+    "anomaly": 0.3551976188908359,
+    "levels": [
+     22.5376363636,
+     25.6264545455
+    ]
+   }
+  ],
+  "base": 14,
+  "hits": 15,
+  "wins": 8,
+  "losses": 7,
+  "years": [
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "p": 0.5,
+  "adjusted": 1.0
+ },
+ "cost": {
+  "rows": [
+   {
+    "day": "2025-08",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": -0.10192707941375675
+   },
+   {
+    "day": "2025-09",
+    "actual": false,
+    "ice": false,
+    "base": false,
+    "anomaly": 0.08786661899341686
+   },
+   {
+    "day": "2025-10",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": -0.004962015943493603
+   },
+   {
+    "day": "2026-08",
+    "actual": false,
+    "ice": true,
+    "base": false,
+    "anomaly": -0.07342903091493216
+   },
+   {
+    "day": "2026-09",
+    "actual": true,
+    "ice": false,
+    "base": false,
+    "anomaly": 0.15625291028559596
+   },
+   {
+    "day": "2026-10",
+    "actual": true,
+    "ice": false,
+    "base": false,
+    "anomaly": 0.3551976188908359
+   }
+  ],
+  "base": 4,
+  "hits": 1,
+  "wins": 0,
+  "losses": 3,
+  "years": [
+   "2025",
+   "2026"
+  ]
+ }
+}

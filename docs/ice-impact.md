@@ -19,3 +19,19 @@ Use archived seven-day Ice trend minus normal from data/gas-ice.json at the end 
 ## Decision
 
 For the four primary comparisons use exact one-sided summer-block swaps of ice versus reference correct counts, with ties retained and Holm correction across all four. Require positive gain with adjusted p below .05. Show gains, losses, sample sizes and all benchmarks. Weather, seasonal trading, vessel selection, port waits and changing market regimes confound these comparisons. No profit, operational safety or causal test.
+
+## Sources and results
+
+Use `uv run python scripts/ice_impact.py` for the reproducible report. Append the path to [LNG_tanker_voyage.csv](https://zenodo.org/records/19571058/files/LNG_tanker_voyage.csv) to rebuild data/asia-duration.json. Chuanlong Zhou, LNG-T3, CC BY 4.0, adapted to departure date, elapsed days and country. Three of 59 scored trips show implausible zero or one day durations. An initial extraction guard stopped on the same-day pair before scoring. The script retains all three as the all-records design requires. We cannot tell the true voyage durations from these rows. The 100 source records include 16 warm-up voyages and 25 later voyages without three suitable references.
+
+For charter directions see [2019–23](charters.md), [2024–25](lng.md) and [GECF November 2026](https://www.gecf.org/Portals/0/xBlog/uploads/2026/11/23/GECFMonthlyGasMarketReport-November2026.pdf#page=51). For one-way freight estimates see the re-export sections in the [six GECF reports](lng.md) and [November 2026 figure 102](https://www.gecf.org/Portals/0/xBlog/uploads/2026/11/23/GECFMonthlyGasMarketReport-November2026.pdf#page=49). Decreasing PDF y indicates rising price. Small changes can reflect chart precision. IMF series via FRED are [Asian LNG](https://fred.stlouisfed.org/series/PNGASJPUSDM), [EU gas](https://fred.stlouisfed.org/series/PNGASEUUSDM) and [US gas](https://fred.stlouisfed.org/series/PNGASUSUSDM).
+
+| Test | Ice correct | Reference correct | One-sided p |
+|---|---:|---:|---:|
+| Slow voyage | 35/59 | 42/59 | 0.938 |
+| Global charter | 10/21 | 11/21 | 0.672 |
+| Asia minus EU | 8/27 | 17/27 | 0.992 |
+| EU minus US | 15/27 | 14/27 | 0.500 |
+| Modelled transport cost | 1/6 | 4/6 | Descriptive |
+
+All four adjusted p values are 1.00. There is no demonstrated trading advantage. The slow-voyage alerts caught 15 of 17 flagged outcomes but only 15 of 37 warnings were correct. Conditional on these imperfect labels, preventing a missed slow trip would have to be worth more than 22/15 times the cost of a false alarm to beat never alerting. This ignores the costs of acting on correct alerts. Validate with time-stamped planned arrivals, discharge times and actual charter terms before operational use.
