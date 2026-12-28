@@ -1,3 +1,4 @@
+import {showSpread} from "./spread";
 import { showLab } from "./lab";
 import { showModels } from "./gasModels";
 import { showGas } from "./gas";
@@ -409,6 +410,7 @@ async function start() {
 const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".links a"));
 function navigate() {
   const active = links.find((a) => a.hash === location.hash) ?? links[0]!;
+  if(active.hash==="#spread") void showSpread();
   for (const link of links) {
     byId(link.hash.slice(1)).hidden = active !== link;
     if (active === link) link.setAttribute("aria-current", "page");

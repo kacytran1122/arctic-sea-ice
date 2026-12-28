@@ -41,6 +41,8 @@ jobs:
         run: uv run --no-dev python -m seaice.feeds
       - name: Check German gas and settle frozen comparisons
         run: uv run --no-dev python -m seaice.live_gas
+      - name: Match JKM and TTF with daily ECB rates and score ice calls
+        run: uv run --no-dev python -m seaice.gas_spread
       - name: Save any forecast that is due
         run: uv run --no-dev seaice forecast
       - run: uv run --no-dev python -m seaice.monitor --record

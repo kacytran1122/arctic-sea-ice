@@ -68,6 +68,9 @@ def cmd_site() -> None:
         json.dumps(outlook.dashboard(rows), allow_nan=False, separators=(",", ":"))
     )
     simulation.publish()
+    (paths.SITE_DATA / "gas-spread.json").write_bytes(
+        (paths.ROOT / "data/observatory/gas-spread.json").read_bytes()
+    )
     print(f"wrote {paths.SITE_DATA}")
 
 
