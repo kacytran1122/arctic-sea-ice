@@ -1,3 +1,4 @@
+import { history, inspect, pipeline, type Network } from "./network";
 import { iceMap } from "./charts/map";
 import type { MapData, IceMap } from "./data";
 import "./lab.css";
@@ -26,6 +27,7 @@ type Lab = {
     quotes?: [string, number][];
     checked: string;
     failed: boolean;
+    day: Track;
     week: Track;
     month: Track;
     eu: [string, number];
@@ -57,9 +59,10 @@ export async function showLab(maps: MapData) {
   const response = await fetch("/data/lab.json");
   if (!response.ok) throw Error("Missing simulation");
   const { routes, live, backup, capacity }: Lab = await response.json();
+  const network: Network = await (await fetch("/network.json")).json();
   const q = live.quotes ?? [],
     last = q.at(-1),
-    w = live.week.latest,
+    w = live.day.latest,
     m = live.month.latest;
   const stale =
     live.failed ||
@@ -71,20 +74,23 @@ export async function showLab(maps: MapData) {
   );
   const root = document.getElementById("lab")!;
   root.innerHTML = `
-<div class="labhead"><h2>Does Arctic ice predict gas prices?</h2><a href="#test">Historical results ↗</a></div>
+<div class="labhead"><h2>Does Arctic ice predict gas prices?</h2><a href="#test">Other backtests ↗</a></div>
+${history(network)}
 <div class="labgrid livepanel">
 <div><div class="caption">German gas · THE day-ahead</div>
 <div class="quote">${last ? "€" + last[1].toFixed(2) : "—"} <small>/ MWh</small></div>
 ${plot(q)}<div class="labrow"><small>${q.length ? date(q[0]![0]) : ""}</small><small>${last ? date(last[0]) : "No quote"}</small></div></div>
-<div><div class="caption">Live test · ${w ? date(w.target) : "Waiting for ice"}</div>
+<div><div class="caption">1 day · Ice trend · ${w ? date(w.target) : "Waiting for ice"}</div>
 ${
   w
     ? `<div class="calls"><div>Calendar<b>${direction(w.calendar)}</b></div><div>Calendar + ice<b>${direction(w.ice)}</b></div></div>
 <small>Open chance ${pct(w.p)} · usual ${pct(w.normal)} · ice map ${date(w.input)}</small>`
     : ""
 }
-<div class="verdict">${record(live.week.score)}</div>
-<small>${w ? `Saved ${date(w.issued)} against €${w.price?.toFixed(2)} on ${date(w.start)}` : "Seven-day outlook"}</small></div></div>
+<div class="verdict">${record(live.day.score)}</div>
+<small>${w ? `Saved ${date(w.issued)} against €${w.price?.toFixed(2)} on ${date(w.start)}` : "One-day outlook"}</small></div></div>
+<details><summary>7 days · ${live.week.latest ? date(live.week.latest.target) : "Pending"} · ${record(live.week.score)}</summary>
+<p>${live.week.latest ? `Calendar ${direction(live.week.latest.calendar)} · With ice ${direction(live.week.latest.ice)} · Saved ${date(live.week.latest.issued)}` : "Pending"}</p></details>
 <details><summary>European gas · ${live.eu[0]} · $${live.eu[1].toFixed(2)}/MMBtu &nbsp; · &nbsp; Monthly test</summary>
 <p>${m ? `${m.target} · Calendar ${direction(m.calendar)} · With ice ${direction(m.ice)}` : "First forecast due at month-end."}</p>
 <p>Aug–Oct · ${record(live.month.primary)}<br>All months · ${record(live.month.score)}</p></details>
@@ -93,23 +99,28 @@ ${
 <div><div class="labrow"><label for="frame">Satellite map</label><select id="frame">${frames.map((f, i) => `<option value="${i}" ${i === 1 ? "selected" : ""}>${i ? "" : "Latest · "}${date(f.day)}</option>`).join("")}</select></div>
 <div id="polar" role="img" aria-label="Observed Arctic ice and simulated eastbound path"></div>
 <div class="labrow"><small>Water <span class="icekey"></span> Ice</small><strong id="passage"></strong></div></div>
-<div class="knobs">
-<label for="offset">Ice change <output id="delta"></output></label>
-<input id="offset" type="range" min="-20" max="20" step="20" value="0">
-<label for="cargo">Cargoes if passable <output id="ships"></output></label>
+<div><div class="labrow map-title"><label for="scope">Gas network</label><select id="scope"><option value="eu">Europe · 10% spare</option><option value="de">Germany only</option></select></div>
+<canvas id="pipes" width="1700" height="1168" role="img" aria-label="European pipelines with simulated LNG replacement flows"></canvas>
+<div class="labrow"><small id="flowkey">Green · flow &nbsp; Orange · LNG</small><small>6,323 segments</small></div></div></div>
+<div class="controls-eu">
+<div><label for="offset">Ice change <output id="delta"></output></label>
+<input id="offset" type="range" min="-20" max="20" step="20" value="0"></div>
+<div><label for="cargo">Cargoes if open <output id="ships"></output></label>
 <input id="cargo" type="range" min="0" max="12" value="3">
-<label for="spare">Spare LNG capacity <output id="room"></output></label>
-<input id="spare" type="range" min="0" max="4" value="2">
+<div id="de-options" hidden><label for="spare">Spare capacity <output id="room"></output></label>
+<input id="spare" type="range" min="0" max="4" value="2"></div></div>
 <div class="impact" aria-live="polite"><small>Extra replacement cost · 30 days</small>
 <div class="quote" id="cost"></div>
 <div class="supply"><i></i><i></i></div>
 <div class="labrow"><small id="lngvol"></small><small id="premium"></small></div></div>
-</div></div>
+</div>
 <details><summary>How it works &amp; data sources</summary>
 <p>More open water could send cargoes to Asia, leaving Europe to buy replacements. The sliders never change saved forecasts.</p>
 <p><a href="https://nsidc.org/data/g02202/versions/6">NOAA/NSIDC</a> and <a href="https://nsidc.org/data/g10016/versions/4">near-real-time ice</a> · The map stays observed. The line uses <a href="https://bas-logist.github.io/PolarRoute/">PolarRoute</a> research ship speeds, 1 m ice at 900 kg/m³, band midpoints and a 25 km grid. Above 80% is blocked. Static gate-to-gate path, no weather or escorts. Not for navigation.</p>
-<p><a href="https://github.com/PyPSA/pypsa-eur">PyPSA-Eur</a> · German operating LNG terminals from Global Energy Monitor, May 2024 (${(capacity / 1000).toFixed(1)} GW). Reduced single-market PyPSA dispatch. Assume 1 TWh per cargo if a path exists, backup at a 30% premium over the displayed German quote. No diversion means zero extra cost. This is a scenario, not a gas price forecast.</p>
+<p>Europe · <a href="https://zenodo.org/records/4767098">SciGRID_gas IGGIELGN 1.1.2</a> (Diettrich, Pluta &amp; Medjroubi, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted geometry. ${network.nodes.toLocaleString("en-US")} nodes, ${network.terminals} terminals, ${network.sites} German demand sites. Fixed 10% spare pipe and terminal capacity. Simulated flows only, no historical utilisation or pressure physics.</p>
+<p>Germany only · <a href="https://github.com/PyPSA/pypsa-eur">PyPSA-Eur</a> · German operating LNG terminals from Global Energy Monitor, May 2024 (${(capacity / 1000).toFixed(1)} GW). Reduced single-market PyPSA dispatch. Assume 1 TWh per cargo if a path exists, backup at a 30% premium over the displayed German quote. No diversion means zero extra cost. This is a scenario, not a gas price forecast.</p>
 <p><a href="https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/_svg/Gaspreise/Gaspreise.html">Bundesnetzagentur</a> · German working-day prices. Seven-day calls overlap. The calendar uses earlier years. Ice adds the difference between the satellite-trained Extra Trees opening probability and seasonal norms. <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas</a> updates monthly. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-gas.md">Scoring rules ↗</a></p></details>`;
+  inspect(root, network);
   const get = (id: string) => root.querySelector<HTMLElement>("#" + id)!;
   const val = (id: string) => Number((get(id) as HTMLInputElement).value);
   const text = (id: string, value: string) => {
@@ -118,6 +129,13 @@ ${
   const hint = document.createElement("small");
   hint.textContent = `${stale ? "Delayed data · " : ""}Gas check · ${date(live.checked)} · ${live.checked.slice(11, 16)} UTC`;
   root.querySelector(".livepanel > div")!.append(hint);
+  let countNow = 0;
+  let repaint: (() => void) | undefined;
+  pipeline(get("pipes") as HTMLCanvasElement, () => countNow)
+    .then((paint) => {
+      repaint = paint;
+    })
+    .catch(() => text("flowkey", "Map unavailable"));
   let previous = "";
   function draw() {
     const f = frames[val("frame")]!,
@@ -132,8 +150,13 @@ ${
     const cargo = val("cargo"),
       idx = val("spare"),
       count = route ? cargo : 0,
-      expensive = backup[idx]![count]!,
+      eu = (get("scope") as HTMLSelectElement).value === "eu",
+      expensive = eu ? network.backup[count]! : backup[idx]![count]!,
       regular = count - expensive;
+    get("de-options").hidden = eu;
+    countNow = eu ? count : 0;
+    repaint?.();
+    if (repaint) text("flowkey", eu ? "Green · flow   /   Orange · LNG" : "Germany only · pipes excluded");
     text("delta", offset === 0 ? "Observed" : (offset > 0 ? "+" : "") + offset + " pp");
     text("ships", String(cargo));
     text("room", [0, 5, 10, 20, 40][idx] + "%");

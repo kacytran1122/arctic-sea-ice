@@ -72,14 +72,16 @@ def month(d):
     return d.isoformat()[:7]
 
 
-def issue(now, q, m, root):
+def issue(now, q, m, root, lead=7):
     d = now.date()
     ice = root / "trend" / f"{d}.json"
     if not ice.exists():
         return
     trend = read(ice)
-    fc = next(f for f in trend["forecasts"] if f["lead"] == 7)
-    target = d + 7 * DAY
+    fc = next((f for f in trend["forecasts"] if f["lead"] == lead), None)
+    if not fc:
+        return
+    target = d + lead * DAY
     if (
         fc["fallback"]
         or fc["target"] != str(target)
@@ -116,8 +118,8 @@ def issue(now, q, m, root):
         if a and b:
             votes.append(1 if q[b] > q[a] else -1)
     if start and len(votes) >= 2:
-        save("week", votes, str(target), start=str(start), price=q[start])
-    if month(d) != month(d + DAY):
+        save("week" if lead == 7 else "day", votes, str(target), start=str(start), price=q[start])
+    if lead == 7 and month(d) != month(d + DAY):
         pairs = [(month(shift(d, i)), month(shift(d + DAY, i))) for i in range(1, 6)]
         if all(a in m and b in m for a, b in pairs):
             save(
@@ -136,7 +138,7 @@ def track(now, q, m, folder):
         out = folder / "scores" / path.name
         end = latest["target"]
         if not out.exists():
-            if folder.name == "week":
+            if folder.name in ("week", "day"):
                 hit = window(q, date.fromisoformat(end), 0, 6)
                 if not hit:
                     continue
@@ -195,7 +197,8 @@ def main():
     last = max(m)
     result["eu"] = [last, m[last]]
     issue(now, q, m, ROOT)
-    for kind in ["week", "month"]:
+    issue(now, q, m, ROOT, lead=1)
+    for kind in ["day", "week", "month"]:
         result[kind] = track(now, q, m, ROOT / "gas" / kind)
     report.write_text(json.dumps(result, allow_nan=False, indent=1) + "\n")
 

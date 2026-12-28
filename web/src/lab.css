@@ -187,3 +187,156 @@
 #lab .livepanel {
   padding-bottom: 0;
 }
+#lab .replay-eu {
+  padding: 18px 0 4px;
+  border-top: 1px solid var(--line);
+}
+#lab .result-line {
+  display: grid;
+  grid-template-columns: 105px 1fr 52px 44px;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+#lab .result-line > div {
+  height: 12px;
+  background: #edf1ef;
+}
+#lab .result-line i {
+  display: block;
+  height: 100%;
+}
+#lab .result-line:nth-child(2) i {
+  background: #8b9892;
+}
+#lab .result-line:nth-child(3) i {
+  background: #287995;
+}
+#lab .month-matrix {
+  margin: 10px 0 4px;
+}
+#lab .month-matrix > div {
+  display: grid;
+  grid-template-columns: 30px repeat(23, 1fr);
+  gap: 2px;
+  margin: 2px 0;
+}
+#lab .month-matrix button {
+  min-width: 0;
+  padding: 0;
+  height: 23px;
+  min-height: 0;
+  background: #e1e8e5;
+  color: white;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  font: bold 13px system-ui;
+}
+#lab .month-matrix button:hover,
+#lab .month-matrix button[aria-pressed="true"] {
+  outline: 2px solid #172b29;
+  z-index: 1;
+}
+#lab .month-matrix button.win {
+  background: #226045;
+}
+#lab .month-matrix button.miss {
+  background: #b5531a;
+}
+#lab .loss {
+  color: #a0420d;
+}
+#lab #call-info {
+  display: block;
+  margin-top: 6px;
+}
+#lab #pipes {
+  display: block;
+  background: #f3f8f5;
+  border-radius: 5px;
+  width: 100%;
+  height: auto;
+  margin: 10px 0;
+}
+#lab .controls-eu {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  align-items: center;
+  gap: 4%;
+  margin: 22px 0 6px;
+}
+#lab .controls-eu .impact {
+  padding: 10px 14px;
+}
+#lab .controls-eu .quote {
+  font-size: 26px;
+}
+#lab .controls-eu .supply {
+  margin: 5px 0;
+}
+#lab .labrow select {
+  height: 36px;
+}
+#lab .livepanel {
+  padding-top: 9px;
+  border: none;
+}
+#lab .map-title {
+  min-height: 36px;
+}
+@media (max-width: 720px) {
+  #lab .controls-eu {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0;
+  }
+  #lab .controls-eu .impact {
+    grid-column: 1/-1;
+  }
+  #lab .controls-eu label {
+    display: block;
+  }
+  #lab .controls-eu output {
+    display: block;
+  }
+  #lab .result-line {
+    grid-template-columns: 98px 1fr 46px 39px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  #lab .labrow small,
+  #lab #call-info {
+    font-size: 11px;
+  }
+  #lab .month-matrix > div {
+    gap: 1px;
+  }
+  #lab .replay-eu {
+    gap: 12px;
+  }
+}
+#lab small,
+#lab details summary {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+#lab .month-matrix > div {
+  align-items: center;
+}
+#lab .labgrid:has(#polar) {
+  grid-template-columns: 1fr 1fr;
+  gap: 3%;
+}
+#lab details + details {
+  margin-top: -14px;
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  #lab .labgrid:has(#polar) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
