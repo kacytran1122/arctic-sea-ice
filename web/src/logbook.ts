@@ -1,3 +1,4 @@
+import mapURL from "./aeolus.svg";
 import delivery from "../data/yamal-delivery.json";
 import supplement from "../data/ais-supplement.json";
 import archive from "../data/yamal-audit.json";
@@ -39,8 +40,8 @@ const names: Record<string, string> = {
   outside: "June excluded",
   provisional: "Provisional",
   confirmed: "Confirmed",
-  cargo: "Delivery only",
-  lead: "Departure lead",
+  cargo: "Delivery",
+  lead: "Departure only",
   gap: "Dates missing",
   noHistory: "No baseline",
 };
@@ -53,78 +54,87 @@ const policy = repo + "docs/yamal-delivery.md";
 export function deliverySummary() {
   return `<div class="delivery-line"><div><span>2026 · Trips missing arrival dates</span><h3>We matched ${delivery.matches.length} of ${delivery.eligible} deliveries.</h3></div><div><strong>${score.falseAlarms}</strong> false alarm${score.falseAlarms === 1 ? "" : "s"}</div><div><strong>${delivery.unmatched.length}</strong> still unknown</div></div>`;
 }
-function shipment(index: number) {
-  const { name, extra: e, r, imo } = log[index]!;
-  const t = delivery.matches.find((row) => row.voyage === r.voyage)!;
-  const stop = (port: string, date: string, url: string) =>
-    `<a href="${url}">${port} ↗<strong>${day(date)}</strong></a>`;
-  const line = (label: string, n: number) =>
-    `<div class="passbar"><span>${label}</span><em><b style="width:${(100 * n) / Math.max(t.days, t.usual + 2)}%"></b></em><strong>${n}d</strong></div>`;
-  return `<div class="folio"><span>IMO ${imo}</span><b class="cargo">Delivery</b></div>
- <div class="ledger-title"><h3>${name}</h3><span class="alarm-label">${t.alarm ? (t.slow ? "Detected" : "False alarm") : t.slow ? "Missed" : "No alert"}</span></div>
- <div class="itinerary">${stop("Sabetta", t.day, e!.source)}${e!.call ? stop(e!.via!, e!.call, e!.source) : ""}${stop(e!.terminal!, t.delivery, e!.cargo!)}</div>
- <div class="voy-bars">${line("Delivery", t.days)}${line("Arrival median", t.usual)}</div>
- <div class="voy-call">${t.alarm ? "Ice predicted slow." : "No alert."} ${t.slow ? "It was slow." : "It wasn’t slow."}<span>Slow &gt; ${t.usual + 2}d</span></div>
- <details><summary>How we scored it</summary>
- <p>We counted ${t.days} days from departure to delivery, including the stop in ${e!.via}. We don’t have the arrival date. No slow deliveries means we can’t measure detection yet.</p>
- <p>Day 7 opening chance was ${(100 * t.probability).toFixed(2)}% vs ${(100 * t.normal).toFixed(2)}% usual. Below normal triggers an alert. Slow means over two days longer than the 2020–24 arrival median for China around this date.</p>
- <a href="${policy}">Rules ↗</a> · <a href="${repo}web/data/yamal-delivery.json">Results ↗</a></details>`;
+function featured() {
+  const { name, extra: e, imo, r } = log[start]!;
+  const t = delivery.matches.find((v) => v.voyage === r.voyage)!;
+  const cutoff = t.usual + 2;
+  const place = (label: string, port: string, date: string, link: string) =>
+    `<a href="${link}"><span>${label} · ${day(date)}</span>${port} ↗</a>`;
+  return `<article class="expedition">
+<div class="route-figure">
+<div class="sea-chart"><img src="${mapURL}" alt="Illustrative Northern Sea Route from Sabetta around Russia through the Bering Strait to Yeosu and Yuedong"><span>Illustrative route · 2026</span></div>
+<div class="port-track">${place("Left", "Sabetta", t.day, e!.source)}${place("Call", e!.via!, e!.call!, e!.source)}${place("Delivered", e!.terminal!, t.delivery, e!.cargo!)}</div>
+</div>
+<div class="dispatch">
+<div class="kicker">Delivery test &nbsp; / &nbsp; IMO ${imo}</div>
+<h3>${name} delivered in ${t.days} days.</h3>
+<p>The ice model flagged a slow trip. The cutoff was ${cutoff} days. <strong>False alarm.</strong></p>
+<div class="distance" role="img" aria-label="Delivery ${t.days} days. Historical arrival median ${t.usual}. Slow above ${cutoff} days.">
+<div class="gauge"><span style="width:${(100 * t.days) / 28}%">${t.days}d</span><em style="left:${(100 * t.usual) / 28}%"></em><em class="cut" style="left:${(100 * cutoff) / 28}%"></em></div>
+<div class="gauge-notes"><span>Arrival median ${t.usual}d</span><span>Slow &gt; ${cutoff}d</span></div>
+</div>
+<details><summary>Why the alert?</summary>
+<p>The model put the chance of open water in seven days at ${(100 * t.probability).toFixed(2)}%, below the usual ${(100 * t.normal).toFixed(2)}%. That triggered the alert.</p>
+<p>We compared the delivery date with arrival times for China in 2020–24. Delivery can include time spent waiting or unloading. The actual berth arrival is unknown.</p>
+<a href="${policy}">Test rules ↗</a> · <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth ↗</a></details>
+</div></article>
+<div class="sample"><div class="kicker">Missing arrivals</div><div class="ticks" aria-hidden="true">${Array.from({ length: delivery.eligible }, (_, i) => `<span class="${i < delivery.matches.length ? "found" : ""}"></span>`).join("")}</div>
+<div><strong>${delivery.matches.length} of ${delivery.eligible} had a delivery date.</strong> Detection untested.</div></div>`;
 }
-function reference() {
-  const measure = (label: string, hits: number, n: number) =>
-    `<div class="measure"><span>${label}</span><strong>${((100 * hits) / n).toFixed(1)}%</strong><div aria-hidden="true">${Array.from({ length: n }, (_, i) => `<em class="${i < hits ? "filled" : ""}"></em>`).join("")}</div><span>${hits} of ${n}</span></div>`;
-  return `<div class="reference-test"><div><div class="folio">2021–24 · Arrival test</div><h3>59 trips</h3><span>Correct calls · Ice 35 · Median 42</span></div>${measure("Slow trips detected", 15, 17)}${measure("False alarms", 22, 42)}</div>`;
-}
-function inspect(index: number) {
-  const { name, month, dates, extra, imo, r, kind } = log[index]!;
-  const link = extra?.source ?? repo + "web/data/yamal-audit.json";
-  const trip = r.days != null && r.usual != null;
-  if (kind === "cargo") return shipment(index);
-  const bar = (label: string, n: number) =>
-    `<div class="passbar"><span>${label}</span><em><b style="width:${(100 * n) / Math.max(r.days!, r.usual! + 2)}%"></b></em><strong>${n}d</strong></div>`;
-  return `<div class="folio"><span>${months[month]} 2026 ${imo ? " · IMO " + imo : ""}</span><b class="${kind}">${names[kind]}</b></div>
-<h3>${name}</h3>
-<div class="crossing"><a href="${link}">Sabetta ↗<strong>${dates.map(day).join(" / ") || "—"}</strong></a><span aria-hidden="true"></span>${trip ? `<a href="${r.source}">${r.terminal!.split(", ").at(-1)} ↗<strong>${day(r.arrival!)}</strong></a>` : `<div>Asia terminal<strong>—</strong></div>`}</div>
-${
-  trip
-    ? `<div class="voy-bars">${bar("Trip", r.days!)}${bar("Median", r.usual!)}</div>
-<div class="voy-call">${r.alarm ? "Slow alert" : "No alert"} · ${r.slow ? "Slow" : "Ordinary"} trip <span>Slow &gt; ${r.usual! + 2}d</span></div>
-<details><summary>Ice signal &amp; evidence</summary><p>Day 7 opening probability ${(r.probability! * 100).toFixed(1)}% vs ${(r.normal! * 100).toFixed(1)}% usual. Both ice and the seasonal median predicted ordinary. We have a possible arrival match. It stays outside the delivery test. Local dates may differ by a day.</p></details>`
-    : `<p>${kind === "outside" ? "Outside July–November." : dates.length > 1 ? "Multiple possible departures." : dates.length ? "No linked terminal arrival." : "No matched departure or terminal arrival."}</p>`
-}
-`;
+function entry(i: number) {
+  const { name, month, dates, extra: e, imo, r, kind } = log[i]!;
+  const link = e?.source ?? repo + "web/data/yamal-audit.json";
+  const end = e?.delivery ?? r.arrival;
+  const info =
+    kind === "outside"
+      ? "June falls outside the July–November test."
+      : kind === "provisional"
+        ? `Possible Yangkou arrival · ${r.days} days vs ${r.usual} usual. The cargo link is unconfirmed.`
+        : kind === "cargo"
+          ? `Yuedong · ${delivery.matches.find((x) => x.voyage === r.voyage)!.days} days to delivery. Terminal arrival unknown.`
+          : dates.length > 1
+            ? "Multiple departures. We can’t tell which one carried this cargo."
+            : dates.length
+              ? "Departure candidate only. No linked arrival or delivery."
+              : "No linked departure or delivery.";
+  return `<details class="record"><summary><span>${months[month]}</span><strong>${name}</strong><span>${dates.map(day).join(" / ") || "—"}</span><span class="${kind}">${end ? day(end) + " · " : ""}${names[kind]}</span></summary>
+<div>${info} <a href="${link}">${imo ? "IMO " + imo : "Record"} ↗</a>${end ? ` · <a href="${e?.cargo ?? r.source}">Source ↗</a>` : ""}</div></details>`;
 }
 export function logbook() {
-  const count = (kind: string) => log.filter((v) => v.kind === kind).length;
-
-  return `${deliverySummary()}<div class="ledger">
-<section class="manifest" aria-label="Yamal voyages">
-<div class="folio"><span>Northern Sea Route</span><span>Jun — Oct 2026</span></div>
-<div class="ledger-title"><h3>Sabetta → Asia</h3><span>${log.length} shipments</span></div>
-<div class="fleet">${months
-    .map((m, i) => {
-      const group = log.filter((x) => x.month === i);
-      return `<div><span>${m}</span><div>${group
-        .map((x) => {
-          const label = x.name + " · " + m + " · " + names[x.kind];
-          return `<button class="${x.kind}" type="button" data-voyage="${x.index}" aria-pressed="${x.index === start}" aria-controls="passage-detail" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M4 3H20V21L12 28 4 21Z"/><path d="${x.kind === "gap" ? "M8 12H16" : x.kind === "cargo" ? "M8 8H16M8 13H16M8 18H16" : x.kind === "provisional" ? "M12 7V14M12 17V20" : "M8 8H16M12 13V21"}" fill="none" stroke="white" stroke-width="1.6"/></svg></button>`;
-        })
-        .join("")}</div><b>${group.length}</b></div>`;
-    })
-    .join("")}</div>
-<div class="fleet-key">${["gap", "lead", "cargo", "provisional", "outside"].map((k) => `<span class="${k}"><b></b>${count(k)} ${({ gap: "no dates", lead: "departure leads", cargo: "delivery", provisional: "provisional", outside: "excluded" } as Record<string, string>)[k]}</span>`).join("")}</div>
-</section>
-<section id="passage-detail" aria-label="Selected shipment" aria-live="polite">${inspect(start)}</section>
-</div>
-${reference()}`;
+  return `${featured()}
+<details class="register"><summary>Shipment register · ${log.length} voyages</summary>
+<p>Two June voyages fall outside the test. One arrival is provisional. We checked delivery dates for the other ${delivery.eligible}.</p>
+<div class="filter-row"><input type="search" aria-label="Find ship or IMO" placeholder="Ship name or IMO" /><select aria-label="Departure month"><option value="">All months</option>${months.map((m) => `<option>${m}</option>`).join("")}</select><output aria-live="polite">${log.length} voyages</output></div>
+<div class="record-head"><span>Month</span><span>Vessel</span><span>Departure leads</span><span>Evidence</span></div>
+${log.map((x) => entry(x.index)).join("")}</details>
+<div class="old-study"><div><div class="kicker">2021–24 · 59 arrivals</div><h3>The model caught 15 of 17 slow trips.</h3><p>It also flagged 22 of 42 ordinary trips. Overall, ice got 35 right. The seasonal median got 42.</p></div>
+<div class="rates">${[
+    ["Detected", 15, 17],
+    ["False alarms", 22, 42],
+  ]
+    .map(
+      ([title, v, n]) =>
+        `<div><span>${title}</span><div aria-hidden="true">${Array.from({ length: Number(n) }, (_, j) => `<em class="${j < Number(v) ? "ink" : ""}"></em>`).join("")}</div><strong>${((100 * Number(v)) / Number(n)).toFixed(1)}%</strong></div>`,
+    )
+    .join("")}</div></div>`;
 }
 export function bindLog(root: HTMLElement) {
-  const buttons = root.querySelectorAll<HTMLButtonElement>("[data-voyage]");
-  buttons.forEach(
-    (b, index) =>
-      (b.onclick = () => {
-        buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        root.querySelector("#passage-detail")!.innerHTML = inspect(index);
-      }),
-  );
+  const input = root.querySelector<HTMLInputElement>(".register input")!;
+  const select = root.querySelector<HTMLSelectElement>(".register select")!;
+  const rows = root.querySelectorAll<HTMLDetailsElement>(".register .record");
+  function filter() {
+    let count = 0;
+    rows.forEach((row, i) => {
+      const x = log[i]!;
+      row.hidden =
+        !!(select.value && months[x.month] !== select.value) ||
+        !(x.name + " " + (x.imo ?? "")).toLowerCase().includes(input.value.toLowerCase().trim());
+      if (!row.hidden) count++;
+    });
+    root.querySelector(".register output")!.textContent = count
+      ? count + " voyage" + (count === 1 ? "" : "s")
+      : "No matches";
+  }
+  input.oninput = filter;
+  select.onchange = filter;
 }

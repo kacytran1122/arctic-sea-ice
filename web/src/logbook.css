@@ -103,222 +103,6 @@ nav.links summary {
   border: none;
   padding: 8px 0 18px;
 }
-#lab .ledger {
-  display: grid;
-  grid-template-columns: 1.37fr 1fr;
-  background: white;
-  border-block: 2px solid var(--ink);
-  border-bottom: 1px solid var(--line);
-}
-#lab .ledger section {
-  padding: 24px;
-  margin: 0;
-  min-width: 0;
-  border: 0;
-  background: none;
-}
-#lab .ledger #passage-detail {
-  background: var(--mist);
-  border-left: 1px solid var(--line);
-}
-.folio,
-.ledger-title,
-.crossing,
-.voy-call {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.folio {
-  font:
-    600 11px/1.45 ui-monospace,
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--ink-soft);
-  flex-wrap: wrap;
-}
-#lab .ledger h3 {
-  font-size: clamp(21px, 2.2vw, 27px);
-  font-weight: 590;
-  margin: 10px 0 17px;
-  letter-spacing: -0.04em;
-  line-height: 1.2;
-}
-.ledger-title > span {
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-.fleet > div {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 36px 1fr 18px;
-  gap: 8px;
-  font:
-    12px ui-monospace,
-    monospace;
-  color: var(--ink-soft);
-  border-top: 1px solid #e6eceb;
-}
-.fleet > div > b {
-  text-align: right;
-}
-.fleet > div > div {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-}
-#lab .fleet button {
-  border: 0;
-  border-radius: 3px;
-  margin: 2px 0;
-  padding: 4px 1px;
-  background: none;
-  min-width: 0;
-  min-height: 34px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-#lab .fleet button:hover,
-#lab .fleet button[aria-pressed="true"] {
-  outline: 1.5px solid var(--ink);
-  background: var(--mist);
-}
-#lab .fleet button:focus-visible {
-  outline: 3px solid #2152cf;
-}
-.fleet svg {
-  width: 19px;
-  max-width: 100%;
-  height: 24px;
-  fill: var(--mark);
-}
-.ledger .gap {
-  --mark: #becdce;
-}
-.ledger .lead {
-  --mark: #417092;
-}
-.ledger .provisional {
-  --mark: #b66108;
-}
-.ledger .cargo {
-  --mark: #755397;
-}
-.ledger .confirmed {
-  --mark: #087567;
-}
-.ledger .outside {
-  --mark: white;
-}
-.ledger .outside svg path:first-child {
-  stroke: #789098;
-  stroke-width: 1.5px;
-  stroke-dasharray: 3 2;
-}
-.fleet-key {
-  display: flex;
-  gap: 6px 15px;
-  flex-wrap: wrap;
-  font-size: 11px;
-  color: #455d64;
-  margin-top: 15px;
-}
-.fleet-key b {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--mark);
-  margin-right: 5px;
-}
-.fleet-key .outside b {
-  border: 1px dashed #789098;
-}
-.folio .provisional {
-  color: #924c04;
-}
-.folio .cargo {
-  color: #63447c;
-}
-.crossing {
-  font-size: 13px;
-  margin: 23px 0;
-}
-.crossing > :last-child {
-  text-align: right;
-}
-.crossing strong {
-  display: block;
-  font-size: 16px;
-  padding-top: 3px;
-}
-.crossing a {
-  text-decoration: none;
-}
-.crossing a:hover {
-  text-decoration: underline;
-}
-.crossing span {
-  flex: 1;
-  min-width: 12px;
-  border-top: 1px dashed #78908d;
-  position: relative;
-}
-.crossing span:before,
-.crossing span:after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  background: var(--leaf);
-  border-radius: 50%;
-  top: -4px;
-}
-.crossing span:after {
-  right: 0;
-}
-.passbar {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 50px 1fr 32px;
-  gap: 10px;
-  font-size: 13px;
-  margin: 9px 0;
-}
-.passbar strong {
-  text-align: right;
-}
-.passbar em {
-  background: #d6e3df;
-  border-right: 2px solid #a0580c;
-}
-.passbar b {
-  display: block;
-  height: 8px;
-  background: #00756b;
-}
-.passbar + .passbar b {
-  background: #7b9298;
-}
-.voy-call {
-  margin-top: 18px;
-  font-size: 13px;
-  font-weight: 600;
-  border-top: 1px solid var(--line);
-  padding-top: 13px;
-}
-.voy-call span {
-  font-weight: 450;
-}
-#lab #passage-detail summary {
-  font-size: 12px;
-  color: var(--leaf);
-}
-#lab #passage-detail p {
-  font-size: 14px;
-  line-height: 1.55;
-}
 @media (max-width: 930px) {
   header .wrap {
     display: block;
@@ -335,125 +119,6 @@ nav.links summary {
   nav.links summary {
     min-height: 42px;
     font-size: 13px;
-  }
-  #lab .ledger section {
-    padding: 16px;
-  }
-}
-@media (max-width: 740px) {
-  #lab .ledger {
-    grid-template-columns: 1fr;
-  }
-  #lab .ledger #passage-detail {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  #lab .ledger h3 {
-    font-size: 21px;
-    margin: 9px 0 13px;
-  }
-  #lab .labhead {
-    margin: 0 0 14px;
-  }
-  #lab .labhead h2 {
-    font-size: 22px;
-  }
-  .fleet > div {
-    grid-template-columns: 25px 1fr 15px;
-    gap: 4px;
-    font-size: 11px;
-  }
-  .fleet-key {
-    margin-top: 10px;
-  }
-  header .mast {
-    min-height: 52px;
-  }
-  .mast h1 {
-    font-size: 16px;
-  }
-  .mast a {
-    font-size: 11px;
-  }
-  .crossing {
-    margin: 12px 0;
-  }
-}
-@media (max-width: 400px) {
-  #lab .ledger section {
-    padding: 12px 8px;
-  }
-  .folio {
-    font-size: 10px;
-    letter-spacing: 0.025em;
-  }
-  nav.links {
-    gap: 13px;
-  }
-  nav.links a,
-  nav.links summary {
-    font-size: 12px;
-  }
-  .mast h1 {
-    gap: 5px;
-    font-size: 15px;
-  }
-  .mast h1 svg {
-    width: 23px;
-  }
-  .mast a {
-    font-size: 10px;
-  }
-  #lab .fleet button {
-    min-height: 30px;
-  }
-}
-#lab .ledger .fleet-key span {
-  display: inline-flex;
-  align-items: center;
-  font-size: 11px;
-}
-#lab .ledger .folio b,
-#lab .ledger .fleet b {
-  font: inherit;
-  font-weight: 600;
-}
-#lab [data-view="ports"] > details:is(.extra, #europe) {
-  background: transparent;
-  border-radius: 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0;
-}
-#lab .ledger .fleet svg {
-  width: 21px;
-  height: 26px;
-}
-#lab .ledger .fleet button:focus-visible {
-  outline: 2px solid #2456bd;
-  outline-offset: 1px;
-}
-#lab .ledger .gap {
-  --mark: #72888d;
-}
-#lab .ledger .fleet button[aria-pressed="true"] {
-  background: #e4f1ed;
-}
-#lab .ledger .passbar b {
-  height: 9px;
-}
-#lab .ledger .voy-bars {
-  margin: 20px 0;
-}
-#lab .ledger .voy-call {
-  margin-bottom: 5px;
-}
-@media (max-width: 350px) {
-  #lab .fleet {
-    margin-inline: -8px;
-  }
-  #lab .fleet > div {
-    gap: 2px;
   }
 }
 #lab .delivery-line,
@@ -512,149 +177,409 @@ nav.links summary {
   border-bottom: 1px solid var(--line);
   background: #fff;
 }
-.reference-test span {
-  color: var(--ink-soft);
-  font-size: 12px;
-}
-#lab .reference-test h3 {
-  font-size: 19px;
-  margin: 4px 0 0;
-}
-.measure {
+#lab .expedition {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px 10px;
-  align-items: baseline;
-}
-.measure > div {
-  display: flex;
-  gap: 2px;
-  align-self: center;
-}
-.measure > span:last-child {
-  text-align: right;
-}
-.measure em {
-  flex: 1;
-  background: #dce6e5;
-  height: 16px;
-}
-.measure .filled {
-  background: #00746a;
-}
-.measure:last-child .filled {
-  background: #bb5925;
-}
-.measure strong {
-  font-size: 20px;
-  font-weight: 570;
-}
-.itinerary {
-  display: flex;
-  justify-content: space-between;
-  margin: 5px 0 16px;
-  position: relative;
-}
-.itinerary:before {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 0;
-  right: 0;
-  border-top: 1px solid #78908d;
-}
-.itinerary a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 12px;
-  text-decoration: none;
-}
-.itinerary a:hover {
-  text-decoration: underline;
-}
-.itinerary a:first-child {
+  grid-template-columns: 1.48fr 1fr;
+  background: white;
+  border: 1px solid var(--line);
   align-items: start;
 }
-.itinerary a:last-child {
-  align-items: end;
-}
-.itinerary a:before {
-  content: "";
+.sea-chart {
   position: relative;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--sea);
-  box-shadow: 0 0 0 4px var(--mist);
-  margin-bottom: 8px;
+  background: #102e42;
 }
-.itinerary a:nth-child(2):not(:last-child):before {
-  border: 2px solid #527275;
-  background: var(--mist);
-  box-sizing: border-box;
+.sea-chart img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 760/470;
 }
-.itinerary strong {
-  font-size: 15px;
+.sea-chart > span {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font:
+    11px ui-monospace,
+    monospace;
+  color: #ccdeea;
 }
-#lab .ledger .alarm-label {
-  color: #963e06;
+.port-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #0b2433;
+}
+.port-track a {
+  display: block;
   font-weight: 600;
-  font-size: 13px;
+  color: white;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 13px 16px;
+  border-right: 1px solid #264251;
 }
-#lab .ledger .passbar {
-  grid-template-columns: 92px 1fr 42px;
-  gap: 5px;
+.port-track a:hover,
+.port-track a:focus-visible {
+  background: #245067;
+}
+.port-track span {
+  display: block;
+  font:
+    12px/1.8 ui-monospace,
+    monospace;
+  color: #acc9d9;
+}
+.dispatch {
+  padding: clamp(18px, 2.4vw, 32px);
+}
+.kicker {
+  font:
+    600 11px/1.5 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.095em;
+  color: #44646e;
+}
+#lab .dispatch h3 {
+  font:
+    normal clamp(26px, 2.75vw, 36px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 19px 0 14px;
+  color: #102e42;
+}
+#lab .dispatch p,
+#lab .old-study p,
+#lab .register p {
+  color: #445966;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+}
+#lab .dispatch p strong {
+  color: #a14418;
+}
+.distance {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gauge {
+  background: #ebefef;
+  position: relative;
+}
+.gauge span {
+  display: block;
+  background: #116862;
+  color: white;
+  padding: 6px 10px;
+  font-size: 14px;
+  text-align: right;
+  font-weight: 640;
+}
+.gauge em {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px solid #203e52;
+}
+.gauge .cut {
+  border-color: #b6511c;
+  border-left-style: dashed;
+}
+.gauge-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  justify-content: space-between;
+  margin-top: 13px;
   font-size: 12px;
 }
-#lab .ledger .passbar strong {
-  text-align: right;
+.gauge-notes span:before {
+  content: "";
+  border-left: 2px solid #203e52;
+  margin-right: 6px;
 }
-#lab .ledger .voy-bars {
+.gauge-notes span + span:before {
+  border-left: 2px dashed #b6511c;
+}
+#lab .dispatch summary {
+  font-size: 14px;
+  padding-bottom: 0;
+  color: var(--leaf);
+}
+#lab .dispatch details p {
+  font-size: 13px;
+  margin: 10px 0;
+}
+.sample {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ticks,
+.rates > div > div {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+}
+.ticks span,
+.rates em {
+  height: 17px;
+  background: #d7e1e0;
+  flex: 1;
+}
+.ticks .found,
+.rates .ink {
+  background: #116862;
+}
+.old-study {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+#lab .old-study h3 {
+  font:
+    normal 23px/1.2 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 6px 0;
+}
+.rates > div {
+  display: grid;
+  grid-template-columns: 86px 1fr 50px;
+  font-size: 13px;
+  align-items: center;
+  gap: 10px;
   margin: 14px 0;
 }
-#lab .ledger {
-  border-top: 0;
+.rates strong {
+  text-align: right;
 }
-@media (max-width: 800px) {
-  #lab .delivery-line,
-  .reference-test {
-    padding: 15px 16px;
-    gap: 14px;
+.rates > div > div {
+  gap: 2px;
+}
+.rates > div + div .ink {
+  background: #b85c28;
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.filter-row input,
+.filter-row select {
+  font: 14px system-ui;
+  background: white;
+  color: var(--ink);
+  padding: 9px 10px;
+  border: 1px solid #93a8ae;
+  min-width: 0;
+  border-radius: 3px;
+}
+.filter-row input {
+  flex: 1;
+  max-width: 320px;
+}
+.filter-row output {
+  color: var(--ink-soft);
+}
+#lab .register .record summary,
+.record-head {
+  display: grid;
+  grid-template-columns: 12% 33% 26% auto;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  padding: 11px 6px;
+}
+#lab .register .record summary::-webkit-details-marker {
+  display: none;
+}
+.record summary > span:last-child {
+  text-align: right;
+}
+.record summary > span:last-child:after {
+  content: " +";
+  color: var(--sea);
+  font-weight: bold;
+}
+.record[open] summary > span:last-child:after {
+  content: " −";
+}
+#lab .register .record summary:hover,
+.record[open],
+.record-head {
+  background: #eff4f4;
+}
+.record > div {
+  padding: 0 8px 14px;
+}
+.record-head span:last-child {
+  text-align: right;
+}
+.record .cargo {
+  color: var(--sea);
+  font-weight: 640;
+}
+@media (max-width: 850px) {
+  #lab .expedition {
+    grid-template-columns: 1.25fr 1fr;
   }
-  .delivery-line > div + div {
-    padding-left: 12px;
+  .port-track a {
+    padding: 10px;
   }
-  #lab .delivery-line h3 {
-    font-size: 18px;
+  #lab .dispatch h3 {
+    margin: 10px 0;
+  }
+  .distance {
+    padding: 16px 0;
   }
 }
 @media (max-width: 740px) {
+  #lab .expedition,
+  .old-study {
+    grid-template-columns: 1fr;
+  }
+  #lab .labhead {
+    margin-bottom: 14px;
+  }
+  #lab .labhead h2 {
+    font-size: 21px;
+  }
+  .port-track a {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .port-track span {
+    font: 10px/1.6 system-ui;
+  }
+  .sea-chart > span {
+    font-size: 9px;
+    bottom: 5px;
+    right: 6px;
+  }
+  .sample {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 9px;
+  }
+  .sample > div:last-child {
+    grid-column: 1/-1;
+  }
+  .ticks {
+    gap: 2px;
+  }
+  .old-study {
+    gap: 0;
+    padding-bottom: 6px;
+  }
+  #lab .register .record summary {
+    grid-template-columns: 36px 1fr;
+    row-gap: 5px;
+  }
+  .record summary > span:nth-child(3) {
+    grid-column: 2;
+  }
+  .record summary > span:last-child {
+    text-align: left;
+    grid-column: 2;
+  }
+  .record-head {
+    display: none;
+  }
   #lab .delivery-line {
     grid-template-columns: 1fr 1fr;
+    padding: 14px;
     gap: 10px;
   }
-  #lab .delivery-line > div:first-child {
+  .delivery-line > div:first-child {
     grid-column: 1/-1;
   }
   .delivery-line > div + div {
     border: none;
     padding: 0;
-    font-size: 12px;
   }
   #lab .delivery-line strong {
-    font-size: 23px;
+    font-size: 21px;
   }
-  .reference-test {
-    grid-template-columns: 1fr;
+  header .mast {
+    min-height: 54px;
   }
-  .measure {
-    gap: 3px 10px;
+  .mast h1 {
+    font-size: 16px;
   }
-  .measure em {
-    height: 12px;
+  .mast a {
+    font-size: 11px;
   }
-  #lab .ledger .passbar {
-    grid-template-columns: 88px 1fr 37px;
+}
+@media (max-width: 400px) {
+  .mast h1 {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .mast h1 svg {
+    width: 24px;
+  }
+  .mast a {
+    font-size: 10px;
+  }
+  nav.links {
+    gap: 12px;
+  }
+  nav.links a,
+  nav.links summary {
+    font-size: 12px;
+  }
+  #lab .dispatch p {
+    font-size: 14px;
+  }
+  .port-track a {
+    padding: 8px 5px;
+  }
+}
+#lab article.expedition {
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#lab .port-track a {
+  color: white;
+}
+#lab .port-track a:hover {
+  text-decoration: underline;
+}
+#lab .dispatch h3 {
+  text-wrap: balance;
+  font-size: clamp(31px, 3.2vw, 42px);
+}
+#lab .dispatch details[open] summary {
+  padding-bottom: 6px;
+}
+#lab .register .record[hidden] {
+  display: none;
+}
+@media (max-width: 740px) {
+  #lab .dispatch h3 {
+    font-size: 30px;
+  }
+  #lab .port-track a {
+    font-size: 13px;
+  }
+  .port-track span {
+    white-space: nowrap;
+    font-size: 10px;
+  }
+  .sea-chart > span {
+    font-size: 8px;
   }
 }

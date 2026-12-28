@@ -104,7 +104,7 @@ export async function showLab(maps: MapData) {
   );
   const root = document.getElementById("lab")!;
   root.innerHTML = `
-<div class="labhead"><h2>LNG voyages</h2><div class="picker"><button data-open="ports" aria-pressed="true">Logbook</button><button data-open="history" aria-pressed="false">Ice test</button><button data-open="sim" aria-pressed="false">Simulator</button></div></div>
+<div class="labhead"><h2>Yamal LNG</h2><div class="picker"><button data-open="ports" aria-pressed="true">Voyages</button><button data-open="history" aria-pressed="false">Ice test</button><button data-open="sim" aria-pressed="false">Simulator</button></div></div>
 <div data-view="ports">${logbook()}${arrivals ? board(arrivals) : "Arrival feed unavailable"}</div>
 <div data-view="history" hidden>${durationStrip()}<small>Yamal → Asia · 2021–24</small>
 ${impacts ? impact(impacts, filter, audit) : "Shipping tests unavailable"}
