@@ -20,3 +20,7 @@ PyPSA-Eur's gas input builder filters the May 2024 Global Energy Monitor tracker
 ### Rebuild the offline coefficients
 
 Routine deployment uses committed data/simulation.json. For the optional offline rebuild use Python 3.12 with PyPSA 1.4.0, highspy 1.16.1, openpyxl, the repo package, [PolarRoute](https://github.com/bas-logist/PolarRoute/tree/3909f13e5c03a283393f14fa52decf8c2a08a9ce) installed from a checkout named polar and [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur/tree/d2824381b76b30d3a2ad8049d51a3c46089752fb) named eur with its gas input dependencies. In their parent directory save [GEM](https://data.pypsa.org/workflows/eur/gem_europe_gas_tracker/may-2024/Europe-Gas-Tracker-2024-05.xlsx) as gem.xlsx and [the grid](https://noaadata.apps.nsidc.org/NOAA/G02202_V6/ancillary/G02202-ancillary-psn25-v06r00.nc) as grid.nc. Run `PYTHONPATH=eur python /path/to/repo/scripts/build_simulation.py`. Run `uv run seaice site` from the repo to rebuild the paths and dashboard.
+
+## Additional one-day check · 28 December 2026
+
+Start today in a separate archive. Use the same German rules, replacing the seven-day horizon everywhere with one calendar day, including the saved Ice trend input, seasonal reference and historical votes. First subsequent quote on or after target through five days later, evaluated only after its date. Report separately. Never overwrite a weekly call. This exploratory check uses the existing Ice trend model and is independent of the offline network study.
