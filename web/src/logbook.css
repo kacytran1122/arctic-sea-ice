@@ -484,7 +484,7 @@ nav.links summary {
   outline-offset: 1px;
 }
 #lab .ledger .gap {
-  --mark: #9fb4b8;
+  --mark: #72888d;
 }
 #lab .ledger .fleet button[aria-pressed="true"] {
   background: #e4f1ed;
@@ -497,4 +497,12 @@ nav.links summary {
 }
 #lab .ledger .voy-call {
   margin-bottom: 5px;
+}
+@media (max-width: 350px) {
+  #lab .fleet {
+    margin-inline: -8px;
+  }
+  #lab .fleet > div {
+    gap: 2px;
+  }
 }
