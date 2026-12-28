@@ -1,11 +1,10 @@
-name: Weekly update
+name: Observatory update
 
-# New ice data every Monday. The extra runs on June 1 and July 1 save that year's forecasts.
-# If one of those runs is missed, the next Monday run saves the forecast and the page marks it late.
+# Poll every six hours. Each UTC day has at most one short-range issue.
 on:
   schedule:
-    - cron: "17 15 * * 1"
-    - cron: "17 15 1 6,7 *"
+    - cron: "17 3 * * *"
+    - cron: "17 9,15,21 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -27,6 +26,11 @@ jobs:
       - run: uv sync --locked --no-dev
       - name: Fetch new ice data
         run: uv run --no-dev seaice update
+      - name: Save daily outlook and settle final targets
+        run: uv run --no-dev python -m seaice.outlook
+      - name: Refresh independent port and market feeds once daily
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *'
+        run: uv run --no-dev python -m seaice.feeds
       - name: Save any forecast that is due
         run: uv run --no-dev seaice forecast
       - run: uv run --no-dev python -m seaice.monitor --record
@@ -34,12 +38,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/daily.csv data/maps.json data/planning forecasts
+          git add data/daily.csv data/maps.json data/planning data/observatory forecasts
           if git diff --cached --quiet; then
             echo "nothing new"
             exit 0
           fi
-          git commit -m "data: weekly ice update"
+          git commit -m "data: update Arctic observations and archive outlook"
           git pull --rebase
           git push
 

@@ -1,5 +1,7 @@
 # Arctic sea ice and shipping costs
 
+[Open the Arctic shipping observatory](https://arctic-sea-ice.career-kitchen.workers.dev/observatory/) · [Daily outlook rules](docs/short-range.md)
+
 Forecasts when the sea route north of Russia opens each summer, then tests whether that predicts freight or gas prices. For shippers and insurers.
 
 **Answer so far: no.** The ice forecast called none of the four prices tested. The record is short, so only big effects would have shown.
@@ -24,7 +26,7 @@ The season forecast misses by 21.8 days on June 1 and 21.3 on July 1, against 23
 2. **Forecast.** A straight line through the last 20 seasons, plus a ridge regression that estimates how far that line will miss, from ice cover in late spring and the September before.
 3. **Price.** The average payout over the misses the forecast made in the past.
 4. **Price test.** Do gas and freight prices move with the length of the season, and could the forecast have called it? Rules fixed first, in [docs/price-test.md](docs/price-test.md).
-5. **Weekly update.** GitHub Actions adds new days every Monday and saves the forecasts on June 1 and July 1. A saved forecast is never overwritten.
+5. **Observatory update.** GitHub Actions checks for new ice every six hours and saves the forecasts on June 1 and July 1. A saved forecast is never overwritten.
 6. **Page.** Vite, TypeScript and Observable Plot, served as static files by Cloudflare.
 
 The rules were written down before any model was run: [docs/method.md](docs/method.md). How the results compare with the first project notes: [docs/results.md](docs/results.md).
@@ -34,7 +36,7 @@ The rules were written down before any model was run: [docs/method.md](docs/meth
 Needs [uv](https://docs.astral.sh/uv/) and Node 22.
 
 ```sh
-uv run seaice weekly              # new ice data, any forecast that is due, page data
+uv run seaice site                # render both pages from committed data
 npm --prefix web ci
 npm --prefix web run dev          # open the page
 

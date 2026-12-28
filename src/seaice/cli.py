@@ -4,7 +4,7 @@ import argparse
 import json
 from datetime import UTC, date, datetime
 
-from seaice import map_store, paths
+from seaice import map_store, outlook, paths
 from seaice.build import build_history, update
 from seaice.daily import read_table
 from seaice.download import list_daily_files
@@ -64,6 +64,9 @@ def cmd_site() -> None:
     voyages = read_voyages(paths.VOYAGES)
     data = site_data(rows, all_seasons(rows), load_all(paths.FORECASTS), luck, price_test, voyages)
     write_site(data, map_store.load(paths.MAPS))
+    (paths.SITE_DATA / "observatory.json").write_text(
+        json.dumps(outlook.dashboard(rows), allow_nan=False, separators=(",", ":"))
+    )
     print(f"wrote {paths.SITE_DATA}")
 
 

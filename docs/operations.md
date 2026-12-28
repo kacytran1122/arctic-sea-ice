@@ -1,7 +1,12 @@
 # Keeping the project current
 
-[Weekly update](https://github.com/kacytran1122/arctic-sea-ice/actions/workflows/weekly.yml)
-runs Monday, June 1 and July 1 at 15:17 UTC. It saves data before publishing.
+[Observatory update](https://github.com/kacytran1122/arctic-sea-ice/actions/workflows/weekly.yml)
+checks the satellite feed at 03:17, 09:17, 15:17 and 21:17 UTC. It saves
+one daily issue and settles any new final observations. The 03:17 run and
+manual runs also refresh PortWatch and FRED in data/observatory/. These
+feeds are separate from the annual price test. A failed feed retains its last
+observations and emits a workflow warning. Check the visible source dates.
+The seasonal June and July forecasts retain their original input windows.
 [Live site check](https://github.com/kacytran1122/arctic-sea-ice/actions/workflows/monitor.yml)
 runs daily at 21:43 UTC with read-only access. Its summary reports observed
 first opening and days so far once the season begins. These observations can
@@ -9,15 +14,13 @@ change when the five-day filter gets more data.
 
 ## If a check fails
 
-1. Open the failing step. The post-deployment check allows five calendar days
-   of satellite lag. The daily check allows ten, including a week between
-   updates. These operational limits do not affect the research definition.
+1. Open the failing step. Both checks allow five calendar days of satellite lag. These operational limits do not affect the research definition.
 2. Compare the last line of data/daily.csv with the public
    [site data](https://arctic-sea-ice.career-kitchen.workers.dev/data/site.json)
    and the latest map date. If the source is delayed, wait for actual data.
    For a failed upload, check the two Cloudflare Actions secrets. Keep token
    access limited to the arctic-sea-ice Worker.
-3. Run Weekly update on main, then Live site check. Never edit saved forecasts,
+3. Run Observatory update on main, then Live site check. Never edit saved forecasts,
    fill missing days manually or backdate a missed run.
 4. GitHub reports failures in Actions. Personal delivery depends on
    [notification settings](https://github.com/settings/notifications).
@@ -53,5 +56,5 @@ change when the five-day filter gets more data.
    Review the static fallback in web/index.html as well as dynamic web/src/words.ts.
    Check the world cargo denominator and its year before updating the share.
 4. Run `uv run pytest`, `npm --prefix web test` and `npm --prefix web run build`.
-   Review the diff before merging. The Monday job publishes from main.
-   Run Weekly update manually after review if immediate publication is needed.
+   Review the diff before merging. The six-hour job publishes from main.
+   Run Observatory update manually after review if immediate publication is needed.

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Arctic shipping observatory</title>
+    <link rel="icon" href="/icon.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav><span>◈ &nbsp; NORTHERN SEA ROUTE</span><a href="/">Seasonal research ↗</a></nav>
+        <h1>Arctic shipping observatory</h1>
+        <p id="stamp" role="status">Loading satellite observations…</p>
+      </div>
+    </header>
+    <main class="wrap" hidden>
+      <div class="pair">
+        <article>
+          <div class="row">
+            <h2>Satellite view</h2>
+            <b id="state"></b>
+          </div>
+          <div id="satellite"></div>
+          <div class="legend">
+            <i class="c0"></i>Water<i class="c2"></i>Broken ice<i class="c4"></i>Solid ice<i
+              style="background: var(--ice-5)"
+            ></i
+            >Land / gaps
+          </div>
+        </article>
+        <article>
+          <h2>Chance of an open path</h2>
+          <p id="issued"></p>
+          <div id="leads"></div>
+          <p class="note">
+            An open path connects the Kara Sea to the Bering Strait through grid cells with less than 15% ice.
+            Ships may encounter dangerous ice even then.
+          </p>
+          <details>
+            <summary>Forecast method &amp; accuracy</summary>
+            <p id="basis"></p>
+            <p>
+              We look back 20 years for similar dates and ice conditions. The daily target uses the raw
+              satellite path. The seasonal study smooths five days. Overlapping dates are related and winter
+              closures are easy to predict.
+            </p>
+            <div id="scores"></div>
+            <p>
+              Lower Brier scores are better. Persistence repeats the last observed state. Only final
+              observations count.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/short-range.md"
+              >Read the fixed rules ↗</a
+            >
+          </details>
+          <details>
+            <summary>Daily forecast archive</summary>
+            <div id="archive"></div>
+          </details>
+        </article>
+      </div>
+      <section>
+        <div class="row">
+          <h2>Ice &amp; shipping activity</h2>
+          <div id="switch" role="group" aria-label="Observation interval">
+            <button aria-pressed="true">Daily</button><button aria-pressed="false">Weekly</button
+            ><button aria-pressed="false">Monthly</button>
+          </div>
+        </div>
+        <p id="range" aria-live="polite"></p>
+        <div class="pair">
+          <article>
+            <h3>Sea ice concentration</h3>
+            <div id="icePlot"></div>
+            <div id="seas"></div>
+          </article>
+          <article>
+            <h3>Port calls</h3>
+            <div id="portPlot"></div>
+            <div id="ports"></div>
+          </article>
+        </div>
+        <p id="coverage"></p>
+        <details>
+          <summary>Period totals &amp; forecast results</summary>
+          <div id="records"></div>
+          <p>
+            Forecast results are grouped by target date. Each lead shows its mean squared probability error
+            and number of scored targets.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>Monthly market indicators</h2>
+        <p>
+          Latest reported levels, independent of the annual price study. Each series has its own publication
+          lag.
+        </p>
+        <div id="markets"></div>
+        <details>
+          <summary>Monthly price history</summary>
+          <div id="marketTable"></div>
+        </details>
+      </section>
+      <footer>
+        <details>
+          <summary>Data sources &amp; limits</summary>
+          <p>
+            Ice maps are checked every six hours. Daily outlooks are frozen once per UTC day. Shipping and
+            market feeds are checked daily. Delays and revisions are possible.
+          </p>
+          <p>
+            <a href="https://nsidc.org/data/g10016/versions/4">NOAA/NSIDC near-real-time v4</a> and
+            <a href="https://nsidc.org/data/g02202/versions/6">final v6</a> · Meier et al. · 25 km grid.
+          </p>
+          <p>
+            <a href="https://portwatch.imf.org/">IMF PortWatch</a> counts vessel calls at five ports. These
+            can include local trips and repeat visits. The data cannot identify full route crossings or live
+            ship positions.
+          </p>
+          <p>
+            Monthly data via FRED from the US Bureau of Labor Statistics, Dallas Fed and IMF. Select an
+            indicator to see its source.
+          </p>
+          <a href="/data/observatory.json" download>Download observations and forecasts ↓</a>
+        </details>
+        <p>Research only. Check official ice and navigation services before planning a voyage.</p>
+      </footer>
+    </main>
+    <script type="module" src="/src/observatory.ts"></script>
+  </body>
+</html>

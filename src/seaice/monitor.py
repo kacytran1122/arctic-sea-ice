@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from seaice import paths
+from seaice import outlook, paths
 from seaice.daily import DayRow, read_table
 from seaice.forecast import ISSUE_DATES
 from seaice.ledger import FIRST_FORECAST_YEAR, load_all
@@ -49,7 +49,7 @@ def verify(today, rows, site, maps, saved, plans, max_age):
     for issue in ISSUE_DATES:
         if year >= FIRST_FORECAST_YEAR and today >= issue.day(year):
             if (year, issue.name) not in records:
-                raise ValueError(f"Missing {year} {issue.name} forecast. Check Weekly update.")
+                raise ValueError(f"Missing {year} {issue.name} forecast. Check Observatory update.")
     if 2027 <= year <= 2036 and today >= date(year, 6, 1):
         if not (plans / f"{year}.json").exists():
             print("::warning::June 1 planning record missing. Do not backfill.")
@@ -89,6 +89,15 @@ def main():
                 raise ValueError("Homepage unavailable")
             site = json.loads(fetch("/data/site.json"))
             maps = json.loads(fetch("/data/maps.json"))
+            if b"Arctic shipping observatory" not in fetch("/observatory/"):
+                raise ValueError("Observatory unavailable")
+            public = json.loads(fetch("/data/observatory.json"))
+            if public != outlook.dashboard(rows):
+                raise ValueError("Observatory differs from committed issues or observations")
+            issues = public["issues"]
+            if not issues or (today - date.fromisoformat(issues[-1]["issued"][:10])).days > 1:
+                raise ValueError("No recent short-range outlook")
+            print("Verified daily outlook", issues[-1]["issued"])
             verify(
                 today,
                 rows,
@@ -96,7 +105,7 @@ def main():
                 maps,
                 load_all(paths.FORECASTS),
                 PLANS,
-                5 if "--after-update" in sys.argv else 10,
+                5,
             )
             return
         except (OSError, ValueError, KeyError, StopIteration):
