@@ -41,38 +41,63 @@
     </header>
     <main class="wrap">
       <section id="lng" aria-labelledby="ship-title">
-        <span class="period">Yamal LNG &nbsp; / &nbsp; 2020–2024</span>
+        <span class="period">Yamal LNG &nbsp; / &nbsp; Seasonal backtest</span>
         <h2 id="ship-title" aria-live="polite">Loading voyages…</h2>
         <div id="ship-body" hidden>
           <div id="metric" role="group" aria-label="Voyage measure">
-            <button value="departures" aria-pressed="true">Departures</button>
-            <button value="share" aria-pressed="false">Asia share</button>
+            <button value="share" aria-pressed="true">Asia share</button>
+            <button value="departures" aria-pressed="false">Departures</button>
           </div>
-          <div id="ship-chart" aria-live="polite"></div>
-          <div id="ship-scores"></div>
-          <div class="key-ships"><span>Correct</span><span>Missed</span>Aug–Oct × 5 years</div>
-          <p id="ship-note"></p>
-          <details>
-            <summary>Monthly data &amp; methods</summary>
+          <div id="season-panel" aria-live="polite">Checking seasonal scores…</div>
+          <details id="season-details">
+            <summary>What about the original 80%?</summary>
+            <div id="context-score"></div>
             <p>
-              Each summer we compared August, September and October with the previous month. Higher or equal
-              opening odds versus normal predicted a rise. Baseline uses the better constant guess in
-              hindsight.
+              For each summer, the calendar uses the other four years, including later years. This hindsight
+              check covers all 15 calls. The main test uses earlier years only, starting with 2020 as history.
             </p>
             <p>
-              LNG-T3 tracks inferred voyages. Gaps in vessel tracking can affect counts. Asia share measures
-              recorded destinations. Original bookings are unknown, so diversions cannot be confirmed.
+              Each August, September and October, the calendar predicts a rise if most earlier summers saw a
+              rise that month. Ties count as flat or down.
             </p>
-            <div id="ship-data"></div>
+            <div id="season-audit"></div>
             <p>
-              We shuffled five summers in 120 orders. With 16 comparisons, even the smallest possible adjusted
-              probability exceeds 5%. These scores are exploratory.
+              We shuffled whole ice forecast years, keeping months together. With five summers and 16
+              comparisons, even the smallest possible adjusted p exceeds 0.05. No trading returns were tested.
             </p>
-            <div id="ship-audit"></div>
-            <a href="https://doi.org/10.5281/zenodo.19571058">LNG-T3 · Chuanlong Zhou</a> · Monthly
-            aggregation · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
-            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/vessels.md">Rules ↗</a> ·
-            <a href="/vessels.json" download>Download ↓</a>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/seasonal-voyages.md"
+              >Rules ↗</a
+            >
+            · <a href="/seasonal-voyages.json" download>Scores ↓</a>
+          </details>
+          <details id="voyage-history">
+            <summary>Voyage history · 2020–24</summary>
+            <div id="ship-chart" aria-live="polite"></div>
+            <div id="ship-scores"></div>
+            <div class="key-ships"><span>Correct</span><span>Missed</span>Aug–Oct × 5 years</div>
+            <p id="ship-note"></p>
+            <details>
+              <summary>Monthly data &amp; methods</summary>
+              <p>
+                Each summer we compared August, September and October with the previous month. Higher or equal
+                opening odds versus normal predicted a rise. Baseline uses the better constant guess in
+                hindsight.
+              </p>
+              <p>
+                LNG-T3 tracks inferred voyages. Gaps in vessel tracking can affect counts. Asia share measures
+                recorded destinations. Original bookings are unknown, so diversions cannot be confirmed.
+              </p>
+              <div id="ship-data"></div>
+              <p>
+                We shuffled five summers in 120 orders. With 16 comparisons, even the smallest possible
+                adjusted probability exceeds 5%. These scores are exploratory.
+              </p>
+              <div id="ship-audit"></div>
+              <a href="https://doi.org/10.5281/zenodo.19571058">LNG-T3 · Chuanlong Zhou</a> · Monthly
+              aggregation · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/vessels.md">Rules ↗</a> ·
+              <a href="/vessels.json" download>Download ↓</a>
+            </details>
           </details>
         </div>
         <details id="rate-study">

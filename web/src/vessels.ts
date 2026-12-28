@@ -1,3 +1,4 @@
+import { seasonalView } from "./seasonal";
 import { byId, el, table } from "./dom";
 type Month = { total: number; asia: number };
 type Row = {
@@ -74,7 +75,13 @@ export async function showShips() {
   const data: Study = await response.json();
   if (data.results.length !== 16 || Object.keys(data.monthly).length !== 20) throw Error("Incomplete study");
   const controls = document.querySelectorAll<HTMLButtonElement>("#metric button");
+  const seasonal = await seasonalView().catch(() => () => {
+    byId("ship-title").textContent = "Voyage history";
+    byId("season-panel").textContent = "Seasonal data unavailable. Refresh to retry.";
+    byId("season-details").hidden = true;
+  });
   function draw(metric: string) {
+    seasonal(metric);
     const asia = metric === "share";
     const rows = data.results.filter((r) => r.measure === metric);
     const up = rows[0]!.up;
@@ -133,8 +140,8 @@ export async function showShips() {
       Object.entries(data.monthly).map(([date, m]) => [date, String(m.total), String(m.asia), share(m)]),
     ),
   );
-  draw("departures");
+  draw("share");
   controls.forEach((b) => (b.onclick = () => draw(b.value)));
-  byId("ship-title").textContent = "No reliable signal yet.";
+
   byId("ship-body").hidden = false;
 }
