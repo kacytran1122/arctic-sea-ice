@@ -1,4 +1,4 @@
-import {showReplay} from "./replay";
+import { showReplay } from "./replay";
 import "@fontsource-variable/encode-sans/standard.css";
 import "./style.css";
 import "./observatory.css";
@@ -7,7 +7,7 @@ import { iceMap } from "./charts/map";
 import { loadAll } from "./data";
 import { byId, el, table, describeChart } from "./dom";
 import { fullDate, shortDate, utc } from "./format";
-import { aggregate, mean, type Data, type Mode, type Forecast } from "./periods";
+import { aggregate, mean, pairedScores, type Data, type Mode, type Forecast } from "./periods";
 
 const colors = ["#096688", "#009789", "#b66a18", "#7754ad"];
 const seas = ["Kara", "Laptev", "East Siberian", "Chukchi"];
@@ -18,7 +18,7 @@ const months = (d: string) =>
     year: "numeric",
     timeZone: "UTC",
   });
-const pct = (p: number) => (p < 0.01 ? "<1%" : p > 0.99 ? ">99%" : Math.round(p * 100) + "%");
+const pct = (p: number) => (p < 0.01 ? "<1%" : p > 0.99 ? ">99%" : (p * 100).toFixed(1) + "%");
 const level = (v: number | null) => (v === null ? "—" : v.toFixed(1) + "%");
 const txt = (id: string, s: string) => {
   byId(id).textContent = s;
@@ -26,44 +26,51 @@ const txt = (id: string, s: string) => {
 function showForecast(data: Data) {
   const issue = data.issues.at(-1);
   if (!issue) {
-    txt("issued", "Waiting for the first issue.");
+    txt("issued", "Waiting for the first pair.");
     return;
   }
-  const day = issue.issued.slice(0, 10);
-  txt(
-    "issued",
-    (day === new Date().toISOString().slice(0, 10) ? "Issued " : "Last issue · ") +
-      fullDate(day) +
-      " · " +
-      issue.issued.slice(11, 16) +
-      " UTC",
-  );
+  const date = issue.issued.slice(0, 10);
+  txt("issued", "Forecasts for the days ahead · Issued " + fullDate(date) + " UTC");
   txt(
     "basis",
-    "Based on the " +
+    "Both use the " +
       fullDate(issue.input) +
-      " observation. Each row uses " +
-      issue.forecasts.map((f) => f.n).join(", ") +
-      " historical pairs respectively.",
+      " map. Original issued at " +
+      issue.issued.slice(11, 16) +
+      " UTC. " +
+      (issue.trendIssued
+        ? "Ice trend issued at " + issue.trendIssued.slice(11, 16) + " UTC."
+        : "Ice trend pending."),
   );
+  const paired = issue.forecasts.every((f) => f.trend !== undefined);
+  const chance = (v: number | undefined) => (v === undefined ? "—" : pct(v));
   byId("leads").replaceChildren(
-    ...issue.forecasts.map((f) => {
-      const fill = el("i", {});
-      fill.style.width = f.p * 100 + "%";
-      return el(
-        "div",
-        { class: "leadRow" },
-        el("strong", {}, "+" + f.lead + (f.lead === 1 ? " day" : " days")),
-        el("span", {}, shortDate(f.target)),
-        el("span", { class: "rail" }, fill),
-        el("b", {}, pct(f.p)),
-      );
-    }),
+    table(
+      "Chance of an open route",
+      ["Ahead", "Target", "Original", "Ice trend"],
+      issue.forecasts.map((f) => [
+        f.lead + (f.lead === 1 ? " day" : " days"),
+        shortDate(f.target),
+        pct(f.p),
+        chance(f.trend) + (f.fallback ? "*" : ""),
+      ]),
+    ),
+  );
+  const agreement = issue.forecasts.filter((f) => f.p >= 0.5 === f.trend! >= 0.5).length;
+  txt(
+    "outlook-note",
+    issue.forecasts.some((f) => f.fallback)
+      ? "* Missing ice history. Ice trend copied the original forecast."
+      : !paired
+        ? "Waiting for the second forecast."
+        : issue.forecasts.every((f) => f.p < 0.01 && f.trend! < 0.01)
+          ? "Both models see less than a 1% chance of open water on each target date."
+          : "The models agree on " + agreement + " of 4 dates using a 50% cutoff for an open route.",
   );
   byId("archive").replaceChildren(
     table(
       "Daily forecast archive",
-      ["Issued UTC", "Lead", "Target", "Open chance", "Final path"],
+      ["Issued UTC", "Ahead", "Target", "Original", "Ice trend", "Observed"],
       [...data.issues]
         .reverse()
         .flatMap((i) =>
@@ -72,29 +79,91 @@ function showForecast(data: Data) {
             f.lead + "d",
             f.target,
             pct(f.p),
+            chance(f.trend) + (f.fallback ? "*" : ""),
             f.score ? (f.score.actual ? "Open" : "Closed") : "Pending",
           ]),
         ),
     ),
   );
-  const scored = data.issues.flatMap((i) => i.forecasts).filter((f) => f.score);
-  byId("scores").replaceChildren(
-    scored.length
-      ? table(
-          "All final scores",
-          ["Lead", "Scored", "Brier", "Persistence"],
-          leads.map((h) => {
-            const s = scored.filter((f) => f.lead === h);
-            return [
-              h + "d",
-              String(s.length),
-              s.length ? mean(s.map((f) => f.score!.error)).toFixed(5) : "—",
-              s.length ? mean(s.map((f) => f.score!.baseline)).toFixed(5) : "—",
-            ];
-          }),
-        )
-      : el("p", {}, "Live scores are pending final observations."),
+  const all = data.issues.flatMap((i) => i.forecasts);
+  const filter = byId<HTMLSelectElement>("horizon");
+  let mode: Mode = "Daily";
+  const buttons = document.querySelectorAll("#accuracy-switch button");
+  const percent = (n: number | null) => (n === null ? "—" : (n * 100).toFixed(1) + "%");
+  function render() {
+    const { rows, total } = pairedScores(all, mode, Number(filter.value));
+    const label = (day: string) =>
+      mode === "Monthly" ? months(day) : shortDate(day) + ", " + day.slice(0, 4);
+    const earliest = all
+      .filter((f) => f.trend !== undefined && (!Number(filter.value) || f.lead === Number(filter.value)))
+      .map((f) => f.target)
+      .sort()[0];
+    const head = mode === "Daily" ? "Target day" : mode === "Weekly" ? "Week of" : "Month";
+    const summary = total.n + " confirmed · " + total.pending + " pending";
+    txt(
+      "score-note",
+      summary +
+        (total.n
+          ? " · Since " + fullDate(data.issues[0]!.issued.slice(0, 10)) + "."
+          : " · Waiting for final satellite data" +
+            (earliest ? " starting with " + fullDate(earliest) + "." : ".")),
+    );
+    const lines = rows.map((r) => [
+      label(r.day),
+      percent(r.original.accuracy),
+      percent(r.trend.accuracy),
+      String(r.n),
+      String(r.pending),
+    ]);
+    if (total.n)
+      lines.unshift([
+        "All dates",
+        percent(total.original.accuracy),
+        percent(total.trend.accuracy),
+        String(total.n),
+        String(total.pending),
+      ]);
+    byId("live-table").replaceChildren(
+      table("Matched forecast accuracy", [head, "Original", "Ice trend", "Scored", "Pending"], lines),
+    );
+    txt(
+      "live-help",
+      "Accuracy is the percentage of correct open or closed calls. " +
+        (mode === "Weekly" ? "Weeks start Monday. " : "") +
+        (total.n && !total.open ? "No confirmed open days yet. " : "") +
+        (total.fallbacks ? total.fallbacks + " paired forecasts used the original as a fallback. " : "") +
+        "Only dates with forecasts from both models count.",
+    );
+    const errorRows = [{ ...total, day: "" }, ...rows].flatMap((r) =>
+      (["original", "trend"] as const).map((key) => {
+        const s = r[key];
+        return [
+          r.day ? label(r.day) : "All dates",
+          key === "original" ? "Original" : "Ice trend",
+          r.n ? s.correct + " / " + r.n : "—",
+          r.open ? s.hits + " / " + r.open + " (" + percent(s.recall) + ")" : "—",
+          r.n ? String(s.falseAlarms) : "—",
+          s.brier === null ? "—" : s.brier.toFixed(5),
+        ];
+      }),
+    );
+    byId("live-errors").replaceChildren(
+      table(
+        "Paired error details",
+        [head, "Model", "Correct", "Open days caught", "False alarms", "Brier"],
+        errorRows,
+      ),
+    );
+  }
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      mode = b.textContent as Mode;
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === b)));
+      render();
+    }),
   );
+  filter.onchange = render;
+  render();
 }
 const series = [
   ["PCU483111483111", "US deep sea freight", "Index"],
@@ -109,12 +178,29 @@ function markets(data: Data) {
   byId("markets").replaceChildren(
     ...series.map(([id, name, unit]) => {
       const d = dates.find((m) => data.feeds[id]?.[m] != null);
+      let change = "Prior month unavailable";
+      if (d) {
+        const prior = utc(d + "-01");
+        prior.setUTCMonth(prior.getUTCMonth() - 1);
+        const prev = data.feeds[id]?.[prior.toISOString().slice(0, 7)];
+        const current = data.feeds[id]![d]!;
+        if (prev !== undefined && (id === "IGREA" || prev !== 0)) {
+          const delta = id === "IGREA" ? current - prev : 100 * (current / prev - 1);
+          change =
+            (delta > 0 ? "+" : "") +
+            delta.toFixed(1) +
+            (id === "IGREA" ? " pts" : "%") +
+            " vs " +
+            months(prior.toISOString().slice(0, 7));
+        }
+      }
       return el(
         "a",
         { href: "https://fred.stlouisfed.org/series/" + id },
         name + " ↗",
         el("b", {}, d ? data.feeds[id]![d]!.toFixed(2) : "—"),
         el("small", {}, d ? unit + " · " + months(d) : "Awaiting data"),
+        el("span", { class: "change" }, change),
       );
     }),
   );
@@ -240,7 +326,7 @@ function draw(data: Data, mode: Mode) {
   );
 }
 async function start() {
-  const [{ maps }, data] = await Promise.all([
+  const [{ maps, site }, data] = await Promise.all([
     loadAll(),
     fetch("/data/observatory.json").then((r) => r.json() as Promise<Data>),
   ]);
@@ -256,8 +342,20 @@ async function start() {
       " · 25 km grid",
   );
   txt("state", last.open === null ? "Unavailable" : last.open ? "Path detected" : "No open path");
+  const links = site.priceTest.links;
+  const matches = links.filter((l) => l.forecastFound).length;
+  txt(
+    "market-note",
+    "The seasonal ice forecast predicted " +
+      matches +
+      " of " +
+      links.length +
+      " freight and gas price changes tested through " +
+      site.priceTest.through +
+      ". The daily forecasts estimate ice conditions. We have no evidence that they predict prices.",
+  );
   showForecast(data);
-  showReplay().catch(()=>txt("sample","Historical data unavailable. Please reload."));
+  showReplay().catch(() => txt("sample", "Historical data unavailable. Please reload."));
   markets(data);
   let mode: Mode = "Daily";
   const buttons = document.querySelectorAll("#switch button");

@@ -90,10 +90,29 @@ def dashboard(rows, root=ROOT):
     issues = []
     for path in sorted((root / "issues").glob("*.json")):
         issue = read(path)
+        trend_path = root / "trend" / path.name
+        if trend_path.exists():
+            trend = read(trend_path)
+            if (
+                trend["input"] != issue["input"]
+                or trend["open"] != issue["open"]
+                or trend["issued"][:10] != issue["issued"][:10]
+            ):
+                raise ValueError("Forecast inputs do not match")
+            issue["trendIssued"] = trend["issued"]
+            for f, other in zip(issue["forecasts"], trend["forecasts"], strict=True):
+                if (f["lead"], f["target"]) != (other["lead"], other["target"]):
+                    raise ValueError("Forecast targets do not match")
+                f["trend"] = other["p"]
+                f["fallback"] = other["fallback"]
         for f in issue["forecasts"]:
             score = root / "scores" / f"{path.stem}-{f['lead']}.json"
             if score.exists():
                 f["score"] = read(score)
+                if f["score"]["target"] != f["target"]:
+                    raise ValueError("Score target mismatch")
+                if "trend" in f:
+                    f["score"]["trendError"] = (f["trend"] - f["score"]["actual"]) ** 2
         issues.append(issue)
     ice = [
         dict(

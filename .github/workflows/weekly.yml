@@ -28,6 +28,8 @@ jobs:
         run: uv run --no-dev seaice update
       - name: Save daily outlook and settle final targets
         run: uv run --no-dev python -m seaice.outlook
+      - name: Save the paired ice-trend outlook
+        run: uv run --no-dev python -m seaice.paired
       - name: Refresh independent port and market feeds once daily
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *'
         run: uv run --no-dev python -m seaice.feeds

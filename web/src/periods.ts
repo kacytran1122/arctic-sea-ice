@@ -10,12 +10,15 @@ export interface Forecast {
   lead: number;
   target: string;
   p: number;
+  trend?: number;
+  fallback?: boolean;
   n: number;
   matched: boolean;
   score?: { actual: boolean; error: number; baseline: number };
 }
 export interface Issue {
   issued: string;
+  trendIssued?: string;
   input: string;
   forecasts: Forecast[];
 }
@@ -69,4 +72,56 @@ export function aggregate(data: Data, mode: Mode) {
       count: calls.length ? ports.reduce((s, c) => s + c, 0) : null,
     };
   });
+}
+
+// Compare on identical targets only. Keep unconfirmed predictions out of both denominators.
+export function pairedScores(forecasts: Forecast[], mode: Mode, lead = 0) {
+  const groups = new Map<string, Forecast[]>();
+  const paired = forecasts.filter((f) => f.trend !== undefined && (!lead || lead === f.lead));
+  for (const f of paired) {
+    const key = period(f.target, mode);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(f);
+  }
+  function summary(items: Forecast[]) {
+    const settled = items.filter((f) => f.score !== undefined);
+    const open = settled.filter((f) => f.score!.actual).length;
+    const stats = (model: "p" | "trend") => {
+      let correct = 0,
+        hits = 0,
+        falseAlarms = 0,
+        error = 0;
+      for (const f of settled) {
+        const actual = f.score!.actual,
+          p = f[model]!,
+          call = p >= 0.5;
+        if (call === actual) correct++;
+        if (call && actual) hits++;
+        if (call && !actual) falseAlarms++;
+        error += (p - Number(actual)) ** 2;
+      }
+      return {
+        correct,
+        hits,
+        falseAlarms,
+        accuracy: settled.length ? correct / settled.length : null,
+        recall: open ? hits / open : null,
+        brier: settled.length ? error / settled.length : null,
+      };
+    };
+    return {
+      original: stats("p"),
+      trend: stats("trend"),
+      open,
+      n: settled.length,
+      pending: items.length - settled.length,
+      fallbacks: items.filter((f) => f.fallback).length,
+    };
+  }
+  const rows = Array.from(groups, ([day, items]) => ({ day, ...summary(items) }));
+  // Keep unresolved future targets visible without burying the most recent settled period.
+  rows.sort((a, b) =>
+    a.n && b.n ? b.day.localeCompare(a.day) : a.n ? -1 : b.n ? 1 : a.day.localeCompare(b.day),
+  );
+  return { rows, total: summary(paired) };
 }

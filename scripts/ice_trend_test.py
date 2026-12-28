@@ -2,45 +2,21 @@
 
 import json
 from dataclasses import asdict
-from datetime import date, timedelta
+from datetime import timedelta
 
 import numpy as np
 from daily_backtest import END, FIRST, OUTPUT, Counts
-from sklearn.ensemble import ExtraTreesClassifier
 
 from seaice import paths
 from seaice.daily import read_table
+from seaice.ice_trend import SEED, features, probabilities
+from seaice.ice_trend import training as training
 from seaice.outlook import LEADS, estimate, observed
 
-SEED = 20261228
 DEST = OUTPUT.with_name("ice-trend.json")
 
 
-def features(valid, day, target):
-    past = [valid.get(day - timedelta(days=i)) for i in range(15)]
-    if None in past:
-        return None
-    x = [target.timetuple().tm_yday, day.year, int(past[0].open)]
-    x.extend(sum(r.open for r in past[:n]) / n for n in (3, 7, 14))
-    for sea in ("kara", "laptev", "east_siberian", "chukchi"):
-        level = getattr(past[0], sea)
-        x.append(level)
-        x.extend(level - getattr(past[n], sea) for n in (3, 7, 14))
-    return x
-
-
-def training(year, examples):
-    start = date(year - 20, 1, 1)
-    stop = date(year, 1, 1) - timedelta(days=8)
-    return [t for t, x in examples.items() if start <= t <= stop and x is not None]
-
-
 def predict(valid, examples, lead, year):
-    train = training(year, examples)
-    model = ExtraTreesClassifier(
-        n_estimators=128, min_samples_leaf=5, max_features=0.8, random_state=SEED
-    )
-    model.fit([examples[t] for t in train], [valid[t].open for t in train])
     targets = [
         t
         for t, x in examples.items()
@@ -48,8 +24,7 @@ def predict(valid, examples, lead, year):
     ]
     if not targets:
         return {}
-    probs = model.predict_proba([examples[t] for t in targets]) @ model.classes_.astype(float)
-    return {t: float(0.75 * p + 0.25 * examples[t][2]) for t, p in zip(targets, probs, strict=True)}
+    return probabilities(valid, examples, year, targets)
 
 
 def replay(rows, current):

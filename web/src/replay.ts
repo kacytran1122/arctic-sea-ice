@@ -55,7 +55,7 @@ function pairedChart(a: Metrics, b: Metrics, label: string) {
     "div",
     { class: "pairItem" },
     el("b", {}, label),
-    line("Current", a),
+    line("Original", a),
     line("Ice trend", b),
     el(
       "span",
@@ -100,9 +100,9 @@ function compare(
       " of 4 leads detected more open days while matching or improving accuracy and probability error.";
   byId("paired-metrics").replaceChildren(
     table(
-      "Current and experimental forecasts",
+      "Original and ice-trend forecasts",
       ["Lead", "Model", "Detected", "Missed", "False opens", "Precision", "Accuracy", "Brier"],
-      pairs.flatMap(({ a, b }) => [metrics(a.label, "Current", a), metrics(a.label, "Ice trend", b)]),
+      pairs.flatMap(({ a, b }) => [metrics(a.label, "Original", a), metrics(a.label, "Ice trend", b)]),
     ),
   );
   byId("uncertainty").replaceChildren(

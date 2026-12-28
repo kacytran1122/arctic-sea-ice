@@ -97,6 +97,8 @@ def main():
             issues = public["issues"]
             if not issues or (today - date.fromisoformat(issues[-1]["issued"][:10])).days > 1:
                 raise ValueError("No recent short-range outlook")
+            if not issues[-1].get("trendIssued"):
+                raise ValueError("Latest outlook lacks an ice-trend forecast")
             print("Verified daily outlook", issues[-1]["issued"])
             verify(
                 today,

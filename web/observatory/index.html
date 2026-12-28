@@ -12,13 +12,35 @@
         <nav><span>◈ &nbsp; NORTHERN SEA ROUTE</span><a href="/">Seasonal research ↗</a></nav>
         <h1>Arctic shipping observatory</h1>
         <p id="stamp" role="status">Loading satellite observations…</p>
+        <div class="links">
+          <a href="#live">Live accuracy</a><a href="#markets-panel">Markets</a
+          ><a href="#backtest">Historical test</a><a href="#traffic">Port activity</a>
+        </div>
       </div>
     </header>
     <main class="wrap" hidden>
-      <div class="pair">
+      <div class="pair overview">
+        <article>
+          <h2>Chance of an open route</h2>
+          <p id="issued"></p>
+          <div id="leads"></div>
+          <p id="outlook-note"></p>
+          <details>
+            <summary>How the two forecasts work</summary>
+            <p id="basis"></p>
+            <p>
+              The original model checks similar dates and ice conditions over 20 years. Ice trend also
+              considers how fast ice is changing across four seas. The daily models look for a continuous path
+              through cells with less than 15% ice. The seasonal study smooths five days.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-comparison.md"
+              >Read the comparison rules ↗</a
+            >
+          </details>
+        </article>
         <article>
           <div class="row">
-            <h2>Satellite view</h2>
+            <h2>Latest ice map</h2>
             <b id="state"></b>
           </div>
           <div id="satellite"></div>
@@ -29,37 +51,58 @@
             >Land / gaps
           </div>
         </article>
-        <article>
-          <h2>Chance of an open path</h2>
-          <p id="issued"></p>
-          <div id="leads"></div>
-          <p class="note">
-            An open path connects the Kara Sea to the Bering Strait through grid cells with less than 15% ice.
-            Ships may encounter dangerous ice even then.
-          </p>
+      </div>
+      <aside id="takeaway"><b>What this means for markets</b><span id="market-note"></span></aside>
+      <section id="live">
+        <div class="row">
+          <h2>Live forecast accuracy</h2>
+          <div class="filters">
+            <select id="horizon" aria-label="Days ahead">
+              <option value="0">All forecasts</option>
+              <option value="1">1 day ahead</option>
+              <option value="3">3 days ahead</option>
+              <option value="7">7 days ahead</option>
+              <option value="14">14 days ahead</option>
+            </select>
+            <div id="accuracy-switch" role="group" aria-label="Accuracy interval">
+              <button aria-pressed="true">Daily</button><button aria-pressed="false">Weekly</button
+              ><button aria-pressed="false">Monthly</button>
+            </div>
+          </div>
+        </div>
+        <p id="score-note" role="status"></p>
+        <article class="scorecard">
+          <div id="live-table"></div>
+          <p class="note" id="live-help"></p>
           <details>
-            <summary>Live forecast method &amp; scores</summary>
-            <p id="basis"></p>
+            <summary>Open days caught, false alarms &amp; probability errors</summary>
+            <div id="live-errors"></div>
             <p>
-              We look back 20 years for similar dates and ice conditions. The daily target uses the raw
-              satellite path. The seasonal study smooths five days. Overlapping dates are related and winter
-              closures are easy to predict.
+              At 50% or above, the model calls the route open. A false alarm means it called open and the
+              satellite showed closed. A lower Brier score means smaller probability errors. A dash means
+              there is no result to measure yet.
             </p>
-            <div id="scores"></div>
-            <p>
-              Lower Brier scores are better. Persistence repeats the last observed state. Only final
-              observations count.
-            </p>
-            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/short-range.md"
-              >Read the fixed rules ↗</a
-            >
           </details>
           <details>
-            <summary>Daily forecast archive</summary>
+            <summary>Forecast archive &amp; final outcomes</summary>
             <div id="archive"></div>
+            <p>
+              Target dates use UTC. We score each forecast once, when the satellite record is final. Forecasts
+              for different horizons can share a target day. Accuracy can look high in winter simply because
+              the route stays closed.
+            </p>
           </details>
         </article>
-      </div>
+      </section>
+      <section id="markets-panel">
+        <h2>Monthly market indicators</h2>
+        <p>Each change is from the previous month. Publication dates vary.</p>
+        <div id="markets"></div>
+        <details>
+          <summary>Monthly price history</summary>
+          <div id="marketTable"></div>
+        </details>
+      </section>
       <section id="backtest" aria-labelledby="history-heading">
         <div class="row">
           <h2 id="history-heading">Historical forecast accuracy</h2>
@@ -76,7 +119,7 @@
         <p id="sample" role="status">Loading the historical replay…</p>
         <article id="challenger">
           <h3>Open days detected</h3>
-          <p>Current forecast vs. experimental ice-trend model · Historical results only</p>
+          <p>Original forecast vs. ice trend · Historical results only</p>
           <div id="paired"></div>
           <p id="verdict" aria-live="polite"></p>
           <details>
@@ -94,7 +137,7 @@
             </p>
             <p>
               The experimental model combines recent ice changes in four seas with the route's recent open or
-              closed state. We knew the current model’s historical results before designing this comparison.
+              closed state. We knew the original model’s historical results before designing this comparison.
               Live performance is unverified.
             </p>
             <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/ice-trend-test.md"
@@ -103,7 +146,7 @@
             · <a href="/ice-trend.json" download>Download experimental results ↓</a>
           </details>
         </article>
-        <h3 class="current-label">Current model vs. repeating the last observation</h3>
+        <h3 class="current-label">Original model vs. repeating the last observation</h3>
         <div id="comparison"></div>
         <p id="finding" aria-live="polite"></p>
         <details>
@@ -125,7 +168,7 @@
           · <a href="/daily-backtest.json" download>Download yearly counts ↓</a>
         </details>
       </section>
-      <section>
+      <section id="traffic">
         <div class="row">
           <h2>Ice &amp; shipping activity</h2>
           <div id="switch" role="group" aria-label="Observation interval">
@@ -151,21 +194,9 @@
           <summary>Period totals &amp; forecast results</summary>
           <div id="records"></div>
           <p>
-            Forecast results are grouped by target date. Each lead shows its mean squared probability error
-            and number of scored targets.
+            Forecast results are grouped by target date. Each lead shows the original model’s mean squared
+            probability error and number of scored targets.
           </p>
-        </details>
-      </section>
-      <section>
-        <h2>Monthly market indicators</h2>
-        <p>
-          Latest reported levels, independent of the annual price study. Each series has its own publication
-          lag.
-        </p>
-        <div id="markets"></div>
-        <details>
-          <summary>Monthly price history</summary>
-          <div id="marketTable"></div>
         </details>
       </section>
       <footer>

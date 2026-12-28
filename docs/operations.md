@@ -2,7 +2,11 @@
 
 [Observatory update](https://github.com/kacytran1122/arctic-sea-ice/actions/workflows/weekly.yml)
 checks the satellite feed at 03:17, 09:17, 15:17 and 21:17 UTC. It saves
-one daily issue and settles any new final observations. The 03:17 run and
+one daily pair and settles any new final observations. The original issue
+is stored under data/observatory/issues and the second under data/observatory/trend.
+Keep both immutable. The same final observation under data/observatory/scores
+scores both predictions. See [the paired rules](live-comparison.md).
+If the second issue fails, rerun that UTC day. Never recreate a previous day. The 03:17 run and
 manual runs also refresh PortWatch and FRED in data/observatory/. These
 feeds are separate from the annual price test. A failed feed retains its last
 observations and emits a workflow warning. Check the visible source dates.
