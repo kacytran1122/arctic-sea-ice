@@ -44,14 +44,14 @@
       <section id="lab" aria-label="Gas and ice simulator">Loading gas &amp; ice…</section>
       <section id="test" aria-labelledby="test-title">
         <span class="period">European gas &nbsp; / &nbsp; Aug–Oct 2004–2026</span>
-        <h2 id="test-title">Can models beat seasonality?</h2>
+        <h2 id="test-title">Does Arctic ice improve gas forecasts?</h2>
         <div id="model-status" role="status">Comparing 23 summers…</div>
         <div id="model-body" hidden>
           <div id="model-mode" role="group" aria-label="Forecast combination">
             <button value="blend" aria-pressed="true">Season + model</button>
             <button value="alone" aria-pressed="false">Model alone</button>
           </div>
-          <div id="model-chart" aria-live="polite"></div>
+          <div id="model-chart"></div>
           <details>
             <summary>Gains, losses &amp; uncertainty</summary>
             <div id="model-uncertainty"></div>
@@ -63,8 +63,10 @@
           <details>
             <summary>Methods &amp; monthly calls</summary>
             <p>
-              We predicted whether the next monthly EU gas price would rise. The calendar follows the majority
-              of the last five changes for that month.
+              Select a model and month to compare calls with
+              <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas prices</a>. The arrows
+              compare consecutive monthly averages. We scored direction only. The calendar follows the
+              majority of the last five changes for that month.
             </p>
             <p>
               Each model used gas history through the last completed month before the issue month. The second

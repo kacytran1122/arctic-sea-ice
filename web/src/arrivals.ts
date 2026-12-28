@@ -1,3 +1,4 @@
+import audit from "../data/yamal-audit.json";
 import "./arrivals.css";
 type Call = {
   port: "UK" | "FR";
@@ -122,6 +123,7 @@ function eastBoard(a: Arrivals) {
   return `<div id="east">
  <div class="labrow"><strong>Sabetta → Asia</strong><small>Jun–Oct 2026</small></div>
  <div class="east-total">${total} <span>eastbound voyages</span></div>
+ <small>${audit.filter((r) => r.inSeason).length} in season · ${audit.filter((r) => r.leads.length).length} possible departure matches across all months · <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/web/data/yamal-audit.json">Records ↗</a></small>
  <div id="east-bars">${a.east.map((r, i) => `<button type="button" data-east="${i}" aria-pressed="${i === a.east.length - 1}" aria-controls="east-list" aria-label="${r.month} · ${r.ships.length} voyages"><span>${r.ships.length}</span><i style="height:${r.ships.length * 7}px"></i>${r.month}</button>`).join("")}</div>
  <div id="east-list" aria-live="polite">${a.east.map((r, i) => `<div ${i === a.east.length - 1 ? "" : "hidden"}><small>${r.ships.map(esc).join(" · ")}</small><a href="${r.url}">Bellona ↗</a></div>`).join("")}</div>
  <div class="labrow tw-head"><strong>Taiwan arrivals</strong><small>${stale ? "Feed delayed" : "Checked"} · ${when(checked)} UTC</small></div>
@@ -137,7 +139,7 @@ function eastBoard(a: Arrivals) {
          .join("")
      : `<p>${stale ? "No saved matches. Check feed status." : "No Sabetta calls recorded yet."}</p>`
  }
- <details><summary>Coverage &amp; sources</summary><p>Bellona counts departures via the Northern Sea Route. Five October shipments around Africa are excluded. The chart is historical.</p>
+ <details><summary>Coverage &amp; sources</summary><p>Bellona counts departures via the Northern Sea Route. Five October shipments around Africa are excluded. June falls outside the test. Ship and month alone cannot confirm an arrival. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-2026.md">Berth audit ↗</a></p>
  <p>Taiwan International Ports Corporation · <a href="https://data.gov.tw/en/datasets/8157">Kaohsiung &amp; Yung An</a> and <a href="https://data.gov.tw/dataset/20684">Taichung</a>. Every six hours we check port estimates and actual entries for LNG vessels listing Sabetta as the previous port. Cargo and route need verification.</p>
  <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/asia-watch.md">Matching rules ↗</a></details></div>`;
 }
@@ -170,11 +172,11 @@ export function board(a: Arrivals) {
   return `${monitoring(a.watch)}<div id="arctic-status"><div class="labrow"><strong>Ice test</strong><small>${n.calls ? n.calls + " verified" : "Awaiting verified bookings"}</small></div>
  <div class="prior-rate">88.2% <span>15 of 17 slow trips</span></div>
  <small>Historical detection · 2021–24</small>
- <p>Live delays need verified berth bookings.</p>
+ <p>2026 · ${audit.filter((r) => r.late !== null).length}/${audit.length} berth pairs · Unscored</p>
  <small>${a.latest ? "Ice signal saved " + a.latest.saved.slice(0, 10) : "No signal yet"} · Jul–Nov departures</small>
  ${n.calls ? `<p>Detected ${n.detected}/${n.late} late arrivals · ${n.falseAlarms} false alarms in ${n.calls - n.late} on-time trips</p>` : ""}
  <details><summary>How we score delays</summary><p>88.2% refers to unusually long voyages in 2021–24. A booked delay requires an arrival more than 48 hours after the original scheduled berth time and an ice prediction saved before departure. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-arrivals.md">Rules ↗</a></p></details></div>
- <details class="extra"><summary>Earlier shipments &amp; Taiwan watch</summary>${eastBoard(a)}${examples()}</details><details id="europe"><summary>European arrivals · ${waiting} expected</summary>${europe}</details>`;
+ <details class="extra"><summary>2026 voyages &amp; Taiwan watch</summary>${eastBoard(a)}${examples()}</details><details id="europe"><summary>European arrivals · ${waiting} expected</summary>${europe}</details>`;
 }
 export function bindViews(root: HTMLElement) {
   const months = root.querySelectorAll<HTMLButtonElement>("[data-east]");

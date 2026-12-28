@@ -1,0 +1,238 @@
+#model-chart {
+  font: 14px/1.4 system-ui;
+  font-variant-numeric: tabular-nums;
+  color: #183456;
+}
+.base-line,
+.month-key,
+.month-info,
+.ice-scale span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.base-line {
+  margin-bottom: 14px;
+}
+#model-chart button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  min-width: 0;
+}
+#model-chart button:is(:hover, :focus-visible) {
+  outline: 2px solid #215dda;
+  outline-offset: 1px;
+  z-index: 1;
+}
+.effect {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr 0.9fr 1.7fr;
+  align-items: center;
+  text-align: center;
+  padding: 10px 8px;
+  gap: 4px;
+}
+.effect > *:first-child {
+  text-align: left;
+}
+.effect small,
+.month-info b {
+  display: block;
+}
+.headings,
+.ice-scale,
+.month-info,
+.month-key,
+.effect small,
+.month-grid span {
+  color: #536982;
+  font-size: 12px;
+}
+#model-chart .effect {
+  background: none;
+  border-radius: 7px;
+}
+#model-chart button.effect[aria-pressed="true"] {
+  background: #edf4ff;
+  box-shadow: inset 3px 0 #2563eb;
+  color: #143e88;
+}
+.effect span:nth-child(4) {
+  font-weight: 600;
+}
+.range {
+  position: relative;
+  height: 28px;
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 1px),
+    #7990ad 50%,
+    transparent calc(50% + 1px)
+  );
+}
+.range:before,
+.range i,
+.range b {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #cad6e6;
+}
+.range i {
+  height: 5px;
+  margin-top: -2px;
+  background: #87b4fd;
+  border-radius: 4px;
+}
+.range b {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1554c6;
+  transform: translate(-50%, -45%);
+}
+.ice-scale span:first-child {
+  grid-column: span 4;
+}
+.ice-scale i {
+  font-style: normal;
+}
+.month-key {
+  border-top: 1px solid #dae4ef;
+  margin-top: 12px;
+  padding: 17px 0 10px;
+  gap: 12px;
+}
+.month-key strong {
+  margin-right: auto;
+  color: #183456;
+  font-size: 14px;
+}
+#model-chart .help {
+  color: #067565;
+}
+#model-chart .hurt {
+  color: #a44214;
+}
+.month-grid {
+  display: grid;
+  grid-template-columns: 30px repeat(23, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+  text-align: center;
+}
+#model-chart .month-grid button {
+  background: #e8eef6;
+  height: 26px;
+  border-radius: 4px;
+  padding: 0;
+}
+#model-chart .month-grid .win-cell {
+  background: #087b69;
+  color: white;
+}
+#model-chart .month-grid .loss-cell {
+  background: #bd4e16;
+  color: white;
+}
+#model-chart .month-grid [aria-pressed="true"] {
+  outline: 2px solid #154ec8;
+  outline-offset: 0;
+}
+.month-info {
+  margin: 12px 0 20px;
+  background: #f5f8fc;
+  border-radius: 8px;
+  padding: 12px;
+}
+.month-info b {
+  color: #183456;
+  margin-top: 3px;
+}
+@media (max-width: 640px) {
+  #model-chart {
+    font-size: 12px;
+  }
+  #model-chart .effect {
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    padding: 7px;
+    gap: 2px;
+  }
+  .effect strong {
+    font-size: 11px;
+  }
+  .range,
+  .ice-scale span:last-child {
+    grid-column: 1/-1;
+    height: 14px;
+  }
+  .headings span:last-child {
+    display: none;
+  }
+  .month-info span:first-child {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  .month-key strong {
+    width: 100%;
+  }
+  .month-key,
+  .month-info,
+  .headings,
+  .effect small,
+  .ice-scale {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .month-grid {
+    gap: 2px;
+    grid-template-columns: 22px repeat(23, minmax(0, 1fr));
+  }
+  .month-grid span {
+    font-size: 10px;
+  }
+  #model-chart .month-grid button {
+    font-size: 10px;
+    height: 30px;
+    border-radius: 2px;
+  }
+}
+.ice-scale span:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.ice-scale i:first-child {
+  text-align: left;
+}
+.ice-scale i:last-child {
+  text-align: right;
+}
+#model-mode {
+  background: #e8eef6;
+}
+#model-mode button[aria-pressed="false"] {
+  color: #466080;
+}
+@media (max-width: 640px) {
+  .month-grid {
+    grid-template-columns: 26px repeat(23, 26px);
+    overflow-x: auto;
+    padding: 3px;
+    scrollbar-width: thin;
+  }
+  .month-grid span:nth-child(24n + 1) {
+    position: sticky;
+    left: 0;
+    background: #f4f7fc;
+    z-index: 2;
+  }
+}
