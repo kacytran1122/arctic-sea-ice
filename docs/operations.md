@@ -1,0 +1,57 @@
+# Keeping the project current
+
+[Weekly update](https://github.com/kacytran1122/arctic-sea-ice/actions/workflows/weekly.yml)
+runs Monday, June 1 and July 1 at 15:17 UTC. It saves data before publishing.
+[Live site check](https://github.com/kacytran1122/arctic-sea-ice/actions/workflows/monitor.yml)
+runs daily at 21:43 UTC with read-only access. Its summary reports observed
+first opening and days so far once the season begins. These observations can
+change when the five-day filter gets more data.
+
+## If a check fails
+
+1. Open the failing step. The post-deployment check allows five calendar days
+   of satellite lag. The daily check allows ten, including a week between
+   updates. These operational limits do not affect the research definition.
+2. Compare the last line of data/daily.csv with the public
+   [site data](https://arctic-sea-ice.career-kitchen.workers.dev/data/site.json)
+   and the latest map date. If the source is delayed, wait for actual data.
+   For a failed upload, check the two Cloudflare Actions secrets. Keep token
+   access limited to the arctic-sea-ice Worker.
+3. Run Weekly update on main, then Live site check. Never edit saved forecasts,
+   fill missing days manually or backdate a missed run.
+4. GitHub reports failures in Actions. Personal delivery depends on
+   [notification settings](https://github.com/settings/notifications).
+   The daily job cannot warn if GitHub stops running both workflows.
+
+## Calendar
+
+- June 1 and July 1, starting in 2027. Check the JSON in forecasts/ against
+  the live saved table, including saved_on and inputs_final. Retry a missed
+  run immediately. July 31 is the last permitted recovery date.
+  The separate [planning record](transit-test.md) is June 1 only.
+- August through October. Check the first opening and accumulated open days
+  in the daily summary. Do not turn an unfinished season into a final error.
+- November 15 onward. Provisional scores appear once data reach that day.
+  In December check final status after November 30 becomes final. The monitor
+  fails if still provisional on December 15. Compare absolute errors with
+  trend errors. Keep the historical and live records distinct.
+- December, after final ice and October prices. Follow the review below.
+- By March 31 of the following year. Record CHNL availability and outcome per
+  the transit protocol, including any reason a year cannot be scored.
+
+## December review on a working branch
+
+1. Obtain CHNL's annual report. Verify full crossings and cargo in million
+   tonnes. Count voyages even if a ship appears twice. Append one year to
+   data/voyages.csv, preserving the source URL and retrieval date in review notes.
+2. Check May, June and August through October coverage for all relevant FRED
+   series. Wait for missing months. Run `uv run python scripts/price_test.py`
+   once under the existing rules. Inspect data/prices.csv for revisions and
+   data/price_test.json for the year, all four outcomes and uncertainty.
+3. Run `uv run seaice site` and `npm --prefix web run dev`. Read the headline,
+   subline, ship share, source links, forecast scores and price explanations.
+   Review the static fallback in web/index.html as well as dynamic web/src/words.ts.
+   Check the world cargo denominator and its year before updating the share.
+4. Run `uv run pytest`, `npm --prefix web test` and `npm --prefix web run build`.
+   Review the diff before merging. The Monday job publishes from main.
+   Run Weekly update manually after review if immediate publication is needed.

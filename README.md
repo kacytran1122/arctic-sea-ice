@@ -67,3 +67,7 @@ This is a study, not sailing advice, and nobody is selling the contract. Satelli
 ## Data
 
 Meier, W. N., Fetterer, F., Windnagel, A. K., Stewart, J. S. and Stafford, T. (2026). NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, [version 6](https://doi.org/10.7265/b18j-z797), and the [near-real-time version 4](https://doi.org/10.7265/tm2n-1m33).
+
+## Operations and research
+
+[Monitoring and annual review](docs/operations.md) · [Free data sources and interview guide](docs/fieldwork.md) · [Prospective transit test](docs/transit-test.md)
