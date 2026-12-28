@@ -7,7 +7,15 @@ study = run_path(str(ROOT / "scripts/ice_impact.py"))
 
 def test_replay():
     results = study["run"]()
-    assert results == study["read"](ROOT / "web/public/ice-impact.json")
+    published = study["read"](ROOT / "web/public/ice-impact.json")
+    # Extra Trees probabilities vary across CPU builds. The registered endpoint
+    # is the sign. Check every decision exactly, including near zero.
+    for replay in (results, published):
+        for row in replay["duration"]["rows"]:
+            anomaly = row.pop("anomaly")
+            assert -1 <= anomaly <= 1
+            assert row["ice"] == (anomaly < 0)
+    assert results == published
     assert [(r["hits"], r["base"], len(r["rows"])) for r in results.values()] == [
         (35, 42, 59),
         (10, 11, 21),

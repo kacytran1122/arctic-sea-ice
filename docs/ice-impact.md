@@ -35,3 +35,5 @@ For charter directions see [2019–23](charters.md), [2024–25](lng.md) and [GE
 | Modelled transport cost | 1/6 | 4/6 | Descriptive |
 
 All four adjusted p values are 1.00. There is no demonstrated trading advantage. The slow-voyage alerts caught 15 of 17 flagged outcomes but only 15 of 37 warnings were correct. Conditional on these imperfect labels, preventing a missed slow trip would have to be worth more than 22/15 times the cost of a false alarm to beat never alerting. This ignores the costs of acting on correct alerts. Validate with time-stamped planned arrivals, discharge times and actual charter terms before operational use.
+
+Reproducibility note. The macOS and Linux runs differed in 15 intermediate Extra Trees probabilities. All voyage classifications, market directions, scores and paired tests matched. The published file retains the original macOS estimates. The regression test checks every classification against its own probability sign and requires identical calls and outcomes across platforms.
