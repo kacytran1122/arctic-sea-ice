@@ -9,67 +9,119 @@
   <body>
     <header>
       <div class="wrap">
-        <nav><span>◈ &nbsp; NORTHERN SEA ROUTE</span><a href="/">Seasonal research ↗</a></nav>
-        <h1>Arctic shipping observatory</h1>
-        <p id="stamp" role="status">Loading satellite observations…</p>
-        <div class="links" role="navigation" aria-label="Research views">
-          <a href="#lng">LNG shipping</a><a href="#yamal">Yamal markets</a
-          ><a href="#signals">Freight &amp; gas</a><a href="#markets-panel">Prices</a>
-          <a href="#outlook">Ice outlook</a><a href="#live">Live scores</a><a href="#backtest">Ice history</a
-          ><a href="#traffic">Port traffic</a>
+        <div class="mast">
+          <h1>
+            <svg
+              width="32"
+              height="28"
+              viewBox="0 0 36 30"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M2 20 13 5l7 10 5-7 9 12M8 12l5 2 3-4M2 24q7-4 15 0t17 0" />
+              <circle cx="27" cy="4" r="2" fill="currentColor" /></svg
+            >Arctic shipping observatory
+          </h1>
+          <a href="/">Seasonal study ↗</a>
         </div>
+        <nav class="links" aria-label="Research views">
+          <a href="#lng">LNG shipping</a><a href="#yamal">Markets</a><a href="#outlook">Ice outlook</a>
+          <details id="more">
+            <summary>More</summary>
+            <div>
+              <a href="#signals">Freight &amp; gas</a><a href="#markets-panel">Market prices</a
+              ><a href="#live">Live accuracy</a><a href="#backtest">Ice history</a
+              ><a href="#traffic">Port traffic</a>
+            </div>
+          </details>
+        </nav>
       </div>
     </header>
     <main class="wrap">
-      <section id="lng" aria-labelledby="lng-title">
-        <span class="eyebrow">LNG SHIPPING · AUG–OCT 2024 &amp; 2025</span>
-        <h2 id="lng-title" aria-live="polite">Loading the shipping study…</h2>
-        <div id="lng-body" hidden>
-          <p>
-            We used 1–14 day ice forecasts to predict the next month’s direction. Two summers are too few to
-            trade on.
+      <section id="lng" aria-labelledby="charter-title">
+        <span class="period">LNG charter rates &nbsp; / &nbsp; 2019–2025</span>
+        <h2 id="charter-title" aria-live="polite">Loading the seven-year study…</h2>
+        <div id="charter-body" hidden>
+          <p id="conclusion"></p>
+          <div id="charter-grid"></div>
+          <p class="caption">
+            Each row uses a different ice forecast to predict the following month’s rate direction. We tested
+            August, September and October each year.
           </p>
-          <article class="signal-panel">
-            <div class="row">
-              <h3>Correct calls out of 6</h3>
-              <div id="lng-leads" role="group" aria-label="Ice forecast length">
-                <button value="1" aria-pressed="true">1 day</button
-                ><button value="3" aria-pressed="false">3 days</button
-                ><button value="7" aria-pressed="false">7 days</button
-                ><button value="14" aria-pressed="false">14 days</button>
-              </div>
-            </div>
-            <div id="lng-grid" aria-live="polite"></div>
-            <p>
-              Baseline picks the better constant guess in hindsight. Charter rates never rose in these six
-              months, so calling flat or down every time scored 6/6.
-            </p>
-          </article>
           <details>
-            <summary>What do the rates and cargo data measure?</summary>
+            <summary>Annual scores and test rules</summary>
             <p>
-              We can measure the share of Sabetta LNG voyages bound for Asia. A higher share can reflect
-              planned deliveries. The records do not reveal which cargoes changed destination after departure.
+              We tested global spot rates for steam turbine LNG carriers. Ice-class ships in the Arctic can
+              cost more or less. We measured direction only, without trading costs or profits.
+            </p>
+            <div id="charter-years"></div>
+            <p>
+              Each year contributes three calls. Above-normal opening odds predicted flat or falling rates.
+              Otherwise we predicted a rise. We chose the stronger constant guess in hindsight.
             </p>
             <p>
-              Departures count Yamal LNG voyages leaving Sabetta. Rates cover steam turbine LNG carriers
-              globally. Arctic ice-class charter prices may differ.
+              Seven summers give limited evidence. We shuffled whole years in all 5,040 orders and adjusted
+              for eight comparisons. The 2024–25 results were known before this extension.
             </p>
-          </details>
-          <details>
-            <summary>Scores by year, assumptions and sources</summary>
-            <p>
-              Above-normal opening odds predicted lower charter rates, more departures and a larger Asia
-              share. We scored each change against the previous month. Two summers cannot establish a trading
-              advantage.
-            </p>
-            <div id="lng-audit"></div>
-            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/lng.md"
-              >Rules and source reports ↗</a
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/charters.md"
+              >Sources and methods ↗</a
             >
-            · <a href="/lng.json" download>Download scores ↓</a>
+            · <a href="/charters.json" download>Download results ↓</a>
           </details>
         </div>
+        <details id="short-study">
+          <summary>Yamal voyages and destinations · 2024–25</summary>
+          <h2 id="lng-title" aria-live="polite">Loading the shipping study…</h2>
+          <div id="lng-body" hidden>
+            <p>
+              We used 1–14 day ice forecasts to predict the next month’s direction. Two summers are too few to
+              trade on.
+            </p>
+            <article class="signal-panel">
+              <div class="row">
+                <h3>Correct calls out of 6</h3>
+                <div id="lng-leads" role="group" aria-label="Ice forecast length">
+                  <button value="1" aria-pressed="true">1 day</button
+                  ><button value="3" aria-pressed="false">3 days</button
+                  ><button value="7" aria-pressed="false">7 days</button
+                  ><button value="14" aria-pressed="false">14 days</button>
+                </div>
+              </div>
+              <div id="lng-grid" aria-live="polite"></div>
+              <p>
+                Baseline picks the better constant guess in hindsight. Charter rates never rose in these six
+                months, so calling flat or down every time scored 6/6.
+              </p>
+            </article>
+            <details>
+              <summary>What do the rates and cargo data measure?</summary>
+              <p>
+                We can measure the share of Sabetta LNG voyages bound for Asia. A higher share can reflect
+                planned deliveries. The records do not reveal which cargoes changed destination after
+                departure.
+              </p>
+              <p>
+                Departures count Yamal LNG voyages leaving Sabetta. Rates cover steam turbine LNG carriers
+                globally. Arctic ice-class charter prices may differ.
+              </p>
+            </details>
+            <details>
+              <summary>Scores by year, assumptions and sources</summary>
+              <p>
+                Above-normal opening odds predicted lower charter rates, more departures and a larger Asia
+                share. We scored each change against the previous month. Two summers cannot establish a
+                trading advantage.
+              </p>
+              <div id="lng-audit"></div>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/lng.md"
+                >Rules and source reports ↗</a
+              >
+              · <a href="/lng.json" download>Download scores ↓</a>
+            </details>
+          </div>
+        </details>
       </section>
       <div class="pair overview" id="outlook">
         <article>
@@ -383,6 +435,7 @@
         </details>
       </section>
       <footer>
+        <p id="stamp" role="status">Loading satellite observations…</p>
         <details>
           <summary>Data sources &amp; limits</summary>
           <p>

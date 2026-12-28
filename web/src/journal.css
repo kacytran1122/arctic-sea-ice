@@ -1,0 +1,267 @@
+:root {
+  --ink: #202722;
+  --ink-soft: #555f57;
+  --surface: white;
+  --line: #dce2db;
+  --open: #286442;
+  --leaf: #286442;
+}
+body {
+  background: white;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  max-width: 1000px;
+}
+body:has(#lng:not([hidden])) .wrap {
+  max-width: 800px;
+}
+header {
+  color: var(--ink);
+  background: white;
+  padding: 0;
+}
+a {
+  color: var(--leaf);
+  text-underline-offset: 3px;
+}
+.mast,
+.mast h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.mast {
+  justify-content: space-between;
+  min-height: 74px;
+}
+.mast a {
+  font-size: 0.85rem;
+}
+.mast h1 {
+  font:
+    normal 1.42rem Georgia,
+    serif;
+  margin: 0;
+}
+.mast svg {
+  color: var(--leaf);
+  flex-shrink: 0;
+}
+nav.links {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 1.6rem;
+  margin: 0;
+  border-block: 1px solid var(--line);
+  letter-spacing: normal;
+  position: relative;
+}
+nav.links a,
+nav.links summary {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  padding: 0;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+nav.links a:hover,
+nav.links a[aria-current],
+#more:has([aria-current]) summary {
+  color: var(--leaf);
+  border-color: var(--leaf);
+  background: none;
+}
+#more {
+  margin-left: auto;
+  border: none;
+}
+#more summary::-webkit-details-marker {
+  display: none;
+}
+#more summary:after {
+  content: "⌄";
+  margin-left: 0.4rem;
+  transform: translateY(-2px);
+}
+#more div {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  top: 100%;
+  background: white;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px #182f2112;
+  min-width: 190px;
+}
+main.wrap {
+  padding-top: 2rem;
+}
+.period {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--leaf);
+}
+main h2,
+#lng #charter-title {
+  font:
+    normal clamp(1.8rem, 4vw, 2.25rem)/1.12 Georgia,
+    serif;
+  letter-spacing: -0.022em;
+  margin: 0.6rem 0 1rem;
+}
+#conclusion {
+  max-width: none;
+  padding: 0.8rem 1rem;
+  background: #f1f6ef;
+  border-left: 3px solid #50845b;
+  margin-bottom: 1.6rem;
+}
+#charter-grid table {
+  table-layout: fixed;
+}
+#charter-grid caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+#charter-grid :is(td, th) {
+  padding: 0.65rem 0.2rem;
+  font-size: 0.95rem;
+  position: static;
+}
+#charter-grid thead th {
+  color: var(--ink-soft);
+  font-weight: 500;
+  font-size: 0.86rem;
+}
+#charter-grid tbody th {
+  font-weight: 500;
+}
+#charter-grid td div {
+  display: inline-block;
+  width: 55%;
+  background: #eef1ed;
+  height: 5px;
+  vertical-align: middle;
+  margin-left: 0.65rem;
+}
+#charter-grid i {
+  background: #397753;
+  display: block;
+  height: 100%;
+}
+#charter-grid td:nth-child(2) i {
+  background: #779c87;
+}
+#charter-grid td:last-child i {
+  background: #848887;
+}
+#charter-grid td span {
+  display: inline-block;
+  width: 2ch;
+  text-align: right;
+}
+#lng .caption,
+footer p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  max-width: none;
+  margin: 0.9rem 0 1.5rem;
+}
+#lng details {
+  margin: 0;
+}
+#lng summary,
+summary {
+  color: var(--leaf);
+  font-size: 0.94rem;
+  font-weight: 550;
+}
+#charter-body details {
+  border-bottom: none;
+}
+footer {
+  margin: 1.7rem 0;
+  font-size: 0.88rem;
+}
+article,
+#markets a {
+  border-color: var(--line);
+  border-radius: 6px;
+}
+button[aria-pressed="true"] {
+  background: var(--leaf);
+}
+@media (max-width: 650px) {
+  .wrap {
+    padding-inline: 1rem;
+  }
+  .mast h1 {
+    font-size: 1.13rem;
+    gap: 0.3rem;
+  }
+  .mast svg {
+    width: 24px;
+  }
+  .mast a {
+    font-size: 0.72rem;
+    text-align: right;
+  }
+  .mast {
+    min-height: 62px;
+  }
+  nav.links {
+    gap: 0.5rem;
+    justify-content: space-between;
+  }
+  nav.links a,
+  nav.links summary {
+    font-size: 0.8rem;
+  }
+  #more {
+    margin: 0;
+  }
+  #more:has([aria-current]) summary {
+    font-size: 0;
+  }
+  #more:has([aria-current]) summary:before {
+    content: "More";
+    font-size: 0.8rem;
+  }
+  main.wrap {
+    padding-top: 1.4rem;
+  }
+  #charter-grid :is(th, td),
+  #charter-grid thead th {
+    font-size: 0.82rem;
+    padding: 0.55rem 0.05rem;
+  }
+  #charter-grid th:first-child {
+    width: 27%;
+  }
+  #charter-grid td div {
+    width: 45%;
+    margin-left: 0.3rem;
+  }
+  #conclusion {
+    font-size: 0.94rem;
+  }
+}
+footer #stamp {
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+.mast a {
+  white-space: nowrap;
+}

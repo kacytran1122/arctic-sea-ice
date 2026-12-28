@@ -1,3 +1,4 @@
+import { showCharters } from "./charters";
 import { showLNG } from "./lng";
 import { showYamal } from "./yamal";
 import { showSignals } from "./signals";
@@ -5,6 +6,7 @@ import { showReplay } from "./replay";
 import "@fontsource-variable/encode-sans/standard.css";
 import "./style.css";
 import "./observatory.css";
+import "./journal.css";
 import * as Plot from "@observablehq/plot";
 import { iceMap } from "./charts/map";
 import { loadAll } from "./data";
@@ -395,10 +397,24 @@ function navigate() {
     if (active === link) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  const menu = byId<HTMLDetailsElement>("more");
+  menu.open = false;
+  menu.querySelector("summary")!.textContent = menu.contains(active) ? active.textContent : "More";
   window.scrollTo(0, 0);
 }
 navigate();
 window.addEventListener("hashchange", navigate);
+const menu = byId<HTMLDetailsElement>("more");
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target as Node) || (e.target as Element).closest("a")) menu.open = false;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.open) {
+    menu.open = false;
+    menu.querySelector("summary")!.focus();
+  }
+});
+showCharters().catch(() => txt("charter-title", "Charter history unavailable. Refresh to retry."));
 showLNG().catch(() => txt("lng-title", "Shipping study unavailable. Refresh to retry."));
 start().catch((e) => {
   console.error(e);

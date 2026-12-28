@@ -25,3 +25,20 @@ Report the share scoring at least as well and Holm-adjusted p across eight.
 Require strictly beating the benchmark and adjusted p below .05 for a
 statistical flag. Changing market regimes limit exchangeability. These
 are global rates, not Arctic vessel quotes. No profits or costs tested.
+
+## Reproduction and results
+
+Run `uv run python scripts/charters.py` to generate web/public/charters.json.
+The heights in the script are PDF points, not dollar estimates. To check
+them, inspect Figure 94 on PDF page 52. Follow the five legend lines
+in year order at x coordinates approximately 208, 225, 241 and 258 points.
+The slight fall in August 2021 is just 0.24 points on this chart.
+The 2023 directions also agree with the September, October and November
+2023 reports. The later six directions come from web/public/lng.json.
+In the download, true means a rise and calls follow the same month order.
+
+Always predicting a rise scored 12 of 21 and always flat/down scored 9.
+The original model scored 11 at every lead. Ice trend scored 10, 11, 9
+and 10 respectively. No comparison passed. The additional history is
+for charter rates only. The shorter Sabetta voyage and destination
+series remain separate.
