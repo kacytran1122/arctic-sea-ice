@@ -1,3 +1,5 @@
+import { deliverySummary } from "./logbook";
+import delivery from "../data/yamal-delivery.json";
 import duration from "../data/yamal-duration.json";
 import audit from "../data/yamal-audit.json";
 import "./arrivals.css";
@@ -115,12 +117,12 @@ export function durationStrip() {
   const { rows, confirmed, provisional } = duration;
   const excluded = rows.filter((r) => r.status === "excluded").length;
   const missing = rows.filter((r) => r.status === "missing").length;
-  const label = `${confirmed.n} confirmed · ${provisional.n} provisional · ${missing} missing · ${excluded} June exclusions`;
-  return `<div id="duration-strip">
- <div class="labrow"><strong>2026 · ${rows.length} voyages</strong><small>${confirmed.slow ? confirmed.detected + "/" + confirmed.slow + " detected" : "Detection unavailable"}</small></div>
+  const label = `${confirmed.n} confirmed · ${provisional.n} provisional · ${missing} missing arrivals · ${excluded} June exclusions`;
+  return `${deliverySummary()}<div class="delivery-notes">Ice ${delivery.score.correct}/${delivery.score.n} correct · Seasonal median ${delivery.score.baseline}/${delivery.score.n} · ${delivery.unmatched.length} unmatched. ${delivery.detection === null ? "No slow deliveries to test detection." : ""}</div><div id="duration-strip">
+ <div class="labrow"><strong>2026 · Terminal arrivals</strong><small>${confirmed.slow ? confirmed.detected + "/" + confirmed.slow + " detected" : "Detection unavailable"}</small></div>
  <div class="voy-strip" role="img" aria-label="${label}">${rows.map((r) => `<i class="${r.status}" title="${esc(r.voyage)} · ${r.status}"></i>`).join("")}</div>
  <small>${label}</small>
- <details><summary>Provisional result · ${provisional.n} trip</summary>
+ <details><summary>Provisional arrival · ${provisional.n} trip</summary>
  <p>${provisional.slow} slow · ${provisional.falseAlarms} false alarms · Ice ${provisional.correct}/${provisional.n} correct · Seasonal median ${provisional.baseline}/${provisional.n}</p>
  <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/web/data/yamal-duration.json">All 37 records ↗</a></details></div>`;
 }

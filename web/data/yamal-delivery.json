@@ -1,0 +1,63 @@
+{
+ "eligible": 34,
+ "unmatched": [
+  "2026-07 Georgiy Ushakov",
+  "2026-07 Fedor Litke",
+  "2026-07 Yakov Gakkel",
+  "2026-07 Vladimir Voronin",
+  "2026-07 Nikolay Urvantsev",
+  "2026-07 Nikolay Zubov",
+  "2026-07 Vladimir Rusanov",
+  "2026-07 Vladimir Vize",
+  "2026-08 Eduard Toll",
+  "2026-08 Rudolf Samoylovich",
+  "2026-08 Georgiy Ushakov",
+  "2026-08 Yakov Gakkel",
+  "2026-08 Boris Vilkitsky",
+  "2026-08 Fedor Litke",
+  "2026-08 Clean Vision",
+  "2026-08 Clean Planet",
+  "2026-09 Eduard Toll",
+  "2026-09 Rudolf Samoylovich",
+  "2026-09 Vladimir Voronin",
+  "2026-09 Boris Vilkitsky",
+  "2026-09 Georgiy Brusilov",
+  "2026-09 Nikolay Zubov",
+  "2026-09 Vladimir Rusanov",
+  "2026-09 Nikolay Urvantsev",
+  "2026-09 Lena River",
+  "2026-10 Vladimir Voronin",
+  "2026-10 Yakov Gakkel",
+  "2026-10 Boris Vilkitsky",
+  "2026-10 Fedor Litke",
+  "2026-10 Georgiy Brusilov",
+  "2026-10 Boris Davydov",
+  "2026-10 Vladimir Rusanov",
+  "2026-10 Nikolay Urvantsev"
+ ],
+ "matches": [
+  {
+   "voyage": "2026-10 Aeolus",
+   "imo": "9958298",
+   "day": "2026-10-26",
+   "delivery": "2026-11-13",
+   "country": "China",
+   "days": 18,
+   "usual": 21.5,
+   "slow": false,
+   "probability": 0.005496651785714285,
+   "normal": 0.016556291390728478,
+   "alarm": true
+  }
+ ],
+ "score": {
+  "n": 1,
+  "slow": 0,
+  "detected": 0,
+  "falseAlarms": 1,
+  "ordinary": 1,
+  "correct": 0,
+  "baseline": 1
+ },
+ "detection": null
+}
