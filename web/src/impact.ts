@@ -33,8 +33,42 @@ const rate = (x: number, n: number) => ((100 * x) / n).toFixed(1) + "%";
 const directions = (v: boolean, k: Key) =>
   k === "duration" ? (v ? "Slow" : "Usual") : v ? "Higher" : "Flat / lower";
 const keys = Object.keys(labels) as Key[];
-export function impact(data: Impact) {
-  return `<div id="imp">
+export type Filter = {
+  detected: number;
+  falseAlarms: number;
+  rows: {
+    imo: string;
+    arc7: boolean;
+    report: string | null;
+    thickness: number | null;
+    east: number;
+    wind: number;
+    alert: boolean;
+  }[];
+};
+function comparison(t: Test, f: Filter) {
+  const bar = (n: number, total: number) =>
+    `<span class="voyage-meter"><i style="width:${rate(n, total)}"></i></span>`;
+  return `<section id="replay">
+ <div class="labrow"><strong>Slow LNG trips · 2021–24</strong><small>59 voyages</small></div>
+ <div class="voyage-pair"><span>View trips ↓</span><span>Detected / 17</span><span>False alarms / 42</span></div>
+ ${[t, f]
+   .map(
+     (
+       x,
+       i,
+     ) => `<button type="button" class="voyage-pair" data-filter="${i}" aria-pressed="${!i}"><b>${i ? "Filtered" : "Ice only"}</b>
+ <span>${bar(x.detected!, 17)}${rate(x.detected!, 17)}</span><span>${bar(x.falseAlarms!, 42)}${x.falseAlarms}</span></button>`,
+   )
+   .join("")}
+ <details><summary>4 fewer false alarms · 3 more missed trips</summary>
+ <p>Keep ice only. Detection fell from 15 to 12 of 17. Only 40% of filtered alerts were right. The one extra correct call could be luck (four summers, p = 0.50).</p>
+ <p>Slow means over two days longer than usual. No booked ETAs. The filter checks Arc7 class, ice thickness, wind and eastward current near Vilkitsky Strait two days before departure. Revised weather and ocean data. Missing thickness on 22 trips kept alerts unchanged.</p>
+ <p>Five departures followed a recent icebreaker report. Individual escorts and actual routes are unknown.</p>
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/voyage-alerts.md">Rules &amp; sources ↗</a> · <a href="/voyage-alerts.json">Trip data ↗</a></details></section>`;
+}
+export function impact(data: Impact, filter: Filter | null) {
+  return `${filter ? comparison(data.duration, filter) : ""}<div id="imp">
 <div class="labrow"><span class="caption">Forecast accuracy · 2018–26</span><span class="caption">No reliable advantage</span></div>
 <div class="labgrid"><div>
 <div class="ir ih"><small>Select a test</small><span></span><small>Base</small><small>Ice</small><small>Net hits</small></div>
@@ -55,11 +89,25 @@ ${keys
 <p>The seven-day Ice trend forecast is compared with normal opening conditions. Market tests call August–October changes versus the prior month. Their baseline uses the same month's direction in up to five previous years. The voyage baseline always predicts ordinary duration.</p>
 <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/ice-impact.md">Locked rules ↗</a> · <a href="/ice-impact.json">Data ↗</a></details></div>`;
 }
-export function bindImpact(root: HTMLElement, data: Impact) {
+export function bindImpact(root: HTMLElement, data: Impact, filter: Filter | null) {
   const panel = root.querySelector<HTMLElement>("#i-detail")!;
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-impact]");
-  function render(k: Key) {
-    const test = data[k],
+  const modes = root.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  modes.forEach((button, i) => (button.onclick = () => render("duration", i === 1)));
+  function render(k: Key, filtered = false) {
+    modes.forEach((b, i) =>
+      b.setAttribute("aria-pressed", String(k === "duration" && i === Number(filtered))),
+    );
+    const test =
+        filtered && filter
+          ? {
+              ...data.duration,
+              detected: filter.detected,
+              falseAlarms: filter.falseAlarms,
+              hits: filter.detected + 42 - filter.falseAlarms,
+              rows: data.duration.rows.map((r, i) => ({ ...r, ice: filter.rows[i]!.alert })),
+            }
+          : data[k],
       n = test.rows.length;
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.impact === k)));
     const voyage = k === "duration";
@@ -71,7 +119,7 @@ export function bindImpact(root: HTMLElement, data: Impact) {
           ? "NW Europe → NE Asia · Modelled only"
           : "Monthly price difference · USD/MMBtu";
     panel.innerHTML = `<div class="labrow"><strong>${labels[k]}</strong><small>${test.years[0]}–${test.years.at(-1)}</small></div>
- <small>Correct · Ice ${test.hits}/${n} · ${voyage ? "Always usual" : "Seasonality"} ${test.base}/${n}</small>
+ <small>Correct · ${filtered ? "Filtered" : "Ice"} ${test.hits}/${n} · ${voyage ? "Always usual" : "Seasonality"} ${test.base}/${n}</small>
  <div class="i-cells">${test.rows.map((r, i) => `<button type="button" data-icell="${i}" class="${r.ice === r.actual ? "i-hit" : "i-miss"}" aria-label="${r.day} ${r.country ?? ""} · ${r.ice === r.actual ? "correct" : "miss"} · ${i + 1}">${r.ice === r.actual ? "✓" : "×"}</button>`).join("")}</div>
  <small>${note}</small>
  <div id="i-read" aria-live="polite"></div>
@@ -92,11 +140,18 @@ export function bindImpact(root: HTMLElement, data: Impact) {
           ? r.levels.map((x) => x.toFixed(2)).join(" → ")
           : "";
       const read = panel.querySelector<HTMLElement>("#i-read")!;
-      read.textContent = `${day} · Ice ${directions(r.ice, k)} · Actual ${directions(r.actual, k)}`;
+      read.textContent = `${day} · ${filtered ? "Filtered" : "Ice"} ${directions(r.ice, k)} · Actual ${directions(r.actual, k)}`;
       if (info) {
         const line = document.createElement("small");
         line.textContent = info;
         read.append(line);
+        if (voyage && filter) {
+          const x = filter.rows[i]!;
+          const detail = document.createElement("small");
+          detail.textContent = `IMO ${x.imo} · ${x.arc7 ? "Arc7" : "Arc7 unverified"} · ${x.report ? "Icebreaker report " + x.report : "No recent report"}
+Ice ${x.thickness?.toFixed(2) ?? "—"} m · Wind ${x.wind.toFixed(1)} m/s · Current E ${x.east.toFixed(2)} m/s`;
+          read.append(detail);
+        }
       }
     }
     cells.forEach((b, i) => {

@@ -1,4 +1,4 @@
-import { bindImpact, impact, type Impact } from "./impact";
+import { bindImpact, impact, type Impact, type Filter } from "./impact";
 import { summers, bindSummers, type Summer } from "./summers";
 import { decade, bindDecade, type Decade } from "./decade";
 import { observed, bindObserved, type Observed } from "./observed";
@@ -76,9 +76,14 @@ export async function showLab(maps: MapData) {
   const nine: Summer | null = await fetch("/eu-nine.json")
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null);
-  const impacts: Impact | null = await fetch("/ice-impact.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null);
+  const [impacts, filter]: [Impact | null, Filter | null] = await Promise.all([
+    fetch("/ice-impact.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+    fetch("/voyage-alerts.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ]);
   const q = live.quotes ?? [],
     last = q.at(-1),
     w = live.day.latest,
@@ -94,7 +99,7 @@ export async function showLab(maps: MapData) {
   const root = document.getElementById("lab")!;
   root.innerHTML = `
 <div class="labhead"><h2>Can Arctic ice predict LNG shipping and gas prices?</h2><a href="#test">Other backtests ↗</a></div>
-${impacts ? impact(impacts) : "Shipping tests unavailable"}
+${impacts ? impact(impacts, filter) : "Shipping tests unavailable"}
 <details id="gas-replay"><summary>European gas · Yamal cargoes &amp; pipelines</summary>${yamal ? summers(!!nine) : ""}</details>
 ${longer ? '<details id="past"><summary>Pipeline history · 2004–26</summary>' + decade(longer) + "</details>" : ""}
 <details id="oldflows"><summary>Original 12 calls · Flows &amp; LNG destinations</summary>
@@ -144,7 +149,7 @@ ${
 <p>Europe · <a href="https://zenodo.org/records/4767098">SciGRID_gas IGGIELGN 1.1.2</a> (Diettrich, Pluta &amp; Medjroubi, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted geometry. ${network.nodes.toLocaleString("en-US")} nodes, ${network.terminals} terminals, ${network.sites} German demand sites. Fixed 10% spare pipe and terminal capacity. Simulated flows only, no historical utilisation or pressure physics.</p>
 <p>Germany only · <a href="https://github.com/PyPSA/pypsa-eur">PyPSA-Eur</a> · German operating LNG terminals from Global Energy Monitor, May 2024 (${(capacity / 1000).toFixed(1)} GW). Reduced single-market PyPSA dispatch. Assume 1 TWh per cargo if a path exists, backup at a 30% premium over the displayed German quote. No diversion means zero extra cost. This is a scenario, not a gas price forecast.</p>
 <p><a href="https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/_svg/Gaspreise/Gaspreise.html">Bundesnetzagentur</a> · German working-day prices. Seven-day calls overlap. The calendar uses earlier years. Ice adds the difference between the satellite-trained Extra Trees opening probability and seasonal norms. <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas</a> updates monthly. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-gas.md">Scoring rules ↗</a></p></details>`;
-  if (impacts) bindImpact(root, impacts);
+  if (impacts) bindImpact(root, impacts, filter);
   if (yamal) bindSummers(root, nine ? [...yamal, nine] : yamal);
   if (longer) bindDecade(root, longer);
   if (flows) bindObserved(root, flows);

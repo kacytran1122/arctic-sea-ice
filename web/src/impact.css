@@ -126,3 +126,65 @@
     margin-top: 10px;
   }
 }
+#replay {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#lab #replay .voyage-pair {
+  display: grid;
+  grid-template-columns: 20% 40% 40%;
+  width: 100%;
+  padding: 6px 8px;
+  font: 14px system-ui;
+  color: var(--ink);
+  text-align: left;
+  align-items: center;
+  background: none;
+  border: none;
+}
+#lab #replay div.voyage-pair {
+  font-size: 12px;
+  color: #516673;
+}
+#lab #replay button[aria-pressed="true"] {
+  background: #edf5fa;
+  box-shadow: inset 3px 0 #28669c;
+}
+#replay .voyage-pair > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#replay .voyage-meter {
+  height: 9px;
+  background: #dce4e9;
+  width: 70%;
+}
+#replay .voyage-meter i {
+  display: block;
+  background: #236c9c;
+  height: 100%;
+}
+#replay .voyage-pair > span:last-child i {
+  background: #b55a26;
+}
+#lab #replay details {
+  margin: 4px 0;
+  border: 0;
+}
+#i-read small {
+  white-space: pre-line;
+}
+@media (max-width: 540px) {
+  #lab #replay .voyage-pair {
+    font-size: 12px;
+    padding: 6px 4px;
+    grid-template-columns: 25% 36% 39%;
+  }
+  #replay .voyage-meter {
+    width: 48%;
+  }
+  #lab #replay div.voyage-pair {
+    font-size: 11px;
+  }
+}
