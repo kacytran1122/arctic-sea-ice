@@ -33,3 +33,23 @@ as observed. Require strictly beating the baseline and Holm-adjusted
 p below .05 across 16 for a flag. With 120 orders the smallest possible
 first adjusted p is 16/120, so this is descriptive only. Changing coverage
 and market regimes limit exchangeability. No investment returns tested.
+
+## Reproduce
+
+Download [LNG_tanker_voyage.csv](https://zenodo.org/records/19571058/files/LNG_tanker_voyage.csv)
+from record 19571058. Run `uv run python scripts/vessels.py LNG_tanker_voyage.csv`
+to print the panel for comparison with data/yamal-voyages.json. Run
+`uv run python scripts/vessels.py` to rebuild web/public/vessels.json from it.
+In the download, calls are true for predicted increases, and correct
+indicates hits in target month order.
+
+## Findings
+
+The original model scored 11/15 for departures and 12/15 for Asia share at
+all four leads. Ice trend scored 10, 9, 10, 8 and 11, 10, 11, 9 respectively.
+Both baselines scored 10/15. All adjusted probabilities were 1.
+The five departure direction sequences are identical, so shuffling years
+cannot distinguish forecast skill from ordinary seasonality. The best
+Asia-share result has an unadjusted probability of 0.20. These are weak
+results. The reconstructed series differs from the independent CHNL
+counts, including in the overlap year. Do not splice them.

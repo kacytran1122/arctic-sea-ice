@@ -1,3 +1,4 @@
+import { showShips } from "./vessels";
 import { showCharters } from "./charters";
 import { showLNG } from "./lng";
 import { showYamal } from "./yamal";
@@ -414,6 +415,7 @@ document.addEventListener("keydown", (e) => {
     menu.querySelector("summary")!.focus();
   }
 });
+showShips().catch(() => txt("ship-title", "Voyage data unavailable. Refresh to retry."));
 showCharters().catch(() => txt("charter-title", "Charter history unavailable. Refresh to retry."));
 showLNG().catch(() => txt("lng-title", "Shipping study unavailable. Refresh to retry."));
 start().catch((e) => {

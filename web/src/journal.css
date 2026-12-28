@@ -265,3 +265,194 @@ footer #stamp {
 .mast a {
   white-space: nowrap;
 }
+#lng #ship-title {
+  font:
+    normal clamp(1.66rem, 4.3vw, 2.25rem)/1.12 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 0.5rem 0 1rem;
+}
+#metric {
+  display: inline-flex;
+  background: #eff3ef;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 2px;
+}
+#metric button {
+  font: 550 0.9rem system-ui;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #30523f;
+  min-height: 44px;
+}
+#metric button[aria-pressed="true"] {
+  color: white;
+}
+#ship-chart figcaption,
+#ship-scores caption {
+  font-weight: 600;
+  text-align: left;
+  font-size: 0.92rem;
+  padding: 1.1rem 0 0.6rem;
+}
+#ship-chart figcaption span,
+#ship-scores caption span + span {
+  float: right;
+  color: var(--ink-soft);
+  font-weight: 450;
+}
+.ship-plot {
+  display: grid;
+  grid-template-columns: 2.2rem repeat(5, 1fr);
+  gap: 3%;
+  margin: 0.25rem 0 1.1rem;
+}
+.axis,
+.bars {
+  height: 104px;
+  display: flex;
+}
+.axis {
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 0.73rem;
+  color: var(--ink-soft);
+  line-height: 1;
+}
+.bars {
+  gap: 6%;
+  align-items: flex-end;
+  border-bottom: 1px solid #a9bcae;
+  background: linear-gradient(#dfe7df 1px, transparent 1px) 0 0/100% 50%;
+}
+.ship-bar {
+  position: relative;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: end;
+}
+.ship-bar i {
+  display: block;
+  background: #41805e;
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+}
+.ship-bar small {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  margin: 3px 0 0;
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+.summer span {
+  display: block;
+  text-align: center;
+  font-size: 0.84rem;
+  margin-top: 1.3rem;
+}
+#ship-scores {
+  border-top: 1px solid var(--line);
+}
+#ship-scores table {
+  table-layout: fixed;
+}
+#ship-scores :is(td, th) {
+  position: static;
+  font-size: 0.89rem;
+  padding: 0.53rem 0;
+}
+#ship-scores th {
+  font-weight: 500;
+}
+#ship-scores th:first-child {
+  width: 20%;
+}
+#ship-scores thead th {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+#ship-scores b {
+  display: inline-block;
+  width: 2.6ch;
+}
+.strip {
+  display: inline-flex;
+  width: 79%;
+  gap: 2px;
+  vertical-align: middle;
+}
+.strip i {
+  height: 14px;
+  flex: 1;
+  border-radius: 1px;
+  background: #e1e6e2;
+}
+.strip .hit {
+  background: #286442;
+}
+.strip i:nth-child(3n):not(:last-child) {
+  margin-right: 3px;
+}
+#ship-note {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin: 1rem 0;
+  max-width: none;
+}
+#ship-body details {
+  border-bottom: 0;
+}
+@media (max-width: 620px) {
+  .ship-plot {
+    gap: 2%;
+    grid-template-columns: 1.9rem repeat(5, 1fr);
+  }
+  #ship-chart figcaption,
+  #ship-scores caption {
+    font-size: 0.81rem;
+  }
+  .strip {
+    width: 95%;
+    gap: 1px;
+    display: flex;
+    margin-top: 4px;
+  }
+  .strip i {
+    height: 9px;
+  }
+  #ship-scores :is(td, th) {
+    font-size: 0.82rem;
+    padding: 0.4rem 0;
+  }
+  #ship-scores th:first-child {
+    width: 21%;
+  }
+  #ship-chart figcaption span {
+    float: none;
+    margin-left: 0.5rem;
+  }
+}
+.key-ships {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  margin-top: 0.6rem;
+}
+.key-ships span:before {
+  display: inline-block;
+  content: "";
+  background: #286442;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.3rem;
+}
+.key-ships span + span:before {
+  background: #e1e6e2;
+}

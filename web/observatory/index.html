@@ -40,39 +40,76 @@
       </div>
     </header>
     <main class="wrap">
-      <section id="lng" aria-labelledby="charter-title">
-        <span class="period">LNG charter rates &nbsp; / &nbsp; 2019–2025</span>
-        <h2 id="charter-title" aria-live="polite">Loading the seven-year study…</h2>
-        <div id="charter-body" hidden>
-          <p id="conclusion"></p>
-          <div id="charter-grid"></div>
-          <p class="caption">
-            Each row uses a different ice forecast to predict the following month’s rate direction. We tested
-            August, September and October each year.
-          </p>
+      <section id="lng" aria-labelledby="ship-title">
+        <span class="period">Yamal LNG &nbsp; / &nbsp; 2020–2024</span>
+        <h2 id="ship-title" aria-live="polite">Loading voyages…</h2>
+        <div id="ship-body" hidden>
+          <div id="metric" role="group" aria-label="Voyage measure">
+            <button value="departures" aria-pressed="true">Departures</button>
+            <button value="share" aria-pressed="false">Asia share</button>
+          </div>
+          <div id="ship-chart" aria-live="polite"></div>
+          <div id="ship-scores"></div>
+          <div class="key-ships"><span>Correct</span><span>Missed</span>Aug–Oct × 5 years</div>
+          <p id="ship-note"></p>
           <details>
-            <summary>Annual scores and test rules</summary>
+            <summary>Monthly data &amp; methods</summary>
             <p>
-              We tested global spot rates for steam turbine LNG carriers. Ice-class ships in the Arctic can
-              cost more or less. We measured direction only, without trading costs or profits.
-            </p>
-            <div id="charter-years"></div>
-            <p>
-              Each year contributes three calls. Above-normal opening odds predicted flat or falling rates.
-              Otherwise we predicted a rise. We chose the stronger constant guess in hindsight.
+              Each summer we compared August, September and October with the previous month. Higher or equal
+              opening odds versus normal predicted a rise. Baseline uses the better constant guess in
+              hindsight.
             </p>
             <p>
-              Seven summers give limited evidence. We shuffled whole years in all 5,040 orders and adjusted
-              for eight comparisons. The 2024–25 results were known before this extension.
+              LNG-T3 tracks inferred voyages. Gaps in vessel tracking can affect counts. Asia share measures
+              recorded destinations. Original bookings are unknown, so diversions cannot be confirmed.
             </p>
-            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/charters.md"
-              >Sources and methods ↗</a
-            >
-            · <a href="/charters.json" download>Download results ↓</a>
+            <div id="ship-data"></div>
+            <p>
+              We shuffled five summers in 120 orders. With 16 comparisons, even the smallest possible adjusted
+              probability exceeds 5%. These scores are exploratory.
+            </p>
+            <div id="ship-audit"></div>
+            <a href="https://doi.org/10.5281/zenodo.19571058">LNG-T3 · Chuanlong Zhou</a> · Monthly
+            aggregation · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/vessels.md">Rules ↗</a> ·
+            <a href="/vessels.json" download>Download ↓</a>
           </details>
         </div>
+        <details id="rate-study">
+          <summary>Charter rates · 2019–25</summary>
+          <span class="period">LNG charter rates &nbsp; / &nbsp; 2019–2025</span>
+          <h2 id="charter-title" aria-live="polite">Loading the seven-year study…</h2>
+          <div id="charter-body" hidden>
+            <p id="conclusion"></p>
+            <div id="charter-grid"></div>
+            <p class="caption">
+              Each row uses a different ice forecast to predict the following month’s rate direction. We
+              tested August, September and October each year.
+            </p>
+            <details>
+              <summary>Annual scores and test rules</summary>
+              <p>
+                We tested global spot rates for steam turbine LNG carriers. Ice-class ships in the Arctic can
+                cost more or less. We measured direction only, without trading costs or profits.
+              </p>
+              <div id="charter-years"></div>
+              <p>
+                Each year contributes three calls. Above-normal opening odds predicted flat or falling rates.
+                Otherwise we predicted a rise. We chose the stronger constant guess in hindsight.
+              </p>
+              <p>
+                Seven summers give limited evidence. We shuffled whole years in all 5,040 orders and adjusted
+                for eight comparisons. The 2024–25 results were known before this extension.
+              </p>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/charters.md"
+                >Sources and methods ↗</a
+              >
+              · <a href="/charters.json" download>Download results ↓</a>
+            </details>
+          </div>
+        </details>
         <details id="short-study">
-          <summary>Yamal voyages and destinations · 2024–25</summary>
+          <summary>CHNL voyage study · 2024–25</summary>
           <h2 id="lng-title" aria-live="polite">Loading the shipping study…</h2>
           <div id="lng-body" hidden>
             <p>
