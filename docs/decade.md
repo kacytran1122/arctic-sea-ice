@@ -9,3 +9,13 @@ Locked after seeing the original results and checking source coverage, before jo
 5. For each comparison swap ice and no-ice predictions within whole summers. Exact one-sided p is the fraction of all equally weighted sign patterns giving at least the observed paired hit advantage. Keep ties. Assumes independent summers and exchangeable paired scores under the null. Report raw p and Holm across the three comparisons. Require positive gain and adjusted p below .05. No threshold search, no inference that p is the probability the hypothesis is true.
 
 There is no ten-summer Yamal study. [NOVATEK](https://www.novatek.ru/en/press/releases/index.php?from_24=277&from_4=27&id_4=2066&mode_20=all) shipped the first cargo in December 2017. [LNG-T3](https://doi.org/10.5281/zenodo.19571058) supplies reconstructed arrivals, not booking changes. The [Kpler diversion feed](https://python-sdk.dev.kpler.com/resources/diversions.html) advertises history from 2019 and requires access. No verified open ten-year booking-to-discharge diversion panel was identified.
+
+## Reproduction and results
+
+* [Eurostat nrg_ti_gasm](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gasm?geo=EU27_2020&unit=MIO_M3&sinceTimePeriod=2010-01), updated 21 December 2026, adapted by subtracting LNG and converting monthly volumes to daily averages.
+* [DESNZ Energy Trends table 4.3](https://assets.publishing.service.gov.uk/media/6b2176b4e5a4867a05ed26cf/ET_4.3_DEC_26.xlsx), December 2026, UK government data under the Open Government Licence v3.0. Month (mcm), column G.
+* [IMF European gas via FRED](https://fred.stlouisfed.org/series/PNGASEUUSDM), [ice inputs](network-test.md), [original study](observed-flows.md).
+
+Run `uv run python scripts/decade.py` from the repository. To regenerate data/pipeline-history.json from the two downloads use `uv run --with openpyxl python scripts/decade.py eurostat.json imports.xlsx` with the pinned vintage. Data may be revised.
+
+The original comparison improved from 9/12 to 10/12 due to one changed call. The exact one-sided p was 0.50. EU gross pipeline imports alone with calendar scored 18/33 and with ice 16/33 (p = 1.00). In the seven non-overlapping summers the corresponding counts were 11/21 and 9/21. UK pipeline imports plus calendar scored 47/69 versus 44/69 with ice (p = 0.883). All Holm-adjusted p values were 1.00. Changes in source and coverage preclude a direct replication of the 83.3% with a longer series.
