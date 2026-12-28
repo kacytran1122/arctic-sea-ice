@@ -1,3 +1,4 @@
+import {logbook,bindLog} from "./logbook";
 import { durationStrip, board, bindViews, type Arrivals } from "./arrivals";
 import { bindImpact, impact, type Impact, type Filter, type Audit } from "./impact";
 import { summers, bindSummers, type Summer } from "./summers";
@@ -103,8 +104,8 @@ export async function showLab(maps: MapData) {
   );
   const root = document.getElementById("lab")!;
   root.innerHTML = `
-<div class="labhead"><h2>LNG voyages</h2><div class="picker"><button data-open="ports" aria-pressed="true">Arrivals</button><button data-open="history" aria-pressed="false">Ice test</button><button data-open="sim" aria-pressed="false">Simulator</button></div></div>
-<div data-view="ports">${arrivals ? board(arrivals) : "Arrival feed unavailable"}</div>
+<div class="labhead"><h2>LNG voyages</h2><div class="picker"><button data-open="ports" aria-pressed="true">Logbook</button><button data-open="history" aria-pressed="false">Ice test</button><button data-open="sim" aria-pressed="false">Simulator</button></div></div>
+<div data-view="ports">${logbook()}${arrivals ? board(arrivals) : "Arrival feed unavailable"}</div>
 <div data-view="history" hidden>${durationStrip()}<small>Yamal → Asia · 2021–24</small>
 ${impacts ? impact(impacts, filter, audit) : "Shipping tests unavailable"}
 </div><div data-view="sim" hidden><details id="archive"><summary>Gas &amp; pipeline studies</summary><details id="gas-replay"><summary>European gas · Yamal cargoes &amp; pipelines</summary>${yamal ? summers(!!nine) : ""}</details>
@@ -157,6 +158,7 @@ ${
 <p>Germany only · <a href="https://github.com/PyPSA/pypsa-eur">PyPSA-Eur</a> · German operating LNG terminals from Global Energy Monitor, May 2024 (${(capacity / 1000).toFixed(1)} GW). Reduced single-market PyPSA dispatch. Assume 1 TWh per cargo if a path exists, backup at a 30% premium over the displayed German quote. No diversion means zero extra cost. This is a scenario, not a gas price forecast.</p>
 <p><a href="https://www.bundesnetzagentur.de/DE/Gasversorgung/aktuelle_gasversorgung/_svg/Gaspreise/Gaspreise.html">Bundesnetzagentur</a> · German working-day prices. Seven-day calls overlap. The calendar uses earlier years. Ice adds the difference between the satellite-trained Extra Trees opening probability and seasonal norms. <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas</a> updates monthly. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-gas.md">Scoring rules ↗</a></p></details></div>`;
   bindViews(root);
+  bindLog(root);
   if (impacts) bindImpact(root, impacts, filter, audit);
   if (yamal) bindSummers(root, nine ? [...yamal, nine] : yamal);
   if (longer) bindDecade(root, longer);

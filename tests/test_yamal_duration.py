@@ -46,3 +46,17 @@ def test_duration_boundaries():
     row["leads"] *= 2
     with pytest.raises(ValueError, match="Ambiguous"):
         match(row, evidence, history)
+
+
+def test_supplement_never_substitutes_delivery_for_arrival():
+    from seaice.east_ports import FLEET
+
+    rows = {r["voyage"]: r for r in read("web/data/yamal-duration.json")["rows"]}
+    extra = read("web/data/ais-supplement.json")
+    assert len({x["imo"] for x in extra}) == 4
+    for x in extra:
+        assert x["imo"] in FLEET and x["departure"][:7] == x["voyage"][:7]
+        assert rows[x["voyage"]]["status"] == "missing"
+        if "delivery" in x:
+            assert x["departure"] < x["call"] < x["delivery"]
+            assert "days" not in rows[x["voyage"]]

@@ -232,36 +232,6 @@
   gap: 8px;
   margin: 8px 0;
 }
-#lab #east-bars button {
-  border: 0;
-  background: white;
-  color: #476085;
-  font-size: 12px;
-  flex: 1;
-  padding: 3px;
-  min-width: 0;
-}
-#lab #east-bars button span {
-  display: block;
-  color: var(--ink);
-  font-weight: 650;
-}
-#lab #east-bars i {
-  display: block;
-  background: #bcd2ff;
-  margin: 4px auto;
-  width: 78%;
-  border-radius: 5px 5px 0 0;
-}
-#lab #east-bars button[aria-pressed="true"] i,
-#lab #east-bars button:hover i {
-  background: #2457dc;
-}
-#lab #east-list {
-  min-height: 59px;
-  font-size: 12px;
-  line-height: 1.5;
-}
 #lab #east-list a {
   margin-left: 6px;
   white-space: nowrap;
@@ -436,52 +406,6 @@
   #lab #screen summary.zone-row {
     font-size: 12px;
   }
-}
-#arctic-status {
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.voy-name {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-weight: 650;
-  margin: 20px 0 3px;
-}
-#lab #arctic-status .voy-name small {
-  color: #ffda90;
-}
-.voy-bars {
-  margin: 18px 0;
-}
-.voy-bar {
-  display: grid;
-  grid-template-columns: 38px 1fr 32px;
-  gap: 9px;
-  align-items: center;
-  margin-top: 7px;
-  font-size: 13px;
-}
-#lab .voy-bar i {
-  background: #ffffff19;
-  border-radius: 4px;
-}
-.voy-bar b {
-  display: block;
-  height: 9px;
-  background: #63e4dc;
-  border-radius: 4px;
-}
-.voy-bar + .voy-bar b {
-  background: #93baff;
-}
-.voy-prior {
-  border-top: 1px solid #ffffff30;
-  padding-top: 14px;
-}
-.voy-prior strong {
-  font-size: 19px;
 }
 #duration-strip {
   padding: 18px;

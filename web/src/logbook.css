@@ -1,0 +1,500 @@
+:root {
+  --ink: #102f38;
+  --ink-soft: #52676e;
+  --line: #cedad9;
+  --leaf: #00685f;
+  --sea: #00685f;
+  --mist: #eef5f3;
+}
+body {
+  background: #fafbf9;
+  color: var(--ink);
+  font-family: "Encode Sans Variable", system-ui, sans-serif;
+}
+header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+header .mast {
+  min-height: 66px;
+}
+.mast h1 {
+  font-size: 19px;
+  letter-spacing: -0.045em;
+}
+.mast a {
+  position: absolute;
+  right: 0;
+  font-size: 12px;
+}
+header .wrap {
+  position: relative;
+}
+nav.links {
+  margin-right: 150px;
+  border: 0;
+  gap: 24px;
+}
+nav.links a,
+nav.links summary {
+  font-size: 14px;
+  min-height: 66px;
+}
+#lab .picker {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0;
+  background: none;
+}
+#lab .picker button {
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--ink-soft);
+}
+#lab .picker button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+#lab .labhead h2 {
+  font-size: 26px;
+  font-weight: 620;
+}
+#lab .labhead {
+  margin: 0 0 22px;
+}
+#lab [data-view="ports"]:not([hidden]) {
+  display: block;
+}
+#lab [data-view="ports"] > details {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+#lab [data-view="ports"] > details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 14px;
+  padding: 14px 2px;
+}
+#lab [data-view="ports"] > details > summary:after {
+  content: "+";
+  color: var(--sea);
+  font: 20px/1 system-ui;
+}
+#lab [data-view="ports"] > details[open] > summary:after {
+  content: "−";
+}
+#lab [data-view="ports"] > details > summary::-webkit-details-marker {
+  display: none;
+}
+#lab #screen,
+#lab .extra #east,
+#lab .extra #examples,
+#lab #calls-panel {
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  padding: 8px 0 18px;
+}
+#lab .ledger {
+  display: grid;
+  grid-template-columns: 1.37fr 1fr;
+  background: white;
+  border-block: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+#lab .ledger section {
+  padding: 24px;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  background: none;
+}
+#lab .ledger #passage-detail {
+  background: var(--mist);
+  border-left: 1px solid var(--line);
+}
+.folio,
+.ledger-title,
+.crossing,
+.voy-call {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.folio {
+  font:
+    600 11px/1.45 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-soft);
+  flex-wrap: wrap;
+}
+#lab .ledger h3 {
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-weight: 590;
+  margin: 10px 0 17px;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.ledger-title > span {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.fleet > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 36px 1fr 18px;
+  gap: 8px;
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--ink-soft);
+  border-top: 1px solid #e6eceb;
+}
+.fleet > div > b {
+  text-align: right;
+}
+.fleet > div > div {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+#lab .fleet button {
+  border: 0;
+  border-radius: 3px;
+  margin: 2px 0;
+  padding: 4px 1px;
+  background: none;
+  min-width: 0;
+  min-height: 34px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+#lab .fleet button:hover,
+#lab .fleet button[aria-pressed="true"] {
+  outline: 1.5px solid var(--ink);
+  background: var(--mist);
+}
+#lab .fleet button:focus-visible {
+  outline: 3px solid #2152cf;
+}
+.fleet svg {
+  width: 19px;
+  max-width: 100%;
+  height: 24px;
+  fill: var(--mark);
+}
+.ledger .gap {
+  --mark: #becdce;
+}
+.ledger .lead {
+  --mark: #417092;
+}
+.ledger .provisional {
+  --mark: #b66108;
+}
+.ledger .cargo {
+  --mark: #755397;
+}
+.ledger .confirmed {
+  --mark: #087567;
+}
+.ledger .outside {
+  --mark: white;
+}
+.ledger .outside svg path:first-child {
+  stroke: #789098;
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 2;
+}
+.fleet-key {
+  display: flex;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #455d64;
+  margin-top: 15px;
+}
+.fleet-key b {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--mark);
+  margin-right: 5px;
+}
+.fleet-key .outside b {
+  border: 1px dashed #789098;
+}
+.folio .provisional {
+  color: #924c04;
+}
+.folio .cargo {
+  color: #63447c;
+}
+.crossing {
+  font-size: 13px;
+  margin: 23px 0;
+}
+.crossing > :last-child {
+  text-align: right;
+}
+.crossing strong {
+  display: block;
+  font-size: 16px;
+  padding-top: 3px;
+}
+.crossing a {
+  text-decoration: none;
+}
+.crossing a:hover {
+  text-decoration: underline;
+}
+.crossing span {
+  flex: 1;
+  min-width: 12px;
+  border-top: 1px dashed #78908d;
+  position: relative;
+}
+.crossing span:before,
+.crossing span:after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--leaf);
+  border-radius: 50%;
+  top: -4px;
+}
+.crossing span:after {
+  right: 0;
+}
+.passbar {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 50px 1fr 32px;
+  gap: 10px;
+  font-size: 13px;
+  margin: 9px 0;
+}
+.passbar strong {
+  text-align: right;
+}
+.passbar em {
+  background: #d6e3df;
+  border-right: 2px solid #a0580c;
+}
+.passbar b {
+  display: block;
+  height: 8px;
+  background: #00756b;
+}
+.passbar + .passbar b {
+  background: #7b9298;
+}
+.voy-call {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.voy-call span {
+  font-weight: 450;
+}
+#lab #passage-detail summary {
+  font-size: 12px;
+  color: var(--leaf);
+}
+#lab #passage-detail p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.outcome {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.outcome > div {
+  padding: 0 16px;
+  border-left: 1px solid var(--line);
+}
+.outcome > div:first-child {
+  padding-left: 0;
+  border: none;
+}
+#lab .outcome small,
+.outcome span {
+  font-size: 12px;
+  color: var(--ink-soft);
+  display: block;
+  margin: 0;
+  line-height: 1.5;
+}
+#lab .outcome strong {
+  display: block;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  font-weight: 580;
+  margin: 3px 0;
+}
+#lab .outcome > div:nth-child(3) strong {
+  color: #954307;
+}
+#lab .outcome > div:nth-child(2) strong {
+  color: var(--sea);
+}
+@media (max-width: 930px) {
+  header .wrap {
+    display: block;
+  }
+  .mast a {
+    position: static;
+  }
+  nav.links {
+    margin: 0;
+    border-top: 1px solid var(--line);
+    gap: 18px;
+  }
+  nav.links a,
+  nav.links summary {
+    min-height: 42px;
+    font-size: 13px;
+  }
+  #lab .ledger section {
+    padding: 16px;
+  }
+}
+@media (max-width: 740px) {
+  #lab .ledger {
+    grid-template-columns: 1fr;
+  }
+  #lab .ledger #passage-detail {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .outcome {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 17px;
+  }
+  .outcome > div:nth-child(odd) {
+    border: none;
+    padding: 0 6px 0 0;
+  }
+  .outcome > div:nth-child(even) {
+    padding: 0 0 0 12px;
+  }
+  #lab .outcome small,
+  .outcome span {
+    font-size: 11px;
+  }
+  #lab .ledger h3 {
+    font-size: 21px;
+    margin: 9px 0 13px;
+  }
+  #lab .labhead {
+    margin: 0 0 14px;
+  }
+  #lab .labhead h2 {
+    font-size: 22px;
+  }
+  .fleet > div {
+    grid-template-columns: 25px 1fr 15px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .fleet-key {
+    margin-top: 10px;
+  }
+  header .mast {
+    min-height: 52px;
+  }
+  .mast h1 {
+    font-size: 16px;
+  }
+  .mast a {
+    font-size: 11px;
+  }
+  .crossing {
+    margin: 12px 0;
+  }
+}
+@media (max-width: 400px) {
+  #lab .ledger section {
+    padding: 12px 8px;
+  }
+  .folio {
+    font-size: 10px;
+    letter-spacing: 0.025em;
+  }
+  nav.links {
+    gap: 13px;
+  }
+  nav.links a,
+  nav.links summary {
+    font-size: 12px;
+  }
+  .mast h1 {
+    gap: 5px;
+    font-size: 15px;
+  }
+  .mast h1 svg {
+    width: 23px;
+  }
+  .mast a {
+    font-size: 10px;
+  }
+  #lab .fleet button {
+    min-height: 30px;
+  }
+}
+#lab .ledger .fleet-key span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+}
+#lab .ledger .folio b,
+#lab .ledger .fleet b {
+  font: inherit;
+  font-weight: 600;
+}
+#lab [data-view="ports"] > details:is(.extra, #europe) {
+  background: transparent;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+}
+#lab .ledger .fleet svg {
+  width: 21px;
+  height: 26px;
+}
+#lab .ledger .fleet button:focus-visible {
+  outline: 2px solid #2456bd;
+  outline-offset: 1px;
+}
+#lab .ledger .gap {
+  --mark: #9fb4b8;
+}
+#lab .ledger .fleet button[aria-pressed="true"] {
+  background: #e4f1ed;
+}
+#lab .ledger .passbar b {
+  height: 9px;
+}
+#lab .ledger .voy-bars {
+  margin: 20px 0;
+}
+#lab .ledger .voy-call {
+  margin-bottom: 5px;
+}

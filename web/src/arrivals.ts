@@ -111,38 +111,6 @@ function monitoring(w: Watch) {
  <p>Yokohama’s planned and actual berthing times are separate from port entry. Only original schedules saved by departure qualify for the delay test. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/east-ports.md">Method ↗</a></p></details>
  </div>`;
 }
-function durationCard(a: Arrivals) {
-  const n = a.arctic;
-  const { rows, confirmed, provisional } = duration;
-  const stamp = (day: string) =>
-    new Date(day + "T00:00:00Z").toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "short",
-      timeZone: "UTC",
-    });
-  const demo = rows.find((r) => r.status === "provisional");
-  const bar = (label: string, value: number) =>
-    `<div class="voy-bar"><span>${label}</span><i><b style="width:${(100 * value) / Math.max(demo!.days!, demo!.usual! + 2)}%"></b></i><strong>${value}d</strong></div>`;
-  return `<div id="arctic-status">
- <div class="labrow"><strong>Voyage time</strong><small>2026 · ${confirmed.n}/${rows.length} confirmed</small></div>
- ${
-   demo
-     ? `<div class="voy-name">${esc(demo.voyage.slice(8))}<small>Provisional</small></div>
- <small>${stamp(demo.day!)} · Sabetta → ${stamp(demo.arrival!)} · ${esc(demo.terminal!.split(", ").at(-1)!)}</small>
- <div class="voy-bars">${bar("Trip", demo.days!)}${bar("Usual", demo.usual!)}</div>
- <div class="labrow"><strong>${demo.alarm ? "Slow alert" : "No alert"} · ${demo.slow ? "slow" : "ordinary"} trip</strong><small>Slow &gt; ${demo.usual! + 2}d</small></div>`
-     : ""
- }
- <details><summary>Evidence &amp; method</summary>
- ${demo ? `<p><a href="${demo.source}">Berth date ↗</a> and <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/web/data/yamal-audit.json">departure ↗</a> match by ship. The voyage link is unconfirmed. Local dates may differ by a day.</p><p>Day 7 opening chance ${(100 * demo.probability!).toFixed(1)}% vs ${(100 * demo.normal!).toFixed(1)}% usual. Below usual triggers an alert. Correct calls · Ice ${provisional.correct}/${provisional.n} · Median ${provisional.baseline}/${provisional.n}.</p>` : ""}
- <p>Slow means over two days longer than comparable trips in 2020–24. <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-duration.md">Rules ↗</a></p>
- <p>Separate berth test · ${audit.filter((r) => r.late !== null).length}/${audit.length} bookings paired. ${a.latest ? "Ice signal saved " + a.latest.saved.slice(0, 10) : "No signal yet"}.</p>
- ${n.calls ? `<p>Live · ${n.detected} detected of ${n.late} late · ${n.falseAlarms} false alarms</p>` : ""}
- </details>
- <div class="voy-prior"><small>2021–24 · Slow trips detected</small><div class="labrow"><strong>88.2% · 15/17</strong><small>22 false alarms</small></div></div>
- </div>`;
-}
-
 export function durationStrip() {
   const { rows, confirmed, provisional } = duration;
   const excluded = rows.filter((r) => r.status === "excluded").length;
@@ -166,13 +134,12 @@ function eastBoard(a: Arrivals) {
     .map((f) => f.checked)
     .filter(Boolean)
     .sort()[0];
-  const total = a.east.reduce((n, r) => n + r.ships.length, 0);
+
   return `<div id="east">
- <div class="labrow"><strong>Sabetta → Asia</strong><small>Jun–Oct 2026</small></div>
- <div class="east-total">${total} <span>eastbound voyages</span></div>
- <small>${audit.filter((r) => r.inSeason).length} in season · ${audit.filter((r) => r.leads.length).length} possible departure matches across all months · <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/web/data/yamal-audit.json">Records ↗</a></small>
- <div id="east-bars">${a.east.map((r, i) => `<button type="button" data-east="${i}" aria-pressed="${i === a.east.length - 1}" aria-controls="east-list" aria-label="${r.month} · ${r.ships.length} voyages"><span>${r.ships.length}</span><i style="height:${r.ships.length * 7}px"></i>${r.month}</button>`).join("")}</div>
- <div id="east-list" aria-live="polite">${a.east.map((r, i) => `<div ${i === a.east.length - 1 ? "" : "hidden"}><small>${r.ships.map(esc).join(" · ")}</small><a href="${r.url}">Bellona ↗</a></div>`).join("")}</div>
+ <div class="labrow"><strong>Monthly sources</strong><a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-duration.md">Audit ↗</a></div>
+ <p>${a.east.map((r) => `<a href="${r.url}">${r.month} ↗</a>`).join(" · ")}</p>
+ <p>Separate berth test · ${audit.filter((r) => r.late !== null).length}/${audit.length} paired. ${a.latest ? "Ice signal saved " + a.latest.saved.slice(0, 10) : "No signal yet"}.</p>
+ ${a.arctic.calls ? `<p>Live · ${a.arctic.detected} detected of ${a.arctic.late} late · ${a.arctic.falseAlarms} false alarms</p>` : ""}
  <div class="labrow tw-head"><strong>Taiwan arrivals</strong><small>${stale ? "Feed delayed" : "Checked"} · ${when(checked)} UTC</small></div>
  ${
    a.taiwan.matches.length
@@ -215,18 +182,10 @@ export function board(a: Arrivals) {
  <details id="port-source"><summary>Port clocks · Sources</summary>
  <p>First observed estimate versus arrival. Port estimates can change. Times use each port’s clock. All pending and the last 12 closed records are shown. Expand a vessel for revisions.</p>
  <p><a href="https://swing.nantes.port.fr/fr/liste/128/arrivees">Nantes–Saint-Nazaire</a> · Anchorage and separate berth time. <a href="https://vts.mhpa.co.uk/">Milford Haven</a> · Port arrival. Six-hour checks can miss calls. Research only, never for commercial use or planning.</p></details></div>`;
-  return `${monitoring(a.watch)}${durationCard(a)}
- <details class="extra"><summary>2026 voyages &amp; Taiwan watch</summary>${eastBoard(a)}${examples()}</details><details id="europe"><summary>European arrivals · ${waiting} expected</summary>${europe}</details>`;
+  return `<details class="portfeed"><summary>East Asian port feeds · ${a.watch.areas.reduce((n, x) => n + Object.keys(x.ports).length, 0)} boards</summary>${monitoring(a.watch)}</details>
+ <details class="extra"><summary>Sources &amp; Taiwan watch</summary>${eastBoard(a)}${examples()}</details><details id="europe"><summary>European arrivals · ${waiting} expected</summary>${europe}</details>`;
 }
 export function bindViews(root: HTMLElement) {
-  const months = root.querySelectorAll<HTMLButtonElement>("[data-east]");
-  months.forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        months.forEach((m, j) => m.setAttribute("aria-pressed", String(i === j)));
-        root.querySelectorAll<HTMLElement>("#east-list>div").forEach((x, j) => (x.hidden = i !== j));
-      }),
-  );
   const views = root.querySelectorAll<HTMLElement>("[data-view]");
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-open]");
   buttons.forEach(

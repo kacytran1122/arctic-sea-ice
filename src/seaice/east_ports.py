@@ -22,7 +22,8 @@ PORTS = {p + "-lng": area for area, ports in AREAS.items() for p in ports.split(
 YAMAL = "yamal-lng"
 FLEET = set(
     "9737187 9768368 9750696 9768370 9768394 9768382 9750713 9750701 "
-    "9750658 9750749 9750660 9750725 9768526 9750737 9750672".split()
+    "9750658 9750749 9750660 9750725 9768526 9750737 9750672 "
+    "9637507 9655456 9629598 9958298".split()
 )
 JST = timezone(timedelta(hours=9))
 DAY = timedelta(days=1)

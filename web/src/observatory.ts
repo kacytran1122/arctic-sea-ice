@@ -13,6 +13,8 @@ import "./style.css";
 import "./observatory.css";
 import "./journal.css";
 import "./ocean.css";
+import "./logbook.css";
+import { logbook, bindLog } from "./logbook";
 import * as Plot from "@observablehq/plot";
 import { iceMap } from "./charts/map";
 import { loadAll } from "./data";
@@ -336,6 +338,11 @@ function draw(data: Data, mode: Mode) {
     ),
   );
 }
+function offlineLab() {
+  const root = byId("lab");
+  root.innerHTML = logbook() + '<p>Live feeds unavailable. <a href="">Reload ↻</a></p>';
+  bindLog(root);
+}
 async function start() {
   const [{ maps, site }, data] = await Promise.all([
     loadAll(),
@@ -344,7 +351,7 @@ async function start() {
   const last = data.ice.at(-1)!;
   showLab(maps).catch((error) => {
     console.error(error);
-    txt("lab", "Simulation unavailable. Refresh to retry.");
+    offlineLab();
   });
   if (!maps.latest || maps.latest.day !== last.day) throw Error("Observation mismatch");
 
@@ -432,5 +439,6 @@ showCharters().catch(() => txt("charter-title", "Charter history unavailable. Re
 showLNG().catch(() => txt("lng-title", "Shipping study unavailable. Refresh to retry."));
 start().catch((e) => {
   console.error(e);
+  if (!byId("lab").querySelector(".ledger")) offlineLab();
   txt("stamp", "Observations could not load. Please refresh.");
 });
