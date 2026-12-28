@@ -309,28 +309,16 @@ nav.links summary {
   font-size: 13px;
   margin: 10px 0;
 }
-.sample {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-.ticks,
 .rates > div > div {
   display: flex;
   gap: 3px;
   flex: 1;
 }
-.ticks span,
 .rates em {
   height: 17px;
   background: #d7e1e0;
   flex: 1;
 }
-.ticks .found,
 .rates .ink {
   background: #116862;
 }
@@ -446,6 +434,27 @@ nav.links summary {
 }
 @media (max-width: 740px) {
   #lab .expedition,
+  .old-study {
+    grid-template-columns: 1fr;
+  }
+  #lab .labhead {
+    margin-bottom: 14px;
+  }
+  #lab .labhead h2 {
+    font-size: 21px;
+  }
+  .port-track a {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .port-track span {
+    font: 10px/1.6 system-ui;
+  }
+  .sea-chart > span {
+    font-size: 9px;
+    bottom: 5px;
+    right: 6px;
+  }
   .old-study {
     grid-template-columns: 1fr;
   }
@@ -583,22 +592,360 @@ nav.links summary {
     font-size: 8px;
   }
 }
-#lab .ais-check {
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  padding: 13px 0;
+.pilot {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid var(--line);
 }
-#lab .ais-check summary {
-  font-weight: 600;
+.reading {
+  padding: clamp(18px, 2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#lab .reading h3 {
+  font:
+    normal clamp(23px, 2.22vw, 34px)/1.14 Georgia,
+    serif;
+  letter-spacing: -0.037em;
+  margin: 10px 0 16px;
+  color: #0b3040;
+}
+.comparisons button {
+  display: block;
+  width: 100%;
+  padding: 13px 12px;
+  text-align: left;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  box-shadow: none;
   cursor: pointer;
 }
-#lab .ais-check a {
+.comparisons button:hover {
+  background: #f6faf8;
+}
+.comparisons button[aria-pressed="true"] {
+  background: #edf5f3;
+  box-shadow: inset 3px 0 #00685f;
+}
+.comparisons button:focus-visible {
+  outline: 3px solid #2f6586;
+  outline-offset: 1px;
+}
+.shipname,
+.reading-note,
+.plot-key {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 6px 0;
-  font-size: 13px;
+}
+.shipname {
+  font-size: 15px;
+  font-weight: 610;
+}
+.reading-note {
+  font-size: 12px;
+  color: #42616b;
+}
+#lab .reading-note strong {
+  color: #086458;
+}
+#lab .comparisons button[data-error="true"] strong {
+  color: #a23e14;
+}
+.ruler {
+  display: block;
+  position: relative;
+  height: 7px;
+  background: #dae5e5;
+  margin: 11px 0;
+}
+#lab .ruler i {
+  display: block;
+  background: #13796c;
+  height: 100%;
+}
+.ruler em {
+  position: absolute;
+  width: 2px;
+  top: -4px;
+  bottom: -4px;
+  background: #082936;
+}
+#lab .comparisons button[data-error="true"] .ruler i {
+  background: #bf5725;
+}
+#lab .visit-score {
+  font-size: 14px;
+  padding-top: 16px;
+  color: var(--ink-soft);
+}
+#lab .visit-score b {
+  color: var(--ink);
+  margin-left: 4px;
   font-variant-numeric: tabular-nums;
 }
-.sample strong {
-  color: #116862;
+.marine {
+  background: #102f3d;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.plot-key {
+  padding: 13px 17px;
+  color: white;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.plot-key span {
+  color: #bcd5df;
+}
+.plot-window {
+  position: relative;
+}
+.plot-window img,
+.plot-window svg {
+  width: 100%;
+  display: block;
+}
+.plot-window svg {
+  position: absolute;
+  inset: 0;
+  fill: #fff;
+  font: 600 23px system-ui;
+  paint-order: stroke;
+  stroke: #12394b;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.visit-dates {
+  display: flex;
+}
+#lab .visit-dates a {
+  flex: 1;
+  display: block;
+  padding: 12px;
+  color: white;
+  font-size: 14px;
+  font-weight: 590;
+  text-decoration: none;
+  border-right: 1px solid #345763;
+}
+#lab .visit-dates a:hover,
+#lab .visit-dates a:focus-visible {
+  background: #204d5e;
+  text-decoration: underline;
+}
+#lab .visit-dates small {
+  display: block;
+  font-size: 12px;
+  font-weight: 410;
+  color: #bad5dd;
+  margin-bottom: 3px;
+}
+.scope {
+  font-size: 14px;
+  background: #e9f0ef;
+  padding: 13px 17px;
+  line-height: 1.5;
+}
+#lab .ais-calendar summary {
+  gap: 28px;
+}
+#lab .ais-calendar b,
+#lab .visit-score b {
+  display: inline;
+  font-size: inherit;
+}
+#lab .ais-calendar b {
+  font-weight: 450;
+  color: #45616a;
+  margin-left: 5px;
+}
+.months {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.months > span {
+  flex: 1;
+}
+.hatch {
+  display: flex;
+  gap: 1px;
+  margin-top: 5px;
+}
+#lab .hatch i {
+  display: block;
+  flex: 1;
+  height: 10px;
+  background: #cbd6da;
+}
+#lab .hatch .read {
+  background: #00685f;
+}
+#lab .ais-calendar p,
+#lab .visit-notes p {
+  font-size: 14px;
+  margin: 0 0 14px;
+  max-width: 70ch;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+@media (max-width: 880px) {
+  .pilot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .reading {
+    padding: 16px;
+  }
+  .marine,
+  .chart-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-body {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .plot-window {
+    margin: auto 0;
+    width: 100%;
+  }
+  #lab .visit-dates a {
+    font-size: 12px;
+    padding: 12px 6px;
+  }
+  #lab .visit-dates small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 740px) {
+  .pilot {
+    grid-template-columns: 1fr;
+  }
+  .plot-key {
+    font-size: 11px;
+    padding: 12px 9px;
+  }
+  #lab .reading h3 {
+    font-size: clamp(22px, 6.1vw, 29px);
+  }
+  .reading .kicker {
+    font-size: 10px;
+  }
+  #lab .ais-calendar summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .months {
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 5px;
+  }
+  .hatch {
+    gap: 0;
+  }
+  #lab .hatch i {
+    height: 6px;
+  }
+  #lab .visit-dates a {
+    font-size: 11.5px;
+  }
+  .shipname {
+    font-size: 14px;
+  }
+  .reading-note {
+    font-size: 11px;
+  }
+  #lab .visit-score {
+    font-size: 13px;
+  }
+}
+
+#lab [data-view="ports"] > details:is(.visit-notes, .ais-calendar, .prior-cargo, .register) {
+  margin: 0;
+}
+#lab [data-view="ports"] > .ais-calendar > summary {
+  gap: 18px;
+}
+#lab .reading .kicker {
+  letter-spacing: 0.06em;
+}
+#lab .pilot {
+  margin: 0;
+}
+#lab .shipname b {
+  font-size: 17px;
+}
+#lab .reading {
+  gap: 0;
+}
+#lab .visit-score {
+  border-top: 1px solid var(--line);
+  margin: 10px 0 0;
+  padding-top: 12px;
+}
+@media (max-width: 740px) {
+  #lab [data-view="ports"] > .ais-calendar > summary {
+    display: grid;
+    gap: 8px;
+  }
+  #lab .reading .kicker {
+    letter-spacing: 0.03em;
+  }
+}
+.legend26 {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.legend26 span:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  background: #00685f;
+}
+.legend26 span + span:before {
+  background: #41679a;
+}
+.satline {
+  display: flex;
+  gap: 1px;
+  margin-top: 4px;
+}
+#lab .satline i {
+  background: #d1dadd;
+  height: 10px;
+  flex: 1;
+}
+#lab .satline .seen {
+  background: #41679a;
+}
+@media (max-width: 740px) {
+  .legend26 {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+  .satline {
+    gap: 0;
+  }
+  #lab .satline i {
+    height: 6px;
+  }
 }

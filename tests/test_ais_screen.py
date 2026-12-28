@@ -30,3 +30,20 @@ def test_published_sample():
     assert len(ships) == 16
     assert sum(f["messages"] for f in report["files"]) == 28834650
     assert all(f["bering"] == 0 and not f["candidates"] for f in report["files"])
+
+
+def test_season_coverage_is_explicit():
+    from datetime import date, timedelta
+
+    sample = ais["load"]("web/data/ais-screen.json")
+    season = ais["load"]("web/data/ais-season.json")
+    assert season["ships"] == sample["ships"]
+    days = season["days"]
+    assert list(days) == [str(date(2026, 7, 1) + timedelta(days=i)) for i in range(153)]
+    for day, row in days.items():
+        if day < "2026-10-01":
+            assert row[0] > 0 and 0 <= row[1] <= row[0] and 0 <= row[2] <= row[0]
+        else:
+            assert row is None
+    for old in sample["files"]:
+        assert days[old["day"]] == [old["messages"], old["bering"], len(old["candidates"])]

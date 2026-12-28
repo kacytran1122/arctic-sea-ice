@@ -1,3 +1,4 @@
+import { bindVisits, portVisits, visitFor, gaspeil } from "./port-visits";
 import ais from "../data/ais-screen.json";
 import mapURL from "./aeolus.svg";
 import delivery from "../data/yamal-delivery.json";
@@ -53,8 +54,6 @@ const start = Math.max(
   0,
   log.findIndex((x) => x.kind === "cargo"),
 );
-const unresolved = log.filter((x) => delivery.unmatched.includes(x.r.voyage));
-const leads = unresolved.filter((x) => x.dates.length).length;
 const { score } = delivery;
 const policy = repo + "docs/yamal-delivery.md";
 export function deliverySummary() {
@@ -84,19 +83,20 @@ function featured() {
 <p>We compared the delivery date with arrival times for China in 2020–24. Delivery can include time spent waiting or unloading. The actual berth arrival is unknown.</p>
 <a href="${policy}">Test rules ↗</a> · <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/">Natural Earth ↗</a></details>
 </div></article>
-<div class="sample"><div class="kicker">Other ${ais.voyages} shipments</div><div class="ticks" aria-hidden="true">${unresolved.map((x) => `<span class="${x.dates.length ? "found" : ""}"></span>`).join("")}</div>
-<div><strong>${leads} possible departures</strong> · ${unresolved.length - leads} without dates</div></div>
-<details class="ais-check"><summary>0 verified AIS tracks · Detection untested</summary>
-<p>We checked ${Object.keys(ais.ships).length} ships on three days in NOAA’s US coastal archive. No signals in the Bering Strait search area. No confirmed arrivals.</p>
-${ais.files.map((f) => `<a href="${f.source}" download>${day(f.day)} 2026 <span>${f.messages.toLocaleString("en-US")} messages ↓</span></a>`).join("")}
-<a href="${repo}docs/yamal-tracks.md">Coverage &amp; test rules ↗</a></details>`;
+`;
 }
 function entry(i: number) {
   const { name, month, dates, extra: e, imo, r, kind } = log[i]!;
   const link = e?.source ?? repo + "web/data/yamal-audit.json";
-  const end = e?.delivery ?? r.arrival;
-  const info =
-    kind === "outside"
+  const visit = visitFor(r.voyage);
+  const satellite =
+    imo && Object.hasOwn(ais.ships, imo) && !visit
+      ? ` · <a href="${gaspeil(imo)}">Satellite visits ↗</a>`
+      : "";
+  const end = visit?.visit ?? e?.delivery ?? r.arrival;
+  const info = visit
+    ? visit.port + " · Port visit only. Terminal arrival unknown."
+    : kind === "outside"
       ? "June falls outside the July–November test."
       : kind === "provisional"
         ? `Possible Yangkou arrival · ${r.days} days vs ${r.usual} usual. The cargo link is unconfirmed.`
@@ -107,13 +107,14 @@ function entry(i: number) {
             : dates.length
               ? "Departure candidate only. No linked arrival or delivery."
               : "No linked departure or delivery.";
-  return `<details class="record"><summary><span>${months[month]}</span><strong>${name}</strong><span>${dates.map(day).join(" / ") || "—"}</span><span class="${kind}">${end ? day(end) + " · " : ""}${names[kind]}</span></summary>
-<div>${info} <a href="${link}">${imo ? "IMO " + imo : "Record"} ↗</a>${end ? ` · <a href="${e?.cargo ?? r.source}">Source ↗</a>` : ""}</div></details>`;
+  return `<details class="record"><summary><span>${months[month]}</span><strong>${name}</strong><span>${dates.map(day).join(" / ") || "—"}</span><span class="${kind}">${end ? day(end) + " · " : ""}${visit ? "Port visit" : names[kind]}</span></summary>
+<div>${info} <a href="${link}">${imo ? "IMO " + imo : "Record"} ↗</a>${end ? ` · <a href="${visit ? gaspeil(visit.imo) : (e?.cargo ?? r.source)}">Source ↗</a>` : ""}${satellite}</div></details>`;
 }
 export function logbook() {
-  return `${featured()}
+  return `${portVisits()}
+<details class="prior-cargo"><summary>Aeolus · Separate delivery test · False alarm</summary>${featured()}</details>
 <details class="register"><summary>Shipment register · ${log.length} voyages</summary>
-<p>Two June voyages fall outside the test. One arrival is provisional. We checked delivery dates for the other ${delivery.eligible}.</p>
+<p>2 June exclusions · 1 provisional arrival · 1 delivery · 33 without either. Of those 33, 18 have departure leads and 2 match port visits.</p>
 <div class="filter-row"><input type="search" aria-label="Find ship or IMO" placeholder="Ship name or IMO" /><select aria-label="Departure month"><option value="">All months</option>${months.map((m) => `<option>${m}</option>`).join("")}</select><output aria-live="polite">${log.length} voyages</output></div>
 <div class="record-head"><span>Month</span><span>Vessel</span><span>Departure leads</span><span>Evidence</span></div>
 ${log.map((x) => entry(x.index)).join("")}</details>
@@ -129,6 +130,7 @@ ${log.map((x) => entry(x.index)).join("")}</details>
     .join("")}</div></div>`;
 }
 export function bindLog(root: HTMLElement) {
+  bindVisits(root);
   const input = root.querySelector<HTMLInputElement>(".register input")!;
   const select = root.querySelector<HTMLSelectElement>(".register select")!;
   const rows = root.querySelectorAll<HTMLDetailsElement>(".register .record");
