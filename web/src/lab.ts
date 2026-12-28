@@ -1,4 +1,4 @@
-import { board, bindViews, type Arrivals } from "./arrivals";
+import { durationStrip, board, bindViews, type Arrivals } from "./arrivals";
 import { bindImpact, impact, type Impact, type Filter, type Audit } from "./impact";
 import { summers, bindSummers, type Summer } from "./summers";
 import { decade, bindDecade, type Decade } from "./decade";
@@ -105,7 +105,7 @@ export async function showLab(maps: MapData) {
   root.innerHTML = `
 <div class="labhead"><h2>LNG voyages</h2><div class="picker"><button data-open="ports" aria-pressed="true">Arrivals</button><button data-open="history" aria-pressed="false">Ice test</button><button data-open="sim" aria-pressed="false">Simulator</button></div></div>
 <div data-view="ports">${arrivals ? board(arrivals) : "Arrival feed unavailable"}</div>
-<div data-view="history" hidden><small>Yamal → Asia · 2021–24</small>
+<div data-view="history" hidden>${durationStrip()}<small>Yamal → Asia · 2021–24</small>
 ${impacts ? impact(impacts, filter, audit) : "Shipping tests unavailable"}
 </div><div data-view="sim" hidden><details id="archive"><summary>Gas &amp; pipeline studies</summary><details id="gas-replay"><summary>European gas · Yamal cargoes &amp; pipelines</summary>${yamal ? summers(!!nine) : ""}</details>
 ${longer ? '<details id="past"><summary>Pipeline history · 2004–26</summary>' + decade(longer) + "</details>" : ""}

@@ -1,0 +1,182 @@
+{
+ "confirmed": {
+  "n": 0,
+  "slow": 0,
+  "detected": 0,
+  "falseAlarms": 0,
+  "ordinary": 0,
+  "correct": 0,
+  "baseline": 0
+ },
+ "provisional": {
+  "n": 1,
+  "slow": 0,
+  "detected": 0,
+  "falseAlarms": 0,
+  "ordinary": 1,
+  "correct": 1,
+  "baseline": 1
+ },
+ "rows": [
+  {
+   "voyage": "2026-06 Eduard Toll",
+   "status": "excluded"
+  },
+  {
+   "voyage": "2026-06 Boris Vilkitsky",
+   "status": "excluded"
+  },
+  {
+   "voyage": "2026-07 Georgiy Ushakov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-07 Fedor Litke",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-07 Yakov Gakkel",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-07 Vladimir Voronin",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-07 Nikolay Urvantsev",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-07 Nikolay Zubov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-07 Vladimir Rusanov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-07 Vladimir Vize",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-08 Eduard Toll",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-08 Rudolf Samoylovich",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-08 Georgiy Ushakov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-08 Yakov Gakkel",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-08 Boris Vilkitsky",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-08 Fedor Litke",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-08 Clean Vision",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-08 Clean Planet",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Eduard Toll",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Rudolf Samoylovich",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Vladimir Voronin",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Georgiy Ushakov",
+   "status": "provisional",
+   "day": "2026-09-25",
+   "country": "China",
+   "days": 14,
+   "usual": 18,
+   "slow": false,
+   "arrival": "2026-10-09",
+   "terminal": "PetroChina Jiangsu LNG, Yangkou",
+   "source": "https://en.nantong.gov.cn/yangkouport/2026-10/13/c_1220123.htm",
+   "imo": "9750749",
+   "probability": 0.7147746296672077,
+   "normal": 0.5529801324503312,
+   "alarm": false
+  },
+  {
+   "voyage": "2026-09 Boris Vilkitsky",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Georgiy Brusilov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Nikolay Zubov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Vladimir Rusanov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Nikolay Urvantsev",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-09 Lena River",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Vladimir Voronin",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Yakov Gakkel",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Boris Vilkitsky",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Fedor Litke",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Georgiy Brusilov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Boris Davydov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Vladimir Rusanov",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Nikolay Urvantsev",
+   "status": "missing"
+  },
+  {
+   "voyage": "2026-10 Aeolus",
+   "status": "missing"
+  }
+ ]
+}

@@ -195,17 +195,6 @@
     padding-left: 8px;
   }
 }
-#arctic-status .prior-rate {
-  font-size: 36px;
-  letter-spacing: -0.04em;
-  font-weight: 700;
-  margin-top: 18px;
-}
-#arctic-status .prior-rate span {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0;
-}
 #east,
 #examples,
 #lab #europe {
@@ -447,4 +436,81 @@
   #lab #screen summary.zone-row {
     font-size: 12px;
   }
+}
+#arctic-status {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.voy-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 650;
+  margin: 20px 0 3px;
+}
+#lab #arctic-status .voy-name small {
+  color: #ffda90;
+}
+.voy-bars {
+  margin: 18px 0;
+}
+.voy-bar {
+  display: grid;
+  grid-template-columns: 38px 1fr 32px;
+  gap: 9px;
+  align-items: center;
+  margin-top: 7px;
+  font-size: 13px;
+}
+#lab .voy-bar i {
+  background: #ffffff19;
+  border-radius: 4px;
+}
+.voy-bar b {
+  display: block;
+  height: 9px;
+  background: #63e4dc;
+  border-radius: 4px;
+}
+.voy-bar + .voy-bar b {
+  background: #93baff;
+}
+.voy-prior {
+  border-top: 1px solid #ffffff30;
+  padding-top: 14px;
+}
+.voy-prior strong {
+  font-size: 19px;
+}
+#duration-strip {
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+#duration-strip summary {
+  font-size: 13px;
+  padding: 8px 0 0;
+}
+#lab .voy-strip {
+  display: flex;
+  gap: 3px;
+  margin: 12px 0 8px;
+}
+#lab .voy-strip i {
+  flex: 1;
+  height: 24px;
+  border-radius: 2px;
+  background: #dfe7f3;
+}
+#lab .voy-strip .provisional {
+  background: #d88a14;
+}
+#lab .voy-strip .confirmed {
+  background: #16756e;
+}
+#lab .voy-strip .excluded {
+  background: repeating-linear-gradient(135deg, #bcc7d8, #bcc7d8 2px, white 2px, white 4px);
 }
