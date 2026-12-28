@@ -1,0 +1,192 @@
+{
+ "months": {
+  "2024-08": [
+   false,
+   true,
+   true
+  ],
+  "2024-09": [
+   false,
+   false,
+   false
+  ],
+  "2024-10": [
+   false,
+   true,
+   false
+  ],
+  "2025-08": [
+   false,
+   false,
+   true
+  ],
+  "2025-09": [
+   false,
+   true,
+   true
+  ],
+  "2025-10": [
+   false,
+   true,
+   true
+  ]
+ },
+ "results": [
+  {
+   "market": "Charter rates",
+   "lead": 1,
+   "baseline": 6,
+   "original": [
+    1,
+    2
+   ],
+   "trend": [
+    2,
+    2
+   ]
+  },
+  {
+   "market": "Sabetta departures",
+   "lead": 1,
+   "baseline": 4,
+   "original": [
+    0,
+    3
+   ],
+   "trend": [
+    1,
+    3
+   ]
+  },
+  {
+   "market": "Asia-bound share",
+   "lead": 1,
+   "baseline": 4,
+   "original": [
+    1,
+    2
+   ],
+   "trend": [
+    2,
+    2
+   ]
+  },
+  {
+   "market": "Charter rates",
+   "lead": 3,
+   "baseline": 6,
+   "original": [
+    1,
+    2
+   ],
+   "trend": [
+    2,
+    2
+   ]
+  },
+  {
+   "market": "Sabetta departures",
+   "lead": 3,
+   "baseline": 4,
+   "original": [
+    0,
+    3
+   ],
+   "trend": [
+    1,
+    3
+   ]
+  },
+  {
+   "market": "Asia-bound share",
+   "lead": 3,
+   "baseline": 4,
+   "original": [
+    1,
+    2
+   ],
+   "trend": [
+    2,
+    2
+   ]
+  },
+  {
+   "market": "Charter rates",
+   "lead": 7,
+   "baseline": 6,
+   "original": [
+    1,
+    2
+   ],
+   "trend": [
+    1,
+    1
+   ]
+  },
+  {
+   "market": "Sabetta departures",
+   "lead": 7,
+   "baseline": 4,
+   "original": [
+    0,
+    3
+   ],
+   "trend": [
+    0,
+    2
+   ]
+  },
+  {
+   "market": "Asia-bound share",
+   "lead": 7,
+   "baseline": 4,
+   "original": [
+    1,
+    2
+   ],
+   "trend": [
+    1,
+    1
+   ]
+  },
+  {
+   "market": "Charter rates",
+   "lead": 14,
+   "baseline": 6,
+   "original": [
+    1,
+    2
+   ],
+   "trend": [
+    2,
+    2
+   ]
+  },
+  {
+   "market": "Sabetta departures",
+   "lead": 14,
+   "baseline": 4,
+   "original": [
+    0,
+    3
+   ],
+   "trend": [
+    1,
+    3
+   ]
+  },
+  {
+   "market": "Asia-bound share",
+   "lead": 14,
+   "baseline": 4,
+   "original": [
+    1,
+    2
+   ],
+   "trend": [
+    2,
+    2
+   ]
+  }
+ ]
+}

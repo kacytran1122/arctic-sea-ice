@@ -360,21 +360,6 @@ header {
 nav {
   margin-bottom: 1.05rem;
 }
-#takeaway {
-  display: flex;
-  gap: 0.45rem 1.4rem;
-  align-items: center;
-  margin-top: 1.25rem;
-  background: #dfeeee;
-  border-left: 4px solid #008578;
-  padding: 1rem 1.25rem;
-  border-radius: 0 10px 10px 0;
-  font-size: 0.96rem;
-}
-#takeaway b {
-  flex: 0 0 13rem;
-  color: #145760;
-}
 #leads th,
 #leads td,
 #live-table th,
@@ -450,13 +435,6 @@ section {
   scroll-margin-top: 1rem;
 }
 @media (max-width: 820px) {
-  #takeaway {
-    display: block;
-  }
-  #takeaway b {
-    display: block;
-    margin-bottom: 0.3rem;
-  }
   #live .filters,
   #accuracy-switch {
     width: 100%;
@@ -484,18 +462,6 @@ section {
     font-size: 0.82rem;
   }
 }
-#takeaway {
-  margin: 0 0 1.25rem;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-#takeaway b {
-  flex: 0 0 auto;
-}
-#takeaway a {
-  font-weight: 600;
-  white-space: nowrap;
-}
 #signals {
   scroll-margin-top: 1.2rem;
 }
@@ -522,14 +488,14 @@ section {
   font-size: 0.9rem;
   background: #fff;
 }
-:is(#price-leads, #yamal-leads) {
+:is(#price-leads, #yamal-leads, #lng-leads) {
   display: flex;
   background: #eaf1f4;
   gap: 0.1rem;
   border-radius: 10px;
   padding: 4px;
 }
-:is(#price-leads, #yamal-leads) button {
+:is(#price-leads, #yamal-leads, #lng-leads) button {
   padding: 0 0.92rem;
 }
 .signal-panel p {
@@ -608,14 +574,10 @@ section {
   }
 }
 @media (max-width: 700px) {
-  #takeaway a {
-    display: block;
-    margin-top: 0.4rem;
-  }
-  :is(#price-leads, #yamal-leads) {
+  :is(#price-leads, #yamal-leads, #lng-leads) {
     width: 100%;
   }
-  :is(#price-leads, #yamal-leads) button {
+  :is(#price-leads, #yamal-leads, #lng-leads) button {
     padding: 0;
     font-size: 0.84rem;
     white-space: nowrap;
@@ -728,5 +690,164 @@ section {
   .y-key :first-child {
     padding-left: 0.5rem;
     color: #17655e;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+header {
+  padding: 1rem 0 0;
+}
+nav {
+  margin-bottom: 0.55rem;
+}
+h1 {
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  margin-bottom: 0.25rem;
+}
+#stamp {
+  font-size: 0.85rem;
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0;
+  margin-top: 0.85rem;
+}
+.links a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: white;
+  font-size: 0.86rem;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+}
+.links a[aria-current] {
+  background: #204e60;
+  border-color: #86e6cc;
+}
+:focus-visible {
+  outline: 3px solid #cb7200;
+  outline-offset: 2px;
+}
+main > section:first-child,
+main > section,
+main > #outlook {
+  margin: 0;
+}
+#lng h2 {
+  font-size: clamp(1.4rem, 3vw, 1.95rem);
+}
+#lng-body > p {
+  max-width: none;
+  margin: 0.5rem 0 1.2rem;
+}
+#lng-grid {
+  margin-top: 1rem;
+}
+.scoreline {
+  display: grid;
+  grid-template-columns: 1.7fr repeat(3, 1fr);
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid #dae5ea;
+  padding: 0.85rem 0.5rem;
+  gap: 0.55rem;
+}
+.scoreline > :first-child {
+  text-align: left;
+  font-weight: 600;
+}
+.scoreline small {
+  display: block;
+  color: #486071;
+  font-weight: 400;
+}
+.scoreline.key {
+  background: #eef4f6;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.scoreline b {
+  font-size: 1.2rem;
+}
+.ticks {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+  margin-top: 0.28rem;
+}
+.ticks i {
+  width: 12px;
+  height: 6px;
+  border-radius: 1px;
+  background: #e0e8ec;
+}
+.ticks .on {
+  background: #10776d;
+}
+.scoreline > div:nth-child(2) .on {
+  background: #52667b;
+}
+#lng article p {
+  margin-bottom: 0;
+}
+#lng details {
+  margin-top: 0.75rem;
+}
+button,
+summary {
+  min-height: 44px;
+}
+@media (max-width: 920px) {
+  .links {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .links a {
+    font-size: 0.76rem;
+    line-height: 1.15;
+    padding: 0.2rem;
+  }
+  .scoreline {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0.68rem 0;
+    font-size: 0.88rem;
+  }
+  .scoreline > :first-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .scoreline.key {
+    font-size: 0.8rem;
+  }
+  .scoreline.key > :first-child {
+    display: none;
+  }
+  .ticks i {
+    width: 8px;
+  }
+}
+
+.scoreline small {
+  margin: 0;
+  font-size: 0.82rem;
+}
+@media (max-width: 620px) {
+  #lng-body > p {
+    font-size: 0.93rem;
+    margin-bottom: 0.7rem;
+  }
+  .scoreline {
+    padding: 0.52rem 0;
+    gap: 0.2rem;
+  }
+  .scoreline small {
+    font-size: 0.75rem;
   }
 }

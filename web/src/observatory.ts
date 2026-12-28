@@ -1,3 +1,4 @@
+import { showLNG } from "./lng";
 import { showYamal } from "./yamal";
 import { showSignals } from "./signals";
 import { showReplay } from "./replay";
@@ -334,7 +335,7 @@ async function start() {
   ]);
   const last = data.ice.at(-1)!;
   if (!maps.latest || maps.latest.day !== last.day) throw Error("Observation mismatch");
-  document.querySelector("main")!.hidden = false;
+
   txt(
     "stamp",
     "Satellite data through " +
@@ -361,7 +362,6 @@ async function start() {
   });
   const yamalReady = showYamal().catch(() => {
     txt("yamal-count", "Results unavailable");
-    txt("market-note", "Reload to check the Arctic market test.");
   });
   showForecast(data);
   const replayReady = showReplay().catch(() => txt("sample", "Historical data unavailable. Please reload."));
@@ -378,15 +378,28 @@ async function start() {
   const map = byId("satellite");
   let width = 0;
   new ResizeObserver(() => {
-    if (width === map.clientWidth) return;
+    if (!map.clientWidth || width === map.clientWidth) return;
     width = map.clientWidth;
     map.replaceChildren(describeChart(iceMap(maps, maps.latest!, width), "Satellite ice map · " + last.day));
-    draw(data, mode);
   }).observe(map);
+  new ResizeObserver(() => {
+    if (byId("icePlot").clientWidth) draw(data, mode);
+  }).observe(byId("icePlot").parentElement!);
   await Promise.all([priceReady, replayReady, yamalReady]);
-  const section = document.getElementById(location.hash.slice(1));
-  if (section && window.scrollY === 0) section.scrollIntoView();
 }
+const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".links a"));
+function navigate() {
+  const active = links.find((a) => a.hash === location.hash) ?? links[0]!;
+  for (const link of links) {
+    byId(link.hash.slice(1)).hidden = active !== link;
+    if (active === link) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0);
+}
+navigate();
+window.addEventListener("hashchange", navigate);
+showLNG().catch(() => txt("lng-title", "Shipping study unavailable. Refresh to retry."));
 start().catch((e) => {
   console.error(e);
   txt("stamp", "Observations could not load. Please refresh.");

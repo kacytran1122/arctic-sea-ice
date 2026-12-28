@@ -35,3 +35,11 @@ graphs 1 and 3. GECF Monthly Gas Market Reports, LNG shipping sections
 * [September 2025](https://www.gecf.org/Portals/0/xBlog/uploads/2025/10/14/mgmr-september-2025.pdf)
 * [October 2025](https://www.gecf.org/Portals/0/xBlog/uploads/2025/10/20/GECFMonthlyGasMarketReport-October2025.pdf)
 * [November 2025](https://www.gecf.org/Portals/0/xBlog/uploads/2025/11/17/GECFMonthlyGasMarketReportNovember2025.pdf)
+
+## Result
+
+Run `uv run python scripts/lng.py` to rebuild the public score file.
+Its month flags mean up, ordered as rates, departures and Asia share.
+The rate fell four times and stayed flat twice. Both other series rose
+four times. Of 24 comparisons, six tied the baseline and 18 fell short.
+These outcomes share months and are not independent experiments.

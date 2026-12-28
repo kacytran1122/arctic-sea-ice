@@ -34,9 +34,6 @@ export async function showYamal() {
   const beat = available.filter((r) => r.hits > baseline(r)).length;
   const passed = available.filter((r) => r.passes).length;
   byId("yamal-count").textContent = passed + " of " + available.length + " tests passed";
-  byId("market-note").textContent = passed
-    ? "Some Arctic market links need live testing."
-    : "Neither model reliably predicted the next month’s direction for Yamal-linked shares or Russian LNG imports.";
   byId("yamal-verdict").textContent = passed
     ? "The historical links need live testing before investors can rely on them."
     : beat
