@@ -751,3 +751,113 @@ body:has(#test:not([hidden])) .wrap {
     font-size: 0.7rem;
   }
 }
+#gas-status {
+  color: var(--ink-soft);
+  margin-top: -0.35rem;
+}
+.gas-pair,
+#gas-changes {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+#gas-body h3 {
+  font: 600 0.96rem/1.4 system-ui;
+  margin: 0 0 0.65rem;
+}
+.gas-line {
+  display: grid;
+  grid-template-columns: 8rem 1fr 3.2rem 3.5rem;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.91rem;
+  margin: 0.4rem 0;
+}
+.gas-line > div {
+  height: 13px;
+  background: #edf1ed;
+}
+.gas-line i {
+  display: block;
+  background: #87969c;
+  height: 100%;
+}
+.gas-line.with-ice i,
+.gas-tiles .fixed,
+.gas-key span:first-child:before {
+  background: var(--leaf);
+}
+.gas-line small,
+.gas-line strong {
+  text-align: right;
+  font-size: 0.94rem;
+  display: block;
+  margin: 0;
+}
+.gas-line small,
+.gas-key {
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+}
+.gas-tiles {
+  display: grid;
+  grid-template-columns: repeat(60, 1fr);
+  gap: 2px;
+}
+.gas-tiles i,
+.gas-key span:before {
+  background: #dce3de;
+  height: 19px;
+}
+.gas-tiles .lost,
+.gas-key span:nth-child(2):before {
+  background: #b35420;
+}
+.gas-key {
+  display: flex;
+  justify-content: start;
+  gap: 1rem;
+  margin-top: 0.65rem;
+}
+.gas-key span:before {
+  content: "";
+  display: inline-block;
+  width: 0.68rem;
+  height: 0.68rem;
+  margin-right: 0.3rem;
+}
+#gas-body > details:first-of-type {
+  border-top: none;
+}
+#gas-body > details:last-of-type {
+  border-bottom: none;
+}
+#gas-audit {
+  font-size: 0.85rem;
+  max-height: 22rem;
+  overflow: auto;
+}
+@media (max-width: 620px) {
+  .gas-line {
+    grid-template-columns: 6rem 1fr 2.2rem 2.6rem;
+    gap: 0.3rem;
+  }
+  .gas-line,
+  .gas-line small,
+  .gas-line strong {
+    font-size: 0.78rem;
+  }
+  .gas-tiles {
+    grid-template-columns: repeat(30, 1fr);
+  }
+  .gas-tiles i {
+    height: 12px;
+  }
+  .gas-key {
+    font-size: 0.71rem;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+  #gas-body h3 {
+    font-size: 0.86rem;
+  }
+}

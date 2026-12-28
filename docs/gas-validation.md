@@ -37,3 +37,43 @@ Check the selected period's hits and calendar score before reporting.
   Require positive gain, p below .05 and lower interval above zero to
   call the result replicated. Year exchangeability and independence can
   fail with changing regimes. Revised data, not a trading or profit test.
+
+## Results
+
+Run `uv run python scripts/gas_validation.py` at the frozen input revision
+with this script present to reproduce web/public/gas-validation.json.
+Each row's target is the ice forecast day. The gas outcome covers its
+calendar month. True means a rise. Prices come from the
+[IMF series via FRED](https://fred.stlouisfed.org/series/PNGASEUUSDM).
+
+| Period | Calendar + ice | Calendar | Corrected | Introduced |
+|---|---:|---:|---:|---:|
+| 1999–2017 | 42/57 | 42/57 | 1 | 1 |
+| 2018–25, selected | 17/24 | 11/24 | 6 | 0 |
+| 2026 | 3/3 | 3/3 | 0 | 0 |
+| Added years only | 45/60 | 45/60 | 1 | 1 |
+| All | 62/84 | 56/84 | 7 | 1 |
+
+No replication. The entire net gain comes from the selected period.
+On earlier summers the one-sided permutation p was 0.6283. The paired
+interval was −5.3 to +5.3 percentage points. Only two calls changed.
+The result is compatible with luck. It cannot rule out a newer regime.
+
+## Algorithm and evaluation review
+
+* [Forecasting: Principles and Practice](https://otexts.com/fpp3/tscv.html),
+  [sktime evaluation](https://github.com/sktime/sktime/blob/main/sktime/forecasting/model_evaluation/_functions.py)
+  and [AutoGluon FEV](https://github.com/autogluon/fev) informed the rolling
+  cutoffs and matched dates. Refit the original model using prior observations.
+* [arch resampling and multiple comparison tools](https://github.com/bashtage/arch/blob/main/arch/bootstrap/multiple_comparison.py)
+  illustrate dependence-aware inference. Here we keep three months
+  together and resample entire summers with NumPy. This preserves within-year
+  dependence but cannot fix shifts between years.
+* [GIFT-Eval](https://huggingface.co/datasets/Salesforce/GiftEval),
+  [Chronos datasets](https://huggingface.co/datasets/autogluon/chronos_datasets)
+  and [Chronos-2](https://huggingface.co/amazon/chronos-2) highlight the need
+  to check pretraining overlap. Trying a pretrained forecaster would change
+  the question. No third-party model was run.
+* [StatsForecast](https://github.com/Nixtla/statsforecast) offers classical
+  alternatives such as seasonal naive and automatic ARIMA. Any future
+  comparison should reserve new observations before selecting a model.

@@ -1,0 +1,887 @@
+{
+ "earlier": {
+  "n": 57,
+  "hits": 42,
+  "calendar": 42,
+  "wins": 1,
+  "losses": 1
+ },
+ "selected": {
+  "n": 24,
+  "hits": 17,
+  "calendar": 11,
+  "wins": 6,
+  "losses": 0
+ },
+ "latest": {
+  "n": 3,
+  "hits": 3,
+  "calendar": 3,
+  "wins": 0,
+  "losses": 0
+ },
+ "added": {
+  "n": 60,
+  "hits": 45,
+  "calendar": 45,
+  "wins": 1,
+  "losses": 1
+ },
+ "all": {
+  "n": 84,
+  "hits": 62,
+  "calendar": 56,
+  "wins": 7,
+  "losses": 1
+ },
+ "checks": {
+  "p": 0.6283337166628333,
+  "interval": [
+   -5.263157894736842,
+   5.263157894736842
+  ],
+  "replicated": false
+ },
+ "rows": [
+  {
+   "issue": "1999-07-31",
+   "target": "1999-08-07",
+   "trend": 0.006103515624999999,
+   "normal": 0.017006802721088437,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "1999-08-31",
+   "target": "1999-09-07",
+   "trend": 0.02955496651785714,
+   "normal": 0.052980132450331126,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "1999-09-30",
+   "target": "1999-10-07",
+   "trend": 0.0,
+   "normal": 0.039735099337748346,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2000-07-31",
+   "target": "2000-08-07",
+   "trend": 0.0,
+   "normal": 0.017006802721088437,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2000-08-31",
+   "target": "2000-09-07",
+   "trend": 0.15205141538149347,
+   "normal": 0.06291390728476821,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2000-09-30",
+   "target": "2000-10-07",
+   "trend": 0.0587007068452381,
+   "normal": 0.039735099337748346,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2001-07-31",
+   "target": "2001-08-07",
+   "trend": 0.005673363095238095,
+   "normal": 0.017006802721088437,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2001-08-31",
+   "target": "2001-09-07",
+   "trend": 0.0023437500000000003,
+   "normal": 0.06291390728476821,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2001-09-30",
+   "target": "2001-10-07",
+   "trend": 0.0,
+   "normal": 0.039735099337748346,
+   "actual": false,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2002-07-31",
+   "target": "2002-08-07",
+   "trend": 0.009672619047619048,
+   "normal": 0.017006802721088437,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2002-08-31",
+   "target": "2002-09-07",
+   "trend": 0.748704046604437,
+   "normal": 0.06291390728476821,
+   "actual": true,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2002-09-30",
+   "target": "2002-10-07",
+   "trend": 0.03656148538961039,
+   "normal": 0.039735099337748346,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2003-07-31",
+   "target": "2003-08-07",
+   "trend": 0.02486556412337662,
+   "normal": 0.017006802721088437,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2003-08-31",
+   "target": "2003-09-07",
+   "trend": 0.16199544270833333,
+   "normal": 0.11258278145695365,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2003-09-30",
+   "target": "2003-10-07",
+   "trend": 0.1627580915178572,
+   "normal": 0.039735099337748346,
+   "actual": false,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2004-07-31",
+   "target": "2004-08-07",
+   "trend": 0.007859002976190476,
+   "normal": 0.017006802721088437,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2004-08-31",
+   "target": "2004-09-07",
+   "trend": 0.08282645089285715,
+   "normal": 0.11258278145695365,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2004-09-30",
+   "target": "2004-10-07",
+   "trend": 0.021962087391774892,
+   "normal": 0.039735099337748346,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2005-07-31",
+   "target": "2005-08-07",
+   "trend": 0.025764973958333333,
+   "normal": 0.016556291390728478,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2005-08-31",
+   "target": "2005-09-07",
+   "trend": 0.08559105282738096,
+   "normal": 0.11258278145695365,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2005-09-30",
+   "target": "2005-10-07",
+   "trend": 0.37877820421765734,
+   "normal": 0.039735099337748346,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2006-07-31",
+   "target": "2006-08-07",
+   "trend": 0.016927083333333336,
+   "normal": 0.016556291390728478,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2006-08-31",
+   "target": "2006-09-07",
+   "trend": 0.12914574032738096,
+   "normal": 0.1357615894039735,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2006-09-30",
+   "target": "2006-10-07",
+   "trend": 0.17219122023809524,
+   "normal": 0.04966887417218543,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2007-07-31",
+   "target": "2007-08-07",
+   "trend": 0.037060546875,
+   "normal": 0.016556291390728478,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2007-08-31",
+   "target": "2007-09-07",
+   "trend": 0.2658771729572511,
+   "normal": 0.1357615894039735,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2007-09-30",
+   "target": "2007-10-07",
+   "trend": 0.10288318452380951,
+   "normal": 0.04966887417218543,
+   "actual": true,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2008-07-31",
+   "target": "2008-08-07",
+   "trend": 0.0,
+   "normal": 0.016556291390728478,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2008-08-31",
+   "target": "2008-09-07",
+   "trend": 0.007010323660714286,
+   "normal": 0.1357615894039735,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2008-09-30",
+   "target": "2008-10-07",
+   "trend": 0.4607079443993505,
+   "normal": 0.04966887417218543,
+   "actual": true,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2009-07-31",
+   "target": "2009-08-07",
+   "trend": 0.11108774038461539,
+   "normal": 0.016556291390728478,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2009-08-31",
+   "target": "2009-09-07",
+   "trend": 0.7849930668290043,
+   "normal": 0.18543046357615894,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2009-09-30",
+   "target": "2009-10-07",
+   "trend": 0.5041264237065017,
+   "normal": 0.06291390728476821,
+   "actual": true,
+   "score": 1.0,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2010-07-31",
+   "target": "2010-08-07",
+   "trend": 0.09377790178571427,
+   "normal": 0.016556291390728478,
+   "actual": true,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2010-08-31",
+   "target": "2010-09-07",
+   "trend": 0.678627232142857,
+   "normal": 0.2185430463576159,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2010-09-30",
+   "target": "2010-10-07",
+   "trend": 0.3922247023809523,
+   "normal": 0.09602649006622517,
+   "actual": true,
+   "score": 1.0,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2011-07-31",
+   "target": "2011-08-07",
+   "trend": 0.3433942522321428,
+   "normal": 0.016556291390728478,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2011-08-31",
+   "target": "2011-09-07",
+   "trend": 0.7930416751217533,
+   "normal": 0.2682119205298013,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2011-09-30",
+   "target": "2011-10-07",
+   "trend": 0.4952603873990593,
+   "normal": 0.09933774834437085,
+   "actual": true,
+   "score": 1.0,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2012-07-31",
+   "target": "2012-08-07",
+   "trend": 0.2164189326298701,
+   "normal": 0.06622516556291391,
+   "actual": true,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2012-08-31",
+   "target": "2012-09-07",
+   "trend": 0.978387741815476,
+   "normal": 0.31788079470198677,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2012-09-30",
+   "target": "2012-10-07",
+   "trend": 0.5061654491341991,
+   "normal": 0.13245033112582782,
+   "actual": true,
+   "score": 1.0,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2013-07-31",
+   "target": "2013-08-07",
+   "trend": 0.03082174986471862,
+   "normal": 0.06622516556291391,
+   "actual": false,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2013-08-31",
+   "target": "2013-09-07",
+   "trend": 0.2462436164096321,
+   "normal": 0.3675496688741722,
+   "actual": false,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2013-09-30",
+   "target": "2013-10-07",
+   "trend": 0.08005529626623378,
+   "normal": 0.18211920529801323,
+   "actual": false,
+   "score": 1.0,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2014-07-31",
+   "target": "2014-08-07",
+   "trend": 0.03603050595238095,
+   "normal": 0.06622516556291391,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2014-08-31",
+   "target": "2014-09-07",
+   "trend": 0.4007417224702382,
+   "normal": 0.3675496688741722,
+   "actual": true,
+   "score": -1.0,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2014-09-30",
+   "target": "2014-10-07",
+   "trend": 0.7825901312229437,
+   "normal": 0.18211920529801323,
+   "actual": false,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2015-07-31",
+   "target": "2015-08-07",
+   "trend": 0.15123697916666667,
+   "normal": 0.0728476821192053,
+   "actual": false,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2015-08-31",
+   "target": "2015-09-07",
+   "trend": 0.9727701822916668,
+   "normal": 0.40397350993377484,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2015-09-30",
+   "target": "2015-10-07",
+   "trend": 0.688388206845238,
+   "normal": 0.19205298013245034,
+   "actual": false,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2016-07-31",
+   "target": "2016-08-07",
+   "trend": 0.009765625,
+   "normal": 0.06291390728476821,
+   "actual": false,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2016-08-31",
+   "target": "2016-09-07",
+   "trend": 0.9553032416801948,
+   "normal": 0.40397350993377484,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2016-09-30",
+   "target": "2016-10-07",
+   "trend": 0.5598178351596319,
+   "normal": 0.18543046357615894,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": true
+  },
+  {
+   "issue": "2017-07-31",
+   "target": "2017-08-07",
+   "trend": 0.0837332589285714,
+   "normal": 0.06291390728476821,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2017-08-31",
+   "target": "2017-09-07",
+   "trend": 0.9913225446428571,
+   "normal": 0.45364238410596025,
+   "actual": true,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2017-09-30",
+   "target": "2017-10-07",
+   "trend": 0.5827760130494506,
+   "normal": 0.23509933774834438,
+   "actual": false,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": true
+  },
+  {
+   "issue": "2018-07-31",
+   "target": "2018-08-07",
+   "trend": 0.07785570549242424,
+   "normal": 0.06291390728476821,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2018-08-31",
+   "target": "2018-09-07",
+   "trend": 0.9820033482142857,
+   "normal": 0.5033112582781457,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": true
+  },
+  {
+   "issue": "2018-09-30",
+   "target": "2018-10-07",
+   "trend": 0.6894795471455627,
+   "normal": 0.24172185430463577,
+   "actual": false,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": false
+  },
+  {
+   "issue": "2019-07-31",
+   "target": "2019-08-07",
+   "trend": 0.29926081405573585,
+   "normal": 0.076158940397351,
+   "actual": false,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2019-08-31",
+   "target": "2019-09-07",
+   "trend": 0.9902204241071428,
+   "normal": 0.5529801324503312,
+   "actual": false,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2019-09-30",
+   "target": "2019-10-07",
+   "trend": 0.9168271181943055,
+   "normal": 0.2913907284768212,
+   "actual": true,
+   "score": -0.6,
+   "calendar": false,
+   "prediction": true
+  },
+  {
+   "issue": "2020-07-31",
+   "target": "2020-08-07",
+   "trend": 0.9733671114042208,
+   "normal": 0.10264900662251655,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": true
+  },
+  {
+   "issue": "2020-08-31",
+   "target": "2020-09-07",
+   "trend": 1.0,
+   "normal": 0.5927152317880795,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": true
+  },
+  {
+   "issue": "2020-09-30",
+   "target": "2020-10-07",
+   "trend": 0.9701920150162339,
+   "normal": 0.34105960264900664,
+   "actual": true,
+   "score": -0.2,
+   "calendar": false,
+   "prediction": true
+  },
+  {
+   "issue": "2021-07-31",
+   "target": "2021-08-07",
+   "trend": 0.17155511589105335,
+   "normal": 0.152317880794702,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2021-08-31",
+   "target": "2021-09-07",
+   "trend": 0.947519066220238,
+   "normal": 0.6423841059602649,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2021-09-30",
+   "target": "2021-10-07",
+   "trend": 0.209749067122114,
+   "normal": 0.39072847682119205,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2022-07-31",
+   "target": "2022-08-07",
+   "trend": 0.13303106398809528,
+   "normal": 0.152317880794702,
+   "actual": true,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2022-08-31",
+   "target": "2022-09-07",
+   "trend": 0.966463126717033,
+   "normal": 0.6920529801324503,
+   "actual": false,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2022-09-30",
+   "target": "2022-10-07",
+   "trend": 0.1032446394751082,
+   "normal": 0.39072847682119205,
+   "actual": false,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": false
+  },
+  {
+   "issue": "2023-07-31",
+   "target": "2023-08-07",
+   "trend": 0.12062491544913419,
+   "normal": 0.152317880794702,
+   "actual": true,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2023-08-31",
+   "target": "2023-09-07",
+   "trend": 0.9720865885416666,
+   "normal": 0.6920529801324503,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2023-09-30",
+   "target": "2023-10-07",
+   "trend": 0.6994814918154763,
+   "normal": 0.39072847682119205,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2024-07-31",
+   "target": "2024-08-07",
+   "trend": 0.1427548363095238,
+   "normal": 0.15562913907284767,
+   "actual": true,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2024-08-31",
+   "target": "2024-09-07",
+   "trend": 0.9847981770833333,
+   "normal": 0.7417218543046358,
+   "actual": false,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2024-09-30",
+   "target": "2024-10-07",
+   "trend": 0.10693824404761904,
+   "normal": 0.39072847682119205,
+   "actual": true,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2025-07-31",
+   "target": "2025-08-07",
+   "trend": 0.05370205965909092,
+   "normal": 0.15562913907284767,
+   "actual": false,
+   "score": 1.0,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2025-08-31",
+   "target": "2025-09-07",
+   "trend": 0.8792573474702381,
+   "normal": 0.7913907284768212,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2025-09-30",
+   "target": "2025-10-07",
+   "trend": 0.38907771915584416,
+   "normal": 0.39403973509933776,
+   "actual": false,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2026-07-31",
+   "target": "2026-08-07",
+   "trend": 0.12524646577380955,
+   "normal": 0.1986754966887417,
+   "actual": true,
+   "score": 0.6,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2026-08-31",
+   "target": "2026-09-07",
+   "trend": 0.9608886718749999,
+   "normal": 0.804635761589404,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  },
+  {
+   "issue": "2026-09-30",
+   "target": "2026-10-07",
+   "trend": 0.788972453327922,
+   "normal": 0.4337748344370861,
+   "actual": true,
+   "score": 0.2,
+   "calendar": true,
+   "prediction": true
+  }
+ ]
+}
