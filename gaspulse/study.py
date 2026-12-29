@@ -31,7 +31,7 @@ def combined(features):
     return {stamp: [features[k][stamp] for k in KEYS] for stamp in common}
 
 
-def pair(days, values, series, h, realtime=False, *, width=1):
+def pair(days, values, series, h, realtime=False, *, width=1, test_start=TEST):
     calendar = np.array(
         [
             [
@@ -51,7 +51,7 @@ def pair(days, values, series, h, realtime=False, *, width=1):
     ).reshape(len(days), width)
     valid = np.flatnonzero(np.isfinite(z).all(axis=1))
     for i in valid:
-        if days[i] < TEST or (realtime and i != len(days) - 1):
+        if days[i] < test_start or (realtime and i != len(days) - 1):
             continue
         train = valid[valid + h <= i]
         if len(train) < 160:

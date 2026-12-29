@@ -1,8 +1,8 @@
 # GasPulse
 
-[Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
+[Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
-GasPulse compares seasonality with the same model plus greenhouse lights, factory heat, LNG anchorage, wind revisions and pipeline flow. The combined model improved direction accuracy at 7 and 14 sessions and lost accuracy at 1 and 3 in the historical replay. GasPulse lives in `gaspulse/` alongside the original studies. Run `uv run python -m gaspulse.study` for the scheduled check. See the protocol for historical inputs and replay instructions.
+GasPulse compares seasonality with the same model plus greenhouse lights, factory heat, LNG anchorage, wind revisions and pipeline flow. In the five-year seven-session test, accuracy was 50.7% versus 49.1% for seasonality, within sampling uncertainty. In the shorter replay, the combined model improved direction accuracy at 7 and 14 sessions and lost accuracy at 1 and 3. GasPulse lives in `gaspulse/` alongside the original studies. Run `uv run python -m gaspulse.study` for the scheduled check. See the protocol for historical inputs and replay instructions.
 
 ## Arctic sea ice and shipping costs
 

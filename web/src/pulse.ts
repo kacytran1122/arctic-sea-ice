@@ -103,8 +103,8 @@ function spark(t: H) {
   const end = points.length - 1;
   return `<div id="graph"><svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
  <path d="M0 ${y(0)}H400" stroke="#b1cbd1" stroke-dasharray="4 5"/>
- <path d="${path} L396 ${y(0)} H4 Z" fill="#81e4c4" opacity=".12"/>
- <path d="${path}" stroke="#87f4cc" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+ <path d="${path} L396 ${y(0)} H4 Z" fill="#8daaff" opacity=".12"/>
+ <path d="${path}" stroke="#b5c7ff" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
  <line id="cursor" y1="0" y2="150" stroke="#f6d487" x1="396" x2="396"/>
  </svg>
  <input type="range" min="0" max="${end}" value="${end}" aria-label="Cumulative difference by settlement date"></div>
@@ -188,8 +188,57 @@ function singles() {
     );
   inspect();
 }
+import seven from "../data/seven.json";
+let five = !forward && location.hash !== "#test";
+const { full, original, early } = seven;
+function fiveYears() {
+  const { n, signal, base, up, gainCI } = full;
+  const range = (ci: number[]) => ci.map((v) => v.toFixed(1)).join(" to ");
+  const marker = (v: number) => 50 + v * 5;
+  get("annual").innerHTML = `
+ <div class="heading"><h2>Direction accuracy</h2><small>7 trading sessions</small></div>
+ <div class="annual labels"><span>Year</span><span>Seasonal</span><span aria-hidden="true">50%</span><span>All five</span><span>Calls</span></div>
+ ${Object.entries(seven.years)
+   .map(([year, r]) => {
+     const x = 50 + 3 * ((100 * r.base) / r.n - 50),
+       y = 50 + 3 * ((100 * r.signal) / r.n - 50);
+     return `<div class="annual"><b>${year}</b><span>${pct(r.base, r.n)}</span>
+ <div class="track" aria-hidden="true"><i style="left:${Math.min(x, y)}%;width:${Math.abs(x - y)}%"></i><em style="left:${x}%"></em><em style="left:${y}%"></em></div>
+ <b>${pct(r.signal, r.n)}</b><span>${r.n}</span></div>`;
+   })
+   .join("")}
+ <div class="annual sum"><b>All</b><b>${pct(base, n)}</b><span></span><b>${pct(signal, n)}</b><b>${n.toLocaleString("en-US")}</b></div>
+ <small>Always up ${pct(up, n)} &nbsp; · &nbsp; Always flat or down ${pct(n - up, n)}</small>`;
+  get("verdict").innerHTML = `<div class="meta">Five signals · 2022–26</div>
+ <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} of ${n.toLocaleString("en-US")} correct</span></div>
+ <h2>No clear edge</h2>
+ <div>${signal - base} more correct than seasonality. The difference could be luck.</div>
+ <div class="gain"><b>${delta(signal - base, n)} percentage points</b>
+ <div class="track" aria-hidden="true"><i style="left:${marker(gainCI[0]!)}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${marker((100 * (signal - base)) / n)}%"></em></div>
+ <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
+ <div class="meta">95% interval &nbsp; ${range(gainCI)} points</div></div>`;
+  get("breakdown").innerHTML = [original, early, full]
+    .map(
+      (r, i) =>
+        `<tr><th scope="row">${["Original", "Earlier", "Full"][i]}</th><td>${r.n}</td><td>${pct(r.signal, r.n)}<small>${range(r.hitCI)}%</small></td><td>${pct(r.base, r.n)}</td><td>${delta(r.signal - r.base, r.n)}<small>${range(r.gainCI)}</small></td><td>${pct(r.up, r.n)}</td><td>${pct(r.n - r.up, r.n)}</td></tr>`,
+    )
+    .join("");
+}
+fiveYears();
+
 function render() {
-  buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === Number(forward))));
+  get("five").hidden = !five;
+  get("standard").hidden = five;
+  document.querySelector("h1")!.textContent = five
+    ? "Does 52.4% hold up?"
+    : forward
+      ? "Live forecasts"
+      : "Five signals vs seasonality";
+  document.querySelector(".kicker")!.textContent = five
+    ? "Dutch TTF futures · 7 sessions"
+    : "Dutch TTF futures";
+
+  buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === (five ? 0 : forward ? 2 : 1))));
   get("metric").textContent = forward ? "Latest forecast" : "Direction accuracy";
   get("range").textContent = forward
     ? live?.close
@@ -243,8 +292,9 @@ function render() {
 buttons.forEach(
   (b, i) =>
     (b.onclick = () => {
-      forward = i === 1;
-      window.history.replaceState(null, "", forward ? "#live" : "#test");
+      five = i === 0;
+      forward = i === 2;
+      window.history.replaceState(null, "", five ? "#five" : forward ? "#live" : "#test");
       render();
     }),
 );
