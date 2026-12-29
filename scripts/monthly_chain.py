@@ -84,7 +84,7 @@ def inputs(d, file):
     return panel
 
 
-def fit(panel, x, y, scale, control="total", *, comparisons=1):
+def fit(panel, x, y, scale, control="total", *, comparisons=1, extra=()):
     def col(key):
         return np.array([r[key] for r in panel], float)
 
@@ -96,6 +96,7 @@ def fit(panel, x, y, scale, control="total", *, comparisons=1):
         cols.extend(ids == i for i in np.unique(ids)[1:])
     if control:
         cols.append(col(control) / np.mean(col(control)))
+    cols.extend(col(key) / np.std(col(key)) for key in extra)
     design = np.column_stack(cols)
     n, k = design.shape
     outcome = col(y)

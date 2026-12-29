@@ -1,3 +1,4 @@
+import { showControls } from "./controls";
 import { showChain } from "./chain";
 import {showSpread} from "./spread";
 import { showLab } from "./lab";
@@ -408,6 +409,7 @@ async function start() {
   }).observe(byId("icePlot").parentElement!);
   await Promise.all([priceReady, replayReady, yamalReady]);
 }
+showControls(byId("control-study"));
 showChain(byId("chain"));
 const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".links a"));
 function navigate() {

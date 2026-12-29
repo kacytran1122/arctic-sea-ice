@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Arctic shipping observatory</title>
+    <title>Does Arctic ice improve gas forecasts? · Arctic shipping observatory</title>
     <link rel="icon" href="/icon.svg" />
   </head>
   <body>
@@ -27,7 +27,7 @@
           <a href="/">Seasonal study</a>
         </div>
         <nav class="links" aria-label="Research views">
-          <a href="#chain">Yamal</a><a href="#lab">Voyages</a><a href="#spread">Spread</a><a href="#test">Gas tests</a>
+          <a href="#test">Gas</a><a href="#chain">Yamal</a><a href="#lab">Voyages</a><a href="#spread">Spread</a>
           <details id="more">
             <summary>More</summary>
             <div>
@@ -41,12 +41,14 @@
       </div>
     </header>
     <main class="wrap">
-      <section id="chain" aria-labelledby="lag-title"></section>
+      <section id="chain" hidden aria-labelledby="lag-title"></section>
       <section id="lab" hidden aria-label="LNG voyages and simulator">Loading voyages…</section>
       <section id="spread" aria-label="JKM minus Dutch TTF" hidden>Loading gas spread…</section>
       <section id="test" aria-labelledby="test-title">
-        <span class="period">European gas &nbsp; / &nbsp; Aug–Oct 2004–2026</span>
+        <span class="period">Dutch TTF &nbsp; / &nbsp; One month ahead</span>
         <h2 id="test-title">Does Arctic ice improve gas forecasts?</h2>
+        <div id="control-study"></div>
+        <details id="summer-models"><summary>Summer forecasts · 2004–2026</summary>
         <div id="model-status" role="status">Comparing 23 summers…</div>
         <div id="model-body" hidden>
           <div id="model-mode" role="group" aria-label="Forecast combination">
@@ -66,8 +68,7 @@
             <summary>Methods &amp; monthly calls</summary>
             <p>
               Select a model and month to compare calls with
-              <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas prices</a>. The arrows
-              compare consecutive monthly averages. We scored direction only. The calendar follows the
+              <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas prices</a>. The scores compare consecutive monthly averages. We scored direction only. The calendar follows the
               majority of the last five changes for that month.
             </p>
             <p>
@@ -88,6 +89,7 @@
             · <a id="model-file" href="/gas-blends.json" download>Download calls</a>
           </details>
         </div>
+        </details>
         <details id="past-gas">
           <summary>Earlier 71% study · 1999–2026 replay</summary>
           <div id="gas-status" role="status">Checking 28 summers…</div>

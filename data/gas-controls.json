@@ -1,0 +1,716 @@
+{
+ "2020-01": {
+  "stocks": 81681.208,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 460.16,
+  "cooling": 0.0,
+  "pipeline": 464.51725806,
+  "pipelineRebuilt": true
+ },
+ "2020-02": {
+  "stocks": 71184.765,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 378.55,
+  "cooling": 0.0,
+  "pipeline": 456.57934483,
+  "pipelineRebuilt": true
+ },
+ "2020-03": {
+  "stocks": 64246.35,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 378.51,
+  "cooling": 0.0,
+  "pipeline": 456.91325806,
+  "pipelineRebuilt": true
+ },
+ "2020-04": {
+  "stocks": 72521.237,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 252.1,
+  "cooling": 0.0,
+  "pipeline": 500.43496667,
+  "pipelineRebuilt": true
+ },
+ "2020-05": {
+  "stocks": 83382.973,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 164.02,
+  "cooling": 2.27,
+  "pipeline": 494.31509677,
+  "pipelineRebuilt": true
+ },
+ "2020-06": {
+  "stocks": 91467.144,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 37.97,
+  "cooling": 8.17,
+  "pipeline": 499.2582,
+  "pipelineRebuilt": true
+ },
+ "2020-07": {
+  "stocks": 96546.044,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 32.08,
+  "cooling": 34.55,
+  "pipeline": 432.88429032,
+  "pipelineRebuilt": true
+ },
+ "2020-08": {
+  "stocks": 103240.816,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 27.13,
+  "cooling": 40.45,
+  "pipeline": 467.69993548,
+  "pipelineRebuilt": true
+ },
+ "2020-09": {
+  "stocks": 107539.566,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 83.04,
+  "cooling": 9.53,
+  "pipeline": 465.70573333,
+  "pipelineRebuilt": true
+ },
+ "2020-10": {
+  "stocks": 107018.2,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 215.3,
+  "cooling": 0.54,
+  "pipeline": 431.07193548,
+  "pipelineRebuilt": true
+ },
+ "2020-11": {
+  "stocks": 99634.224,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 323.21,
+  "cooling": 0.01,
+  "pipeline": 461.5072,
+  "pipelineRebuilt": true
+ },
+ "2020-12": {
+  "stocks": 84993.776,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "EE",
+   "IE",
+   "LU",
+   "SI",
+   "SE"
+  ],
+  "heating": 442.96,
+  "cooling": 0.0,
+  "pipeline": 456.86,
+  "pipelineRebuilt": true
+ },
+ "2021-01": {
+  "stocks": 58395.787,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "IE"
+  ],
+  "heating": 544.96,
+  "cooling": 0.0,
+  "pipeline": 457.04164516,
+  "pipelineRebuilt": false
+ },
+ "2021-02": {
+  "stocks": 42496.72,
+  "stockRebuilt": true,
+  "missingStocks": [
+   "IE"
+  ],
+  "heating": 446.14,
+  "cooling": 0.0,
+  "pipeline": 472.4575,
+  "pipelineRebuilt": false
+ },
+ "2021-03": {
+  "stocks": 35297.233,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 404.37,
+  "cooling": 0.0,
+  "pipeline": 476.34058065,
+  "pipelineRebuilt": false
+ },
+ "2021-04": {
+  "stocks": 35398.859,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 309.73,
+  "cooling": 0.02,
+  "pipeline": 463.9759,
+  "pipelineRebuilt": false
+ },
+ "2021-05": {
+  "stocks": 43639.308,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 176.72,
+  "cooling": 0.62,
+  "pipeline": 452.06948387,
+  "pipelineRebuilt": false
+ },
+ "2021-06": {
+  "stocks": 54252.852,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 27.86,
+  "cooling": 18.13,
+  "pipeline": 456.48343333,
+  "pipelineRebuilt": false
+ },
+ "2021-07": {
+  "stocks": 63586.093,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 11.86,
+  "cooling": 38.14,
+  "pipeline": 452.16529032,
+  "pipelineRebuilt": false
+ },
+ "2021-08": {
+  "stocks": 74762.723,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 39.81,
+  "cooling": 34.03,
+  "pipeline": 501.78877419,
+  "pipelineRebuilt": false
+ },
+ "2021-09": {
+  "stocks": 82261.134,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 95.84,
+  "cooling": 6.09,
+  "pipeline": 494.71146667,
+  "pipelineRebuilt": false
+ },
+ "2021-10": {
+  "stocks": 84744.097,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 228.26,
+  "cooling": 0.1,
+  "pipeline": 540.77206452,
+  "pipelineRebuilt": false
+ },
+ "2021-11": {
+  "stocks": 74074.375,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 375.29,
+  "cooling": 0.0,
+  "pipeline": 504.9207,
+  "pipelineRebuilt": false
+ },
+ "2021-12": {
+  "stocks": 58863.083,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 499.94,
+  "cooling": 0.0,
+  "pipeline": 520.5896129,
+  "pipelineRebuilt": false
+ },
+ "2022-01": {
+  "stocks": 42038.982,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 503.41,
+  "cooling": 0.0,
+  "pipeline": 499.54487097,
+  "pipelineRebuilt": false
+ },
+ "2022-02": {
+  "stocks": 33149.193,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 401.07,
+  "cooling": 0.0,
+  "pipeline": 517.59317857,
+  "pipelineRebuilt": false
+ },
+ "2022-03": {
+  "stocks": 30339.399,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 403.21,
+  "cooling": 0.0,
+  "pipeline": 533.39864516,
+  "pipelineRebuilt": false
+ },
+ "2022-04": {
+  "stocks": 37644.183,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 294.6,
+  "cooling": 0.01,
+  "pipeline": 561.66596667,
+  "pipelineRebuilt": false
+ },
+ "2022-05": {
+  "stocks": 52619.278,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 125.16,
+  "cooling": 2.79,
+  "pipeline": 559.15274194,
+  "pipelineRebuilt": false
+ },
+ "2022-06": {
+  "stocks": 64356.577,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 34.33,
+  "cooling": 25.16,
+  "pipeline": 490.56996667,
+  "pipelineRebuilt": false
+ },
+ "2022-07": {
+  "stocks": 76184.935,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 18.86,
+  "cooling": 53.38,
+  "pipeline": 442.17887097,
+  "pipelineRebuilt": false
+ },
+ "2022-08": {
+  "stocks": 89165.853,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 19.03,
+  "cooling": 45.94,
+  "pipeline": 438.36435484,
+  "pipelineRebuilt": false
+ },
+ "2022-09": {
+  "stocks": 98470.981,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 120.4,
+  "cooling": 8.56,
+  "pipeline": 395.2082,
+  "pipelineRebuilt": false
+ },
+ "2022-10": {
+  "stocks": 105144.495,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 160.48,
+  "cooling": 0.63,
+  "pipeline": 399.78525806,
+  "pipelineRebuilt": false
+ },
+ "2022-11": {
+  "stocks": 102836.457,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 332.21,
+  "cooling": 0.0,
+  "pipeline": 362.61743333,
+  "pipelineRebuilt": false
+ },
+ "2022-12": {
+  "stocks": 92817.58,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 476.08,
+  "cooling": 0.0,
+  "pipeline": 375.92632258,
+  "pipelineRebuilt": false
+ },
+ "2023-01": {
+  "stocks": 77656.116,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 464.82,
+  "cooling": 0.0,
+  "pipeline": 357.1356129,
+  "pipelineRebuilt": false
+ },
+ "2023-02": {
+  "stocks": 66198.659,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 425.15,
+  "cooling": 0.0,
+  "pipeline": 369.78503571,
+  "pipelineRebuilt": false
+ },
+ "2023-03": {
+  "stocks": 60706.988,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 388.12,
+  "cooling": 0.01,
+  "pipeline": 359.23567742,
+  "pipelineRebuilt": false
+ },
+ "2023-04": {
+  "stocks": 65443.427,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 277.36,
+  "cooling": 0.43,
+  "pipeline": 406.24336667,
+  "pipelineRebuilt": false
+ },
+ "2023-05": {
+  "stocks": 74842.844,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 140.62,
+  "cooling": 0.21,
+  "pipeline": 371.73796774,
+  "pipelineRebuilt": false
+ },
+ "2023-06": {
+  "stocks": 83041.193,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 33.89,
+  "cooling": 12.19,
+  "pipeline": 298.63946667,
+  "pipelineRebuilt": false
+ },
+ "2023-07": {
+  "stocks": 92535.252,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 18.67,
+  "cooling": 43.5,
+  "pipeline": 367.36019355,
+  "pipelineRebuilt": false
+ },
+ "2023-08": {
+  "stocks": 101110.392,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 23.12,
+  "cooling": 50.01,
+  "pipeline": 351.43706452,
+  "pipelineRebuilt": false
+ },
+ "2023-09": {
+  "stocks": 104548.096,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 45.02,
+  "cooling": 9.97,
+  "pipeline": 257.5199,
+  "pipelineRebuilt": false
+ },
+ "2023-10": {
+  "stocks": 108851.022,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 194.5,
+  "cooling": 2.35,
+  "pipeline": 352.21316129,
+  "pipelineRebuilt": false
+ },
+ "2023-11": {
+  "stocks": 104652.053,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 369.61,
+  "cooling": 0.03,
+  "pipeline": 356.22446667,
+  "pipelineRebuilt": false
+ },
+ "2023-12": {
+  "stocks": 94484.257,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 471.0,
+  "cooling": 0.0,
+  "pipeline": 363.10090323,
+  "pipelineRebuilt": false
+ },
+ "2024-01": {
+  "stocks": 76690.575,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 525.83,
+  "cooling": 0.0,
+  "pipeline": 352.53177419,
+  "pipelineRebuilt": false
+ },
+ "2024-02": {
+  "stocks": 68933.867,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 371.88,
+  "cooling": 0.0,
+  "pipeline": 344.34144828,
+  "pipelineRebuilt": false
+ },
+ "2024-03": {
+  "stocks": 64727.898,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 339.85,
+  "cooling": 0.01,
+  "pipeline": 343.67603226,
+  "pipelineRebuilt": true
+ },
+ "2024-04": {
+  "stocks": 68299.563,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 242.58,
+  "cooling": 0.06,
+  "pipeline": 349.78963333,
+  "pipelineRebuilt": false
+ },
+ "2024-05": {
+  "stocks": 76257.572,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 103.02,
+  "cooling": 1.04,
+  "pipeline": 362.05616129,
+  "pipelineRebuilt": false
+ },
+ "2024-06": {
+  "stocks": 84517.915,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 41.15,
+  "cooling": 19.81,
+  "pipeline": 369.42493333,
+  "pipelineRebuilt": false
+ },
+ "2024-07": {
+  "stocks": 92301.267,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 13.42,
+  "cooling": 53.99,
+  "pipeline": 385.69632258,
+  "pipelineRebuilt": false
+ },
+ "2024-08": {
+  "stocks": 101038.74,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 13.81,
+  "cooling": 54.83,
+  "pipeline": 389.84577419,
+  "pipelineRebuilt": false
+ },
+ "2024-09": {
+  "stocks": 103070.637,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 75.18,
+  "cooling": 9.01,
+  "pipeline": 277.83316667,
+  "pipelineRebuilt": false
+ },
+ "2024-10": {
+  "stocks": 104620.418,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 192.59,
+  "cooling": 0.39,
+  "pipeline": 340.95287097,
+  "pipelineRebuilt": false
+ },
+ "2024-11": {
+  "stocks": 94048.439,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 350.82,
+  "cooling": 0.01,
+  "pipeline": 345.02986667,
+  "pipelineRebuilt": false
+ },
+ "2024-12": {
+  "stocks": 78383.542,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 458.75,
+  "cooling": 0.0,
+  "pipeline": 345.80590323,
+  "pipelineRebuilt": false
+ },
+ "2025-01": {
+  "stocks": 59643.216,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 477.24,
+  "cooling": 0.0,
+  "pipeline": 323.71203226,
+  "pipelineRebuilt": false
+ },
+ "2025-02": {
+  "stocks": 42919.511,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 436.58,
+  "cooling": 0.0,
+  "pipeline": 339.373,
+  "pipelineRebuilt": false
+ },
+ "2025-03": {
+  "stocks": 38334.574,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 352.18,
+  "cooling": 0.01,
+  "pipeline": 344.24541935,
+  "pipelineRebuilt": false
+ },
+ "2025-04": {
+  "stocks": 43897.509,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 228.67,
+  "cooling": 0.0,
+  "pipeline": 369.4909,
+  "pipelineRebuilt": false
+ },
+ "2025-05": {
+  "stocks": 53571.474,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 158.89,
+  "cooling": 1.85,
+  "pipeline": 366.29096774,
+  "pipelineRebuilt": false
+ },
+ "2025-06": {
+  "stocks": 64462.218,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 43.19,
+  "cooling": 32.4,
+  "pipeline": 362.9504,
+  "pipelineRebuilt": false
+ },
+ "2025-07": {
+  "stocks": 74711.35,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 13.13,
+  "cooling": 42.09,
+  "pipeline": 404.58432258,
+  "pipelineRebuilt": false
+ },
+ "2025-08": {
+  "stocks": 84238.461,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 33.19,
+  "cooling": 42.56,
+  "pipeline": 376.13309677,
+  "pipelineRebuilt": false
+ },
+ "2025-09": {
+  "stocks": 89909.058,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 74.37,
+  "cooling": 8.63,
+  "pipeline": 321.21926667,
+  "pipelineRebuilt": false
+ },
+ "2025-10": {
+  "stocks": 90482.992,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 218.12,
+  "cooling": 0.22,
+  "pipeline": 296.40787097,
+  "pipelineRebuilt": false
+ },
+ "2025-11": {
+  "stocks": 82410.215,
+  "stockRebuilt": false,
+  "missingStocks": [],
+  "heating": 354.59,
+  "cooling": 0.01,
+  "pipeline": 365.03076667,
+  "pipelineRebuilt": false
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "full": {
+  "n": 71,
+  "imports": [
+   -49.032132,
+   -223.552987,
+   125.488723
+  ],
+  "ttf": [
+   2.264896,
+   -5.546764,
+   10.076556
+  ]
+ },
+ "outside": {
+  "n": 58,
+  "imports": [
+   -90.896944,
+   -307.059981,
+   125.266093
+  ],
+  "ttf": [
+   -0.41972,
+   -3.400997,
+   2.561556
+  ]
+ },
+ "forecast": {
+  "calls": [
+   {
+    "month": "2023-01",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-02",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-03",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-04",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-05",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-06",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-07",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-08",
+    "up": true,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2023-09",
+    "up": true,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2023-10",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-11",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2023-12",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2024-01",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2024-02",
+    "up": false,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2024-03",
+    "up": true,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2024-04",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2024-05",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2024-06",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2024-07",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2024-08",
+    "up": true,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2024-09",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2024-10",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2024-11",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2024-12",
+    "up": true,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-01",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2025-02",
+    "up": true,
+    "base": false,
+    "ice": false
+   },
+   {
+    "month": "2025-03",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-04",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-05",
+    "up": true,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-06",
+    "up": true,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-07",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-08",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-09",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-10",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-11",
+    "up": false,
+    "base": true,
+    "ice": true
+   },
+   {
+    "month": "2025-12",
+    "up": false,
+    "base": true,
+    "ice": true
+   }
+  ],
+  "gains": [
+   0,
+   0,
+   0
+  ],
+  "p": 1.0,
+  "mae": [
+   14.7064,
+   15.0525
+  ]
+ }
+}
