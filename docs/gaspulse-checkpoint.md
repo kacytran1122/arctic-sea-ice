@@ -1,0 +1,9 @@
+# Historical simulation of the 252-forecast checkpoint
+
+Registered before computing window statistics. The results of earlier studies are known. This is a retrospective stability check on reused data. No tuning, alternative thresholds or changes to saved forecasts or live validation.
+
+**Primary simulation.** Use the most recent 252 settled seven-session forecasts in the archived [price expert ledger](../data/gaspulse/agent.json) with origins in 2022–26. Apply the [conditional policy](gaspulse-confidence.md) as recorded on matched dates. When the paired archive has no decision, retain the recorded 21-session price forecast, as in live fallback. Validate every paired target and benchmark. Carry prior policy history through each window, never reset or train from later outcomes. This assumes all archived price origins were issuable and cannot reconstruct historical feed interruptions, subsequent corrections or release vintages.
+
+**Comparisons.** Separately repeat the latest 252 and rolling summaries on the original 1,051 benchmark dates (601 correct, rounded to 57.2%) and the 1,046 matched dates. These are coverage diagnostics. Report every contiguous rolling 252-forecast accuracy, how often it exceeded 57.2% (at least 145 correct), and consecutive disjoint blocks aligned from the most recent origin backward, excluding the incomplete initial block. Rolling windows overlap by 251 forecasts. Do not interpret frequencies as independent trials or probabilities of future performance. Even disjoint origin blocks can share price observations.
+
+**Inference.** For latest and disjoint windows use the live checkpoint scorer and its 95% moving-block intervals (21 observations, 10,000 replicates, fixed seed). Report both absolute accuracy and gain over the contemporaneous price model. Distinguish clearing the historical target from having a positive lower bound on paired gain. Neither simulated result advances the independent 252-forecast live counter.
