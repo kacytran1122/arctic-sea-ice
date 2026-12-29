@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import cal from "../data/calibration.json";
 import learned from "../data/accuracy.json";
 import selective from "../data/selective.json";
 import checkpoint from "../data/checkpoint.json";
@@ -17,6 +18,7 @@ type Key = Single | "all";
 type H = (typeof horizons)[number];
 type Forecast = { issued: string; calls: Record<H, { signal: boolean; base: boolean }> };
 type Log = {
+  calibrationFailed?: boolean;
   accuracyFailed?: boolean;
   progress7?: Record<string, number | null>;
   agentFailed?: boolean;
@@ -43,6 +45,7 @@ type Log = {
     string,
     {
       signals: Partial<Record<Key, Forecast>> & {
+        calibration?: { signal: boolean | null; probability: number | null; confidence: number | null };
         accuracy?: { estimate: number; n: number; hits: number; issued: string; signal: boolean | null };
         confidence?: {
           issued: string;
@@ -689,10 +692,26 @@ function checkpointView() {
  <div class="meta">Target exceeded · No gain over price</div>
  `;
   const s = learned;
+  get("calPlot").innerHTML = `<div><h2>Confidence vs. accuracy</h2>
+${["Raw confidence", "Calibrated", "Actual accuracy"]
+  .map((label, i) => {
+    const v = [cal.raw, cal.probability, s.hits / s.issued][i]!;
+    return `<div class="calbar"><span>${label}</span><i><em style="width:${100 * v}%"></em></i><b>${pct(v, 1)}</b></div>`;
+  })
+  .join("")}</div>
+<div><h2>Probability error</h2><div class="heading"><span>Brier score · lower is better</span><b>${cal.before.toFixed(4)} vs. ${cal.after.toFixed(4)}</b></div><small>Calibration reduced error in ${cal.improved} / ${curve.length} windows.</small><small id="calWindow"></small></div>`;
+  const refreshCal = () => {
+    const [, , before, after] = cal.curve[slider.valueAsNumber]!;
+    get("calWindow").textContent =
+      "Selected window · Raw " + before!.toFixed(3) + " · Calibrated " + after!.toFixed(3);
+  };
+  slider.addEventListener("input", refreshCal);
+  refreshCal();
   get("selectStats").innerHTML =
     `<div class="formula labels"><span>Filter</span><span>Accuracy</span><span>Coverage</span><span>Above 57.2%</span></div>
 ${[
   ["Past accuracy", s.hits, s.issued, s.exceeded],
+  ["Challenger", cal.hits, cal.issued, cal.exceeded],
   ["Strength", selective.hits, selective.issued, selective.exceeded],
   ["None", s.base, s.n, exceeded],
 ]
@@ -701,12 +720,12 @@ ${[
       `<div class="formula"><span>${name}</span><b>${pct(Number(h), Number(k))}</b><span>${pct(Number(k), s.n)}</span><span>${w} / ${curve.length}</span></div>`,
   )
   .join("")}
-<p>95% interval for accuracy · ${s.ci.map((v) => v.toFixed(1) + "%").join(" to ")}. Gain over all dates · ${s.gain.map((v) => v.toFixed(1)).join(" to ")} percentage points. A gain remains uncertain.</p>`;
+<p>The challenger reversed ${cal.changed} calls. Mean confidence ${pct(cal.confidence, 1)} · Accuracy ${pct(cal.hits, cal.issued)}.</p><p>95% interval for accuracy · ${s.ci.map((v) => v.toFixed(1) + "%").join(" to ")}. Gain over all dates · ${s.gain.map((v) => v.toFixed(1)).join(" to ")} percentage points. A gain remains uncertain.</p>`;
   get("selectResult").innerHTML = `<div class="meta">Selective accuracy · 2022–26</div>
  <div class="value"><strong>${pct(s.hits, s.issued)}</strong><span>${s.hits} / ${s.issued} correct</span></div>
  <h2>Inconsistent across windows</h2>
  <div class="gain">
- <div class="heading"><span>Mean confidence</span><b>${(100 * s.mean).toFixed(1)}%</b></div>
+ <div class="heading"><span>Calibrated confidence</span><b>${pct(cal.probability, 1)}</b></div>
  <div class="heading"><span>Forecast coverage</span><b>${pct(s.issued, s.n)}</b></div>
  <div class="heading"><span>Windows above 57.2%</span><b>${s.exceeded} / ${curve.length}</b></div></div>
  <button id="openLive">View live forecasts</button>`;
@@ -817,12 +836,45 @@ function gateLedger(log: Log) {
  <small><a href="/data/gaspulse.json">Forecast ledger</a></small>`;
 }
 
+const direction = (v: boolean) => (v ? "Higher" : "Unchanged or lower");
+function banner() {
+  const box = get("forecastBanner");
+  box.hidden = !(research || forward) || !live;
+  if (box.hidden || !live) return;
+  const day = live.close;
+  const current = live.calls[day]?.signals;
+  const decision = current?.accuracy;
+  const challenge = current?.calibration;
+  const reference = current?.agent?.votes.return21;
+  const suspended = live.progress7?.[day] === null;
+  const active = decision?.signal != null && !suspended;
+  const archived = suspended && reference !== undefined;
+  const label = archived ? "Archived price forecast" : active ? "TTF forecast" : "TTF decision";
+  const title = archived
+    ? direction(reference)
+    : active
+      ? direction(decision!.signal!)
+      : decision && !suspended
+        ? "Abstained"
+        : "No active forecast";
+  const status = suspended
+    ? "Reference price revised · Excluded from scoring"
+    : !decision
+      ? "Awaiting verified inputs"
+      : !active
+        ? decision.n < 30
+          ? "Fewer than 30 matches"
+          : "Raw accuracy below 60%"
+        : challenge?.probability != null
+          ? "Calibrated confidence · " + pct(challenge.probability, 1)
+          : "Raw confidence · " + pct(decision.estimate, 1);
+  const timestamp = archived ? current?.agent?.issued : decision?.issued;
+  box.innerHTML = `<div><span>${label} · 7 sessions</span><b>${title}</b></div><div><span>Close · ${fmt(day)}${timestamp ? " · Logged " + fmt(timestamp) + " " + timestamp.slice(11, 16) + " UTC" : ""}</span><strong>${status}</strong></div>`;
+}
 function accuracyLedger(log: Log) {
   const current = log.calls[log.close]?.signals;
-  const reference = current?.agent?.votes.return21;
   const decision = current?.accuracy;
-  const direction = (v: boolean) => (v ? "Higher" : "Unchanged or lower");
-  const suspended = log.progress7?.[log.close] === null;
+  const challenge = current?.calibration;
   const records = Object.entries(log.calls)
     .sort(([a], [b]) => b.localeCompare(a))
     .flatMap(([day, c]) => {
@@ -836,28 +888,26 @@ function accuracyLedger(log: Log) {
   next.setUTCHours(3, 17, 0, 0);
   while (next.getTime() <= Date.now()) next.setUTCHours(next.getUTCHours() + 6);
   const when = next.toISOString();
-  const title = suspended
-    ? "Reference price revised"
-    : !decision
-      ? "No eligible forecast"
-      : decision.signal === null
-        ? "Abstained"
-        : direction(decision.signal);
-  const detail = suspended
-    ? "Scoring suspended. The published close changed after the price forecast was recorded."
-    : !decision
-      ? "Awaiting verified inputs."
-      : decision.signal === null
-        ? decision.n < 30
-          ? "Fewer than 30 similar forecasts."
-          : "Estimated accuracy below 60%."
-        : "Issued " + fmt(decision.issued) + " · " + decision.issued.slice(11, 16) + " UTC";
+  const paired = done.filter((r) => log.calls[r.day]!.signals.calibration?.probability != null);
+  const wins = paired.filter(
+    (r) => log.calls[r.day]!.signals.calibration!.signal === r.result!.actual,
+  ).length;
+  const brier = (adjusted: boolean) =>
+    paired.length
+      ? (
+          paired.reduce(
+            (total, r) =>
+              total +
+              ((adjusted ? log.calls[r.day]!.signals.calibration!.probability! : r.v.estimate) -
+                Number(r.v.signal === r.result!.actual)) **
+                2,
+            0,
+          ) / paired.length
+        ).toFixed(4)
+      : "—";
   get("selectLive").innerHTML =
-    `<div class="heading"><h2>Seven-session forecast</h2><small>Reference close · ${fmt(log.close)}</small></div>
- <div class="issue"><b>${title}</b><span>${detail}</span></div>
- ${decision ? `<p>Estimated accuracy · <b>${(100 * decision.estimate).toFixed(1)}%</b> · ${decision.hits} / ${decision.n} similar forecasts correct</p>` : ""}
- ${suspended && reference !== undefined ? `<p>Archived price forecast · <b>${direction(reference)}</b> <small>Excluded from scoring</small></p>` : ""}
- <small>Issue threshold · 60% estimated accuracy across at least 30 similar forecasts</small><div class="heading picks"><h2>Live accuracy</h2><small>${done.length} settled · ${records.length - issued.length} abstentions</small></div>
+    `${decision?.signal != null && challenge?.signal != null ? `<p>Raw confidence · ${pct(decision.estimate, 1)} &nbsp; Challenger · ${direction(challenge.signal)} (${pct(challenge.confidence!, 1)})</p>` : ""}
+<div class="heading picks"><h2>Live accuracy</h2><small>${done.length} settled · ${records.length - issued.length} abstentions</small></div>
  <div class="scoreline"><span>Issued <b>${issued.length}</b></span><span>Coverage <b>${records.length ? pct(issued.length, records.length) : "—"}</b></span><span>Correct <b>${done.length ? correct + " / " + done.length : "—"}</b></span><span>Accuracy <b>${done.length ? pct(correct, done.length) : "—"}</b></span></div>
  ${
    records.length
@@ -871,6 +921,9 @@ function accuracyLedger(log: Log) {
    .join("")}`
      : ""
  }
+ <div class="heading"><b>Calibration test</b><small>${paired.length} paired results</small></div>
+ <div class="heading"><small>Brier score · Raw / calibrated</small><b>${brier(false)} / ${brier(true)}</b></div>
+ <div class="heading"><small>Challenger accuracy</small><b>${paired.length ? pct(wins, paired.length) : "—"}</b></div>
  <div class="heading picks"><h2>Update schedule</h2><small>Every six hours</small></div>
  <p>Next scheduled check · <b>${fmt(when)} · ${when.slice(11, 16)} UTC</b></p>
  <small>Decisions are scheduled for 03:17 or 09:17 UTC the day after a close. Results update after seven more trading closes. Data or scheduling delays may apply.</small>`;
@@ -929,6 +982,7 @@ function ledger() {
 }
 
 function render() {
+  banner();
   get("research").hidden = !research;
   const legacy = document.querySelector<HTMLDetailsElement>(".legacy")!;
   if (legacy.dataset.mode !== String(forward)) {
@@ -982,6 +1036,7 @@ function render() {
   get("status").textContent =
     forward && !(live?.overrideBlocked === live?.close && live?.blocked && !error && !live.failed)
       ? problem ||
+        (live?.calibrationFailed ? "Calibration unavailable" : "") ||
         (live?.accuracyFailed ? "Selective forecast unavailable" : "") ||
         (live?.confidenceFailed ? "Conditional forecast unavailable" : "") ||
         (live?.regimeFailed ? "Regime forecast unavailable" : "") ||
@@ -1033,6 +1088,11 @@ buttons.forEach(
       render();
     }),
 );
+window.addEventListener("hashchange", () => {
+  const hash = location.hash;
+  const tab = ["#live", "#accuracy"].includes(hash) ? 3 : hash === "#five" ? 1 : hash === "#test" ? 2 : 0;
+  buttons[tab]!.click();
+});
 get("retry").onclick = () => void check();
 async function check() {
   try {
@@ -1044,6 +1104,7 @@ async function check() {
     error = true;
   }
   get("retry").hidden = !error;
+  banner();
   if (forward) render();
   else
     get("checked").textContent = error

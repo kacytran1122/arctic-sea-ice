@@ -27,18 +27,27 @@
           <h1>Five signals vs seasonality</h1>
         </div>
       </div>
+      <div id="forecastBanner" aria-live="polite"></div>
       <div id="research">
         <div class="board">
           <section id="rolling" class="comparison" aria-label="Rolling historical accuracy"></section>
           <section id="selectResult" aria-label="Selective forecast results"></section>
         </div>
+        <section id="calPlot" aria-label="Confidence calibration"></section>
         <details>
           <summary>Model comparison and method</summary>
           <div id="selectStats"></div>
           <p>
             The filter uses the last 126 settled forecasts with matching direction, trend and volatility
-            regime. It requires at least 30 matches and 60% estimated accuracy after adjustment toward 50%. It
-            keeps the original price forecast or abstains.
+            regime. It requires at least 30 matches and 60% raw estimated accuracy after adjustment toward
+            50%. It keeps the original price forecast or abstains.
+          </p>
+          <p>
+            Confidence is recalculated from settled calls in the same 10-point band. Only the challenger
+            reverses direction below 50%. Both use the same dates.
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-calibration.md"
+              >Calibration protocol</a
+            >
           </p>
           <p>
             Exploratory replay · 1,246 dates. Each window covers 252 forecast opportunities. Abstentions

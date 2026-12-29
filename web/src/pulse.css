@@ -1263,3 +1263,84 @@ td small {
   grid-template-columns: 1.2fr 1fr 1fr 1.3fr;
   font-size: clamp(11px, 2.6vw, 14px);
 }
+#forecastBanner:not([hidden]),
+#calPlot {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+#forecastBanner {
+  color: white;
+  background: #1b204a;
+}
+#forecastBanner span,
+#calPlot small {
+  display: block;
+  font-size: 13px;
+}
+#forecastBanner b {
+  color: #ffba88;
+  font-size: 24px;
+}
+#forecastBanner strong {
+  display: block;
+  margin-top: 4px;
+}
+#calPlot {
+  background: white;
+  border: 1px solid var(--line);
+  margin-top: 16px;
+}
+#calPlot h2 {
+  margin: 0 0 10px;
+}
+.calbar {
+  display: grid;
+  grid-template-columns: 120px 1fr 52px;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.calbar i {
+  background: #eceefa;
+  height: 9px;
+  border-radius: 3px;
+}
+.calbar em {
+  display: block;
+  height: 100%;
+  background: #919ab7;
+  border-radius: 3px;
+}
+.calbar:nth-child(3) em {
+  background: #304ac5;
+}
+.calbar:last-child em {
+  background: #1b204a;
+}
+#calPlot .heading {
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+@media (max-width: 800px) {
+  #calPlot,
+  #forecastBanner:not([hidden]) {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 12px;
+  }
+  #forecastBanner span {
+    font-size: 12px;
+  }
+  .calbar {
+    grid-template-columns: 108px 1fr 46px;
+    font-size: 13px;
+  }
+}
