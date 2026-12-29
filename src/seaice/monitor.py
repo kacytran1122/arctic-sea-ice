@@ -89,6 +89,25 @@ def verify_gaspulse(public, expected, now):
         raise ValueError("Live TTF forecast or contract check failed")
     if public.get("paperFailed"):
         raise ValueError("Paper book missing a contract price or update")
+    if "trial252" in public:
+        from gaspulse.forward252 import N
+        from gaspulse.forward252 import verify as verify_rules
+
+        trial = public["trial252"]
+        rows = trial["members"]
+        closed = sum("net" in r for r in rows.values())
+        if trial["lock"] != verify_rules() or len(rows) > N or ("final" in trial) != (closed == N):
+            raise ValueError("Invalid forward trial or model freeze")
+        for day, r in rows.items():
+            order = public["paper"]["orders"][day]
+            if (
+                r["size"] != order["sizing"]["size"]
+                or r["sides"] != order["sides"]
+                or r["symbol"] != order["symbol"]
+                or r.get("net") != order["sizing"].get("net")
+            ):
+                raise ValueError("Paper trial and ledger disagree")
+        print(f"Locked trial: {len(rows)} issued, {closed} closed, {len(trial['missed'])} missed")
     for day, row in public.get("matched", {}).items():
         if row.get("suspended"):
             print(f"::warning::TTF forecast suspended for {day}")

@@ -1,3 +1,4 @@
+import { trialView, type Trial } from "./trial";
 import { researchPaper, livePaper, type Book } from "./paper";
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
@@ -38,6 +39,7 @@ type Matched = {
 };
 const modelNames = { fixed: "Fixed", base: "Original", signal: "Adaptive", consensus: "Consensus" };
 type Log = {
+  trial252?: Trial;
   paper?: Book;
   paperFailed?: boolean;
   lastSuccess?: string;
@@ -1139,6 +1141,13 @@ function outcome(row: Matched) {
 function banner() {
   const box = get("forecastBanner");
   box.hidden = !(research || forward);
+  const trial = get("trial252");
+  trial.hidden = box.hidden;
+  if (!trial.hidden) {
+    const wasOpen = trial.querySelector("details")?.open;
+    trial.innerHTML = trialView(live ?? undefined, error, fmt);
+    if (wasOpen) trial.querySelector("details")?.setAttribute("open", "");
+  }
   if (!live) {
     box.textContent = error ? "Live prices unavailable. Retry below." : "Checking the latest forecast…";
     return;
@@ -1238,7 +1247,7 @@ function accuracyLedger(log: Log) {
   const [latest, today] = daily[0] ?? [];
   const choice = latest ? log.selector?.[latest] : undefined;
   const dailyTable = today
-    ? `<div class="heading"><h2>Live results</h2><small>${summary.count} scored · ${summary.waiting} pending${summary.suspended ? " · " + summary.suspended + " suspended" : ""}${summary.unpaired ? " · " + summary.unpaired + " incomplete" : ""}</small></div>
+    ? `<div class="heading"><h2>Direction · All dates</h2><small>${summary.count} scored · ${summary.waiting} pending${summary.suspended ? " · " + summary.suspended + " suspended" : ""}${summary.unpaired ? " · " + summary.unpaired + " incomplete" : ""}</small></div>
  <div class="modelRow four"><span>Reference</span><span>Original</span><span>Fixed</span><span>Adaptive</span><b>Switch</b></div>
  <div class="modelRow four"><span>Accuracy</span><span>${rate("original")}</span><span>${rate("reverse")}</span><span>${rate("adaptive")}</span><b>${rate("selector")}</b></div>
  ${daily
@@ -1366,7 +1375,7 @@ function render() {
     get("priceLive").hidden =
       !forward || !live;
   ledger();
-  get("paperLive").hidden = !forward;
+  get("allBooks").hidden = get("paperLive").hidden = !forward;
   if (forward) {
     const el = get("paperLive");
     const expanded = Array.from(el.querySelectorAll("details"), (d) => d.open);

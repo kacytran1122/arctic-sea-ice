@@ -162,6 +162,7 @@ def monitor():
         calibration,
         confidence,
         discovery,
+        forward252,
         fundamentals,
         hybrid,
         matched,
@@ -174,6 +175,7 @@ def monitor():
     from .agent import lock
 
     now = datetime.now(UTC)
+    trial_lock = forward252.verify()
     report = json.loads(LIVE.read_text()) if LIVE.exists() else dict(calls={}, scores={})
     features = json.loads(FEATURES.read_text())
     # A failed attempt must not move the last successful refresh forward.
@@ -297,6 +299,10 @@ def monitor():
         except (ValueError, TypeError, IndexError, KeyError, OSError) as e:
             report["paperFailed"] = True
             print("::warning::Paper book unavailable", type(e).__name__)
+        try:
+            forward252.update(report, history, datetime.now(UTC), trial_lock)
+        except (ValueError, KeyError, TypeError, IndexError) as e:
+            raise RuntimeError("Forward ledger check failed. Preserve the prior record.") from e
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)

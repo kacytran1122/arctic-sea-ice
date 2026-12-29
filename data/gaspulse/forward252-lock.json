@@ -1,0 +1,21 @@
+{
+  "data/gaspulse/accuracy.json": "14f826e0346393683306f553a6353b5a695aa84f6654c559efd9bc77baeca1b5",
+  "data/gaspulse/adaptive.json": "c7996d466270a0800a685579acd133bddaa57542063bae6f4ffe63efe87cae09",
+  "data/gaspulse/agent.json": "be0a416c08f22347829423457c02b8d75bd333a20b3cf1213ebafb4bba7ac776",
+  "docs/gaspulse-equal.md": "cdf148b3181fdfb42f847b3c6e8bc5be800ff42dcb95f912c82b1dbcba98a9b5",
+  "docs/gaspulse-forward252.md": "786b38dd5eefec110cc02237e57b5e523f57312fdc7017f5f215488092c68ec7",
+  "docs/gaspulse-risk.md": "bdfe51aa239f3b71c08aca18ac062dbfa3fab946a59cd39e2093d319f0737baa",
+  "gaspulse/accuracy.py": "93e54644cebcb731196ccd5ef76f1dab8d558f1cedc9515542bfa79220545fc6",
+  "gaspulse/adaptive.py": "2f1569dfc49211c90aeac76402ccb47cf930fc52168d74fb966bb6a20357c8e3",
+  "gaspulse/agent.py": "875b10604f6bf2ca4bb9596db3b0970557b6fbff3b1f9760ed198a4b50c6c0bc",
+  "gaspulse/forward252.py": "c61d07224fc86f9c9003682daf95d7a9e83d66e70dd3ffb2d2e7ab74b600f389",
+  "gaspulse/matched.py": "5bc5560c47a50a7ab9f9eb4ab2693e1f6e73767ecbe6ed2234f8f1c1d61d9078",
+  "gaspulse/paper.py": "8a3ec46c9264e23fc0859e0024069f2b3556c4b0b767560ab6b33f11c90a5397",
+  "gaspulse/regime.py": "4d47aeb6792966aa80dafbf5a039e756372bd1d75b6c3eb4b67a1b519e458f02",
+  "gaspulse/reverse.py": "d3422eec7be6d7ac48d6ef0bc6adfeac050b9ca2e4f2c396220639a12fc4bde9",
+  "gaspulse/risk.py": "c683b0c95a4adc08a98ac229af38d13389fc22525dbdc69ac456edb8fea8087b",
+  "gaspulse/selector.py": "a26665a81faa0dfa11f7656e4ac60b7de114af6be7a90b370028194de1def591",
+  "gaspulse/study.py": "a4c144edf4e08870b47d643541dd3de057883fb81a64a224de0de78ec8efc4b1",
+  "scripts/daily_ttf.py": "8b8a049afc8e1ddea9f9532ad28f1fc60fe37d92e0c0a3e4ec8d60357660a6c7",
+  "uv.lock": "c09b05397c7b2d529a97f40b1cde1d7a8638224eabc295f561f370461b5a304e"
+}
