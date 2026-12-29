@@ -79,6 +79,8 @@ def backtest():
 
 
 def update(report, market, now):
+    from . import risk
+
     days = sorted(market)
     last = days[-1]
     key = str(last)
@@ -109,6 +111,14 @@ def update(report, market, now):
                 sides=[1 if c["signal"] else -1 for c in calls],
             )
 
+    if (
+        key in orders
+        and now.date() == last + study.DAY
+        and 6 <= now.hour < 12
+        and "entryDay" not in orders[key]
+    ):
+        risk.lock(orders[key], [market[d] for d in days[-21:]], now)
+
     def quote(symbol, d):
         tag = f"{symbol}/{d}"
         if tag not in quotes and tag not in paper["missing"]:
@@ -129,10 +139,12 @@ def update(report, market, now):
         return quotes.get(tag)
 
     for origin, o in orders.items():
-        if "net" in o:
+        pending_risk = "risk" in o and any("net" not in pos for pos in o["risk"]["positions"])
+        if "net" in o and not pending_risk:
             continue
-        o.pop("open", None)
-        o.pop("mark", None)
+        if "net" not in o:
+            o.pop("open", None)
+            o.pop("mark", None)
         d = date.fromisoformat(origin)
         if d not in market:
             paper["missing"].append(origin)
@@ -143,6 +155,10 @@ def update(report, market, now):
             continue
         if o.setdefault("entryDay", str(following[0])) != str(following[0]):
             paper["missing"].append(origin)
+            continue
+        if pending_risk:
+            risk.advance(o, following, quote)
+        if "net" in o:
             continue
         symbol = o["symbol"]
         entry = quote(symbol, following[0])

@@ -1,7 +1,11 @@
+import risk from "../data/risk.json";
 import card from "../data/paper.json";
 import "./paper.css";
 const models = ["Original", "Fixed", "Adaptive", "Switch"];
+type Position = { trigger?: string; exit?: string; net?: number; open?: number; price?: number };
+type Overlay = { size: number; distance: number; seen: string[]; positions: Position[]; entry?: number };
 type Order = {
+  risk?: Overlay;
   symbol: string;
   sides: number[];
   entryDay?: string;
@@ -39,13 +43,109 @@ function spark(i: number) {
     .join(" ");
   return `<svg viewBox="0 0 250 42" preserveAspectRatio="none" role="img" aria-label="${models[i]} cumulative net at month end, 2020 through 2026"><path d="M0 ${y(0)}h250" stroke="#b3b8cc"/><polyline fill="none" stroke="#304ac5" stroke-width="1.7" vector-effect="non-scaling-stroke" points="${points}"/></svg>`;
 }
+function comparison(i: number, k: "net" | "drawdown") {
+  const values = [risk.base[k][i]!, risk.both[k][i]!];
+  const max = Math.max(...risk.base[k], ...risk.both[k]);
+  return `<div class="pairBars">${values.map((v, j) => `<div><i style="width:${(100 * v) / max}%"></i><b aria-label="${j ? "With controls" : "Baseline"} ${k}">${eur(k === "net" ? v : -v)}</b></div>`).join("")}</div>`;
+}
+function riskPanel() {
+  const details = [
+    ["Baseline", risk.base],
+    ["Stops", risk.stops],
+    ["Sizing", risk.sizing],
+    ["Both", risk.both],
+  ] as const;
+  return `<div class="heading"><h2>Trading risk · 2020–26</h2><small>${card.n.toLocaleString("en-US")} simulated trades each</small></div>
+ <div class="riskKey"><span>1 MWh</span><span>Stops + sizing</span></div>
+ <div class="riskGrid labels"><span>Model</span><span>Net profit</span><span>Max drawdown</span></div>
+ ${models.map((m, i) => `<div class="riskGrid"><b>${m}</b>${comparison(i, "net")}${comparison(i, "drawdown")}</div>`).join("")}
+ <small>Lower drawdown and profit in all four models. Average entry · ${risk.mean.toFixed(3)} MWh. Roll gaps possible.</small>
+ <details><summary>Stops vs sizing</summary>
+ ${(["net", "drawdown"] as const)
+   .map(
+     (k) => `<p><b>${k === "net" ? "Net profit" : "Max drawdown"}</b></p>
+ ${row(["EUR", ...models], "breakdown labels")}
+ ${details.map(([name, data]) => row([name, ...data[k].map((v) => cell(k === "net" ? v : -v))], "breakdown")).join("")}
+ ${row(["Scaled¹", ...risk.base[k].map((v) => cell((k === "net" ? v : -v) * risk.mean))], "breakdown")}`,
+   )
+   .join("")}
+ ${row(["Early exits", ...risk.both.early.map(String)], "breakdown")}
+ <p>¹ Baseline at the average trade size, calculated after the test.</p>
+ <p>Stop distance equals twice the volatility of the last 20 daily price changes, minimum €0.50/MWh. Size equals €1 divided by that distance, capped at 1 MWh. A breach at close exits at the next close. Losses can exceed €1.</p>
+ <p>95% range for the change in total profit · 10,000 monthly resamples</p>
+ ${models.map((m, i) => `<div class="pCI"><span>${m}</span><span>${eur(risk.ci[0]![i]!)} to ${eur(risk.ci[1]![i]!)}</span></div>`).join("")}
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-risk.md">Test rules</a></details>
+ <details><summary>Why three drawdowns match</summary>
+ <p>Original, Adaptive and Switch held identical daily net positions from 5 Oct 2021 to 31 Mar 2022. All three lost €1,978 from peak to trough. Fixed differed on 33 days.</p>
+ <p>With controls, the same three models lost €126 from 5 Oct 2021 to 23 May 2022.</p></details>`;
+}
+function liveRisk(orders: [string, Order][], failed: boolean, fmt: (d: string) => string) {
+  const trades = orders.filter(([, o]) => o.risk);
+  const current = trades[0]?.[1];
+  if (!current?.risk) return "<small>Risk controls · TBA</small>";
+  const r = current.risk;
+  const positions = (i: number) => trades.map(([, o]) => o.risk!.positions[i]!);
+  const value = (i: number, key: "open" | "net") => {
+    const amounts = positions(i)
+      .map((p) => p[key])
+      .filter((n): n is number => n != null);
+    return !amounts.length || failed
+      ? "TBA"
+      : cell(
+          amounts.reduce((a, b) => a + b, 0),
+          3,
+        );
+  };
+  const status = (p: Position) =>
+    p.exit
+      ? p.trigger
+        ? "Stopped"
+        : "Closed"
+      : p.trigger
+        ? "Exit next"
+        : p.open != null
+          ? "Open"
+          : "Queued";
+  return `<div class="heading"><h2>Stops + sizing</h2><small>Latest · ${fmt(trades[0]![0])}</small></div>
+ ${row(["Model", "Latest", "Open P&amp;L", "Realized"], "labels liveBook")}
+ ${models.map((m, i) => row([m, status(r.positions[i]!), value(i, "open"), value(i, "net")], "liveBook")).join("")}
+ <small>${r.size.toFixed(3)} MWh · Stop distance €${r.distance.toFixed(2)}/MWh · Next-close exit</small>
+ <details><summary>Risk positions</summary>
+ <p>Latest entry · ${r.entry == null ? "TBA" : "€" + r.entry.toFixed(3)}. A close beyond the stop queues an exit for the following close. Gaps can increase losses.</p>
+ ${row(["Model", "Stop €/MWh", "Open", "Early exits"], "labels liveBook")}
+ ${models
+   .map((m, i) =>
+     row(
+       [
+         m,
+         r.entry == null ? "TBA" : (r.entry - current.sides[i]! * r.distance).toFixed(3),
+         String(positions(i).filter((p) => p.open != null).length),
+         String(
+           trades.filter(([, o]) => {
+             const p = o.risk!.positions[i]!;
+             return p.exit && p.trigger && p.exit !== o.exitDay;
+           }).length,
+         ),
+       ],
+       "liveBook",
+     ),
+   )
+   .join("")}
+ ${trades
+   .slice(0, 10)
+   .map(
+     ([d, o]) =>
+       `<p>${fmt(d)} · ${o.risk!.size.toFixed(3)} MWh · ${o.risk!.positions.map((p, i) => models[i] + " " + status(p) + (p.exit ? " " + fmt(p.exit) : "")).join(" · ")}</p>`,
+   )
+   .join("")}</details>`;
+}
 export function researchPaper() {
   const stats = (label: string, values: number[]) => row([label, ...values.map((v) => cell(v))], "breakdown");
-  return `<div class="heading"><h2>Net P&amp;L · 2020–26</h2><small>Simulation · ${card.n.toLocaleString("en-US")} trades each</small></div>
+  return `${riskPanel()}<details><summary>1 MWh baseline · P&amp;L history</summary>
  ${row(["Model", "Cumulative", "Net", "Max drawdown"], "labels")}
  ${models.map((m, i) => row([m, spark(i), cell(card.net[i]!), cell(-card.drawdown[i]!)])).join("")}
  <small>1 MWh per trade · €0.12 round trip · Roll gaps possible. All 95% ranges include zero.</small>
- <details><summary>Costs, risk and annual P&amp;L</summary>
+ <p>Baseline costs and annual P&amp;L</p>
  ${row(["EUR", ...models], "breakdown labels")}
  ${stats("Gross", card.gross)}
  ${stats(
@@ -83,6 +183,8 @@ export function livePaper(book: Book | undefined, failed: boolean, fmt: (s: stri
   const symbol = (o: Order) => (/^TTF[A-Z]\d\d\.NYM$/.test(o.symbol) ? o.symbol : "TBA");
   return `<div class="heading"><h2>Paper trading</h2><small>${queue} queued · ${open.length} open · ${closed.length} closed per model</small></div>
  ${failed || book.missing.length ? '<p class="neg">Price check incomplete · Totals may be partial</p>' : ""}
+ ${liveRisk(orders, failed || !!book.missing.length, fmt)}
+ <p><b>1 MWh baseline</b></p>
  ${row(["Model", "Latest side", "Open P&amp;L", "Realized"], "labels liveBook")}
  ${models.map((m, i) => row([m, latest ? side(latest.sides[i]!) : "TBA", total(open, "open", i), total(closed, "net", i)], "liveBook")).join("")}
  <small>${latest ? symbol(latest) + " · " : ""}1 MWh each · €${book.cost.toFixed(2)} round trip</small>

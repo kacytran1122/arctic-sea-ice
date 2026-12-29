@@ -29,3 +29,26 @@ it("shows the historical cost and uncertainty", () => {
   expect(researchPaper()).toContain("€210.12");
   expect(researchPaper()).toContain("Every range includes zero");
 });
+
+it("reports stops independently of the unscaled book", () => {
+  const risk = {
+    size: 0.25,
+    distance: 4,
+    entry: 51,
+    seen: ["2026-12-29"],
+    positions: [
+      { trigger: "2026-12-30", open: -1.03 },
+      { exit: "2026-12-31", trigger: "2026-12-30", net: -1.53 },
+      { open: 1.4 },
+      {},
+    ],
+  };
+  const book = { ...sample, orders: { "2026-12-28": { ...order, risk } } };
+  const html = livePaper(book, false, String);
+  expect(html).toContain("Exit next");
+  expect(html).toContain("Stopped");
+  expect(html).toContain("€1.530");
+  expect(html).toContain("55.000");
+  expect(html).toContain("47.000");
+  expect(livePaper(book, true, String)).not.toContain("€1.530");
+});
