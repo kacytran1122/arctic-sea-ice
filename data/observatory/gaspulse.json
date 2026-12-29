@@ -1,0 +1,140 @@
+{
+ "blocked": 0,
+ "calls": {
+  "2026-12-28": {
+   "anchor": "8d47c6cbbd52c935a5517a92cb720500b4ada2ab66ceb4e858228acd821f3740",
+   "signals": {
+    "heat": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 689,
+       "signal": true
+      },
+      "14": {
+       "base": false,
+       "n": 676,
+       "signal": false
+      },
+      "3": {
+       "base": false,
+       "n": 687,
+       "signal": false
+      },
+      "7": {
+       "base": false,
+       "n": 683,
+       "signal": false
+      }
+     },
+     "issued": "2026-12-29T03:44:11.874881+00:00"
+    },
+    "light": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 689,
+       "signal": true
+      },
+      "14": {
+       "base": false,
+       "n": 676,
+       "signal": false
+      },
+      "3": {
+       "base": false,
+       "n": 687,
+       "signal": false
+      },
+      "7": {
+       "base": false,
+       "n": 683,
+       "signal": false
+      }
+     },
+     "issued": "2026-12-29T03:44:11.874881+00:00"
+    },
+    "lng": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 668,
+       "signal": true
+      },
+      "14": {
+       "base": true,
+       "n": 655,
+       "signal": false
+      },
+      "3": {
+       "base": false,
+       "n": 666,
+       "signal": false
+      },
+      "7": {
+       "base": false,
+       "n": 662,
+       "signal": false
+      }
+     },
+     "issued": "2026-12-29T03:44:11.874881+00:00"
+    },
+    "pipe": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 597,
+       "signal": true
+      },
+      "14": {
+       "base": false,
+       "n": 584,
+       "signal": false
+      },
+      "3": {
+       "base": false,
+       "n": 595,
+       "signal": false
+      },
+      "7": {
+       "base": false,
+       "n": 591,
+       "signal": false
+      }
+     },
+     "issued": "2026-12-29T03:44:11.874881+00:00"
+    },
+    "wind": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 689,
+       "signal": true
+      },
+      "14": {
+       "base": false,
+       "n": 676,
+       "signal": false
+      },
+      "3": {
+       "base": false,
+       "n": 687,
+       "signal": false
+      },
+      "7": {
+       "base": false,
+       "n": 683,
+       "signal": false
+      }
+     },
+     "issued": "2026-12-29T03:44:11.874881+00:00"
+    }
+   }
+  }
+ },
+ "checked": "2026-12-29T03:44:11.896155+00:00",
+ "close": "2026-12-28",
+ "failed": false,
+ "missing": [],
+ "scores": {}
+}

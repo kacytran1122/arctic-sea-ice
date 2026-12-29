@@ -1,6 +1,12 @@
-# Arctic sea ice and shipping costs
+# GasPulse
 
-[Open the Arctic shipping observatory](https://arctic-sea-ice.career-kitchen.workers.dev/observatory/) · [Gas simulator and live scoring](docs/live-gas.md) · [Live model comparison](docs/live-comparison.md) · [Daily outlook rules](docs/short-range.md)
+[Dashboard](https://gaspulse.career-kitchen.workers.dev/) · [Live calls](https://gaspulse.career-kitchen.workers.dev/#live) · [Protocol](docs/gaspulse.md)
+
+Five separate tests of whether industrial activity, LNG anchorage, wind revisions or pipeline flows improve on calendar effects for Dutch TTF futures. GasPulse lives in `gaspulse/` alongside the original studies. Run `uv run python -m gaspulse.study` for the scheduled check. See the protocol for historical inputs and replay instructions.
+
+## Arctic sea ice and shipping costs
+
+[Open the Arctic shipping observatory](https://arctic-sea-ice.career-kitchen.workers.dev/arctic/) · [Gas simulator and live scoring](docs/live-gas.md) · [Live model comparison](docs/live-comparison.md) · [Daily outlook rules](docs/short-range.md)
 
 Forecasts when the sea route north of Russia opens each summer, then tests whether that predicts freight or gas prices. For shippers and insurers.
 

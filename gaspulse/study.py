@@ -1,0 +1,184 @@
+"""Paired daily TTF comparisons. Run from the repository with uv run python -m gaspulse.study."""
+
+import json
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, date, datetime
+from pathlib import Path
+from runpy import run_path
+
+import numpy as np
+
+from .sources import DAY, KEYS, ROOT, archive, build, remote
+
+daily = run_path(str(ROOT / "scripts/daily_ttf.py"))
+START = date(2024, 4, 1)
+TEST = date(2025, 7, 1)
+END = date(2026, 12, 28)
+FEATURES = ROOT / "data/gaspulse/features.json"
+LIVE = ROOT / "data/observatory/gaspulse.json"
+H = daily["HORIZONS"]
+write = daily["write"]
+
+
+def trade_days(market):
+    return {d: v for d, v in sorted(market.items()) if d >= START}
+
+
+def pair(days, values, series, h, realtime=False):
+    calendar = np.array(
+        [
+            [
+                1,
+                np.sin(a),
+                np.cos(a),
+                np.sin(2 * a),
+                np.cos(2 * a),
+                *[int(t.weekday() == j) for j in range(7)],
+            ]
+            for t in days
+            for a in [2 * np.pi * t.timetuple().tm_yday / 365.25]
+        ]
+    )
+    z = np.array([series.get(str(t), np.nan) for t in days])
+    valid = np.flatnonzero(np.isfinite(z))
+    for i in valid:
+        if days[i] < TEST or (realtime and i != len(days) - 1):
+            continue
+        train = valid[valid + h <= i]
+        if len(train) < 160:
+            continue
+        x = z[train]
+        center = x.mean()
+        scale = x.std() or 1.0
+        aug = np.column_stack([calendar[train], (x - center) / scale])
+        today = np.append(calendar[i], (z[i] - center) / scale)
+        y = np.where(values[train + h] > values[train], 1.0, -1.0)
+        gram = aug.T @ aug + np.eye(13)
+        gram[0, 0] -= 1
+        rhs = aug.T @ y
+        calls = [bool(today[:k] @ np.linalg.solve(gram[:k, :k], rhs[:k]) > 0) for k in (12, 13)]
+        row = dict(base=calls[0], signal=calls[1], n=len(train))
+        if not realtime:
+            if i + h >= len(days):
+                continue
+            row.update(end=str(days[i + h]), actual=bool(values[i + h] > values[i]))
+        yield str(days[i]), row
+
+
+def replay(market, features):
+    days = list(market)
+    values = np.array(list(market.values()))
+    results = {}
+    audit = {}
+    for k in KEYS:
+        results[k] = {}
+        audit[k] = {}
+        for h in H:
+            rows = dict(pair(days, values, features[k], h))
+            audit[k][h] = rows
+            results[k][h] = dict(
+                n=len(rows),
+                first=min(rows),
+                last=max(rows),
+                **{a: sum(r[a] == r["actual"] for r in rows.values()) for a in ("base", "signal")},
+            )
+    return results, audit
+
+
+def update(report, market, features, now):
+    days = list(market)
+    prices = np.array(list(market.values()))
+    positions = {str(t): i for i, t in enumerate(days)}
+    scores = report["scores"]
+    report["blocked"] = 0
+    for key, call in report["calls"].items():
+        i = positions.get(key)
+        settled = scores.setdefault(key, {})
+        if len(settled) == len(H):
+            continue
+        if i is None or daily["fingerprint"](float(prices[i])) != call["anchor"]:
+            report["blocked"] += 1
+            continue
+        for h in H:
+            if str(h) not in settled and i + h < len(days):
+                settled[str(h)] = dict(
+                    actual=bool(prices[i + h] > prices[i]),
+                    end=str(days[i + h]),
+                    checked=now.isoformat(),
+                )
+    d = days[-1]
+    stamp = str(d)
+    report["close"] = stamp
+    if now.date() != d + DAY or now.hour >= 12:
+        return
+    saved = report["calls"].setdefault(
+        stamp, dict(anchor=daily["fingerprint"](float(prices[-1])), signals={})
+    )
+    if saved["anchor"] != daily["fingerprint"](float(prices[-1])):
+        return
+    for k in KEYS:
+        if k in saved["signals"] or stamp not in features[k]:
+            continue
+        calls = {str(h): r for h in H for _, r in pair(days, prices, features[k], h, True)}
+        if len(calls) == len(H):
+            saved["signals"][k] = dict(issued=now.isoformat(), calls=calls)
+
+
+def monitor():
+    now = datetime.now(UTC)
+    report = json.loads(LIVE.read_text()) if LIVE.exists() else dict(calls={}, scores={})
+    features = json.loads(FEATURES.read_text())
+    report.update(checked=now.isoformat(), failed=True)
+    try:
+        market = trade_days(daily["fetch"](now.date()))
+        d = max(market)
+
+        def collect(k):
+            if str(d) in features[k]:
+                return
+            try:
+                raw = {s: {} for s in KEYS}
+                raw[k] = remote(k, d)
+                features[k].update(build(raw, [d])[k])
+            except (
+                ValueError,
+                TypeError,
+                IndexError,
+                KeyError,
+                OSError,
+                subprocess.SubprocessError,
+            ) as e:
+                print("::warning::GasPulse", k, type(e).__name__)
+
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(collect, KEYS))
+        write(FEATURES, features)
+        update(report, market, features, datetime.now(UTC))
+        report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
+    except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
+        print("::warning::TTF unavailable", type(e).__name__)
+    report["checked"] = datetime.now(UTC).isoformat()
+    write(LIVE, report)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        monitor()
+    else:
+        market = trade_days(daily["prices"](Path(sys.argv[1]).read_bytes(), END + DAY))
+        if len(sys.argv) > 2:
+            raw = archive(Path(sys.argv[2]))
+            features = build(raw, market)
+            if FEATURES.exists():
+                raise ValueError("Refusing to replace the feature ledger")
+            write(FEATURES, features)
+        else:
+            features = json.loads(FEATURES.read_text())
+        summary, audit = replay(market, features)
+        write(ROOT / "web/data/gaspulse.json", summary)
+        (ROOT / "data/gaspulse/replay.json").write_text(
+            json.dumps(audit, separators=(",", ":")) + "\n"
+        )
+        print(summary)

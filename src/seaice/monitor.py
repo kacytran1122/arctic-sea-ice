@@ -13,7 +13,7 @@ from seaice.ledger import FIRST_FORECAST_YEAR, load_all
 from seaice.publish import opening_json, score
 from seaice.season import all_seasons, season
 
-URL = "https://arctic-sea-ice.career-kitchen.workers.dev"
+URL = "https://gaspulse.career-kitchen.workers.dev"
 PLANS = paths.ROOT / "data" / "planning"
 
 
@@ -85,11 +85,14 @@ def main():
         return
     for attempt in range(3):
         try:
-            if b"<html" not in fetch("/").lower():
+            if (
+                b"GasPulse" not in fetch("/")
+                or not json.loads(fetch("/data/gaspulse.json"))["checked"]
+            ):
                 raise ValueError("Homepage unavailable")
             site = json.loads(fetch("/data/site.json"))
             maps = json.loads(fetch("/data/maps.json"))
-            if b"Arctic shipping observatory" not in fetch("/observatory/"):
+            if b"GasPulse" not in fetch("/arctic/"):
                 raise ValueError("Observatory unavailable")
             public = json.loads(fetch("/data/observatory.json"))
             if public != outlook.dashboard(rows):

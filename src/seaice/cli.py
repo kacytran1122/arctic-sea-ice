@@ -74,6 +74,9 @@ def cmd_site() -> None:
     (paths.SITE_DATA / "daily-ttf.json").write_bytes(
         (paths.ROOT / "data/observatory/daily-ttf.json").read_bytes()
     )
+    (paths.SITE_DATA / "gaspulse.json").write_bytes(
+        (paths.ROOT / "data/observatory/gaspulse.json").read_bytes()
+    )
     print(f"wrote {paths.SITE_DATA}")
 
 

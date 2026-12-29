@@ -8,6 +8,7 @@ dependencies = [
   "bottleneck>=1.4",
   "netcdf4>=1.7",
   "numpy>=2.0",
+  "pillow>=13.0.0",
   "scikit-learn>=1.5",
   "scipy>=1.14",
   "xarray>=2024.9",
@@ -28,6 +29,7 @@ packages = ["src/seaice"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "src"]
 addopts = "-q"
 
 [tool.ruff]
