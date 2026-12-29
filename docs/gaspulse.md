@@ -1,0 +1,15 @@
+# GasPulse · five separate additions to seasonality
+
+Frozen before fitting or scoring. Existing Arctic results, individual prices and feed availability are known. This exploratory screen does not establish causal effects or trading profits.
+
+Use the [daily futures protocol](daily-ttf.md) for Dutch TTF=F closes through 28 December 2026, 1, 3, 7, 14 observed sessions, strict up vs flat/down, seasonal design, expanding paired Ridge and live timing. Start origin rows 1 April 2024, evaluate from 1 July 2025 with at least 160 settled training labels for that signal and horizon. Fit a separate calendar baseline on each identical sample. Standardize the one added signal with the training mean and population SD only (constant SD treated as one). No signal combinations or selection. Primary score is paired directional accuracy. Report percentage point differences, sample counts and net correct calls. With only two partial calendar years, overlapping targets and 20 comparisons, report descriptively. Do not declare a winner.
+
+At close D use these fixed proxies. Archive lags reduce leakage but do not guarantee unrevised first vintages.
+
+* Westland greenhouse district. NASA GIBS NOAA-20 VIIRS nighttime radiance display brightness, mean over 51.97–52.01 N and 4.18–4.24 E minus a nearby comparison area 0.12° east. Display contrast, not calibrated radiance.
+* Ludwigshafen chemical complex. Same satellite's nighttime I5 brightness temperature near 49.515 N, 8.435 E (±0.012° latitude, ±0.018° longitude) minus an area 0.12° west. Decode the published color scale. Neither measure identifies individual facilities' gas use. For both use seven days ending D−3, at least three valid contrasts with half the pixels present per box. Clouds and lighting can dominate.
+* Hammerfest LNG anchorage. Norwegian Coastal Administration AIS tracks, official anchorage polygons 7010–7012. Count distinct LNG tankers with at least two points at 0–1 knot at least 30 minutes apart in the same UTC day. Use the ship register for the observation year. Mean counts for seven days ending D−3 with at least five covered days. Require other vessel observations in the surrounding box as evidence of coverage. Time at anchor is not confirmation of congestion or delay.
+* North Sea wind. Open-Meteo previous runs, GFS global near 54 N 8 E. Mean 100 m wind forecast revision for D+1, 48 vs 72 hour leads, at least 18 paired UTC hours. No realized weather.
+* Norway to Germany pipeline. ENTSOG Dornum NETRA GUD entry physical flow. Latest seven daily values vs previous seven as a mean difference in GWh/day. Require 14 consecutive days ending no more than 65 days before D. Use only gas days ended and updates dated before D. Revisions may block months. Preserve the first live observation.
+
+Keep missing data absent. Store only derived features and directions. Fresh live pairs require the prior UTC date's completed close, eligibility and issue before noon UTC. Never overwrite a forecast. Use the same settlement gates as the daily study. Log missing sources separately. No backfilling past live issues.
