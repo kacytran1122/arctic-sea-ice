@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import replay from "../data/daily_replay.json";
 import cal from "../data/calibration.json";
 import learned from "../data/accuracy.json";
 import selective from "../data/selective.json";
@@ -290,7 +291,7 @@ function fiveYears() {
   const range = (ci: number[]) => ci.map((v) => v.toFixed(1)).join(" to ");
   const marker = (v: number) => 50 + v * 5;
   get("annual").innerHTML = `
- <div class="heading"><h2>Directional accuracy</h2><small>7 trading sessions</small></div>
+ <div class="heading"><h2>Correct direction</h2><small>7 trading sessions</small></div>
  <div class="annual labels"><span>Year</span><span>Seasonal</span><span aria-hidden="true">50%</span><span>All five</span><span>N</span></div>
  ${Object.entries(seven.years)
    .map(([year, r]) => {
@@ -302,7 +303,7 @@ function fiveYears() {
    })
    .join("")}
  <div class="annual sum"><b>All</b><b>${pct(base, n)}</b><span></span><b>${pct(signal, n)}</b><b>${n.toLocaleString("en-US")}</b></div>
- <small>Positive only ${pct(up, n)} &nbsp; · &nbsp; Nonpositive only ${pct(n - up, n)}</small>`;
+ <small>Always up ${pct(up, n)} &nbsp; · &nbsp; Always flat or down ${pct(n - up, n)}</small>`;
   get("verdict").innerHTML = `<div class="meta">Five signals · 2022–26</div>
  <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} of ${n.toLocaleString("en-US")} correct</span></div>
  <h2>Inconclusive improvement</h2>
@@ -345,11 +346,11 @@ function researchView() {
        `<div class="expert"><span>${names[k]}</span><div class="bar" aria-hidden="true"><i style="width:${scale(hits[k])}"></i></div><b>${pct(hits[k], n)}</b></div>`,
    )
    .join("")}
- <small>Dashed line · nonpositive return</small>`;
+ <small>Dashed line · Always flat or down</small>`;
   get("decision").innerHTML = `<div class="meta">Agent accuracy · 7 sessions</div>
  <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
  <h2>${agent.passes ? "Cleared both tests" : "Below the benchmark"}</h2>
- <div>${base} correct under the nonpositive-return benchmark (${pct(base, n)}).</div>
+ <div>${base} right by always calling flat or down (${pct(base, n)}).</div>
  <div class="gain"><b>${delta(signal - base, n)} percentage points</b>
  <div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 5}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${50 + (500 * (signal - base)) / n}%"></em></div>
  <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
@@ -361,7 +362,7 @@ researchView();
 function discoveryView() {
   const { n, signal, base, gainCI, years } = discovery;
   get("searchChart").innerHTML =
-    `<div class="heading"><h2>Directional accuracy</h2><small>2022–26 · 7 sessions</small></div>
+    `<div class="heading"><h2>Correct direction</h2><small>2022–26 · 7 sessions</small></div>
  <div class="annual labels"><span>Year</span><span>Return</span><span>Gap (pp)</span><span>Model</span><span>N</span></div>
  ${Object.entries(years)
    .map(([y, r]) => {
@@ -393,7 +394,7 @@ function fundamentalsView() {
   const { n, signal, base, gainCI, hits, years } = physical;
   const x = (v: number) => (100 * ((v / n) * 100 - 40)) / 20;
   get("fundChart").innerHTML =
-    `<div class="heading"><h2>Directional accuracy</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
+    `<div class="heading"><h2>Correct direction</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
 <div class="factor labels"><span>Model</span><div class="axis"><span>40%</span><span>50%</span><span>60%</span></div><span>Accuracy</span></div>
 ${[["21-session return", base], ["Fundamentals", signal], ...Object.entries(hits).map(([key, v]) => [family[key], v])].map(([name, v], i) => `<div class="factor ${i === 1 ? "ensemble" : ""}"><span>${name}</span><div class="meter" style="--ref:${x(base)}%" aria-hidden="true"><i style="width:${x(Number(v))}%"></i></div><b>${pct(Number(v), n)}</b></div>`).join("")}
 <small>Dashed line · return benchmark on matched dates</small>`;
@@ -427,7 +428,7 @@ function discoveryLedger(log: Log, kind: "physical" | "discovery") {
     });
   const latest = calls[0];
   if (!latest) {
-    box.textContent = "Awaiting the initial forecast.";
+    box.textContent = "No calls yet.";
     return;
   }
   const done = calls.filter((r) => r.actual);
@@ -471,7 +472,7 @@ function discoveryLedger(log: Log, kind: "physical" | "discovery") {
  ${header}${Object.keys(latest.v.votes).map(row).join("")}
  <small>Selected ${fmt(latest.v.searched)} · Issued ${fmt(latest.v.issued)} at ${latest.v.issued.slice(11, 16)} UTC</small>
  ${older.length ? `<details><summary>Past selections</summary>${header}${older.map(row).join("")}</details>` : ""}
- <details><summary>Signal definitions</summary>${fundamental ? `<p>The forecast requires three positive signals for a price increase. A two–two split implies a nonpositive return. A rule forecasts a price increase when its condition holds. Lag counts complete observations. Storage is in billion cubic metres, heating in degree days and pipeline flow in weekly change in GWh/day. Counts include settled forecasts for that exact rule.</p><p>Heating demand and LNG carrier activity cover seven days ending three days before the reference close. Vessel positions indicate terminal visits, without confirming cargo volumes.</p>` : `<p>Each rule compares two observation windows. A true condition predicts a price increase. Drift measures mean daily log return, breadth measures the proportion of positive returns, volatility measures return dispersion and efficiency measures net change relative to total absolute movement.</p>`}<a href="/data/gaspulse.json">Forecast ledger</a></details>`;
+ <details><summary>Signal definitions</summary>${fundamental ? `<p>Three of four signals must point up. A tie means flat or down. We count only settled calls for each rule. Lag counts complete readings. We measure storage in billion cubic metres, heating in degree days and weekly flow changes in GWh/day.</p><p>Heating and LNG activity cover seven days ending three days before the close. Ship positions show visits. We don’t know cargo size.</p>` : `<p>Each rule compares two periods. If the condition holds, we call up. Drift is the average daily log return. Breadth is the share of up days. Volatility tracks how much returns vary. Efficiency divides net change by total movement.</p>`}<a href="/data/gaspulse.json">Forecast log</a></details>`;
 }
 
 function hybridView() {
@@ -484,7 +485,7 @@ function hybridView() {
     ["Fundamentals", physical.signal],
   ];
   get("modelComparison").innerHTML =
-    `<div class="heading"><h2>Directional accuracy</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
+    `<div class="heading"><h2>Correct direction</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
  <div class="factor labels"><span>Model</span><div class="axis"><span>50%</span><span>55%</span><span>60%</span></div><span>Accuracy</span></div>
  ${metrics.map(([name, v], i) => `<div class="factor ${i === 1 ? "ensemble" : ""}"><span>${name}</span><div class="meter" aria-hidden="true" style="--ref:${scale(base)}%"><i style="width:${scale(v)}%"></i></div><b>${pct(v, n)}</b></div>`).join("")}
  <div class="changes"><b>${changed} forecasts differed from the benchmark</b>
@@ -523,7 +524,7 @@ function hybridLedger(log: Log) {
     });
   const latest = forecasts[0];
   if (!latest) {
-    box.textContent = "Awaiting the first complete forecast.";
+    box.textContent = "Waiting for all signals.";
     return;
   }
   const settled = forecasts.filter((c) => c.result);
@@ -548,7 +549,7 @@ function hybridLedger(log: Log) {
        `<div class="logrow"><span>${fmt(day)}</span><span>${dir(forecast.signal)}</span><span>${result ? dir(result.actual) : "—"}<small>${result ? fmt(result.end) : ""}</small></span>${!result ? "Pending" : result.actual === forecast.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
    )
    .join("")}
- <small>Return direction after seven trading sessions · <a href="/data/gaspulse.json">Full ledger</a></small>`;
+ <small>Return direction after seven trading sessions · <a href="/data/gaspulse.json">Full log</a></small>`;
 }
 
 const stateName = (state: string) =>
@@ -562,7 +563,7 @@ function regimeView() {
   const heading = (name: string) =>
     `<div class="regrow labels"><span>${name}</span><span>Price</span><span>Fund.</span><span>Selector</span></div>`;
   get("regimeChart").innerHTML =
-    `<div class="heading"><h2>Directional accuracy</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
+    `<div class="heading"><h2>Correct direction</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
  ${heading("Return · Volatility")}${Object.entries(states)
    .map(([key, r]) => row(stateName(key), r))
    .join("")}
@@ -612,7 +613,7 @@ function regimeLedger(log: Log) {
   if (!latest) {
     box.innerHTML =
       headline +
-      `<p>${log.regimeFailed && log.blocked ? "Forecast withheld after a revision to the reference close." : "Awaiting the first eligible forecast."}</p><small>Scoring begins seven trading sessions after the first forecast.</small>`;
+      `<p>${log.regimeFailed && log.blocked ? "The starting price changed. We skipped the call." : "No eligible calls yet."}</p><small>We check after seven closes.</small>`;
     return;
   }
   const done = calls.filter((c) => c.result);
@@ -638,7 +639,7 @@ function regimeLedger(log: Log) {
        `<div class="logrow"><span>${fmt(day)}<small>${stateName(v.state)}</small></span><span>${dir(v.signal)}<small>${v.selected === "price" ? "Price" : "Fundamentals"}</small></span><span>${result ? dir(result.actual) : "—"}</span>${!result ? "Pending" : result.actual === v.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
    )
    .join("")}
- <small>Seven-session forecasts · <a href="/data/gaspulse.json">Full ledger</a></small>`;
+ <small>Seven-session forecasts · <a href="/data/gaspulse.json">Full log</a></small>`;
 }
 
 function checkpointView() {
@@ -703,7 +704,7 @@ function checkpointView() {
  <div class="gain"><div class="heading"><span>95% interval</span><b>${hitCI.map((v) => v.toFixed(1) + "%").join(" – ")}</b></div>
  <div class="heading"><span>Price model</span><b>${pct(base, n)}</b></div>
  <div class="heading"><span>Fundamental overrides</span><b>${changed}</b></div></div>
- <div class="meta">Target exceeded · No gain over price</div>
+ <div class="meta">Above target · Tied with price</div>
  `;
   const s = learned;
   get("calPlot").innerHTML = `<div><h2>Confidence vs. accuracy</h2>
@@ -734,13 +735,13 @@ ${[
       `<div class="formula"><span>${name}</span><b>${pct(Number(h), Number(k))}</b><span>${pct(Number(k), s.n)}</span><span>${w} / ${curve.length}</span></div>`,
   )
   .join("")}
-<p>The challenger reversed ${cal.changed} calls. Mean confidence ${pct(cal.confidence, 1)} · Accuracy ${pct(cal.hits, cal.issued)}.</p><p>95% interval for accuracy · ${s.ci.map((v) => v.toFixed(1) + "%").join(" to ")}. Gain over all dates · ${s.gain.map((v) => v.toFixed(1)).join(" to ")} percentage points. A gain remains uncertain.</p>`;
+<p>The challenger reversed ${cal.changed} calls. Mean confidence ${pct(cal.confidence, 1)} · Accuracy ${pct(cal.hits, cal.issued)}.</p><p>95% interval for accuracy · ${s.ci.map((v) => v.toFixed(1) + "%").join(" to ")}. Gain over all dates · ${s.gain.map((v) => v.toFixed(1)).join(" to ")} percentage points. The gain could be luck.</p>`;
   get("selectResult").innerHTML = `<div class="meta">Selective accuracy · 2022–26</div>
  <div class="value"><strong>${pct(s.hits, s.issued)}</strong><span>${s.hits} / ${s.issued} correct</span></div>
- <h2>Inconsistent across windows</h2>
+ <h2>We missed the target in 431 windows</h2>
  <div class="gain">
  <div class="heading"><span>Calibrated confidence</span><b>${pct(cal.probability, 1)}</b></div>
- <div class="heading"><span>Forecast coverage</span><b>${pct(s.issued, s.n)}</b></div>
+ <div class="heading"><span>Days with calls</span><b>${pct(s.issued, s.n)}</b></div>
  <div class="heading"><span>Windows above 57.2%</span><b>${s.exceeded} / ${curve.length}</b></div></div>
  <button id="openLive">View live forecasts</button>`;
   get("openLive").onclick = () => buttons[3]!.click();
@@ -765,6 +766,70 @@ ${[
  <p>Latest window · ${latest.fallback} price-only forecasts. Final outcome on ${fmt(latest.end)}.</p>`;
 }
 checkpointView();
+function dailyReplay() {
+  const groups = [
+    ["exact", "52.1% · Both directions"],
+    ["lower", "52.1% · Flat or down"],
+    ["nearby", "50% to <55%"],
+    ["all", "All calls"],
+  ] as const;
+  const dates = checkpoint.all.curve;
+  const last = dates.length - 1;
+  const box = get("dailyReplay");
+  box.innerHTML = `<div class="heading"><h2>How often was 52.1% right?</h2><small>Daily model · 2022–26</small></div>
+ <div class="dailyGrid"><div id="compareDaily">${groups
+   .map(([key, label], i) => {
+     const { hits, n } = replay[key];
+     return `<button aria-pressed="${!i}"><span>${label}</span><b>${pct(hits, n)}</b><i><em style="width:${(100 * hits) / n}%"></em></i><small>${hits} / ${n.toLocaleString("en-US")}</small></button>`;
+   })
+   .join("")}</div>
+ <div><div class="heading"><b id="dailyCount"></b><small>252 trading days each</small></div>
+ <div class="dailyLegend"><span>Right</span><span>Wrong</span><span>No calls</span><small id="peakCalls"></small></div>
+ <div class="windowBars"><svg viewBox="0 0 995 110" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" min="0" max="${last}" value="${last}" aria-label="Pick a 252-day window"></div>
+ <div id="dailyRead" aria-live="polite"></div></div></div>
+ <p id="dailyNote"></p><small>We could replay prices. We couldn’t check the contract at both dates for any 52.1% call.</small>`;
+  const slider = box.querySelector("input")!;
+  const chart = box.querySelector("svg")!;
+  const choices = box.querySelectorAll("button");
+  function draw(index: number) {
+    const [key, label] = groups[index]!;
+    choices.forEach((b, i) => b.setAttribute("aria-pressed", String(index === i)));
+    const { curve, ci } = replay[key];
+    const peak = Math.max(...curve.map((p) => p[1]!));
+    get("peakCalls").textContent = "Peak · " + peak + " calls";
+    const scale = 100 / peak;
+    const count = curve.filter((p) => p[1]).length;
+    get("dailyCount").textContent = count + " / " + curve.length + " windows with calls";
+    const area = (k: number) =>
+      "M0 108" + curve.map((p, i) => "H" + i + "V" + (108 - p[k]! * scale).toFixed(2)).join("") + "H995V108Z";
+    chart.innerHTML = `<path fill="#edac77" d="${area(1)}"/><path fill="#304ac5" d="${area(0)}"/><rect id="dailyCursor" y="0" width="4" height="110" fill="#14182e"/>`;
+    get("dailyNote").textContent =
+      (key === "exact"
+        ? "23 calls. Too few to tell. "
+        : key === "lower"
+          ? "Only 19 calls in this direction. "
+          : key === "nearby"
+            ? "All calls from 50% up to 55%, excluding 55%. "
+            : "All daily calls, including low confidence. ") +
+      "95% range · " +
+      ci.map((x) => x.toFixed(1) + "%").join(" to ");
+    slider.oninput = () => {
+      const i = slider.valueAsNumber;
+      const [h, k] = curve[i]!;
+      const text = fmt(String(dates[i]![0])) + " – " + fmt(String(dates[i]![1]));
+      const tally = k ? h + " / " + k + " right" : "No calls";
+      get("dailyRead").innerHTML = `<span>${text}</span><b>${tally}</b>`;
+      get("dailyCursor").setAttribute("x", String(Math.min(i, 991)));
+      slider.setAttribute("aria-valuetext", label + ", " + text + ", " + tally);
+    };
+    slider.dispatchEvent(new Event("input"));
+  }
+  choices.forEach((b, i) => (b.onclick = () => draw(i)));
+  draw(0);
+  get("matchCoverage").textContent =
+    `We could check both contract dates for ${replay.verified.n} of ${replay.all.n.toLocaleString("en-US")} calls. None showed 52.1%. Yahoo lacked most expired contracts. We can test direction, but we can’t tell which calls would have passed the live checks.`;
+}
+dailyReplay();
 
 function gateView() {
   const { base, n, signal, changed, disagreements, years } = gate;
@@ -782,7 +847,7 @@ function gateView() {
   get("gateResult").innerHTML = `<div class="meta">Conditional model · 7 trading sessions</div>
  <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
  <h2>Identical to the price benchmark</h2>
- <div class="meta">No override met both criteria.</div>
+ <div class="meta">Gas data never changed the call.</div>
  <div class="gain"><div class="heading"><span>Price benchmark</span><b>${pct(base, n)}</b></div><div class="heading"><span>Accuracy difference</span><b>${delta(signal - base, n)} pp</b></div></div>
  `;
 }
@@ -809,7 +874,7 @@ function gateLedger(log: Log) {
   const verdict = !test
     ? "Awaiting evaluation"
     : test.changed === 0
-      ? "No overrides observed"
+      ? "No switches yet"
       : test.gainCI[0]! > 0
         ? "Evidence of improvement"
         : test.gainCI[1]! < 0
@@ -817,14 +882,14 @@ function gateLedger(log: Log) {
           : "Inconclusive";
   const direction = (b: boolean) => (b ? "Higher" : "Unchanged or lower");
   box.innerHTML = `<div class="heading"><h2>Seven-session forecast</h2><small>${latest ? "Issued " + fmt(latest.v.issued) + " · " + latest.v.issued.slice(11, 16) + " UTC" : log.close ? "Reference close · " + fmt(log.close) : ""}</small></div>
- ${blocked ? "<p>Forecast withheld after a revision to the reference close.</p>" : ""}
+ ${blocked ? "<p>The starting price changed. We skipped the call.</p>" : ""}
  ${
    latest
      ? `<div class="scoreline"><span>Reference close <b>${fmt(latest.day)}</b></span><span>Selected model <b>${latest.v.switched ? "Fundamentals" : "Price"}</b></span><span>Forecast <b>${direction(latest.v.signal)}</b></span></div>
  <small>${latest.v.physical === null ? "Fundamental data unavailable" : latest.v.physical === latest.v.base ? "Models agree" : `Fundamentals won ${latest.v.wins} of ${latest.v.n} prior disagreements · Lower bound ${latest.v.n ? pct(latest.v.lower, 1) : "—"}`}</small>`
      : blocked
        ? ""
-       : "<p>Awaiting the first eligible forecast.</p>"
+       : "<p>No eligible calls yet.</p>"
  }
  <div class="heading picks"><h2>Do overrides improve accuracy?</h2><small>${progress} / 252 settled</small></div>
  <progress aria-label="Forward evaluation" max="252" value="${progress}"></progress>
@@ -832,8 +897,8 @@ function gateLedger(log: Log) {
  ${test ? `<p>First 252 forecasts · ${pct(test.signal, test.n)} accuracy · ${delta(test.signal - test.base, test.n)} pp relative to price · 95% interval ${test.gainCI.map((v) => v.toFixed(1)).join(" to ")} pp. ${test.passes ? "Both criteria met." : "Both criteria required for validation."}</p>` : ""}
  <div class="scoreline"><span>Conditional <b>${count ? pct(wins, count) : "—"}</b></span><span>Price benchmark <b>${count ? pct(base, count) : "—"}</b></span><span>Difference <b>${count ? delta(wins - base, count) + " pp" : "—"}</b></span></div>
  <details><summary>Evaluation criteria</summary>
- <p>A forecast is correct if the seventh subsequent TTF close matches the predicted direction relative to the reference close. Unchanged prices count with declines.</p>
- <p>After the first 252 issued forecasts settle, the lower bound of the paired 95% interval for the accuracy difference must exceed zero. The separate accuracy target is above 57.2%. Identical predictions cannot demonstrate an advantage.</p>
+ <p>We check the seventh close. Flat counts as down.</p>
+ <p>After 252 results, we check two things. Did accuracy beat 57.2%? Did the full 95% range for the gain stay above zero?</p>
  <p>All settled overrides · ${fixed} errors corrected, ${changes.length - fixed} introduced.</p></details>
  ${
    calls.length
@@ -847,7 +912,7 @@ function gateLedger(log: Log) {
    .join("")}`
      : ""
  }
- <small><a href="/data/gaspulse.json">Forecast ledger</a></small>`;
+ <small><a href="/data/gaspulse.json">Forecast log</a></small>`;
 }
 
 const direction = (v: boolean) => (v ? "Higher" : "Unchanged or lower");
@@ -889,7 +954,7 @@ function banner() {
       (_, i) => `<i class="${i < r.progress ? "filled" : ""}"></i>`,
     ).join("");
     box.innerHTML = `<div><span>${label} TTF · 7 sessions</span><b>${direction(r.signal)}</b><span>${fmt(r.issued)} · ${r.issued.slice(11, 16)} UTC</span></div>
-   <div><span>Confidence estimate</span><b>${pct(r.confidence, 1)}</b><span>${r.hits} / ${r.n} similar calls correct</span></div>
+   <div><span>Est. confidence</span><b>${pct(r.confidence, 1)}</b><span>${r.hits} / ${r.n} right in similar markets</span></div>
    <div><span>${outcome(r)}</span><div class="sessions" aria-hidden="true">${steps}</div>
    <strong>${r.suspended ? "Reference price revised" : r.result ? "Closed " + fmt(r.result.end) : r.progress === 7 ? "Awaiting contract match" : "Est. close · " + fmt(r.target)}</strong>
    <span>${r.result ? "Scored " + fmt(r.result.checked) : r.suspended ? "Scoring paused" : "Est. check · " + expected(r) + " · 03:17 UTC"}</span></div>`;
@@ -972,14 +1037,14 @@ function accuracyLedger(log: Log) {
        `<div class="logrow"><span>${fmt(day)}<small>${r.contract}</small></span><span>${direction(r.signal)}</span><b>${pct(r.confidence, 1)}</b><span>${outcome(r)}<small>${r.result ? fmt(r.result.end) : r.suspended ? "" : "Est. " + fmt(r.target)}</small></span></div>`,
    )
    .join("")}
- <small>Yahoo Finance · NYMEX continuous and dated closes matched. Delivery month may change. <a href="/data/gaspulse.json">Full log</a></small>
+ <small>We match Yahoo’s TTF price to a NYMEX contract. The month can change. <a href="/data/gaspulse.json">Full log</a></small>
  ${log.matchedFailed ? "<small>Contract check unavailable</small>" : ""}
- <details><summary>How forecasts are scored</summary><p>Compare the seventh TTF=F close with the reference close. Confidence uses similar past calls, adjusted toward 50%. The daily model includes low-confidence calls. The selective model requires at least 60% raw confidence and 30 matches.</p><p>Dates are estimates. Holidays and data delays can shift results.</p></details>`
+ <details><summary>How forecasts are scored</summary><p>We compare the starting price with the seventh close. We estimate confidence from similar calls and adjust it toward 50%. We show all daily calls. The selective model needs 30 matches and 60% raw confidence.</p><p>Dates are estimates. Holidays and data delays can shift results.</p></details>`
     : "";
   get("selectLive").innerHTML =
     `${dailyTable}${decision?.signal != null && challenge?.signal != null ? `<p>Raw confidence · ${pct(decision.estimate, 1)} &nbsp; Challenger · ${direction(challenge.signal)} (${pct(challenge.confidence!, 1)})</p>` : ""}
 <div class="heading picks"><h2>Selective model</h2><small>${done.length} settled · ${records.length - issued.length} abstentions</small></div>
- ${log.progress7?.[log.close] === null ? "<small>Earlier reference revised · Original call excluded</small>" : decision?.signal != null ? `<p>Selective forecast · ${direction(decision.signal)}</p>` : ""}${
+ ${log.progress7?.[log.close] === null ? "<small>The first price changed. We excluded that call.</small>" : decision?.signal != null ? `<p>Selective forecast · ${direction(decision.signal)}</p>` : ""}${
    records.length
      ? `<div class="scoreline"><span>Issued <b>${issued.length}</b></span><span>Coverage <b>${records.length ? pct(issued.length, records.length) : "—"}</b></span><span>Correct <b>${done.length ? correct + " / " + done.length : "—"}</b></span><span>Accuracy <b>${done.length ? pct(correct, done.length) : "—"}</b></span></div>
  ${
@@ -999,9 +1064,9 @@ function accuracyLedger(log: Log) {
  <div class="heading"><small>Challenger accuracy</small><b>${paired.length ? pct(wins, paired.length) : "—"}</b></div>
 `
      : ""
- } <div class="heading picks"><h2>Update schedule</h2><small>Every six hours</small></div>
- <p>Next scheduled check · <b>${fmt(when)} · ${when.slice(11, 16)} UTC</b></p>
- <small>Daily forecast · 09:17 UTC after a close. Results follow seven trading closes. Feeds and checks can run late.</small>`;
+ } <div class="heading picks"><h2>Updates</h2><small>Every six hours</small></div>
+ <p>Next check · <b>${fmt(when)} · ${when.slice(11, 16)} UTC</b></p>
+ <small>Next call due at 09:17 UTC the day after a close. Data can arrive late.</small>`;
 }
 
 function ledger() {
@@ -1044,7 +1109,7 @@ function ledger() {
        `<div class="logrow"><span>${fmt(day)}<small>${names[a.choice]}</small></span><span>${dir(pred)}<small>Issued ${fmt(a.issued)} · ${a.issued.slice(11, 16)} UTC</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${mark(pred, actual?.actual)}</div>`,
    )
    .join("")}`
-     : "Awaiting the initial forecast."
+     : "No calls yet."
  }
  <details><summary>Six signals · live scores</summary><div class="logrow labels"><span>Signal</span><span>Latest forecast</span><span>Accuracy</span><span>Correct</span></div>${options
    .slice(1)
@@ -1077,9 +1142,9 @@ function render() {
   get("five").hidden = !five;
   get("standard").hidden = five || research;
   document.querySelector("h1")!.textContent = research
-    ? "Forecast confidence"
+    ? "Will gas prices rise?"
     : five
-      ? "Five-year model evaluation"
+      ? "Five years of calls"
       : forward
         ? "Live forecasts"
         : "Five signals vs seasonality";
@@ -1089,7 +1154,7 @@ function render() {
   buttons.forEach((b, i) =>
     b.setAttribute("aria-pressed", String(i === (research ? 0 : five ? 1 : forward ? 3 : 2))),
   );
-  get("metric").textContent = forward ? "Five physical signals" : "Directional accuracy";
+  get("metric").textContent = forward ? "Five physical signals" : "Correct direction";
   get("range").textContent = forward
     ? live?.close
       ? "Close · " + fmt(live.close)

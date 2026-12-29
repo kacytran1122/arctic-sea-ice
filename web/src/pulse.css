@@ -1381,3 +1381,120 @@ td small {
     font-size: 20px;
   }
 }
+#dailyReplay {
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 6px;
+}
+.dailyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 34px;
+}
+#compareDaily {
+  display: grid;
+  gap: 4px;
+}
+#compareDaily button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 5px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+#compareDaily button:is(:hover, [aria-pressed="true"]) {
+  background: #eef0ff;
+  color: var(--accent);
+}
+#compareDaily small,
+#compareDaily b {
+  text-align: right;
+}
+#compareDaily i {
+  height: 6px;
+  background: #e3e6f2;
+  border-radius: 4px;
+}
+#compareDaily em {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #818ab1;
+}
+#compareDaily [aria-pressed="true"] em {
+  background: var(--accent);
+}
+.dailyGrid .heading {
+  margin: 6px 0;
+}
+.dailyLegend,
+#dailyRead {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.dailyLegend span:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #304ac5;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+.dailyLegend span:nth-child(2):before {
+  background: #edac77;
+}
+.dailyLegend span:nth-child(3):before {
+  background: #eef0f7;
+}
+.windowBars {
+  position: relative;
+  margin: 8px 0;
+  background: #f5f6fb;
+}
+.windowBars svg {
+  width: 100%;
+  height: 122px;
+  display: block;
+}
+.windowBars input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.windowBars:focus-within {
+  outline: 2px solid var(--accent);
+}
+#dailyRead {
+  justify-content: space-between;
+  gap: 4px;
+}
+#dailyRead b {
+  color: var(--accent);
+}
+#dailyNote {
+  margin: 16px 0 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .dailyGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #dailyReplay {
+    padding: 14px;
+  }
+  .windowBars svg {
+    height: 90px;
+  }
+}
