@@ -156,6 +156,7 @@ def monitor():
 
     from . import (
         accuracy,
+        adaptive,
         calibration,
         confidence,
         discovery,
@@ -272,6 +273,12 @@ def monitor():
         ) as e:
             report["matchedFailed"] = True
             print("::warning::Contract match unavailable", type(e).__name__)
+        try:
+            adaptive.update(report, history, datetime.now(UTC))
+            report.pop("adaptiveFailed", None)
+        except (ValueError, TypeError, IndexError, KeyError, OSError) as e:
+            report["adaptiveFailed"] = True
+            print("::warning::Adaptive reversal unavailable", type(e).__name__)
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)

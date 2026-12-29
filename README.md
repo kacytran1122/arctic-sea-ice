@@ -2,6 +2,8 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
+[Can market conditions tell us when to reverse?](docs/gaspulse-adaptive.md) The adaptive rule got 58.7% right across 1,751 calls from 2020–26. The original scored 58.0% and the fixed reversal scored 58.8%. The differences could be luck. We track all three on the same live closes.
+
 [Did it hold up before 2022?](docs/gaspulse-before-2022.md) No. The original got 61.6% right in 2020–21. Reversing 62 calls cut accuracy to 56.8%. These dates were outside the reversal score but had already contributed to training.
 
 [What if we reverse calls from 50% to below 55%?](docs/gaspulse-reverse.md) We got 746 of 1,246 right (59.9%). We beat 57.2% in 695 of 995 windows. We chose the range after seeing historical results, so we track both directions live.

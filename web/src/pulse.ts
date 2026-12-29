@@ -2,6 +2,7 @@ import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
 import snapshot from "../../data/observatory/gaspulse.json";
 import priorTest from "../data/early_reverse.json";
+import adaptive from "../data/adaptive.json";
 import reverse from "../data/reverse.json";
 import replay from "../data/daily_replay.json";
 import cal from "../data/calibration.json";
@@ -34,6 +35,8 @@ type Matched = {
   result?: { actual: boolean; end: string; checked: string };
 };
 type Log = {
+  adaptive?: Record<string, { signal: boolean; issued: string; n: number; errors: number; state: string }>;
+  adaptiveFailed?: boolean;
   reverse?: Record<string, { issued: string; signal: boolean }>;
   matched?: Record<string, Matched>;
   matchedFailed?: boolean;
@@ -902,6 +905,75 @@ function reversalView(earlier = true) {
   slider.dispatchEvent(new Event("input"));
 }
 reversalView();
+function adaptiveView() {
+  const a = adaptive;
+  const curve = a.curve;
+  const last = curve.length - 1;
+  const x = (i: number) => 4 + (392 * i) / last;
+  const y = (hits: number) => 8 + ((75 - (100 * hits) / 252) * 150) / 35;
+  const path = (col: number) =>
+    curve.map((p, i) => (i ? "L" : "M") + x(i).toFixed(2) + " " + y(Number(p[col])).toFixed(2)).join("");
+  const box = get("adaptiveView");
+  const stat = (label: string, original: string, fixed: string, agent: string) =>
+    `<div class="modelRow"><span>${label}</span><span>${original}</span><span>${fixed}</span><b>${agent}</b></div>`;
+  const rateRow = (label: string, r: { n: number; base: number; fixed: number; hits: number }) =>
+    stat(label, pct(r.base, r.n), pct(r.fixed, r.n), pct(r.hits, r.n));
+  const cols = (label: string) => stat(label, "Original", "Fixed", "Adaptive");
+  box.innerHTML = `<div class="heading"><h2>When to reverse a forecast</h2><small>2020–26 · ${a.n.toLocaleString("en-US")} forecasts</small></div>
+ <div class="dailyGrid"><div>
+ <div class="pairRate">${pct(a.hits, a.n)} <span>Adaptive accuracy</span></div>
+ ${cols("Model")}
+ ${rateRow("Accuracy", a)}
+ ${stat("Reversals", "0", String(a.band), String(a.changed))}
+ ${stat("Above 57.2%", String(a.above[0]), String(a.above[1]), String(a.above[2]))}
+ <small>Out of ${curve.length.toLocaleString("en-US")} overlapping windows of 252 trading days.</small>
+ <p>${a.hits - a.base} more correct than the original. ${a.fixed - a.hits} fewer than the fixed rule.</p></div>
+ <div><div class="plotLegend"><span>Adaptive</span><span class="fixedLine">Fixed</span><span class="allDates">Original</span><span>57.2%</span></div>
+ <div class="plotArea"><div class="ticksY"><span>75%</span><span>40%</span></div>
+ <div class="trace"><svg viewBox="0 0 400 166" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 8H400 M0 158H400" stroke="#e0e3ee"/>
+ <path d="M0 ${y(0.572 * 252)}H400" stroke="#b64e22" stroke-width="1.6" stroke-dasharray="5 4"/>
+ ${["#8d97b2", "#188276", "#304ac5"].map((color, i) => `<path d="${path(2 + i)}" stroke="${color}" fill="none" stroke-width="${i === 2 ? 2 : 1.4}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join("")}
+ <line id="adaptiveLine" y1="0" y2="166" stroke="#7480ad"/><circle id="adaptiveDot" r="4" fill="#304ac5" stroke="white"/>
+ </svg><input type="range" min="0" max="${last}" value="${last}" aria-label="Compare three models over 252 sessions"></div></div>
+ <div class="plotDates"><span>${fmt(String(curve[0]![1]))}</span><span>${fmt(String(curve[last]![1]))}</span></div>
+ <div class="readout" id="adaptiveRead"></div></div></div>
+ <details><summary>Market conditions and annual results</summary>
+ ${cols("Trend · Volatility")}${Object.entries(a.states)
+   .map(([key, r]) => rateRow(marketLabel(key), r))
+   .join("")}
+ ${cols("Year")}${Object.entries(a.years)
+   .map(([year, r]) => rateRow(year, r))
+   .join("")}</details>
+ <details><summary>How the agent decides</summary>
+ <p>Fixed reverses every forecast from 50% to below 55% confidence. Adaptive checks up to 40 settled calls in that range with similar trend and volatility. It needs at least 12 matches and a 60% error rate to reverse.</p>
+ <p>Adaptive got ${a.won} of ${a.changed} reversals right. The 95% range for its gain over the original was ${a.gain.map((x) => x.toFixed(1)).join(" to ")} percentage points. The gain could be luck.</p>
+ <p>Each decision used only earlier data and known results. Archived prices may include revisions. We had already seen both periods. We track live results separately.</p>
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-adaptive.md">Test rules</a></details>`;
+  const slider = box.querySelector("input")!;
+  slider.oninput = () => {
+    const i = slider.valueAsNumber;
+    const p = curve[i]!;
+    const period = fmt(String(p[0])) + " – " + fmt(String(p[1]));
+    const rates = ["Adaptive", "Fixed", "Original"]
+      .map((name, j) => name + " " + pct(Number(p[4 - j]), 252))
+      .join(" · ");
+    get("adaptiveRead").innerHTML = `<span>${period}</span><b>${rates}</b>`;
+    slider.setAttribute("aria-valuetext", period + ", " + rates);
+    for (const k of ["x1", "x2"]) get("adaptiveLine").setAttribute(k, String(x(i)));
+    get("adaptiveDot").setAttribute("cx", String(x(i)));
+    get("adaptiveDot").setAttribute("cy", String(y(Number(p[4]))));
+  };
+  slider.dispatchEvent(new Event("input"));
+}
+function marketLabel(state: string) {
+  return (
+    (state.startsWith("positive") ? "Up" : "Flat/down") +
+    " · " +
+    (state.endsWith("elevated") ? "High" : "Normal")
+  );
+}
+adaptiveView();
 
 function gateView() {
   const { base, n, signal, changed, disagreements, years } = gate;
@@ -997,7 +1069,7 @@ function outcome(row: Matched) {
         : "Incorrect"
       : row.progress === 7
         ? "Settlement · TBA"
-        : row.progress + " / 7 closes";
+        : 7 - row.progress + " trading " + (row.progress === 6 ? "close" : "closes") + " left";
 }
 function banner() {
   const box = get("forecastBanner");
@@ -1011,7 +1083,7 @@ function banner() {
   box.classList.toggle("contract", !!latest);
   if (latest) {
     const [origin, r] = latest;
-    const alt = live.reverse?.[origin];
+    const alt = live.adaptive?.[origin];
     const label = r.suspended
       ? "Suspended"
       : r.result
@@ -1027,9 +1099,11 @@ function banner() {
     ).join("");
     const verdict = (call: boolean) => (r.result ? (r.result.actual === call ? "Correct" : "Incorrect") : "");
     box.innerHTML = `<div><span>${label} TTF · Original</span><b>${direction(r.signal)}</b><span>${pct(r.confidence, 1)} confidence · ${verdict(r.signal) || fmt(r.issued)}</span></div>
-    <div><span>Reversal test · 7 sessions</span><b>${alt ? direction(alt.signal) : "No paired call"}</b><span>${alt ? verdict(alt.signal) || (alt.signal === r.signal ? "Kept" : "Reversed") + " · " + alt.issued.slice(11, 16) + " UTC" : "TBA"}</span></div>
-   <div><span>${outcome(r)}</span><div class="sessions" aria-hidden="true">${steps}</div>
-   <strong>${r.suspended ? "Reference price revised" : r.result ? "Closed " + fmt(r.result.end) : "Result · TBA"}</strong></div>`;
+    <div><span>Adaptive forecast</span><b>${alt ? direction(alt.signal) : "TBA"}</b>
+ <span>${alt ? verdict(alt.signal) || (alt.signal === r.signal ? "Kept" : "Reversed") + " · " + alt.issued.slice(11, 16) + " UTC" : "No paired forecast"}</span></div>
+ <div><span>${outcome(r)}</span><div class="sessions" aria-hidden="true">${steps}</div>
+ <strong>${r.suspended ? "Reference price revised" : r.result ? "Closed " + fmt(r.result.end) : "Result · TBA"}</strong>
+ <span>Reference close · ${fmt(origin)}</span></div>`;
     return;
   }
   const day = live.close;
@@ -1095,32 +1169,39 @@ function accuracyLedger(log: Log) {
   const daily = Object.entries(log.matched ?? {}).sort(([a], [b]) => b.localeCompare(a));
   const scored = daily.filter(([, r]) => r.result);
 
-  const pairs = scored.filter(([day]) => log.reverse?.[day]);
-  const pairedRate = (trial: boolean) =>
+  const pairs = scored.filter(([day, r]) => log.reverse?.[day] && log.adaptive?.[day] && !r.suspended);
+  const rate = (model: "original" | "reverse" | "adaptive") =>
     pairs.length
       ? pct(
-          pairs.filter(([day, r]) => (trial ? log.reverse![day]!.signal : r.signal) === r.result!.actual)
-            .length,
+          pairs.filter(
+            ([day, r]) => (model === "original" ? r.signal : log[model]![day]!.signal) === r.result!.actual,
+          ).length,
           pairs.length,
         )
       : "TBA";
-  const dailyTable = daily.length
-    ? `<div class="heading"><h2>Daily forecast log</h2><small>${pairs.length ? pairs.length + " paired results" : "Accuracy · TBA"}</small></div>
- ${pairs.length ? `<div class="pairStat"><span>Accuracy</span><span>Original · ${pairedRate(false)}</span><b>Reversal · ${pairedRate(true)}</b></div>` : ""}
- <div class="logrow labels"><span>Close</span><span>Original</span><span>Reversal</span><span>Result</span></div>
+  const [latest, today] = daily[0] ?? [];
+  const choice = latest ? log.adaptive?.[latest] : undefined;
+  const dailyTable = today
+    ? `<div class="heading"><h2>Live results</h2><small>${pairs.length} settled</small></div>
+ <div class="modelRow"><span>Reference</span><span>Original</span><span>Fixed</span><b>Adaptive</b></div>
+ ${pairs.length ? `<div class="modelRow"><span>Accuracy</span><span>${rate("original")}</span><span>${rate("reverse")}</span><b>${rate("adaptive")}</b></div>` : ""}
  ${daily
    .slice(0, 10)
    .map(([day, r]) => {
-     const alt = log.reverse?.[day];
-     const call = (signal: boolean) =>
-       `<span>${signal ? "Higher" : "Flat or down"}<small>${r.result ? (signal === r.result.actual ? "Correct" : "Incorrect") : ""}</small></span>`;
-     return `<div class="logrow"><span>${fmt(day)}<small>${pct(r.confidence, 1)}</small></span>${call(r.signal)}${alt ? call(alt.signal) : "<span>No pair</span>"}<span>${r.result ? (r.result.actual ? "Higher" : "Flat or down") : r.suspended ? "Suspended" : "TBA"}<small>${r.result ? fmt(r.result.end) : r.suspended ? "" : outcome(r)}</small></span></div>`;
+     const cell = (signal: boolean | undefined) =>
+       signal === undefined
+         ? "No pair"
+         : (signal ? "Higher" : "Flat/down") +
+           `<small>${r.suspended ? "Suspended" : r.result ? (signal === r.result.actual ? "Correct" : "Incorrect") : "TBA"}</small>`;
+     return `<div class="modelRow"><span>${fmt(day)}<small>${r.result ? (r.result.actual ? "Higher" : "Flat/down") : pct(r.confidence, 1) + " conf."}</small></span><span>${cell(r.signal)}</span><span>${cell(log.reverse?.[day]?.signal)}</span><b>${cell(log.adaptive?.[day]?.signal)}</b></div>`;
    })
    .join("")}
- <small>Yahoo Finance · NYMEX TTF · <a href="/data/gaspulse.json">Full log</a></small>
- ${log.matchedFailed ? "<small>Contract check unavailable</small>" : ""}
- <details><summary>How forecasts are scored</summary><p>We compare the starting price with the seventh close. The test reverses calls from 50% up to, but excluding, 55%. Both columns use the same result. Confidence belongs to the original. We estimate confidence from past calls in similar markets.</p></details>`
-    : "<p>No daily calls yet. We need a matching contract price.</p>";
+ ${choice ? `<p><b>${choice.state.startsWith("positive") ? "Rising" : "Flat or falling"} trend · ${choice.state.endsWith("elevated") ? "High" : "Normal"} volatility</b> · ${choice.errors} of ${choice.n} similar original forecasts missed.</p>` : ""}
+ <small>We score the direction after seven new TTF closes. The starting close on ${fmt(latest!)} doesn’t count.</small>
+ ${log.matchedFailed || log.adaptiveFailed ? "<small>Forecast check unavailable</small>" : ""}
+ <details><summary>Forecast rules</summary><p>Fixed reverses all calls from 50% to below 55% confidence. Adaptive reverses only if at least 60% of the last 40 comparable calls missed, with at least 12 results. Confidence refers to the original forecast.</p>
+ <p>Yahoo Finance · NYMEX TTF · <a href="/data/gaspulse.json">Full log</a></p></details>`
+    : "<p>Daily forecast · TBA</p>";
   get("selectLive").innerHTML =
     `${dailyTable}${decision?.signal != null && challenge?.signal != null ? `<p>Raw confidence · ${pct(decision.estimate, 1)} &nbsp; Challenger · ${direction(challenge.signal)} (${pct(challenge.confidence!, 1)})</p>` : ""}
 ${
@@ -1148,7 +1229,7 @@ ${
      : ""
  }`
     : ""
-} <small>Price checks every six hours · Scored after seven closes</small>`;
+} <small>Price checks every six hours</small>`;
 }
 
 function ledger() {

@@ -1,4 +1,13 @@
 {
+ "adaptive": {
+  "2026-12-28": {
+   "errors": 26,
+   "issued": "2026-12-29T07:08:54.890083+00:00",
+   "n": 40,
+   "signal": true,
+   "state": "nonpositive-elevated"
+  }
+ },
  "blocked": 1,
  "calls": {
   "2026-12-28": {
@@ -223,7 +232,7 @@
    }
   }
  },
- "checked": "2026-12-29T06:58:21.478653+00:00",
+ "checked": "2026-12-29T07:08:54.891853+00:00",
  "close": "2026-12-28",
  "failed": false,
  "marketState": {
