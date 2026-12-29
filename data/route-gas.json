@@ -1,0 +1,57 @@
+{
+  "ttf": {
+    "2026-01": {
+      "date": "2026-02-13",
+      "value": 33.96,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20260213Newsletter.pdf#page=19"
+    },
+    "2026-02": {
+      "date": "2026-03-13",
+      "value": 33.11,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20260313Newsletter.pdf#page=19"
+    },
+    "2026-03": {
+      "date": "2026-04-15",
+      "value": 51.77,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20260415Newsletter.pdf#page=19"
+    },
+    "2026-04": {
+      "date": "2026-05-14",
+      "value": 45.7,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20260514Newsletter.pdf#page=19"
+    },
+    "2026-05": {
+      "date": "2026-06-15",
+      "value": 47.41,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20260615Newsletter.pdf#page=19"
+    },
+    "2026-06": {
+      "date": "2026-07-14",
+      "value": 44.88,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20260714Newsletter.pdf#page=19"
+    },
+    "2026-07": {
+      "date": "2026-08-10",
+      "value": 53.2,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20260810Newsletter.pdf#page=19"
+    },
+    "2026-09": {
+      "date": "2026-10-14",
+      "value": 75.35,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20261014Newsletter.pdf#page=19"
+    },
+    "2026-10": {
+      "date": "2026-11-16",
+      "value": 85.93,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20261116Newsletter.pdf#page=19"
+    },
+    "2026-11": {
+      "date": "2026-12-23",
+      "value": 88.52,
+      "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20261223Newsletter.pdf#page=19"
+    }
+  },
+  "septemberPct": {
+    "2026": "22"
+  }
+}

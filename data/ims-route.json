@@ -1,0 +1,1730 @@
+{
+ "2011-01": {
+  "date": "2011-01-22",
+  "processed": "2011-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011015_00UTC_4km_v1.2.asc.gz",
+  "sha256": "58ec9f2e50eb1681af108e265a9cccf2f301373df4c60e90dc02cc34beb0d325"
+ },
+ "2011-02": {
+  "date": "2011-02-22",
+  "processed": "2011-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011046_00UTC_4km_v1.2.asc.gz",
+  "sha256": "73831d164ccb50d3438dc63c94e3180de513c0b8c5ba14552cac565047c63f17"
+ },
+ "2011-03": {
+  "date": "2011-03-22",
+  "processed": "2011-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011074_00UTC_4km_v1.2.asc.gz",
+  "sha256": "804eaa3e726feaf2091a11715df1c5dfe38f94293ab36277b1b3faa399a2e090"
+ },
+ "2011-04": {
+  "date": "2011-04-22",
+  "processed": "2011-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011105_00UTC_4km_v1.2.asc.gz",
+  "sha256": "3fd1d92bde5986a2fdfd102f002c3af7dbc376047fb2a03228408ddf892a2e41"
+ },
+ "2011-05": {
+  "date": "2011-05-22",
+  "processed": "2011-05-14",
+  "ice": 15253,
+  "marine": 16927,
+  "value": 0.9011047439002776,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011135_00UTC_4km_v1.2.asc.gz",
+  "sha256": "47038cbab4c061c75ef6e490c2e876c1f1e2cf96afe59bec3a7a5e5b23dd2313"
+ },
+ "2011-06": {
+  "date": "2011-06-22",
+  "processed": "2011-06-14",
+  "ice": 9769,
+  "marine": 16927,
+  "value": 0.5771253027707214,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011166_00UTC_4km_v1.2.asc.gz",
+  "sha256": "366a51bc0ec0e3f03d2bf48d192642c72bf99499391f9193d743785e42896f52"
+ },
+ "2011-07": {
+  "date": "2011-07-22",
+  "processed": "2011-07-14",
+  "ice": 6549,
+  "marine": 16927,
+  "value": 0.3868966739528564,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011196_00UTC_4km_v1.2.asc.gz",
+  "sha256": "9edd1a9b598e1c2224fd24476d5e76d7350f645001fb74ee396f021bc97c61fb"
+ },
+ "2011-08": {
+  "date": "2011-08-22",
+  "processed": "2011-08-14",
+  "ice": 1981,
+  "marine": 16927,
+  "value": 0.11703196077272995,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011227_00UTC_4km_v1.2.asc.gz",
+  "sha256": "4b67bd36974ee31038fb20037beb90c1c123db625cab851e69d5e3c8ea1f3cc1"
+ },
+ "2011-09": {
+  "date": "2011-09-22",
+  "processed": "2011-09-14",
+  "ice": 0,
+  "marine": 16927,
+  "value": 0.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011258_00UTC_4km_v1.2.asc.gz",
+  "sha256": "12691db3ab8ef6221301ee51f212c35e1acc2770cf911b8a629b14b5a06717d2"
+ },
+ "2011-10": {
+  "date": "2011-10-22",
+  "processed": "2011-10-14",
+  "ice": 1214,
+  "marine": 16927,
+  "value": 0.0717197376971702,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011288_00UTC_4km_v1.2.asc.gz",
+  "sha256": "dc033ad884ab78e50b6e33fe752b4e47baf47c2974bfc5449df13204c6762e70"
+ },
+ "2011-11": {
+  "date": "2011-11-22",
+  "processed": "2011-11-14",
+  "ice": 15034,
+  "marine": 16927,
+  "value": 0.8881668340521061,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011319_00UTC_4km_v1.2.asc.gz",
+  "sha256": "adcda619045ea8770be34c0017a7a370853a16bc83cb5de7b73503f85b7f1c73"
+ },
+ "2011-12": {
+  "date": "2011-12-22",
+  "processed": "2011-12-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2011/ims2011349_00UTC_4km_v1.2.asc.gz",
+  "sha256": "8576595c601c38cd89d1a5b4cf93475c17dbe6d508c412e7a5a10693ff7e37a8"
+ },
+ "2012-01": {
+  "date": "2012-01-22",
+  "processed": "2012-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012015_00UTC_4km_v1.2.asc.gz",
+  "sha256": "7690c7915e65190d63bd2bd16fb0c5db82982d86cdb0eeb02406189c4c00f27f"
+ },
+ "2012-02": {
+  "date": "2012-02-22",
+  "processed": "2012-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012046_00UTC_4km_v1.2.asc.gz",
+  "sha256": "3266c8b32296ebf42de07443af363a2da60ef5e4d4d66a4a281ae86afd450dea"
+ },
+ "2012-03": {
+  "date": "2012-03-22",
+  "processed": "2012-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012075_00UTC_4km_v1.2.asc.gz",
+  "sha256": "39ccb203c3c4cf71eef18880bcc23fca265107ef3c4cb104bed82f26d2a3ab2d"
+ },
+ "2012-04": {
+  "date": "2012-04-22",
+  "processed": "2012-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012106_00UTC_4km_v1.2.asc.gz",
+  "sha256": "60c2910d60f94106d066ffaa456c91e0694aee87100aa6c5c87340e6c8f60da0"
+ },
+ "2012-05": {
+  "date": "2012-05-22",
+  "processed": "2012-05-14",
+  "ice": 16029,
+  "marine": 16927,
+  "value": 0.9469486619011047,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012136_00UTC_4km_v1.2.asc.gz",
+  "sha256": "49ddf3328e0cf5d20e12b520952a1bb4177cf9d579b4ffdafe91cf23166d34ca"
+ },
+ "2012-06": {
+  "date": "2012-06-22",
+  "processed": "2012-06-14",
+  "ice": 12258,
+  "marine": 16927,
+  "value": 0.7241684882140959,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012167_00UTC_4km_v1.2.asc.gz",
+  "sha256": "87d4372c4dcb541fba8db0ec20df9bde97656bfe2612f6bfa999c48eca1c00d3"
+ },
+ "2012-07": {
+  "date": "2012-07-22",
+  "processed": "2012-07-14",
+  "ice": 9696,
+  "marine": 16927,
+  "value": 0.5728126661546642,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012197_00UTC_4km_v1.2.asc.gz",
+  "sha256": "972c38433c588695faad4ed7311b8df203ad00a0424e2ef547e21e16ad53c961"
+ },
+ "2012-08": {
+  "date": "2012-08-22",
+  "processed": "2012-08-14",
+  "ice": 3241,
+  "marine": 16927,
+  "value": 0.19146925031015538,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012228_00UTC_4km_v1.2.asc.gz",
+  "sha256": "050e3052e06aa2613c014b301004e6e3c00ec1031a13b2bddd2d95223e5a04b2"
+ },
+ "2012-09": {
+  "date": "2012-09-22",
+  "processed": "2012-09-14",
+  "ice": 5,
+  "marine": 16927,
+  "value": 0.000295386069592958,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012259_00UTC_4km_v1.2.asc.gz",
+  "sha256": "9a91ba2ee088a2c8ef1b74160b912ecf3927b1cb046ec7bc7c4741916459e22e"
+ },
+ "2012-10": {
+  "date": "2012-10-22",
+  "processed": "2012-10-14",
+  "ice": 106,
+  "marine": 16927,
+  "value": 0.0062621846753707095,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012289_00UTC_4km_v1.2.asc.gz",
+  "sha256": "ca8ae53034a080dbfa9e99b0766aeabf9ff2246e50784057698226ebd50b7f33"
+ },
+ "2012-11": {
+  "date": "2012-11-22",
+  "processed": "2012-11-14",
+  "ice": 16280,
+  "marine": 16927,
+  "value": 0.9617770425946712,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012320_00UTC_4km_v1.2.asc.gz",
+  "sha256": "1439758d70eabde5b9edf751a6a4f186f7b6370c9e0d484e7d243779883f4e55"
+ },
+ "2012-12": {
+  "date": "2012-12-22",
+  "processed": "2012-12-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2012/ims2012350_00UTC_4km_v1.2.asc.gz",
+  "sha256": "363d877c999f1ca6cb62146f666ec19c75f9482d21174d1b00e18ed93c1153ca"
+ },
+ "2013-01": {
+  "date": "2013-01-22",
+  "processed": "2013-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013015_00UTC_4km_v1.2.asc.gz",
+  "sha256": "64d2eb6d02244315bfadef0afc3d0d0c02255d99f11e13719d62ad760558304f"
+ },
+ "2013-02": {
+  "date": "2013-02-22",
+  "processed": "2013-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013046_00UTC_4km_v1.2.asc.gz",
+  "sha256": "baaa6d62b6ed4fbbd3f262d055c49fe8e383667789e8f2845f0601d754bb6f59"
+ },
+ "2013-03": {
+  "date": "2013-03-22",
+  "processed": "2013-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013074_00UTC_4km_v1.2.asc.gz",
+  "sha256": "f9e5d5e9283c7687303159e4cd3184f382f0af4cd06204ee4cf75f929ccf4045"
+ },
+ "2013-04": {
+  "date": "2013-04-22",
+  "processed": "2013-04-14",
+  "ice": 16869,
+  "marine": 16927,
+  "value": 0.9965735215927217,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013105_00UTC_4km_v1.2.asc.gz",
+  "sha256": "12783cd10e161a9c8052f0c1d672bfefeb78b6a50c0c824bc77beed518d191bb"
+ },
+ "2013-05": {
+  "date": "2013-05-22",
+  "processed": "2013-05-14",
+  "ice": 15410,
+  "marine": 16927,
+  "value": 0.9103798664854965,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013135_00UTC_4km_v1.2.asc.gz",
+  "sha256": "9a2d4f97d9e14db31bfe39c3870ab661aaa5ddb2813de55cd23a7698c1d00114"
+ },
+ "2013-06": {
+  "date": "2013-06-22",
+  "processed": "2013-06-14",
+  "ice": 13265,
+  "marine": 16927,
+  "value": 0.7836592426301175,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013166_00UTC_4km_v1.2.asc.gz",
+  "sha256": "e106cdcd6005632ac89a5af6ab61f4884293e67f6363533e57b594d71f61066b"
+ },
+ "2013-07": {
+  "date": "2013-07-22",
+  "processed": "2013-07-14",
+  "ice": 9808,
+  "marine": 16927,
+  "value": 0.5794293141135464,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013196_00UTC_4km_v1.2.asc.gz",
+  "sha256": "2c7c3a2597a38dc667a5f9ae1fdf0d0773a89bbef3d3dc1273db662e020a5ddf"
+ },
+ "2013-08": {
+  "date": "2013-08-22",
+  "processed": "2013-08-14",
+  "ice": 5040,
+  "marine": 16927,
+  "value": 0.29774915814970165,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013227_00UTC_4km_v1.2.asc.gz",
+  "sha256": "7266544dc1f8654ea1ed5aab6da8b0545311d5df96bd2ceeebc1f97a5aaeb7e1"
+ },
+ "2013-09": {
+  "date": "2013-09-22",
+  "processed": "2013-09-14",
+  "ice": 842,
+  "marine": 16927,
+  "value": 0.04974301411945413,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013258_00UTC_4km_v1.2.asc.gz",
+  "sha256": "341870a787bce730698af409bda96dae9d160fdb0c7dddd712f40b94de6140ce"
+ },
+ "2013-10": {
+  "date": "2013-10-22",
+  "processed": "2013-10-14",
+  "ice": 9797,
+  "marine": 16927,
+  "value": 0.578779464760442,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013288_00UTC_4km_v1.2.asc.gz",
+  "sha256": "695aff24ac0fb214199a5bb96615862559f270f96b5b1bcb079c130444ef3e55"
+ },
+ "2013-11": {
+  "date": "2013-11-22",
+  "processed": "2013-11-14",
+  "ice": 15658,
+  "marine": 16927,
+  "value": 0.9250310155373073,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013319_00UTC_4km_v1.2.asc.gz",
+  "sha256": "e7e290d738b20d8acf95b86229d396d7a1fa92e6fb63754bfbbf6e3240f9439f"
+ },
+ "2013-12": {
+  "date": "2013-12-22",
+  "processed": "2013-12-14",
+  "ice": 16530,
+  "marine": 16927,
+  "value": 0.9765463460743191,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2013/ims2013349_00UTC_4km_v1.2.asc.gz",
+  "sha256": "e1e5cebf413b9afe839cd6bf2728caf237fa01c59d40a1a8a95383d98d3a6a8e"
+ },
+ "2014-01": {
+  "date": "2014-01-22",
+  "processed": "2014-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014015_00UTC_4km_v1.2.asc.gz",
+  "sha256": "ab7b2d3d3572e1f2f3807c38321ff5684910b91d95a4a1225097cc0d23ff21d0"
+ },
+ "2014-02": {
+  "date": "2014-02-22",
+  "processed": "2014-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014046_00UTC_4km_v1.2.asc.gz",
+  "sha256": "841eb882c5328edd1757c1bc114e7c97040784e2a5411355410767e557261cfe"
+ },
+ "2014-03": {
+  "date": "2014-03-22",
+  "processed": "2014-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014074_00UTC_4km_v1.2.asc.gz",
+  "sha256": "d5b666bae2e684937fbf116583a3b85a0bbf63f1a695b527736e1bf6114423af"
+ },
+ "2014-04": {
+  "date": "2014-04-22",
+  "processed": "2014-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014105_00UTC_4km_v1.2.asc.gz",
+  "sha256": "010b95c4466e66d1699af1f02599a30772fc7eab32019b31bfafe35c2ca916df"
+ },
+ "2014-05": {
+  "date": "2014-05-22",
+  "processed": "2014-05-14",
+  "ice": 16021,
+  "marine": 16927,
+  "value": 0.9464760441897561,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014135_00UTC_4km_v1.2.asc.gz",
+  "sha256": "04eee0a1baf16a8c3312fc349bc35c390b2e0181b097bb843ac2727a4a0cb659"
+ },
+ "2014-06": {
+  "date": "2014-06-22",
+  "processed": "2014-06-14",
+  "ice": 12099,
+  "marine": 16927,
+  "value": 0.7147752112010397,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014166_00UTC_4km_v1.2.asc.gz",
+  "sha256": "5603d6663efd882c67a54351c12924387f89c92c4e0aecf9622eaaef3b9fd2d7"
+ },
+ "2014-07": {
+  "date": "2014-07-22",
+  "processed": "2014-07-14",
+  "ice": 9091,
+  "marine": 16927,
+  "value": 0.5370709517339163,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014196_00UTC_4km_v1.2.asc.gz",
+  "sha256": "cde5f1bff29cbfde6d9548deebfb307d7e66f25be9e5cabe945e4c0964d4c943"
+ },
+ "2014-08": {
+  "date": "2014-08-22",
+  "processed": "2014-08-14",
+  "ice": 2871,
+  "marine": 16927,
+  "value": 0.16961068116027647,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014227_00UTC_4km_v1.2.asc.gz",
+  "sha256": "42f6316501e96fedc5b5e5d04196366b8720392c95dbc3a3c6f73e67559cf242"
+ },
+ "2014-09": {
+  "date": "2014-09-22",
+  "processed": "2014-09-14",
+  "ice": 205,
+  "marine": 16927,
+  "value": 0.012110828853311278,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014258_00UTC_4km_v1.2.asc.gz",
+  "sha256": "47c07df692ff51a350dbaea30f45d5e851b60d7fa8f2373e950837cef364d643"
+ },
+ "2014-10": {
+  "date": "2014-10-22",
+  "processed": "2014-10-14",
+  "ice": 3582,
+  "marine": 16927,
+  "value": 0.2116145802563951,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014288_00UTC_4km_v1.2.asc.gz",
+  "sha256": "68d9451fcdf0eda6d6824126c31fb6fa890c9d7924503fe10007920c89a4806e"
+ },
+ "2014-11": {
+  "date": "2014-11-22",
+  "processed": "2014-11-14",
+  "ice": 13818,
+  "marine": 16927,
+  "value": 0.8163289419270987,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014319_00UTC_4km_v1.2.asc.gz",
+  "sha256": "b7cdf9bf2cf14993efc04f2e8af5d53c0cba5a2404d07b6523813cf3f8b9ea59"
+ },
+ "2014-12": {
+  "date": "2014-12-22",
+  "processed": "2014-12-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2014/ims2014349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "79e9b13ffdb5cca06038cab2bc60d8d11fefe0ddb17928d47b67f62830b376f2"
+ },
+ "2015-01": {
+  "date": "2015-01-22",
+  "processed": "2015-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a5263f4cf07031e2f987eb147d79dc57c0f61ac1a74bd695d312166b42798fc3"
+ },
+ "2015-02": {
+  "date": "2015-02-22",
+  "processed": "2015-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "0c4cbfa38048837af988eeda8d6c60d6d8ca0bfc9d3511dab02882056842b6d8"
+ },
+ "2015-03": {
+  "date": "2015-03-22",
+  "processed": "2015-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "8df891fcdfb73357a811fed20ec8a64b01e0dead039a98c71248b412375de729"
+ },
+ "2015-04": {
+  "date": "2015-04-22",
+  "processed": "2015-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "69024d1a528b051e6476ccb4a9328624beb91d4e76aa6ef45610c71287901600"
+ },
+ "2015-05": {
+  "date": "2015-05-22",
+  "processed": "2015-05-14",
+  "ice": 16813,
+  "marine": 16927,
+  "value": 0.9932651976132806,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "b7cedf23df4c40591edb5be6308486c473e474f1f51d1f4c6635cae193deb895"
+ },
+ "2015-06": {
+  "date": "2015-06-22",
+  "processed": "2015-06-14",
+  "ice": 12408,
+  "marine": 16927,
+  "value": 0.7330300703018846,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "62ae8c5f22cafe1a88775256f6177603ac56c2f99b2b9f45bd1c17fe870e3454"
+ },
+ "2015-07": {
+  "date": "2015-07-22",
+  "processed": "2015-07-14",
+  "ice": 8403,
+  "marine": 16927,
+  "value": 0.4964258285579252,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "aa4f41e692657b2a30b5ccbeca26927e69eed833c238d65591e0443a699feaf0"
+ },
+ "2015-08": {
+  "date": "2015-08-22",
+  "processed": "2015-08-14",
+  "ice": 405,
+  "marine": 16927,
+  "value": 0.023926271637029598,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "79f8e09e1700e6afc1c1b26a4c663f460d1ed7b347735c8ed9af98b1bfcb4bac"
+ },
+ "2015-09": {
+  "date": "2015-09-22",
+  "processed": "2015-09-14",
+  "ice": 0,
+  "marine": 16927,
+  "value": 0.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "0e23d60afcf741d44ca2e6072c6fa80636b4383a4ceb1430fd15d79818913094"
+ },
+ "2015-10": {
+  "date": "2015-10-22",
+  "processed": "2015-10-14",
+  "ice": 309,
+  "marine": 16927,
+  "value": 0.018254859100844803,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "b490aaeb41c310890b617553bc456e4e8ab683b7c8abd81de668002abd7fb515"
+ },
+ "2015-11": {
+  "date": "2015-11-22",
+  "processed": "2015-11-14",
+  "ice": 14857,
+  "marine": 16927,
+  "value": 0.8777101671885154,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "01e8d9ba34db9cda2d617e168517b9eda9a2b528b4f8f535e0344db92281661a"
+ },
+ "2015-12": {
+  "date": "2015-12-22",
+  "processed": "2015-12-14",
+  "ice": 16926,
+  "marine": 16927,
+  "value": 0.9999409227860814,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2015/ims2015349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "7716f15734c6ccfe33ed73f83740cedcd417a87d39b7536427f5ba4388e31469"
+ },
+ "2016-01": {
+  "date": "2016-01-22",
+  "processed": "2016-01-14",
+  "ice": 16926,
+  "marine": 16927,
+  "value": 0.9999409227860814,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "b36a490d6ff290a60ff0ae40545eb5df950cf347954e6526e6d67f6856f2f7ea"
+ },
+ "2016-02": {
+  "date": "2016-02-22",
+  "processed": "2016-02-14",
+  "ice": 16926,
+  "marine": 16927,
+  "value": 0.9999409227860814,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a8c5f2f335c7a817439db906355d2d2d99a0bc7dc986ec8e6d17a122b4510ab5"
+ },
+ "2016-03": {
+  "date": "2016-03-22",
+  "processed": "2016-03-14",
+  "ice": 16926,
+  "marine": 16927,
+  "value": 0.9999409227860814,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016075_00UTC_4km_v1.3.asc.gz",
+  "sha256": "f44875360c7a29a9fb5284121dca31a0ffb1567efc5524c85cdca01c64753a60"
+ },
+ "2016-04": {
+  "date": "2016-04-22",
+  "processed": "2016-04-14",
+  "ice": 16926,
+  "marine": 16927,
+  "value": 0.9999409227860814,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016106_00UTC_4km_v1.3.asc.gz",
+  "sha256": "89727d3740fb108c873b3d72e0b7195891ac352ea1a6fcb227a7406958d44a5c"
+ },
+ "2016-05": {
+  "date": "2016-05-22",
+  "processed": "2016-05-14",
+  "ice": 15778,
+  "marine": 16927,
+  "value": 0.9321202812075382,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016136_00UTC_4km_v1.3.asc.gz",
+  "sha256": "e312ca81e1a9715b26d58d108fa6ddfd849ef4c615c2233890e3203518bf9186"
+ },
+ "2016-06": {
+  "date": "2016-06-22",
+  "processed": "2016-06-14",
+  "ice": 14802,
+  "marine": 16927,
+  "value": 0.8744609204229928,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016167_00UTC_4km_v1.3.asc.gz",
+  "sha256": "57651bcc0db9fcb9b7a00a7b3137e6fa8a07e32f7d8213a80224c73e01ba72a3"
+ },
+ "2016-07": {
+  "date": "2016-07-22",
+  "processed": "2016-07-14",
+  "ice": 11903,
+  "marine": 16927,
+  "value": 0.7031960772729958,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016197_00UTC_4km_v1.3.asc.gz",
+  "sha256": "923a0dd0b4fb871ec677f28ce0204a6dd70b28b465b9a1fe2013ae4e64607570"
+ },
+ "2016-08": {
+  "date": "2016-08-22",
+  "processed": "2016-08-14",
+  "ice": 1988,
+  "marine": 16927,
+  "value": 0.1174455012701601,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016228_00UTC_4km_v1.3.asc.gz",
+  "sha256": "f9cc5a5952c3ea8c9dd5a0f4ee34992b287b8731a2de77f18bc414e492363f0c"
+ },
+ "2016-09": {
+  "date": "2016-09-22",
+  "processed": "2016-09-14",
+  "ice": 122,
+  "marine": 16927,
+  "value": 0.007207420098068175,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016259_00UTC_4km_v1.3.asc.gz",
+  "sha256": "1a1ba8d0c7ae4ccd2032e2959de446abb00a72673c8f217b23972793cc467ff4"
+ },
+ "2016-10": {
+  "date": "2016-10-22",
+  "processed": "2016-10-14",
+  "ice": 272,
+  "marine": 16927,
+  "value": 0.016069002185856916,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016289_00UTC_4km_v1.3.asc.gz",
+  "sha256": "c1e6fbf48382b988069bf82c4ac50c793ac3d6f909765148c99d1a61f2442c4d"
+ },
+ "2016-11": {
+  "date": "2016-11-22",
+  "processed": "2016-11-14",
+  "ice": 13142,
+  "marine": 16927,
+  "value": 0.7763927453181309,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016320_00UTC_4km_v1.3.asc.gz",
+  "sha256": "9cc3ccb94846d21b78c6752eb89d16d7ea1ec56cc9466af12b8128a6e9d3f182"
+ },
+ "2016-12": {
+  "date": "2016-12-22",
+  "processed": "2016-12-14",
+  "ice": 16718,
+  "marine": 16927,
+  "value": 0.9876528622910143,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2016/ims2016350_00UTC_4km_v1.3.asc.gz",
+  "sha256": "d48390696893b589a3e74aa53568d521cb56daab097d14ada0641907588df962"
+ },
+ "2017-01": {
+  "date": "2017-01-22",
+  "processed": "2017-01-14",
+  "ice": 16772,
+  "marine": 16927,
+  "value": 0.9908430318426183,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "e52251395698dbc88d010a1e9c91c219365f0cb36efe09f15c0e29aa28d9be35"
+ },
+ "2017-02": {
+  "date": "2017-02-22",
+  "processed": "2017-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "95dc57be032977a893f7184e13701c17fcde1100eb3ebc8417fa2c9a28b92580"
+ },
+ "2017-03": {
+  "date": "2017-03-22",
+  "processed": "2017-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "5a2e9f1a1311db73f09a507ecb99f272824dd88df73706d7e14ac477caf8887e"
+ },
+ "2017-04": {
+  "date": "2017-04-22",
+  "processed": "2017-04-14",
+  "ice": 16895,
+  "marine": 16927,
+  "value": 0.998109529154605,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "4708afa70266107b7ddf87adc4695056d35020fe7f77ab27fd316897d8bd31b9"
+ },
+ "2017-05": {
+  "date": "2017-05-22",
+  "processed": "2017-05-14",
+  "ice": 16604,
+  "marine": 16927,
+  "value": 0.9809180599042949,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "43e826f7d2c1170e25c2b8b02dd5f69d2ea0b84c268facaf4438c17a7a07025e"
+ },
+ "2017-06": {
+  "date": "2017-06-22",
+  "processed": "2017-06-14",
+  "ice": 10216,
+  "marine": 16927,
+  "value": 0.6035328173923318,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "651c25c624e0f23f14621e74d80d1442cd91ed1fc2467d4fa9f61260c3ace33e"
+ },
+ "2017-07": {
+  "date": "2017-07-22",
+  "processed": "2017-07-14",
+  "ice": 7611,
+  "marine": 16927,
+  "value": 0.44963667513440064,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "055103c1bf2f7d49f80d66c407b7bcec7687c1b0fa6c388f9eefdec4f5a2cd28"
+ },
+ "2017-08": {
+  "date": "2017-08-22",
+  "processed": "2017-08-14",
+  "ice": 2293,
+  "marine": 16927,
+  "value": 0.13546405151533053,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "cbdec0c6bab0d9b40c396292ab3180bd35b0a5639cd77df1e445c5e905d0cd52"
+ },
+ "2017-09": {
+  "date": "2017-09-22",
+  "processed": "2017-09-14",
+  "ice": 0,
+  "marine": 16927,
+  "value": 0.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "2bfc7bf7c4767c55733ddd4b19b9f21fd159663218029bb378da73ddbf005215"
+ },
+ "2017-10": {
+  "date": "2017-10-22",
+  "processed": "2017-10-14",
+  "ice": 4846,
+  "marine": 16927,
+  "value": 0.2862881786494949,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "3db73deab8c5acfa44de69f6f3d5c328fb3973f54e2fc6e2ea5034695659d762"
+ },
+ "2017-11": {
+  "date": "2017-11-22",
+  "processed": "2017-11-14",
+  "ice": 15415,
+  "marine": 16927,
+  "value": 0.9106752525550895,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "bca5c2794655d20fb6a8959c1849a49e54eb5f9d21aa185ee806180c719052d2"
+ },
+ "2017-12": {
+  "date": "2017-12-22",
+  "processed": "2017-12-14",
+  "ice": 16375,
+  "marine": 16927,
+  "value": 0.9673893779169375,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2017/ims2017349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "3afebd64cb8b3d15ff1d0be0b956d43c51b3c2fe1f5cac3017087014260b9498"
+ },
+ "2018-01": {
+  "date": "2018-01-22",
+  "processed": "2018-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "e460de55eaad154e6d6a221f7deceb5fef86c9bfd2d2edb7c2ed00560fdd1327"
+ },
+ "2018-02": {
+  "date": "2018-02-22",
+  "processed": "2018-02-14",
+  "ice": 16922,
+  "marine": 16927,
+  "value": 0.999704613930407,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "610ce7853b9f41295c3ebf19eb1af738e846bdb473f6710bd2bb774ccb32e899"
+ },
+ "2018-03": {
+  "date": "2018-03-22",
+  "processed": "2018-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "0c307b25316129ec8cd7414296f0256b5c62c417024ca24e5dfdad33ea5300be"
+ },
+ "2018-04": {
+  "date": "2018-04-22",
+  "processed": "2018-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "c2c5b8b89ac2fb70b41cf4930d7066cbd7dd94665c2620900db1cae4f12e2f82"
+ },
+ "2018-05": {
+  "date": "2018-05-22",
+  "processed": "2018-05-14",
+  "ice": 16660,
+  "marine": 16927,
+  "value": 0.9842263838837361,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "90806b65a2120856ba4120d6d6dffec6a3ebcf5b23f8f5f4ca013ac71c7d4d99"
+ },
+ "2018-06": {
+  "date": "2018-06-22",
+  "processed": "2018-06-14",
+  "ice": 13418,
+  "marine": 16927,
+  "value": 0.7926980563596621,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "3b37255ef3cd528d229ee08a13f1b4e979180dbcf8a78589fd1836076d603039"
+ },
+ "2018-07": {
+  "date": "2018-07-22",
+  "processed": "2018-07-14",
+  "ice": 10128,
+  "marine": 16927,
+  "value": 0.5983340225674957,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "2097c2812667d35a3021e27c32ab2d3537112dc1ba8d77c12673a89bd5d6b400"
+ },
+ "2018-08": {
+  "date": "2018-08-22",
+  "processed": "2018-08-14",
+  "ice": 2350,
+  "marine": 16927,
+  "value": 0.13883145270869027,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "0b727ebe325e6bfd65add615406f3669ffc57718de184aa9a38582d91a5d71a8"
+ },
+ "2018-09": {
+  "date": "2018-09-22",
+  "processed": "2018-09-14",
+  "ice": 825,
+  "marine": 16927,
+  "value": 0.04873870148283807,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "b94079230c9f13fcbc6ea123b9f5e326d72dcd5587975ed67922a9d20ea01a87"
+ },
+ "2018-10": {
+  "date": "2018-10-22",
+  "processed": "2018-10-14",
+  "ice": 979,
+  "marine": 16927,
+  "value": 0.057836592426301174,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "5ec40e8a30b42cd955bb2134c965365e6948ed136ec4e5e05852d1fd89776ec5"
+ },
+ "2018-11": {
+  "date": "2018-11-22",
+  "processed": "2018-11-14",
+  "ice": 15132,
+  "marine": 16927,
+  "value": 0.893956401016128,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "f6bc6f85d172832bf7ebe0facda37d4d43be46ccc7478e2851b1e1f61436c0ce"
+ },
+ "2018-12": {
+  "date": "2018-12-22",
+  "processed": "2018-12-14",
+  "ice": 16814,
+  "marine": 16927,
+  "value": 0.9933242748271991,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2018/ims2018349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "bfafdc096224c146ea58392e5cb8286af272737325bf8d9d6747d8a6c389ce05"
+ },
+ "2019-01": {
+  "date": "2019-01-22",
+  "processed": "2019-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "61892aa406c62bc0a9cc7e2aacb3df31965f2342d972114ed0b92a3fe978ba6a"
+ },
+ "2019-02": {
+  "date": "2019-02-22",
+  "processed": "2019-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "da812b9fa4f5c9520ae32d8152731a13418c48183054620170069497e181350c"
+ },
+ "2019-03": {
+  "date": "2019-03-22",
+  "processed": "2019-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "ed449686e5691e270faf289b9c0a0d9ee9297ce7ff17ba5f634941ba73545c40"
+ },
+ "2019-04": {
+  "date": "2019-04-22",
+  "processed": "2019-04-14",
+  "ice": 16729,
+  "marine": 16927,
+  "value": 0.9883027116441189,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a00f621f4a54650dd2b006dd0047c9133e8274b86bf79780dc6ce7106270802e"
+ },
+ "2019-05": {
+  "date": "2019-05-22",
+  "processed": "2019-05-14",
+  "ice": 15949,
+  "marine": 16927,
+  "value": 0.9422224847876174,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "49828fb472274f7ebe09ff9c10e21603eda103fe7aac6d2fabe50503f7b4059f"
+ },
+ "2019-06": {
+  "date": "2019-06-22",
+  "processed": "2019-06-14",
+  "ice": 12068,
+  "marine": 16927,
+  "value": 0.7129438175695634,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "b4811c99bd370b024c44d1bec017a6c41e5a1ab86b5cbea3cfd8edd75fd66633"
+ },
+ "2019-07": {
+  "date": "2019-07-22",
+  "processed": "2019-07-14",
+  "ice": 6933,
+  "marine": 16927,
+  "value": 0.40958232409759554,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "080a0a90e2be6746a676a05ac5f800a505ff760a3617920975761d124cbdc867"
+ },
+ "2019-08": {
+  "date": "2019-08-22",
+  "processed": "2019-08-14",
+  "ice": 1322,
+  "marine": 16927,
+  "value": 0.07810007680037809,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "349e16fba4615b8eff7815f6aae27feaa87a27a109b4ca7c35066538f6da7ec0"
+ },
+ "2019-09": {
+  "date": "2019-09-22",
+  "processed": "2019-09-14",
+  "ice": 0,
+  "marine": 16927,
+  "value": 0.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "3a950592680c9006a11497d31ce1269672768deb7cd929a27fce33b3e6155e4d"
+ },
+ "2019-10": {
+  "date": "2019-10-22",
+  "processed": "2019-10-14",
+  "ice": 6,
+  "marine": 16927,
+  "value": 0.0003544632835115496,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a8fcf6b49ea4771c3b2c8e09af72308baf33a7afd89834aaa8b4270420bb0c76"
+ },
+ "2019-11": {
+  "date": "2019-11-22",
+  "processed": "2019-11-14",
+  "ice": 13728,
+  "marine": 16927,
+  "value": 0.8110119926744255,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "17ba0c798ca5fcd8416018cef32150eaf1912ebc7ab19e49a4964f140f449524"
+ },
+ "2019-12": {
+  "date": "2019-12-22",
+  "processed": "2019-12-14",
+  "ice": 15884,
+  "marine": 16927,
+  "value": 0.938382465882909,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2019/ims2019349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "d1b8bf20669882e6bd61c72a845a34111b878f5fa02a6b0650ef058030fba408"
+ },
+ "2020-01": {
+  "date": "2020-01-22",
+  "processed": "2020-01-14",
+  "ice": 16925,
+  "marine": 16927,
+  "value": 0.9998818455721629,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "9e49d4c685faba198fc425903d65aac7520ba5f9d781c2c71bb8c0f926356f99"
+ },
+ "2020-02": {
+  "date": "2020-02-22",
+  "processed": "2020-02-14",
+  "ice": 16925,
+  "marine": 16927,
+  "value": 0.9998818455721629,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "54c037b3cd4b7d384a0dd05efe7685fc65452947c2f5403056d3ece8eda64b7d"
+ },
+ "2020-03": {
+  "date": "2020-03-22",
+  "processed": "2020-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020075_00UTC_4km_v1.3.asc.gz",
+  "sha256": "3a4e94898839b05907ae4d9c841c5c6deb73b61f4561e441825f65dbdbd0b4a4"
+ },
+ "2020-04": {
+  "date": "2020-04-22",
+  "processed": "2020-04-14",
+  "ice": 16603,
+  "marine": 16927,
+  "value": 0.9808589826903763,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020106_00UTC_4km_v1.3.asc.gz",
+  "sha256": "4961454f13398c638f959ce2b4f861d360c7f0069364de564edcd1e30c30ed16"
+ },
+ "2020-05": {
+  "date": "2020-05-22",
+  "processed": "2020-05-14",
+  "ice": 15275,
+  "marine": 16927,
+  "value": 0.9024044426064867,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020136_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a197a5cee1a97da6500b5f562dc49c39f0f332ffd31a9a49c6ffc83dcf481ecd"
+ },
+ "2020-06": {
+  "date": "2020-06-22",
+  "processed": "2020-06-14",
+  "ice": 11716,
+  "marine": 16927,
+  "value": 0.6921486382702192,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020167_00UTC_4km_v1.3.asc.gz",
+  "sha256": "42226c2346e46f311659d2f76806001ef7802fcdd338efbc92650371ef875bcb"
+ },
+ "2020-07": {
+  "date": "2020-07-22",
+  "processed": "2020-07-14",
+  "ice": 2225,
+  "marine": 16927,
+  "value": 0.1314468009688663,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020197_00UTC_4km_v1.3.asc.gz",
+  "sha256": "3f93e91585a57182e62c1c7d31f919d81b0932ad1baa42caf4e0259c3534b412"
+ },
+ "2020-08": {
+  "date": "2020-08-22",
+  "processed": "2020-08-14",
+  "ice": 108,
+  "marine": 16927,
+  "value": 0.006380339103207892,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020228_00UTC_4km_v1.3.asc.gz",
+  "sha256": "52185f39745b7686aa800b01e4de840e7c0d53887c1c6717195e074147398f5a"
+ },
+ "2020-09": {
+  "date": "2020-09-22",
+  "processed": "2020-09-14",
+  "ice": 0,
+  "marine": 16927,
+  "value": 0.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020259_00UTC_4km_v1.3.asc.gz",
+  "sha256": "19342a0c551a95bd0dd925ffbeacb16adc20b01cd376f32aff17e3dfdb3ec310"
+ },
+ "2020-10": {
+  "date": "2020-10-22",
+  "processed": "2020-10-14",
+  "ice": 0,
+  "marine": 16927,
+  "value": 0.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020289_00UTC_4km_v1.3.asc.gz",
+  "sha256": "f86fcb92cbb3ddf78718a96b4570466aac9f27592ae208d02383ea016f902b08"
+ },
+ "2020-11": {
+  "date": "2020-11-22",
+  "processed": "2020-11-14",
+  "ice": 14280,
+  "marine": 16927,
+  "value": 0.843622614757488,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020320_00UTC_4km_v1.3.asc.gz",
+  "sha256": "826c7ecbaa45e1024563f5800914de199ae8977ff3c136f390b8c557832cd170"
+ },
+ "2020-12": {
+  "date": "2020-12-22",
+  "processed": "2020-12-14",
+  "ice": 16471,
+  "marine": 16927,
+  "value": 0.9730607904531222,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2020/ims2020350_00UTC_4km_v1.3.asc.gz",
+  "sha256": "fc310d354adce7738323bad883f8cfb0ca8c70b8a176fa3ba68498895c8c24c3"
+ },
+ "2021-01": {
+  "date": "2021-01-22",
+  "processed": "2021-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "fc6ecd5574323b75a27b1cd9087586a793675cc82c578d5350a06d9007617588"
+ },
+ "2021-02": {
+  "date": "2021-02-22",
+  "processed": "2021-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "43d11c032f8f160b4a2f75f58b3a66068e660e0748276102172a21d042926478"
+ },
+ "2021-03": {
+  "date": "2021-03-22",
+  "processed": "2021-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "1d3678ba7d1c0ed93188a2d71fa61126bc1fcdd1c2d6fc708d99dab40bc6dbbf"
+ },
+ "2021-04": {
+  "date": "2021-04-22",
+  "processed": "2021-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "2d374523c5ba3aa2c10a36d82c9a26014cfea1fc0d632874b2570ddb0ec063c8"
+ },
+ "2021-05": {
+  "date": "2021-05-22",
+  "processed": "2021-05-14",
+  "ice": 15405,
+  "marine": 16927,
+  "value": 0.9100844804159036,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "2779cb40f53d0d8b0446629deeca3e155700318c14f252d3e0bf06f929933306"
+ },
+ "2021-06": {
+  "date": "2021-06-22",
+  "processed": "2021-06-14",
+  "ice": 13084,
+  "marine": 16927,
+  "value": 0.7729662669108525,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "dadca4b6020ffc2f8fe21be76b823e3f44bd0529562f5834c02554ec06a0a681"
+ },
+ "2021-07": {
+  "date": "2021-07-22",
+  "processed": "2021-07-14",
+  "ice": 8898,
+  "marine": 16927,
+  "value": 0.525669049447628,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a2650bad62ed85a2bbb9b62f9b8bccd1944c1f6829476ec0163e8852f7bee29d"
+ },
+ "2021-08": {
+  "date": "2021-08-22",
+  "processed": "2021-08-14",
+  "ice": 5791,
+  "marine": 16927,
+  "value": 0.34211614580256394,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "d734007350e4748b498aaf7af9fe154d0e3e1857a6a4b132264c32efc2cc2d8e"
+ },
+ "2021-09": {
+  "date": "2021-09-22",
+  "processed": "2021-09-14",
+  "ice": 842,
+  "marine": 16927,
+  "value": 0.04974301411945413,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "260df0422a4828af8e25a224904f2e3e4d6357ed00506fff79010ce05931027a"
+ },
+ "2021-10": {
+  "date": "2021-10-22",
+  "processed": "2021-10-14",
+  "ice": 6490,
+  "marine": 16927,
+  "value": 0.3834111183316595,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "af89159af7fbc1506ad19659715b73309f87ab75ea72eb2ba81780ae86744b31"
+ },
+ "2021-11": {
+  "date": "2021-11-22",
+  "processed": "2021-11-14",
+  "ice": 16755,
+  "marine": 16927,
+  "value": 0.9898387192060022,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "e22c0822b0bb09fee874e7dfb2638cdd408fc67d3bdb702fb835b168122875a3"
+ },
+ "2021-12": {
+  "date": "2021-12-22",
+  "processed": "2021-12-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2021/ims2021349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "1aa64e608dfffbfde797d5c8d608d20ffb5ae9a7fd25e05afc8db8e754b31fb6"
+ },
+ "2022-01": {
+  "date": "2022-01-22",
+  "processed": "2022-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "052ab7fa21154ca1d7f279b7e5bbb317e401ac6564cd8e150b4deaf72d65720b"
+ },
+ "2022-02": {
+  "date": "2022-02-22",
+  "processed": "2022-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "0e7b2618e308f9131f4a4f36643ecbe2e67fab711be06a66324637ba8ed331e4"
+ },
+ "2022-03": {
+  "date": "2022-03-22",
+  "processed": "2022-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "c3f641907153eaf5cf38630b00f871d9d3770f45ce6d00aa1d83dc1eeab66dfc"
+ },
+ "2022-04": {
+  "date": "2022-04-22",
+  "processed": "2022-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a20108cfabd7b6ec9df32ad662179ce4b686332588f3441a13751cfe2169406f"
+ },
+ "2022-05": {
+  "date": "2022-05-22",
+  "processed": "2022-05-14",
+  "ice": 16871,
+  "marine": 16927,
+  "value": 0.9966916760205589,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "442acc94a4a6458cd36a67aacfae38ccb4aca96cc709542b7ce1472353379fcd"
+ },
+ "2022-06": {
+  "date": "2022-06-22",
+  "processed": "2022-06-14",
+  "ice": 11803,
+  "marine": 16927,
+  "value": 0.6972883558811367,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "5ada51577208c1b75bc58fb8eee3f9aa082923509fe614ca7ba9e4d5297abc10"
+ },
+ "2022-07": {
+  "date": "2022-07-22",
+  "processed": "2022-07-14",
+  "ice": 9383,
+  "marine": 16927,
+  "value": 0.554321498198145,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "bdb6b8f69a93d34f5f18fc1eda16e1ec05908b817bcbb9b7222b904d9216df00"
+ },
+ "2022-08": {
+  "date": "2022-08-22",
+  "processed": "2022-08-14",
+  "ice": 4048,
+  "marine": 16927,
+  "value": 0.23914456194245878,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "6e424a400215b7ff133294454eeb7900e182972fa8cd721b1053c56fa472b000"
+ },
+ "2022-09": {
+  "date": "2022-09-22",
+  "processed": "2022-09-14",
+  "ice": 492,
+  "marine": 16927,
+  "value": 0.029065989247947066,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "e378abdc5da394c4ba0b44e7d27bd6e5a7e203b76fb8fb22cb3f446c6180ffe3"
+ },
+ "2022-10": {
+  "date": "2022-10-22",
+  "processed": "2022-10-14",
+  "ice": 3705,
+  "marine": 16927,
+  "value": 0.21888107756838188,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "2756df403994696d59356fc6edbd66f1151b0df7fec5d26921c577872fa7646b"
+ },
+ "2022-11": {
+  "date": "2022-11-22",
+  "processed": "2022-11-14",
+  "ice": 16437,
+  "marine": 16927,
+  "value": 0.9710521651798901,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "b49cd61939acbf1c8d32626365b8c9fcbc6c438a7a1662a6b13c836bc30daf6d"
+ },
+ "2022-12": {
+  "date": "2022-12-22",
+  "processed": "2022-12-14",
+  "ice": 16630,
+  "marine": 16927,
+  "value": 0.9824540674661782,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2022/ims2022349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "4ea51a09e8f8a5b49318ff425886ec3115210c270124fb6935afcbba1131522d"
+ },
+ "2023-01": {
+  "date": "2023-01-22",
+  "processed": "2023-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "505c877d2b004f577001a873fb8d56ba79a94a941039b70c4eb510d2b18b1318"
+ },
+ "2023-02": {
+  "date": "2023-02-22",
+  "processed": "2023-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "400401cb7830663a2d26081630f98c5a6282055ec508f05a9262929a9de21598"
+ },
+ "2023-03": {
+  "date": "2023-03-22",
+  "processed": "2023-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "f1cd20811ce64e1ae00002b27a13366dbbdc29047fe732e6f3b37f211ff01aec"
+ },
+ "2023-04": {
+  "date": "2023-04-22",
+  "processed": "2023-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "285f3578f07af8eb71e56983c351ff5bd569e83c82d1fea88c44f77178d6e13f"
+ },
+ "2023-05": {
+  "date": "2023-05-22",
+  "processed": "2023-05-14",
+  "ice": 16441,
+  "marine": 16927,
+  "value": 0.9712884740355645,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "62348e85c0c758c34675b9c8a07ceef00c99dd4878c8d0e5d9361c5990d5ed7f"
+ },
+ "2023-06": {
+  "date": "2023-06-22",
+  "processed": "2023-06-14",
+  "ice": 14042,
+  "marine": 16927,
+  "value": 0.8295622378448633,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "2a5760b5830f4c2de8b368686dc17d0829e4c07f7ff39c433cc5b3b29055397b"
+ },
+ "2023-07": {
+  "date": "2023-07-22",
+  "processed": "2023-07-14",
+  "ice": 10796,
+  "marine": 16927,
+  "value": 0.6377976014651149,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "4e215821928d6811bb7e75ca6cf4b4a06f7ffe3efab66141b15c44392f24d2a9"
+ },
+ "2023-08": {
+  "date": "2023-08-22",
+  "processed": "2023-08-14",
+  "ice": 2998,
+  "marine": 16927,
+  "value": 0.1771134873279376,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "4ddcbe23d21ddee7305ad71f2429dec3c157280f655ad3057be7141acc2ce215"
+ },
+ "2023-09": {
+  "date": "2023-09-22",
+  "processed": "2023-09-14",
+  "ice": 89,
+  "marine": 16927,
+  "value": 0.0052578720387546525,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "050659bcade3f5d87fa7e6e52ff95fe802c3f7e033797c53f31a278d598bdb9c"
+ },
+ "2023-10": {
+  "date": "2023-10-22",
+  "processed": "2023-10-14",
+  "ice": 2873,
+  "marine": 16927,
+  "value": 0.16972883558811366,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "32234f2bc467321cb9524d9d1886abc85ad9d05b1f98cbeff2146c6e1db0badb"
+ },
+ "2023-11": {
+  "date": "2023-11-22",
+  "processed": "2023-11-14",
+  "ice": 13940,
+  "marine": 16927,
+  "value": 0.8235363620251669,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "0a3c8b237ed8104a4d5e4909673a4b89e4f35472589a926b6073629f47d7b6ef"
+ },
+ "2023-12": {
+  "date": "2023-12-22",
+  "processed": "2023-12-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2023/ims2023349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "78ff85d5ab0843dfe07b306fbfdd720d14dff5f454b46e18571bf77faab8f97a"
+ },
+ "2024-01": {
+  "date": "2024-01-22",
+  "processed": "2024-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "52dd8c996732ee4b16f0529ed80ef52b0f910f6dac8a84922fa1c52f9b62ad5d"
+ },
+ "2024-02": {
+  "date": "2024-02-22",
+  "processed": "2024-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "3c285753ce4036495448f25f5e635e924ccc8126bb29a55b2f730ea08544835d"
+ },
+ "2024-03": {
+  "date": "2024-03-22",
+  "processed": "2024-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024075_00UTC_4km_v1.3.asc.gz",
+  "sha256": "81cb74718c14d50ab09adfdbc218a2b16501016f45520710ef686c06d65f120c"
+ },
+ "2024-04": {
+  "date": "2024-04-22",
+  "processed": "2024-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024106_00UTC_4km_v1.3.asc.gz",
+  "sha256": "833ae4576f5070c47a55bb0d225edcbd4a54d8fb41a7412ac14ff1cc7c115e7a"
+ },
+ "2024-05": {
+  "date": "2024-05-22",
+  "processed": "2024-05-14",
+  "ice": 15835,
+  "marine": 16927,
+  "value": 0.935487682400898,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024136_00UTC_4km_v1.3.asc.gz",
+  "sha256": "513286d9c31b8c336a99e78ee90353efa68d1ba4ea0fadea6f31b31c825d09b4"
+ },
+ "2024-06": {
+  "date": "2024-06-22",
+  "processed": "2024-06-14",
+  "ice": 12673,
+  "marine": 16927,
+  "value": 0.7486855319903113,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024167_00UTC_4km_v1.3.asc.gz",
+  "sha256": "d1d8b610e6c4f4d2a2f5260f10633b16395260e4e11fe7af4fcf8e54cbb88a31"
+ },
+ "2024-07": {
+  "date": "2024-07-22",
+  "processed": "2024-07-14",
+  "ice": 10374,
+  "marine": 16927,
+  "value": 0.6128670171914693,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024197_00UTC_4km_v1.3.asc.gz",
+  "sha256": "468acf24d71065ad406e30b837f4f9c474a9626612a3da3cab56b2776185a333"
+ },
+ "2024-08": {
+  "date": "2024-08-22",
+  "processed": "2024-08-14",
+  "ice": 4780,
+  "marine": 16927,
+  "value": 0.28238908253086786,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024228_00UTC_4km_v1.3.asc.gz",
+  "sha256": "f891b52605d9897847160afefad3a054d313da92a25abd401848294d8e77b09d"
+ },
+ "2024-09": {
+  "date": "2024-09-22",
+  "processed": "2024-09-14",
+  "ice": 1317,
+  "marine": 16927,
+  "value": 0.07780469073078514,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024259_00UTC_4km_v1.3.asc.gz",
+  "sha256": "0c7314c1a8ff76c15476b8c7f2295e9e4103e54c8132acba3a3ea83b3befe0c4"
+ },
+ "2024-10": {
+  "date": "2024-10-22",
+  "processed": "2024-10-14",
+  "ice": 1658,
+  "marine": 16927,
+  "value": 0.09795002067702487,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024289_00UTC_4km_v1.3.asc.gz",
+  "sha256": "80315d7a45c33a8ec09d97f4b8a88ccc1027d313d8e2db58decd09a2cff622d4"
+ },
+ "2024-11": {
+  "date": "2024-11-22",
+  "processed": "2024-11-14",
+  "ice": 15747,
+  "marine": 16927,
+  "value": 0.9302888875760619,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024320_00UTC_4km_v1.3.asc.gz",
+  "sha256": "50e69b9bb31167c0d6901ddd02435a59af08dc245622896ea8aa0f441819b82e"
+ },
+ "2024-12": {
+  "date": "2024-12-22",
+  "processed": "2024-12-14",
+  "ice": 16744,
+  "marine": 16927,
+  "value": 0.9891888698528978,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2024/ims2024350_00UTC_4km_v1.3.asc.gz",
+  "sha256": "2415b9479dcf62e28c51f92d81208e45be1f21143a19893ce899e64c5607aef8"
+ },
+ "2025-01": {
+  "date": "2025-01-22",
+  "processed": "2025-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "62ca9fdd405d9b47e7a4c3ebb130fd79ddf6ba43da90dcf8e0c656727323e467"
+ },
+ "2025-02": {
+  "date": "2025-02-22",
+  "processed": "2025-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "f1c2130d17f49486b0f540b3f7c4ce30c3e0d028e62671a811371e262fa4e828"
+ },
+ "2025-03": {
+  "date": "2025-03-22",
+  "processed": "2025-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "df5f0526fe014d967e669f56cdfde283c3e0171a2d54550f7bc8f7ff0b939a69"
+ },
+ "2025-04": {
+  "date": "2025-04-22",
+  "processed": "2025-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "2b125941af394c7586953e602fc0a2cbf3f4a0a06415cbe236782b8ac4f38d64"
+ },
+ "2025-05": {
+  "date": "2025-05-22",
+  "processed": "2025-05-14",
+  "ice": 16403,
+  "marine": 16927,
+  "value": 0.969043539906658,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "c4303cf6537b065fc1d6afff54f32ecf445752fdfb6220563f313be472b2ed4f"
+ },
+ "2025-06": {
+  "date": "2025-06-22",
+  "processed": "2025-06-14",
+  "ice": 11588,
+  "marine": 16927,
+  "value": 0.6845867548886394,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "09226c2796d8b84f70532b6585dd3776ad2371a9f7489500284467e61f1860bd"
+ },
+ "2025-07": {
+  "date": "2025-07-22",
+  "processed": "2025-07-14",
+  "ice": 8420,
+  "marine": 16927,
+  "value": 0.49743014119454126,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a77efd80ae776f77049a0f10659c3cf76e28917d8773318cb3019fc2eb35e317"
+ },
+ "2025-08": {
+  "date": "2025-08-22",
+  "processed": "2025-08-14",
+  "ice": 2081,
+  "marine": 16927,
+  "value": 0.12293968216458911,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "c78b507a31cbbb23a460829af3dd4e26a28b8525a5a61ea09ea5b08655a0abb3"
+ },
+ "2025-09": {
+  "date": "2025-09-22",
+  "processed": "2025-09-14",
+  "ice": 1102,
+  "marine": 16927,
+  "value": 0.06510308973828795,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "adc91707321d7e1cbb7f73306bda42b33646e28d140060a63d9df3157b12f8b7"
+ },
+ "2025-10": {
+  "date": "2025-10-22",
+  "processed": "2025-10-14",
+  "ice": 204,
+  "marine": 16927,
+  "value": 0.012051751639392686,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "9ec0a45648631f0354b0a0750d70162cb4d4e9a78f4554a99728827de938b663"
+ },
+ "2025-11": {
+  "date": "2025-11-22",
+  "processed": "2025-11-14",
+  "ice": 16065,
+  "marine": 16927,
+  "value": 0.949075441602174,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "6fc94edd2821f153c7fa7f822f38aee14ba8df8dd3a29d06dfc677d0cee8cf37"
+ },
+ "2025-12": {
+  "date": "2025-12-22",
+  "processed": "2025-12-14",
+  "ice": 16925,
+  "marine": 16927,
+  "value": 0.9998818455721629,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2025/ims2025349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "7394d8de515ab471174ec75da94af188fb6d42012e1dd78098b77c3037f14a99"
+ },
+ "2026-01": {
+  "date": "2026-01-22",
+  "processed": "2026-01-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026015_00UTC_4km_v1.3.asc.gz",
+  "sha256": "e68a154094ce410ff99f204dda854c0fdfe1fae4395926ddda091d1857b28036"
+ },
+ "2026-02": {
+  "date": "2026-02-22",
+  "processed": "2026-02-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026046_00UTC_4km_v1.3.asc.gz",
+  "sha256": "7a7b8f9207963f4ae1780df4d2bb4e217935a7e6443eda0933853eeda78edd89"
+ },
+ "2026-03": {
+  "date": "2026-03-22",
+  "processed": "2026-03-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026074_00UTC_4km_v1.3.asc.gz",
+  "sha256": "17c1a48979118716fd80fc88c930d59c69ef8ec4d8101f7acd9296b61a56d3c6"
+ },
+ "2026-04": {
+  "date": "2026-04-22",
+  "processed": "2026-04-14",
+  "ice": 16927,
+  "marine": 16927,
+  "value": 1.0,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026105_00UTC_4km_v1.3.asc.gz",
+  "sha256": "6e68bcd5b0e5f491c7c9c4ddffc407ae5a43114b3fba596f4f3e4bbba89d7b50"
+ },
+ "2026-05": {
+  "date": "2026-05-22",
+  "processed": "2026-05-14",
+  "ice": 16370,
+  "marine": 16927,
+  "value": 0.9670939918473445,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026135_00UTC_4km_v1.3.asc.gz",
+  "sha256": "60dd15da5b5cc37bc3306b687c535b6f86bcf05ada60d2f4b979cb5f34a8ef38"
+ },
+ "2026-06": {
+  "date": "2026-06-22",
+  "processed": "2026-06-14",
+  "ice": 14454,
+  "marine": 16927,
+  "value": 0.853902049979323,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026166_00UTC_4km_v1.3.asc.gz",
+  "sha256": "f5e982ac4de18733106e3c52e09588c4687f09df082bc8ec74439a3410506a95"
+ },
+ "2026-07": {
+  "date": "2026-07-22",
+  "processed": "2026-07-14",
+  "ice": 11047,
+  "marine": 16927,
+  "value": 0.6526259821586814,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026196_00UTC_4km_v1.3.asc.gz",
+  "sha256": "b96d88f46bc6eba6a9f352a1b6287e5c2fff7ee9980d1d9ab934d6c410451a70"
+ },
+ "2026-08": {
+  "date": "2026-08-22",
+  "processed": "2026-08-14",
+  "ice": 5567,
+  "marine": 16927,
+  "value": 0.32888284988479943,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026227_00UTC_4km_v1.3.asc.gz",
+  "sha256": "a056477484254a4f748a109726fba9159fdec08fc80521649d3f51a51ea8e7f3"
+ },
+ "2026-09": {
+  "date": "2026-09-22",
+  "processed": "2026-09-14",
+  "ice": 287,
+  "marine": 16927,
+  "value": 0.01695516039463579,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026258_00UTC_4km_v1.3.asc.gz",
+  "sha256": "1b40108c6cfd615e508fbae82ce8c78e5c1cc7ff717acd47a26e2f15a1b1f3cb"
+ },
+ "2026-10": {
+  "date": "2026-10-22",
+  "processed": "2026-10-14",
+  "ice": 579,
+  "marine": 16927,
+  "value": 0.03420570685886454,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026288_00UTC_4km_v1.3.asc.gz",
+  "sha256": "de5de6cdd02a5248a117636abd9fcef73e07b5cc56c18c761d581f7e63d58a81"
+ },
+ "2026-11": {
+  "date": "2026-11-22",
+  "processed": "2026-11-14",
+  "ice": 16065,
+  "marine": 16927,
+  "value": 0.949075441602174,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026319_00UTC_4km_v1.3.asc.gz",
+  "sha256": "c03b860a3874c4dea8ce5f49697254a01dea86eb9d0922ef7ca0ab2bb800e028"
+ },
+ "2026-12": {
+  "date": "2026-12-22",
+  "processed": "2026-12-14",
+  "ice": 16914,
+  "marine": 16927,
+  "value": 0.9992319962190583,
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026349_00UTC_4km_v1.3.asc.gz",
+  "sha256": "d20ed21faca0e52b5802a0aaa8e1db03739de55e2076d94fdeb5ab58d63b951c"
+ }
+}

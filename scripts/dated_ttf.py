@@ -60,9 +60,11 @@ def outcome(data, target, origin):
     return dict(gap="Missing " + (origin if origin not in price else target) + " TTF")
 
 
-def prepare(data, target):
+def prepare(data, target, *, issue=None, inputs_only=False):
     origin = shift(target, -1)
     cutoff = origin + "-" + str(monthrange(*map(int, origin.split("-")))[1])
+    if issue is not None:
+        cutoff = min(cutoff, issue)
     price, ice = data["ttf"], data["ice"]
     row = dict(target=target, cutoff=cutoff)
 
@@ -80,7 +82,7 @@ def prepare(data, target):
         row["tieDate"] = data["tie"][last]["date"]
     else:
         return dict(**row, gap="Missing ice report")
-    label = outcome(data, target, origin)
+    label = {} if inputs_only else outcome(data, target, origin)
     if "gap" in label:
         return dict(**row, **label)
     features = [int(target[-2:]) == i for i in range(1, 13)]
@@ -132,6 +134,10 @@ def run(data):
             if year >= 2015:
                 rows.append(row if "gap" in row else predict(history, row))
             history.append(row)
+    return summarize(rows)
+
+
+def summarize(rows):
     calls = [r for r in rows if "actual" in r]
 
     def difference(r):
@@ -139,7 +145,7 @@ def run(data):
 
     gains = [
         sum(difference(r) for r in calls if r["target"].startswith(str(y)))
-        for y in range(2015, 2026)
+        for y in sorted({r["target"][:4] for r in rows})
     ]
     p = sum(
         sum(a * b for a, b in zip(signs, gains, strict=True)) >= sum(gains)

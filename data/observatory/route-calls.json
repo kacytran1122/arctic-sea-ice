@@ -1,0 +1,20 @@
+{
+ "2027-01": {
+  "target": "2027-01",
+  "cutoff": "2026-12-29",
+  "priceMonth": "2026-11",
+  "iceMonth": "2026-11",
+  "priceDate": "2026-12-23",
+  "priceSource": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20261223Newsletter.pdf#page=19",
+  "iceSource": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ims2026319_00UTC_4km_v1.3.asc.gz",
+  "iceDate": "2026-11-22",
+  "cover": 0.949075441602174,
+  "priorCover": 0.949075441602174,
+  "priorDate": "2025-11-22",
+  "base": false,
+  "ice": false,
+  "n": 165,
+  "through": "2026-12-23",
+  "issued": "2026-12-29T02:04:09.698242+00:00"
+ }
+}
