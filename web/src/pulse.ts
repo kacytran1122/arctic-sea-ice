@@ -1,4 +1,4 @@
-import { trialView, type Trial } from "./trial";
+import { bindCheckpoints, trialView, type Trial } from "./trial";
 import { researchPaper, livePaper, type Book } from "./paper";
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
@@ -1144,8 +1144,10 @@ function banner() {
   const trial = get("trial252");
   trial.hidden = box.hidden;
   if (!trial.hidden) {
+    const step = trial.querySelector<HTMLButtonElement>('[data-step][aria-pressed="true"]')?.dataset.step;
     const wasOpen = trial.querySelector("details")?.open;
     trial.innerHTML = trialView(live ?? undefined, error, fmt);
+    bindCheckpoints(trial, step);
     if (wasOpen) trial.querySelector("details")?.setAttribute("open", "");
   }
   if (!live) {

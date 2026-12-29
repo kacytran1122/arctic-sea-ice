@@ -225,22 +225,55 @@
   font-weight: 500;
   letter-spacing: 0;
 }
-.trialGrid {
+.stepHead,
+.stepTabs {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.stepTabs {
   display: grid;
-  grid-template-columns: repeat(84, 1fr);
-  gap: 3px;
-  margin: 10px 0 14px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  background: #f2f4fb;
+  padding: 4px;
+  border-radius: 10px;
+  margin: 0 0 6px;
 }
-.trialGrid i {
-  background: #e2e5f1;
-  height: 8px;
+.stepTabs button {
+  font-size: 14px;
+  font-weight: 650;
+  position: relative;
+  padding: 0;
+}
+.stepTabs button:hover {
+  background: #e4e8f9;
+}
+.stepTabs button[aria-pressed="true"] {
+  color: var(--accent);
+  background: white;
+  box-shadow: 0 1px 4px #1a235022;
+}
+.stepTabs button span {
+  height: 3px;
+  background: #d6dbed;
   border-radius: 2px;
+  position: absolute;
+  bottom: 5px;
+  left: 12%;
+  right: 12%;
 }
-.trialGrid .done {
-  background: #304ac5;
+.stepTabs em {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
 }
-.trialGrid .pending {
-  background: #db8738;
+[data-score] small {
+  display: block;
+  margin-top: 10px;
 }
 .trialLine {
   display: grid;
@@ -253,7 +286,7 @@
   overflow-wrap: anywhere;
 }
 .trialLine:first-of-type,
-.trialGrid + .trialLine {
+[data-score] > .trialLine:first-child {
   font-size: 12px;
   color: var(--muted);
 }
@@ -261,15 +294,8 @@
   text-align: left;
 }
 @media (max-width: 620px) {
-  .trialGrid {
-    grid-template-columns: repeat(42, 1fr);
-    gap: 2px;
-  }
-  .trialGrid i {
-    height: 6px;
-  }
   .trialLine,
-  .trialGrid + .trialLine {
+  [data-score] > .trialLine:first-child {
     font-size: clamp(10px, 3vw, 13px);
   }
 }
