@@ -465,6 +465,10 @@
    {
     "eta": "2027-01-14T09:00:00+00:00",
     "seen": "2026-12-28T11:15:52+00:00"
+   },
+   {
+    "eta": "2027-01-14T07:00:00+00:00",
+    "seen": "2026-12-29T10:55:26+00:00"
    }
   ],
   "9338797 pyeongtaek-lng": [
@@ -478,102 +482,108 @@
     "eta": "2027-01-07T01:00:00+00:00",
     "seen": "2026-12-28T11:15:54+00:00"
    }
+  ],
+  "9373010 pyeongtaek-lng": [
+   {
+    "eta": "2027-01-28T06:01:00+00:00",
+    "seen": "2026-12-29T10:55:32+00:00"
+   }
   ]
  },
  "checks": {
   "yamal-lng": {
-   "checked": "2026-12-29T03:42:35+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:53:59+00:00",
+   "failed": false,
    "count": 20
   },
   "beihai-lng": {
-   "checked": "2026-12-29T03:42:40+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:05+00:00",
+   "failed": false,
    "count": 0
   },
   "dalian-lng": {
-   "checked": "2026-12-29T03:42:46+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:11+00:00",
+   "failed": false,
    "count": 1
   },
   "dapeng-lng": {
-   "checked": "2026-12-29T03:42:52+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:17+00:00",
+   "failed": false,
    "count": 1
   },
   "rudong-lng": {
-   "checked": "2026-12-29T03:42:58+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:23+00:00",
+   "failed": false,
    "count": 0
   },
   "tianjin-lng": {
-   "checked": "2026-12-29T03:43:04+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:28+00:00",
+   "failed": false,
    "count": 0
   },
   "yangshan-lng": {
-   "checked": "2026-12-29T03:43:09+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:34+00:00",
+   "failed": false,
    "count": 0
   },
   "zhuhai-lng": {
-   "checked": "2026-12-29T03:43:15+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:40+00:00",
+   "failed": false,
    "count": 0
   },
   "futtsu-lng": {
-   "checked": "2026-12-29T03:43:21+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:46+00:00",
+   "failed": false,
    "count": 0
   },
   "higashi-ohgishima-lng": {
-   "checked": "2026-12-29T03:43:27+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:52+00:00",
+   "failed": false,
    "count": 25
   },
   "negishi-lng": {
-   "checked": "2026-12-29T03:43:33+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:54:57+00:00",
+   "failed": false,
    "count": 10
   },
   "senboku-lng": {
-   "checked": "2026-12-29T03:43:39+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:03+00:00",
+   "failed": false,
    "count": 0
   },
   "shin-minato-lng": {
-   "checked": "2026-12-29T03:43:45+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:09+00:00",
+   "failed": false,
    "count": 0
   },
   "sodegaura-lng": {
-   "checked": "2026-12-29T03:43:50+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:15+00:00",
+   "failed": false,
    "count": 0
   },
   "tobata-lng": {
-   "checked": "2026-12-29T03:43:56+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:21+00:00",
+   "failed": false,
    "count": 0
   },
   "incheon-lng": {
-   "checked": "2026-12-29T03:44:02+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:26+00:00",
+   "failed": false,
    "count": 6
   },
   "pyeongtaek-lng": {
-   "checked": "2026-12-29T03:44:08+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:32+00:00",
+   "failed": false,
    "count": 2
   },
   "samcheok-lng": {
-   "checked": "2026-12-29T03:44:14+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:38+00:00",
+   "failed": false,
    "count": 0
   },
   "tongyeong-lng": {
-   "checked": "2026-12-29T03:44:19+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:44+00:00",
+   "failed": false,
    "count": 0
   },
   "9737187": {
@@ -657,18 +667,18 @@
    "count": 4
   },
   "jp/-1": {
-   "checked": "2026-12-29T03:44:26+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:50+00:00",
+   "failed": false,
    "count": 0
   },
   "jp/0": {
-   "checked": "2026-12-29T03:44:27+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:52+00:00",
+   "failed": false,
    "count": 0
   },
   "jp/1": {
-   "checked": "2026-12-29T03:44:29+00:00",
-   "failed": true,
+   "checked": "2026-12-29T10:55:53+00:00",
+   "failed": false,
    "count": 0
   },
   "9629598": {
