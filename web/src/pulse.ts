@@ -1369,9 +1369,9 @@ function render() {
   get("paperLive").hidden = !forward;
   if (forward) {
     const el = get("paperLive");
-    const expanded = el.querySelector("details")?.open;
+    const expanded = Array.from(el.querySelectorAll("details"), (d) => d.open);
     el.innerHTML = livePaper(live?.paper, !!live?.paperFailed, fmt);
-    if (expanded) el.querySelector("details")?.setAttribute("open", "");
+    el.querySelectorAll("details").forEach((d, i) => (d.open = expanded[i] ?? false));
   }
 
   get("five").hidden = !five;

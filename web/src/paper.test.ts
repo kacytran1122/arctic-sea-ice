@@ -52,3 +52,11 @@ it("reports stops independently of the unscaled book", () => {
   expect(html).toContain("47.000");
   expect(livePaper(book, true, String)).not.toContain("€1.530");
 });
+it("keeps no-stop results separate from full-size P&L", () => {
+  const sized = { ...order, net: [2, -2, -2, 2], sizing: { size: 0.25, net: [0.5, -0.5, -0.5, 0.5] } };
+  const html = livePaper({ ...sample, orders: { "2026-12-28": sized } }, false, String);
+  expect(html).toContain("€0.500");
+  expect(html).toContain("€2.000");
+  expect(html).toContain("0.250 MWh");
+  expect(researchPaper()).toContain("3 of 7 years");
+});

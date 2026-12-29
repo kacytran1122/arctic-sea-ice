@@ -142,3 +142,7 @@
     right: -53px;
   }
 }
+.paper .fixedLead {
+  background: #edf0ff;
+  font-weight: 700;
+}

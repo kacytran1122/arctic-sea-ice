@@ -67,11 +67,10 @@ def simulate(p, days, signs, params, stop, scale):
     )
 
 
-def backtest():
+def sample():
     root = study.ROOT / "data/gaspulse"
     rows = json.loads((root / "adaptive.json").read_text())
     picks = json.loads((root / "selector.json").read_text())
-    baseline = json.loads(paper.CARD.read_text())
     market = study.daily["fetch"](study.END + study.DAY)
     days = [str(d) for d in market if d.year >= 2020]
     prices = list(market.values())
@@ -89,6 +88,13 @@ def backtest():
             [1 if v else -1 for v in (r["base"], r["fixed"], r["signal"], picks[d]["signal"])]
         )
         params.append(sizing(prices[offset + i - 20 : offset + i + 1]))
+
+    return p, days, signs, params
+
+
+def backtest():
+    p, days, signs, params = sample()
+    baseline = json.loads(paper.CARD.read_text())
 
     def run(stop, scale):
         return simulate(p, days, signs, params, stop, scale)

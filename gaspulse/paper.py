@@ -119,6 +119,11 @@ def update(report, market, now):
     ):
         risk.lock(orders[key], [market[d] for d in days[-21:]], now)
 
+        if "risk" in orders[key]:
+            orders[key].setdefault(
+                "sizing", dict(locked=now.isoformat(), size=orders[key]["risk"]["size"])
+            )
+
     def quote(symbol, d):
         tag = f"{symbol}/{d}"
         if tag not in quotes and tag not in paper["missing"]:
@@ -145,6 +150,7 @@ def update(report, market, now):
         if "net" not in o:
             o.pop("open", None)
             o.pop("mark", None)
+            o.get("sizing", {}).pop("open", None)
         d = date.fromisoformat(origin)
         if d not in market:
             paper["missing"].append(origin)
@@ -176,6 +182,10 @@ def update(report, market, now):
         o["net" if "exitDay" in o else "open"] = [
             round(s * (mark - entry) - COST, 3) for s in o["sides"]
         ]
+        if "sizing" in o:
+            field = "net" if "net" in o else "open"
+            scaled = o["sizing"]
+            scaled[field] = [round(scaled["size"] * v, 8) for v in o[field]]
     report["paperFailed"] = bool(paper["missing"])
 
 
