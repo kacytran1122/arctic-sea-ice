@@ -2,6 +2,8 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
+[What if we reverse calls from 50% to below 55%?](docs/gaspulse-reverse.md) We got 746 of 1,246 right (59.9%). We beat 57.2% in 695 of 995 windows. We chose the range after seeing historical results, so we track both directions live.
+
 [How often was 52.1% right?](docs/gaspulse-daily-replay.md) We got 11 of 23 right across 1,246 daily forecasts. We could replay the price rule across all 995 windows. None of those 23 calls had enough dated contract history to repeat both live checks.
 
 The [daily direction forecast](docs/gaspulse-matched.md) checks the continuous Yahoo Finance price against dated NYMEX contracts from the same provider. This series includes low-confidence calls and is scored separately from the selective model.

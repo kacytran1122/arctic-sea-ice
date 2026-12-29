@@ -1,5 +1,7 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import snapshot from "../../data/observatory/gaspulse.json";
+import reverse from "../data/reverse.json";
 import replay from "../data/daily_replay.json";
 import cal from "../data/calibration.json";
 import learned from "../data/accuracy.json";
@@ -31,6 +33,7 @@ type Matched = {
   result?: { actual: boolean; end: string; checked: string };
 };
 type Log = {
+  reverse?: Record<string, { issued: string; signal: boolean }>;
   matched?: Record<string, Matched>;
   matchedFailed?: boolean;
   calibrationFailed?: boolean;
@@ -776,7 +779,7 @@ function dailyReplay() {
   const dates = checkpoint.all.curve;
   const last = dates.length - 1;
   const box = get("dailyReplay");
-  box.innerHTML = `<div class="heading"><h2>How often was 52.1% right?</h2><small>Daily model · 2022–26</small></div>
+  box.innerHTML = `<div class="heading"><h2>Accuracy by confidence</h2><small>Daily model · 2022–26</small></div>
  <div class="dailyGrid"><div id="compareDaily">${groups
    .map(([key, label], i) => {
      const { hits, n } = replay[key];
@@ -830,6 +833,57 @@ function dailyReplay() {
     `We could check both contract dates for ${replay.verified.n} of ${replay.all.n.toLocaleString("en-US")} calls. None showed 52.1%. Yahoo lacked most expired contracts. We can test direction, but we can’t tell which calls would have passed the live checks.`;
 }
 dailyReplay();
+function reversalView() {
+  const { curve, n, base, hits, band, changed, above, originalAbove, wins, ties, gain } = reverse;
+  const last = curve.length - 1;
+  const dates = checkpoint.all.curve;
+  const x = (i: number) => 4 + (392 * i) / last;
+  const y = (k: number) => 8 + ((75 - (100 * k) / 252) * 150) / 35;
+  const line = (col: number) =>
+    curve.map((p, i) => (i ? "L" : "M") + x(i).toFixed(2) + " " + y(p[col]!).toFixed(2)).join("");
+  const stat = (label: string, a: string, b: string) =>
+    `<div class="pairStat"><span>${label}</span><span>${a}</span><b>${b}</b></div>`;
+  const box = get("reverseView");
+  box.innerHTML = `<div class="heading"><h2>Does reversing 50–55% calls help?</h2><small>2022–26 · ${n.toLocaleString("en-US")} calls</small></div>
+ <div class="dailyGrid"><div>
+ <div class="pairRate">${pct(hits, n)} <span>${hits - base} more correct calls</span></div>
+ ${stat("", "Original", "Reversal")}
+ ${stat("All calls", pct(base, n), pct(hits, n))}
+ ${stat("50–55% only", pct(changed - band, changed), pct(band, changed))}
+ ${stat("Windows above 57.2%", originalAbove + " / " + curve.length, above + " / " + curve.length)}
+ <p>We picked this range after seeing the results. The gain could be luck.</p></div>
+ <div>
+ <div class="plotLegend"><span>Reversal</span><span class="allDates">Original</span><span>57.2% target</span></div>
+ <div class="plotArea"><div class="ticksY"><span>75%</span><span>40%</span></div>
+ <div class="trace"><svg viewBox="0 0 400 166" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 8H400 M0 158H400" stroke="#e0e3ee"/>
+ <path d="M0 ${y(0.572 * 252)}H400" stroke="#b64e22" stroke-width="1.6" stroke-dasharray="5 4"/>
+ <path d="${line(0)}" stroke="#8d97b2" fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+ <path d="${line(1)}" stroke="#304ac5" fill="none" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+ <line id="flipLine" y1="0" y2="166" stroke="#7480ad"/><circle id="flipDot" r="4" fill="#304ac5" stroke="white"/>
+ </svg><input type="range" min="0" max="${last}" value="${last}" aria-label="Compare 252-day windows"></div></div>
+ <div class="plotDates"><span>${fmt(String(dates[0]![1]))}</span><span>${fmt(String(dates[last]![1]))}</span></div>
+ <div class="readout" id="flipRead"></div></div></div>
+ <details><summary>How we tested it</summary>
+ <p>We reversed ${changed} calls at 50% confidence up to, but excluding, 55%. We kept the rest. We got ${band} reversed calls right and ${hits} right overall.</p>
+ <p>Each window covers 252 trading days. We beat the original in ${wins}, tied in ${ties} and lost in ${curve.length - wins - ties}. Adjacent windows share 251 days.</p>
+ <p>95% range for the gain · ${gain.map((v) => v.toFixed(1)).join(" to ")} percentage points. We replayed prices. Most expired contracts were unavailable for the live checks.</p>
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-reverse.md">Test rules</a></details>`;
+  const slider = box.querySelector("input")!;
+  slider.oninput = () => {
+    const i = slider.valueAsNumber;
+    const [a, b, c] = curve[i]!;
+    const period = fmt(String(dates[i]![0])) + " – " + fmt(String(dates[i]![1]));
+    const rates = "Reversal " + pct(b!, 252) + " · Original " + pct(a!, 252);
+    get("flipRead").innerHTML = `<span>${period}</span><b>${rates}</b>`;
+    slider.setAttribute("aria-valuetext", period + ", " + rates + ", " + c + " reversed");
+    for (const key of ["x1", "x2"]) get("flipLine").setAttribute(key, String(x(i)));
+    get("flipDot").setAttribute("cx", String(x(i)));
+    get("flipDot").setAttribute("cy", String(y(b!)));
+  };
+  slider.dispatchEvent(new Event("input"));
+}
+reversalView();
 
 function gateView() {
   const { base, n, signal, changed, disagreements, years } = gate;
@@ -934,12 +988,17 @@ function expected(row: Matched) {
 }
 function banner() {
   const box = get("forecastBanner");
-  box.hidden = !(research || forward) || !live;
-  if (box.hidden || !live) return;
+  box.hidden = !(research || forward);
+  if (!live) {
+    box.textContent = error ? "Live prices unavailable. Retry below." : "Checking the latest forecast…";
+    return;
+  }
+  if (box.hidden) return;
   const latest = Object.entries(live.matched ?? {}).sort(([a], [b]) => b.localeCompare(a))[0];
   box.classList.toggle("contract", !!latest);
   if (latest) {
     const [origin, r] = latest;
+    const alt = live.reverse?.[origin];
     const label = r.suspended
       ? "Suspended"
       : r.result
@@ -953,8 +1012,9 @@ function banner() {
       { length: 7 },
       (_, i) => `<i class="${i < r.progress ? "filled" : ""}"></i>`,
     ).join("");
-    box.innerHTML = `<div><span>${label} TTF · 7 sessions</span><b>${direction(r.signal)}</b><span>${fmt(r.issued)} · ${r.issued.slice(11, 16)} UTC</span></div>
-   <div><span>Est. confidence</span><b>${pct(r.confidence, 1)}</b><span>${r.hits} / ${r.n} right in similar markets</span></div>
+    const verdict = (call: boolean) => (r.result ? (r.result.actual === call ? "Correct" : "Incorrect") : "");
+    box.innerHTML = `<div><span>${label} TTF · Original</span><b>${direction(r.signal)}</b><span>${pct(r.confidence, 1)} confidence · ${verdict(r.signal) || fmt(r.issued)}</span></div>
+    <div><span>Reversal test · 7 sessions</span><b>${alt ? direction(alt.signal) : "No paired call"}</b><span>${alt ? verdict(alt.signal) || (alt.signal === r.signal ? "Kept" : "Reversed") + " · " + alt.issued.slice(11, 16) + " UTC" : "Waiting for the next close"}</span></div>
    <div><span>${outcome(r)}</span><div class="sessions" aria-hidden="true">${steps}</div>
    <strong>${r.suspended ? "Reference price revised" : r.result ? "Closed " + fmt(r.result.end) : r.progress === 7 ? "Awaiting contract match" : "Est. close · " + fmt(r.target)}</strong>
    <span>${r.result ? "Scored " + fmt(r.result.checked) : r.suspended ? "Scoring paused" : "Est. check · " + expected(r) + " · 03:17 UTC"}</span></div>`;
@@ -1026,21 +1086,33 @@ function accuracyLedger(log: Log) {
       : "—";
   const daily = Object.entries(log.matched ?? {}).sort(([a], [b]) => b.localeCompare(a));
   const scored = daily.filter(([, r]) => r.result);
-  const dailyHits = scored.filter(([, r]) => r.signal === r.result!.actual).length;
+
+  const pairs = scored.filter(([day]) => log.reverse?.[day]);
+  const pairedRate = (trial: boolean) =>
+    pairs.length
+      ? pct(
+          pairs.filter(([day, r]) => (trial ? log.reverse![day]!.signal : r.signal) === r.result!.actual)
+            .length,
+          pairs.length,
+        )
+      : "Pending";
   const dailyTable = daily.length
-    ? `<div class="heading"><h2>Daily forecast log</h2><small>${scored.length ? pct(dailyHits, scored.length) + " correct" : "No results yet"}</small></div>
- <div class="logrow labels"><span>Close</span><span>Direction</span><span>Conf.</span><span>Result</span></div>
+    ? `<div class="heading"><h2>Daily forecast log</h2><small>${pairs.length ? pairs.length + " paired results" : "Waiting for the first result"}</small></div>
+ ${pairs.length ? `<div class="pairStat"><span>Accuracy</span><span>Original · ${pairedRate(false)}</span><b>Reversal · ${pairedRate(true)}</b></div>` : ""}
+ <div class="logrow labels"><span>Close</span><span>Original</span><span>Reversal</span><span>Status</span></div>
  ${daily
    .slice(0, 10)
-   .map(
-     ([day, r]) =>
-       `<div class="logrow"><span>${fmt(day)}<small>${r.contract}</small></span><span>${direction(r.signal)}</span><b>${pct(r.confidence, 1)}</b><span>${outcome(r)}<small>${r.result ? fmt(r.result.end) : r.suspended ? "" : "Est. " + fmt(r.target)}</small></span></div>`,
-   )
+   .map(([day, r]) => {
+     const alt = log.reverse?.[day];
+     const call = (signal: boolean) =>
+       `<span>${signal ? "Higher" : "Flat or down"}<small>${r.result ? (signal === r.result.actual ? "Correct" : "Incorrect") : ""}</small></span>`;
+     return `<div class="logrow"><span>${fmt(day)}<small>${pct(r.confidence, 1)}</small></span>${call(r.signal)}${alt ? call(alt.signal) : "<span>No pair</span>"}<span>${r.result ? "Scored" : outcome(r)}<small>${r.result ? fmt(r.result.end) : r.suspended ? "" : "Est. " + fmt(r.target)}</small></span></div>`;
+   })
    .join("")}
  <small>We match Yahoo’s TTF price to a NYMEX contract. The month can change. <a href="/data/gaspulse.json">Full log</a></small>
  ${log.matchedFailed ? "<small>Contract check unavailable</small>" : ""}
- <details><summary>How forecasts are scored</summary><p>We compare the starting price with the seventh close. We estimate confidence from similar calls and adjust it toward 50%. We show all daily calls. The selective model needs 30 matches and 60% raw confidence.</p><p>Dates are estimates. Holidays and data delays can shift results.</p></details>`
-    : "";
+ <details><summary>How forecasts are scored</summary><p>We compare the starting price with the seventh close. The test reverses calls from 50% up to, but excluding, 55%. Both columns use the same result. Confidence belongs to the original. We estimate confidence from similar calls and adjust it toward 50%. We show all daily calls. The selective model needs 30 matches and 60% raw confidence.</p><p>Dates are estimates. Holidays and data delays can shift results.</p></details>`
+    : "<p>No daily calls yet. We need a matching contract price.</p>";
   get("selectLive").innerHTML =
     `${dailyTable}${decision?.signal != null && challenge?.signal != null ? `<p>Raw confidence · ${pct(decision.estimate, 1)} &nbsp; Challenger · ${direction(challenge.signal)} (${pct(challenge.confidence!, 1)})</p>` : ""}
 <div class="heading picks"><h2>Selective model</h2><small>${done.length} settled · ${records.length - issued.length} abstentions</small></div>
@@ -1236,12 +1308,22 @@ window.addEventListener("hashchange", () => {
 get("retry").onclick = () => void check();
 async function check() {
   try {
-    const r = await fetch("/data/gaspulse.json", { cache: "no-store" });
+    const r = await fetch("/data/gaspulse.json", { cache: "no-store", signal: AbortSignal.timeout(12000) });
     if (!r.ok) throw Error();
-    live = (await r.json()) as Log;
+    const next = (await r.json()) as Log;
+    if (
+      !next?.calls ||
+      !next.scores ||
+      !next.close ||
+      !Array.isArray(next.missing) ||
+      !Number.isFinite(Date.parse(next.checked))
+    )
+      throw Error();
+    live = next;
     error = false;
   } catch {
     error = true;
+    live ??= snapshot as unknown as Log;
   }
   get("retry").hidden = !error;
   banner();

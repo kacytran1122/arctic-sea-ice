@@ -1498,3 +1498,65 @@ td small {
     height: 90px;
   }
 }
+#reverseView {
+  padding: 22px 22px 0;
+  border-radius: 14px;
+  margin-bottom: 6px;
+}
+#reverseView details {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+#reverseView .readout {
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 13px;
+}
+#reverseView p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+#reverseView .dailyGrid {
+  align-items: center;
+}
+.pairStat {
+  display: grid;
+  grid-template-columns: 1.6fr 0.8fr 1fr;
+  gap: 5px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  align-items: center;
+}
+.pairStat :not(:first-child) {
+  text-align: right;
+}
+.pairStat b,
+.pairRate {
+  color: var(--accent);
+}
+.pairRate {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pairRate span {
+  font-size: 14px;
+  font-weight: 550;
+}
+#selectLive .pairStat + .pairStat {
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) {
+  #reverseView {
+    padding: 14px 14px 0;
+  }
+  .pairStat {
+    font-size: 12px;
+  }
+  #reverseView .plotLegend {
+    flex-wrap: wrap;
+  }
+}

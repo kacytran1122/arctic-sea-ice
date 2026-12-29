@@ -163,6 +163,7 @@ def monitor():
         hybrid,
         matched,
         regime,
+        reverse,
         selective,
     )
     from .agent import lock
@@ -259,6 +260,7 @@ def monitor():
             print("::warning::Calibration unavailable", type(e).__name__)
         try:
             matched.update(report, history, datetime.now(UTC))
+            reverse.update(report, history, datetime.now(UTC))
         except (
             ValueError,
             TypeError,

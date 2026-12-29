@@ -24,27 +24,39 @@
       <div class="top">
         <div>
           <div class="kicker">Dutch TTF futures</div>
-          <h1>Five signals vs seasonality</h1>
+          <h1>Will gas prices rise?</h1>
         </div>
       </div>
       <div id="forecastBanner" aria-live="polite"></div>
       <div id="research">
-        <section id="dailyReplay" class="comparison" aria-label="Daily forecast backtest"></section>
-        <details>
-          <summary>How we counted</summary>
+        <section id="reverseView" class="comparison" aria-label="Reversal backtest">
+          <h2>Reversing 50–55% calls</h2>
           <p>
-            The live estimate uses up to 126 past calls in similar markets. Here we count how often the model
-            showed the same confidence. We replayed 1,246 daily calls from 2022 to 2026. We used only results
-            known by each close. A match means the confidence rounded to 52.1%. We count each date once.
+            59.9% right across 1,246 calls. The original got 56.6% right. We picked the range after seeing
+            past results.
           </p>
-          <p>
-            Each window covers 252 trading days. The next one drops one day and adds one. We resampled blocks
-            of 21 days 10,000 times to estimate uncertainty.
-          </p>
-          <p id="matchCoverage"></p>
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-daily-replay.md"
-            >Test rules</a
-          >
+          <a href="/data/gaspulse.json">Latest forecast log</a>
+        </section>
+        <details id="confidenceHistory">
+          <summary>How often was 52.1% right?</summary>
+          <section id="dailyReplay" class="comparison" aria-label="Daily forecast backtest"></section>
+          <details>
+            <summary>How we counted</summary>
+            <p>
+              The live estimate uses up to 126 past calls in similar markets. Here we count how often the
+              model showed the same confidence. We replayed 1,246 daily calls from 2022 to 2026. We used only
+              results known by each close. A match means the confidence rounded to 52.1%. We count each date
+              once.
+            </p>
+            <p>
+              Each window covers 252 trading days. The next one drops one day and adds one. We resampled
+              blocks of 21 days 10,000 times to estimate uncertainty.
+            </p>
+            <p id="matchCoverage"></p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-daily-replay.md"
+              >Test rules</a
+            >
+          </details>
         </details>
         <details id="older">
           <summary>What if we skip low-confidence calls?</summary>
