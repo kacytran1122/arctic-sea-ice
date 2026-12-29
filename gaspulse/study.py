@@ -114,6 +114,7 @@ def update(report, market, features, now):
     positions = {str(t): i for i, t in enumerate(days)}
     scores = report["scores"]
     report["blocked"] = 0
+    report["blockedDates"] = []
     for key, call in report["calls"].items():
         i = positions.get(key)
         settled = scores.setdefault(key, {})
@@ -121,6 +122,7 @@ def update(report, market, features, now):
             continue
         if i is None or daily["fingerprint"](float(prices[i])) != call["anchor"]:
             report["blocked"] += 1
+            report["blockedDates"].append(key)
             continue
         for h in H:
             if str(h) not in settled and i + h < len(days):
@@ -173,6 +175,9 @@ def monitor():
     now = datetime.now(UTC)
     report = json.loads(LIVE.read_text()) if LIVE.exists() else dict(calls={}, scores={})
     features = json.loads(FEATURES.read_text())
+    # A failed attempt must not move the last successful refresh forward.
+    if report.get("checked") and report.get("failed") is False:
+        report.setdefault("lastSuccess", report["checked"])
     report.update(checked=now.isoformat(), failed=True)
     try:
         history = daily["fetch"](now.date())
@@ -290,6 +295,8 @@ def monitor():
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)
     report["checked"] = datetime.now(UTC).isoformat()
+    if not report["failed"]:
+        report["lastSuccess"] = report["checked"]
     write(LIVE, report)
 
 

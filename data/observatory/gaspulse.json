@@ -9,6 +9,9 @@
   }
  },
  "blocked": 1,
+ "blockedDates": [
+  "2026-12-28"
+ ],
  "calls": {
   "2026-12-28": {
    "anchor": "8d47c6cbbd52c935a5517a92cb720500b4ada2ab66ceb4e858228acd821f3740",
@@ -232,9 +235,10 @@
    }
   }
  },
- "checked": "2026-12-29T07:14:28.797209+00:00",
+ "checked": "2026-12-29T07:27:12.755656+00:00",
  "close": "2026-12-28",
  "failed": false,
+ "lastSuccess": "2026-12-29T07:27:12.755656+00:00",
  "marketState": {
   "day": "2026-12-28",
   "state": "nonpositive-elevated"

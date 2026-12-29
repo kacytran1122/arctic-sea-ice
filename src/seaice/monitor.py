@@ -75,6 +75,26 @@ def fetch(path):
         return response.read()
 
 
+def verify_gaspulse(public, expected, now):
+    if public != expected:
+        raise ValueError("Published GasPulse ledger differs from the committed data")
+    if public.get("failed"):
+        raise ValueError("Latest TTF fetch failed")
+    success = datetime.fromisoformat(public.get("lastSuccess") or public["checked"])
+    if not 0 <= (now - success).total_seconds() <= 12 * 3600:
+        raise ValueError("GasPulse refresh overdue")
+    if not 1 <= (now.date() - date.fromisoformat(public["close"])).days <= 5:
+        raise ValueError("TTF close missing or not final")
+    if public.get("matchedFailed") or public.get("adaptiveFailed") or public.get("selectorFailed"):
+        raise ValueError("Live TTF forecast or contract check failed")
+    for day, row in public.get("matched", {}).items():
+        if row.get("suspended"):
+            print(f"::warning::TTF forecast suspended for {day}")
+        if row.get("result") and (row["progress"] != 7 or row["result"]["end"] <= day):
+            raise ValueError("Inconsistent TTF settlement")
+    print(f"GasPulse price history through {public['close']}, refreshed {success.isoformat()}")
+
+
 def main():
     import sys
 
@@ -85,11 +105,13 @@ def main():
         return
     for attempt in range(3):
         try:
-            if (
-                b"GasPulse" not in fetch("/")
-                or not json.loads(fetch("/data/gaspulse.json"))["checked"]
-            ):
+            if b"GasPulse" not in fetch("/"):
                 raise ValueError("Homepage unavailable")
+            verify_gaspulse(
+                json.loads(fetch("/data/gaspulse.json")),
+                json.loads((paths.ROOT / "data/observatory/gaspulse.json").read_text()),
+                datetime.now(UTC),
+            )
             site = json.loads(fetch("/data/site.json"))
             maps = json.loads(fetch("/data/maps.json"))
             if b"GasPulse" not in fetch("/arctic/"):

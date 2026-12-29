@@ -2,6 +2,7 @@ import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
 import snapshot from "../../data/observatory/gaspulse.json";
 import priorTest from "../data/early_reverse.json";
+import { lastRefresh, nextPriceCheck, overdue, validResult, liveSummary } from "./pulseReporting";
 import switching from "../data/selector.json";
 import reverse from "../data/reverse.json";
 import replay from "../data/daily_replay.json";
@@ -36,6 +37,7 @@ type Matched = {
 };
 const modelNames = { fixed: "Fixed", base: "Original", signal: "Adaptive", consensus: "Consensus" };
 type Log = {
+  lastSuccess?: string;
   selector?: Record<
     string,
     {
@@ -72,6 +74,7 @@ type Log = {
   physicalFailed?: boolean;
   failed: boolean;
   blocked: number;
+  blockedDates?: string[];
   checked: string;
   missing: Key[];
   close: string;
@@ -435,6 +438,20 @@ ${[["21-session return", base], ["Fundamentals", signal], ...Object.entries(hits
 }
 fundamentalsView();
 
+function legacyStatus(log: Log, day: string) {
+  return (log.blockedDates?.includes(day) ?? log.progress7?.[day] === null) ? "Suspended" : "TBA";
+}
+function unresolved(log: Log, rows: { day: string }[], total: number) {
+  const suspended = rows.filter(
+    (r) => !log.scores[r.day]?.["7"] && legacyStatus(log, r.day) === "Suspended",
+  ).length;
+  return (
+    [total > suspended ? total - suspended + " pending" : "", suspended ? suspended + " suspended" : ""]
+      .filter(Boolean)
+      .join(" · ") || "0 pending"
+  );
+}
+
 function discoveryLedger(log: Log, kind: "physical" | "discovery") {
   const fundamental = kind === "physical";
 
@@ -477,14 +494,14 @@ function discoveryLedger(log: Log, kind: "physical" | "discovery") {
   const older = all.filter((k) => !Object.hasOwn(latest.v.votes, k));
   const header =
     '<div class="formula labels"><span>Signal</span><span>Forecast</span><span>Correct</span><span>Accuracy</span></div>';
-  box.innerHTML = `<div class="heading"><h2>${fundamental ? "Fundamentals" : "Price indicators"} · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} TBA</small></div>
+  box.innerHTML = `<div class="heading"><h2>${fundamental ? "Fundamentals" : "Price indicators"} · 7 sessions</h2><small>${done.length} scored · ${unresolved(log, calls, calls.length - done.length)}</small></div>
  <div class="scoreline"><span>Model accuracy <b>${rate("signal")}</b></span><span>Benchmark accuracy <b>${rate("base")}</b></span><span>Latest forecast <b>${dir(latest.v.signal)}</b></span></div>
  <div class="logrow labels"><span>Close</span><span>Model</span><span>Actual</span><span>Result</span></div>
  ${calls
    .slice(0, 20)
    .map(
      ({ day, v, actual }) =>
-       `<div class="logrow"><span>${fmt(day)}</span><span>${dir(v.signal)}<small>21-session model · ${dir(v.base)}</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${!actual ? "TBA" : v.signal === actual.actual ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
+       `<div class="logrow"><span>${fmt(day)}</span><span>${dir(v.signal)}<small>21-session model · ${dir(v.base)}</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${!actual ? legacyStatus(log, day) : v.signal === actual.actual ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
    )
    .join("")}
  <div class="heading picks"><h2>${fundamental ? "Fundamental signals" : "Price signals"}</h2><small>Close · ${fmt(latest.day)}</small></div>
@@ -559,13 +576,13 @@ function hybridLedger(log: Log) {
    })
    .join("")}
  <small>Issued ${fmt(latest.forecast.issued)} · ${latest.forecast.issued.slice(11, 16)} UTC</small>
- <div class="heading picks"><h2>Combined forecast history</h2><small>${settled.length} settled · ${pending} TBA</small></div>
+ <div class="heading picks"><h2>Combined forecast history</h2><small>${settled.length} settled · ${unresolved(log, forecasts, pending)}</small></div>
  <div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
  ${forecasts
    .slice(0, 20)
    .map(
      ({ day, forecast, result }) =>
-       `<div class="logrow"><span>${fmt(day)}</span><span>${dir(forecast.signal)}</span><span>${result ? dir(result.actual) : "—"}<small>${result ? fmt(result.end) : ""}</small></span>${!result ? "TBA" : result.actual === forecast.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
+       `<div class="logrow"><span>${fmt(day)}</span><span>${dir(forecast.signal)}</span><span>${result ? dir(result.actual) : "—"}<small>${result ? fmt(result.end) : ""}</small></span>${!result ? legacyStatus(log, day) : result.actual === forecast.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
    )
    .join("")}
  <small>Return direction after seven trading sessions · <a href="/data/gaspulse.json">Full log</a></small>`;
@@ -649,13 +666,13 @@ function regimeLedger(log: Log) {
    })
    .join("")}
  <small>Issued ${fmt(latest.v.issued)} · ${latest.v.issued.slice(11, 16)} UTC</small>
- <div class="heading picks"><h2>Forecast history</h2><small>${done.length} settled · ${calls.length - done.length} TBA</small></div>
+ <div class="heading picks"><h2>Forecast history</h2><small>${done.length} settled · ${unresolved(log, calls, calls.length - done.length)}</small></div>
  <div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
  ${calls
    .slice(0, 20)
    .map(
      ({ day, v, result }) =>
-       `<div class="logrow"><span>${fmt(day)}<small>${stateName(v.state)}</small></span><span>${dir(v.signal)}<small>${v.selected === "price" ? "Price" : "Fundamentals"}</small></span><span>${result ? dir(result.actual) : "—"}</span>${!result ? "TBA" : result.actual === v.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
+       `<div class="logrow"><span>${fmt(day)}<small>${stateName(v.state)}</small></span><span>${dir(v.signal)}<small>${v.selected === "price" ? "Price" : "Fundamentals"}</small></span><span>${result ? dir(result.actual) : "—"}</span>${!result ? legacyStatus(log, day) : result.actual === v.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
    )
    .join("")}
  <small>Seven-session forecasts · <a href="/data/gaspulse.json">Full log</a></small>`;
@@ -932,22 +949,22 @@ function adaptiveView() {
     `<div class="modelRow four"><span>${label}</span><span>Original</span><span>Fixed</span><span>Adaptive</span><b>Switch</b></div>`;
   const counts = a.choices;
   const comparisons = a.n - counts.consensus;
-  box.innerHTML = `<div class="heading"><h2>Did switching beat 58.8%?</h2><small>2020–26 · ${a.n.toLocaleString("en-US")} forecasts</small></div>
+  box.innerHTML = `<div class="heading"><h2>Historical accuracy</h2><small>${fmt(String(curve[0]![0]))} – ${fmt(String(curve[last]![1]))} · ${a.n.toLocaleString("en-US")} forecasts</small></div>
  <div class="dailyGrid"><div>
- <div class="pairRate">${pct(a.hits, a.n)} <span>${a.fixed - a.hits} fewer hits than fixed</span></div>
- <div class="pairStat"><span>Model</span><span>Accuracy</span><span>Above 58.8%</span></div>
+ <div class="pairRate">${pct(a.hits, a.n)} <span>${a.fixed - a.hits} fewer correct calls than fixed</span></div>
+ <div class="pairStat"><span>Model</span><span>Accuracy</span><span>Correct / total</span></div>
  ${[
-   ["Switch", a.hits, 3],
-   ["Fixed", a.fixed, 1],
-   ["Adaptive", a.adaptive, 2],
-   ["Original", a.base, 0],
+   ["Switch", a.hits],
+   ["Fixed", a.fixed],
+   ["Adaptive", a.adaptive],
+   ["Original", a.base],
  ]
    .map(
-     ([name, k, i]) =>
-       `<div class="pairStat"><span>${name}</span><b>${pct(Number(k), a.n)}</b><span>${a.above[Number(i)]}</span></div>`,
+     ([name, k]) =>
+       `<div class="pairStat"><span>${name}</span><b>${pct(Number(k), a.n)}</b><span>${Number(k).toLocaleString("en-US")} / ${a.n.toLocaleString("en-US")}</span></div>`,
    )
    .join("")}
- <small>${curve.length.toLocaleString("en-US")} overlapping windows · 252 sessions each</small></div>
+ <small>Switch beat fixed in ${a.wins} of ${curve.length.toLocaleString("en-US")} overlapping 252-session windows.</small></div>
  <div><div class="plotLegend"><span>Switch</span><span class="fixedLine">Fixed</span><span>58.8% target</span></div>
  <div class="plotArea"><div class="ticksY"><span>75%</span><span>40%</span></div>
  <div class="trace"><svg viewBox="0 0 400 166" preserveAspectRatio="none" aria-hidden="true">
@@ -971,6 +988,8 @@ function adaptiveView() {
    .map(([year, r]) => rateRow(year, r))
    .join("")}</details>
  <details><summary>How we tested it</summary>
+ <p>Backtest frozen · Outcomes through 28 Dec 2026. Live results stay separate. Accuracy measures direction only.</p>
+ <p>Switch beat the 58.8% target in ${a.above[3]} windows. Against fixed in the same windows, it won ${a.wins}, tied ${a.ties} and lost ${curve.length - a.wins - a.ties}.</p>
  <p>Fixed reverses forecasts from 50% to below 55% confidence. Adaptive reverses only after enough errors in similar markets. We match the 21-day trend and volatility.</p>
  <p>Switching changed ${a.changed} fixed calls. It corrected ${a.corrected} and lost ${a.changed - a.corrected}. The 95% range for the gain was ${a.gain.map((v) => v.toFixed(1)).join(" to ")} percentage points.</p>
  <p>We used results known by each close. The price archive may include revisions. We had already seen these years, so live results matter.</p>
@@ -1074,7 +1093,7 @@ function gateLedger(log: Log) {
    .slice(0, 20)
    .map(
      ({ day, v, result }) =>
-       `<div class="logrow"><span>${fmt(day)}<small>${v.switched ? "Fundamentals" : "Price"}</small></span><span>${dir(v.signal)}</span><span>${result ? dir(result.actual) : "—"}<small>${result ? fmt(result.end) : ""}</small></span>${!result ? "TBA" : result.actual === v.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
+       `<div class="logrow"><span>${fmt(day)}<small>${v.switched ? "Fundamentals" : "Price"}</small></span><span>${dir(v.signal)}</span><span>${result ? dir(result.actual) : "—"}<small>${result ? fmt(result.end) : ""}</small></span>${!result ? legacyStatus(log, day) : result.actual === v.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
    )
    .join("")}`
      : ""
@@ -1083,6 +1102,20 @@ function gateLedger(log: Log) {
 }
 
 const direction = (v: boolean) => (v ? "Higher" : "Unchanged or lower");
+function utcStamp(stamp?: string) {
+  return stamp ? fmt(stamp) + " · " + stamp.slice(11, 16) + " UTC" : "TBA";
+}
+function refreshLabel(log: Log) {
+  const stamp = lastRefresh(log);
+  const state = error
+    ? "Saved copy"
+    : log.failed
+      ? "Check failed"
+      : overdue(log, Date.now())
+        ? "Refresh overdue"
+        : "TTF feed";
+  return state + " · Last success " + utcStamp(stamp);
+}
 function expectedCheck(row: Matched) {
   const when = new Date(row.target + "T03:17:00Z");
   when.setUTCDate(when.getUTCDate() + 1);
@@ -1117,7 +1150,7 @@ function banner() {
       ? "Suspended"
       : r.result
         ? "Scored"
-        : live.failed || error
+        : live.failed || error || overdue(live, Date.now())
           ? "Last recorded"
           : origin !== live.close
             ? "Previous"
@@ -1128,7 +1161,7 @@ function banner() {
     ).join("");
     const verdict = alt && r.result ? (alt.signal === r.result.actual ? "Correct" : "Incorrect") : "TBA";
     box.innerHTML = `<div><span>${label} TTF · Switch</span><b>${alt ? direction(alt.signal) : "TBA"}</b><span>${alt ? fmt(alt.issued) + " · " + alt.issued.slice(11, 16) + " UTC" : "No paired call"}</span></div>
-    <div><span>Model selected</span><b>${alt ? modelNames[alt.choice] : "TBA"}</b><span>${pct(r.confidence, 1)} original confidence</span></div>
+    <div><span>Model selected</span><b>${alt ? modelNames[alt.choice] : "TBA"}</b><span>${pct(r.confidence, 1)} original estimate</span></div>
  <div><span>${r.result ? "Closed " + fmt(r.result.end) : outcome(r)}</span><div class="sessions" aria-hidden="true">${steps}</div>
  <strong>Result · ${r.suspended ? "Suspended" : verdict}</strong>
  <span>${r.suspended ? "Reference price revised" : r.result ? "Scored " + fmt(r.result.checked) : expectedCheck(r)}</span></div>`;
@@ -1195,26 +1228,16 @@ function accuracyLedger(log: Log) {
         ).toFixed(4)
       : "—";
   const daily = Object.entries(log.matched ?? {}).sort(([a], [b]) => b.localeCompare(a));
-  const scored = daily.filter(([, r]) => r.result);
-
-  const pairs = scored.filter(
-    ([day, r]) => log.reverse?.[day] && log.adaptive?.[day] && log.selector?.[day] && !r.suspended,
-  );
-  const rate = (model: "original" | "reverse" | "adaptive" | "selector") =>
-    pairs.length
-      ? pct(
-          pairs.filter(
-            ([day, r]) => (model === "original" ? r.signal : log[model]![day]!.signal) === r.result!.actual,
-          ).length,
-          pairs.length,
-        )
-      : "TBA";
+  const summary = liveSummary(log);
+  const oldest = daily.filter(([, r]) => !r.suspended && !r.result).at(-1);
+  const rate = (model: keyof typeof summary.correct) =>
+    summary.count ? pct(summary.correct[model], summary.count) : "TBA";
   const [latest, today] = daily[0] ?? [];
   const choice = latest ? log.selector?.[latest] : undefined;
   const dailyTable = today
-    ? `<div class="heading"><h2>Live results</h2><small>${pairs.length} settled</small></div>
+    ? `<div class="heading"><h2>Live results</h2><small>${summary.count} scored · ${summary.waiting} pending${summary.suspended ? " · " + summary.suspended + " suspended" : ""}${summary.unpaired ? " · " + summary.unpaired + " incomplete" : ""}</small></div>
  <div class="modelRow four"><span>Reference</span><span>Original</span><span>Fixed</span><span>Adaptive</span><b>Switch</b></div>
- ${pairs.length ? `<div class="modelRow four"><span>Accuracy</span><span>${rate("original")}</span><span>${rate("reverse")}</span><span>${rate("adaptive")}</span><b>${rate("selector")}</b></div>` : ""}
+ <div class="modelRow four"><span>Accuracy</span><span>${rate("original")}</span><span>${rate("reverse")}</span><span>${rate("adaptive")}</span><b>${rate("selector")}</b></div>
  ${daily
    .slice(0, 10)
    .map(([day, r]) => {
@@ -1222,14 +1245,18 @@ function accuracyLedger(log: Log) {
        signal === undefined
          ? "No pair"
          : (signal ? "Higher" : "Flat/down") +
-           `<small>${r.suspended ? "Suspended" : r.result ? (signal === r.result.actual ? "Correct" : "Incorrect") : "TBA"}</small>`;
+           `<small>${r.suspended ? "Suspended" : r.result && r.progress === 7 ? (signal === r.result.actual ? "Correct" : "Incorrect") : "TBA"}</small>`;
      return `<div class="modelRow four"><span>${fmt(day)}<small>${r.result ? (r.result.actual ? "Higher" : "Flat/down") : pct(r.confidence, 1) + " conf."}</small></span><span>${cell(r.signal)}</span><span>${cell(log.reverse?.[day]?.signal)}</span><span>${cell(log.adaptive?.[day]?.signal)}</span><b>${cell(log.selector?.[day]?.signal)}</b></div>`;
    })
    .join("")}
- ${choice ? `<div class="modelRow four"><span>Points</span><span>${choice.scores.base}</span><span>${choice.scores.fixed}</span><span>${choice.scores.signal}</span><b>${modelNames[choice.choice]}</b></div>` : ""}
- <small>We score the direction after seven new TTF closes. The starting close on ${fmt(latest!)} doesn’t count.</small>
+ ${choice ? `<div class="modelRow four"><span>Latest points</span><span>${choice.scores.base}</span><span>${choice.scores.fixed}</span><span>${choice.scores.signal}</span><b>${modelNames[choice.choice]}</b></div>` : ""}
+ ${oldest && oldest[0] !== latest ? `<small>Oldest pending · ${fmt(oldest[0])} · ${expectedCheck(oldest[1])}</small>` : ""}
+ <small>Accuracy updates after seven closes and a contract match. Only dates with all four forecasts count.</small>
+ <details><summary>When do the numbers update?</summary>
+ <p>Latest TTF close · ${fmt(log.close)}<br>Last check · ${utcStamp(log.checked)}<br>Last successful refresh · ${utcStamp(lastRefresh(log))}<br>Next scheduled check · ${utcStamp(nextPriceCheck(Date.now()))}<br>Last scored result · ${utcStamp(summary.latest)}</p>
+ <p>Price checks run at 03:17, 09:17, 15:17 and 21:17 UTC. The daily forecast runs at 09:17 UTC after a close. Data and schedules can slip. The backtest stays fixed.</p></details>
  ${log.matchedFailed || log.adaptiveFailed || log.selectorFailed ? "<small>Forecast check unavailable</small>" : ""}
- <details><summary>Forecast rules</summary><p>Fixed reverses all calls from 50% to below 55% confidence. Adaptive reverses only if at least 60% of the last 40 comparable calls missed, with at least 12 results. Switch scores the last 40 settled disagreements. A correct call earns two points in similar markets and one otherwise. Ties favor fixed, then original. The result date depends on price availability.</p>
+ <details><summary>Forecast rules</summary><p>Original estimate · ${today.hits} of ${today.n} similar calls were right. We add 10 hits and 10 misses to reduce overconfidence. The estimate applies to the original model only.</p><p>Fixed reverses all calls from 50% to below 55% confidence. Adaptive reverses only if at least 60% of the last 40 comparable calls missed, with at least 12 results. Switch scores the last 40 settled disagreements. A correct call earns two points in similar markets and one otherwise. Ties favor fixed, then original. The result date depends on price availability.</p>
  <p>Yahoo Finance · NYMEX TTF · <a href="/data/gaspulse.json">Full log</a></p></details>`
     : "<p>Daily forecast · TBA</p>";
   get("selectLive").innerHTML =
@@ -1259,10 +1286,14 @@ ${
      : ""
  }`
     : ""
-} <small>Price checks every six hours</small>`;
+}`;
 }
 
 function ledger() {
+  get("legacyNote").textContent =
+    forward && live?.blocked
+      ? `Legacy forecasts · ${live.blocked} suspended date${live.blocked === 1 ? "" : "s"} after a price revision.`
+      : "";
   const box = get("ledger");
   box.hidden = !forward;
   if (!forward || !live) return;
@@ -1290,7 +1321,7 @@ function ledger() {
         ? '<b class="pos">Correct</b>'
         : '<b class="neg">Incorrect</b>';
   box.innerHTML = `
- <div class="heading"><h2>Adaptive model · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} TBA</small></div>
+ <div class="heading"><h2>Adaptive model · 7 sessions</h2><small>${done.length} scored · ${unresolved(log, calls, calls.length - done.length)}</small></div>
  <div class="scoreline"><span>Model <b>${rate(hits)}</b></span><span>≤ 0% <b>${rate(done.filter((c) => !c.actual!.actual).length)}</b></span><span>2022–26 benchmark <b>54.0%</b></span></div>
  ${
    calls.length
@@ -1299,7 +1330,7 @@ function ledger() {
    .slice(0, 20)
    .map(
      ({ day, a, actual, pred }) =>
-       `<div class="logrow"><span>${fmt(day)}<small>${names[a.choice]}</small></span><span>${dir(pred)}<small>Issued ${fmt(a.issued)} · ${a.issued.slice(11, 16)} UTC</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${mark(pred, actual?.actual)}</div>`,
+       `<div class="logrow"><span>${fmt(day)}<small>${names[a.choice]}</small></span><span>${dir(pred)}<small>Issued ${fmt(a.issued)} · ${a.issued.slice(11, 16)} UTC</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${actual ? mark(pred, actual.actual) : legacyStatus(log, day)}</div>`,
    )
    .join("")}`
      : "Forecast · TBA"
@@ -1360,27 +1391,22 @@ function render() {
       ? "Checking feeds…"
       : live.failed
         ? "TTF feed unavailable"
-        : live.blocked
-          ? "Reference price revised · Affected forecasts suspended"
-          : Date.now() - Date.parse(live.checked) > 36 * 3600000
-            ? "Check overdue"
-            : live.missing.length
-              ? "Missing " + live.missing.map((k) => signals[k as Single][0]).join(", ")
-              : "";
-  get("status").textContent =
-    forward && !(live?.overrideBlocked === live?.close && live?.blocked && !error && !live.failed)
-      ? problem ||
-        (live?.calibrationFailed ? "Calibration unavailable" : "") ||
-        (live?.accuracyFailed ? "Selective forecast unavailable" : "") ||
-        (live?.confidenceFailed ? "Conditional forecast unavailable" : "") ||
-        (live?.regimeFailed ? "Regime forecast unavailable" : "") ||
-        (live?.hybridFailed ? "Combined forecast unavailable" : "") ||
-        (live?.physicalFailed ? "Fundamentals update unavailable" : "") ||
-        (live?.agentFailed ? "Agent check failed" : "")
-      : "";
-  get("checked").textContent = live
-    ? `Checked ${fmt(live.checked)} · ${live.checked.slice(11, 16)} UTC`
-    : problem;
+        : overdue(live, Date.now())
+          ? "Check overdue"
+          : live.missing.length
+            ? "Missing " + live.missing.map((k) => signals[k as Single][0]).join(", ")
+            : "";
+  get("status").textContent = forward
+    ? problem ||
+      (live?.calibrationFailed ? "Calibration unavailable" : "") ||
+      (live?.accuracyFailed ? "Selective forecast unavailable" : "") ||
+      (live?.confidenceFailed ? "Conditional forecast unavailable" : "") ||
+      (live?.regimeFailed && live?.overrideBlocked !== live?.close ? "Regime forecast unavailable" : "") ||
+      (live?.hybridFailed ? "Combined forecast unavailable" : "") ||
+      (live?.physicalFailed ? "Fundamentals update unavailable" : "") ||
+      (live?.agentFailed ? "Agent check failed" : "")
+    : "";
+  get("checked").textContent = live ? refreshLabel(live) : problem;
   get("rows").innerHTML =
     `<div class="row labels"><span>Sessions</span><span>Seasonal</span><span>All five</span><span>${forward ? "Result" : "Gain (pp)"}</span></div>
  ${horizons
@@ -1389,7 +1415,7 @@ function render() {
      const f = forecast("all", t),
        result = live?.scores[live.close]?.[t];
      const stat = (v: number) => `<span>${pct(v, n)}<i><b style="width:${pct(v, n)}"></b></i></span>`;
-     return `<button class="row" data-t="${t}" aria-label="${session(t)} · seasonal ${forward ? (f ? dir(f.base) : "unavailable") : pct(base, n)} · all five ${forward ? (f ? dir(f.signal) : "unavailable") : pct(signal, n)} · ${forward ? (result ? dir(result.actual) : "TBA") : delta(signal - base, n) + " percentage points"}"><strong>${t}</strong>${forward ? `<span>${f ? dir(f.base) : "—"}</span><span>${f ? dir(f.signal) : "—"}</span><span>${f ? (result ? dir(result.actual) : "TBA") : "—"}</span>` : `${stat(base)}${stat(signal)}<span class="${signal > base ? "pos" : "neg"}">${delta(signal - base, n)}</span>`}</button>`;
+     return `<button class="row" data-t="${t}" aria-label="${session(t)} · seasonal ${forward ? (f ? dir(f.base) : "unavailable") : pct(base, n)} · all five ${forward ? (f ? dir(f.signal) : "unavailable") : pct(signal, n)} · ${forward ? (result ? dir(result.actual) : live ? legacyStatus(live, live.close) : "TBA") : delta(signal - base, n) + " percentage points"}"><strong>${t}</strong>${forward ? `<span>${f ? dir(f.base) : "—"}</span><span>${f ? dir(f.signal) : "—"}</span><span>${f ? (result ? dir(result.actual) : live ? legacyStatus(live, live.close) : "TBA") : "—"}</span>` : `${stat(base)}${stat(signal)}<span class="${signal > base ? "pos" : "neg"}">${delta(signal - base, n)}</span>`}</button>`;
    })
    .join("")}`;
   get("rows").className = forward ? "forward" : "";
@@ -1441,6 +1467,10 @@ async function check() {
       !Number.isFinite(Date.parse(next.checked))
     )
       throw Error();
+    if (Date.parse(next.checked) < Date.parse(live?.checked ?? snapshot.checked)) throw Error("Stale feed");
+    for (const [day, row] of Object.entries(next.matched ?? {})) {
+      if (row.result && !validResult(day, row)) throw Error("Invalid settlement");
+    }
     live = next;
     error = false;
   } catch {
@@ -1450,13 +1480,13 @@ async function check() {
   get("retry").hidden = !error;
   banner();
   if (forward) render();
-  else
-    get("checked").textContent = error
-      ? "Live feed unavailable"
-      : `Checked ${fmt(live!.checked)} · ${live!.checked.slice(11, 16)} UTC`;
+  else get("checked").textContent = refreshLabel(live!);
 }
 render();
 void check();
 setInterval(() => {
   if (!document.hidden) void check();
-}, 3600000);
+}, 300000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) void check();
+});
