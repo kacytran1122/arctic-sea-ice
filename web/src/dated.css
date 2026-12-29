@@ -274,3 +274,71 @@ header .study-nav a:hover,
 #past-tests > details {
   margin-left: 10px;
 }
+.dt-switch,
+.dt-switch > div {
+  display: flex;
+  align-items: center;
+}
+.dt-switch {
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+#dated .dt-switch p {
+  margin: 0;
+}
+.dt-switch > div {
+  background: #e7eeec;
+  padding: 3px;
+  border-radius: 6px;
+}
+#dated .dt-switch button {
+  font: inherit;
+  font-size: 13px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  color: #37555d;
+  border-radius: 4px;
+}
+#dated .dt-switch button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 3px #15324126;
+  color: #00685f;
+  font-weight: 600;
+}
+.dt-new:after {
+  content: "";
+  display: block;
+  background: #123945;
+  width: 5px;
+  height: 5px;
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px white;
+}
+.dt-receipt small {
+  display: block;
+  margin-top: 8px;
+  color: #00665e;
+  font-size: 12px;
+}
+.dt-tools {
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  .dt-switch > div {
+    width: 100%;
+  }
+  #dated .dt-switch button {
+    flex: 1;
+    padding-inline: 3px;
+  }
+  .dt-tools span {
+    width: 100%;
+    font-size: 13px;
+  }
+}

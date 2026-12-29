@@ -1,0 +1,36 @@
+{
+  "ice": {
+    "2025-09": {
+      "value": 4.73,
+      "date": "2025-10-01",
+      "source": "https://alaskaclimate.substack.com/p/september-2025-arctic-sea-ice-and"
+    },
+    "2025-10": {
+      "value": 6.15,
+      "date": "2025-11-01",
+      "source": "https://alaska-arctic-climate.beehiiv.com/p/october-2025-arctic-oceans-and-snow"
+    }
+  },
+  "tie": {
+    "2017-04": {
+      "date": "2017-05-03",
+      "source": "https://nsidc.org/sea-ice-today/analyses/warm-arctic-cool-continents"
+    }
+  },
+  "septemberPct": {
+    "2012": "7.2",
+    "2013": "4.0",
+    "2014": "20",
+    "2015": "-2",
+    "2016": "2",
+    "2017": "9",
+    "2018": "17",
+    "2019": "-5",
+    "2020": "54",
+    "2021": "43",
+    "2022": "-17",
+    "2023": "9",
+    "2024": "-4",
+    "2025": "-1"
+  }
+}

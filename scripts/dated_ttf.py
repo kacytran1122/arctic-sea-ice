@@ -3,6 +3,7 @@
 import json
 from calendar import monthrange
 from datetime import date
+from decimal import Decimal
 from itertools import product
 from math import isfinite, log
 from pathlib import Path
@@ -20,6 +21,45 @@ def shift(month, delta):
     return f"{y + carry}-{index + 1:02}"
 
 
+def summer_direction(target, july, september, percent):
+    """Bound the comparison without estimating or storing an August price."""
+    change = Decimal(percent) / 100
+    step = Decimal(1).scaleb(Decimal(percent).as_tuple().exponent) / 200
+    low, high = change - step, change + step
+    if target.endswith("-09"):
+        return True if low > 0 else False if high < 0 else None
+    j, s = Decimal(str(july)), Decimal(str(september))
+    half = Decimal("0.005")
+    if s - half > (j + half) * (1 + high):
+        return True
+    if s + half < (j - half) * (1 + low):
+        return False
+    return None
+
+
+def outcome(data, target, origin):
+    price = data["ttf"]
+    if origin in price and target in price:
+        return dict(
+            outcomeSource=price[target]["source"],
+            known=max(price[t]["date"] for t in (target, origin)),
+            actual=price[target]["value"] > price[origin]["value"],
+        )
+    year = target[:4]
+    pct = data.get("septemberPct", {}).get(year)
+    july, sep = price.get(year + "-07"), price.get(year + "-09")
+    if pct and july and sep and target[-2:] in ("08", "09"):
+        actual = summer_direction(target, july["value"], sep["value"], pct)
+        if actual is not None:
+            return dict(
+                actual=actual,
+                known=max(july["date"], sep["date"]),
+                outcomeSource=sep["source"],
+                septemberPct=pct,
+            )
+    return dict(gap="Missing " + (origin if origin not in price else target) + " TTF")
+
+
 def prepare(data, target):
     origin = shift(target, -1)
     cutoff = origin + "-" + str(monthrange(*map(int, origin.split("-")))[1])
@@ -33,12 +73,18 @@ def prepare(data, target):
     key = next((k for k in (last, shift(last, -1)) if known(price, k)), None)
     if key is None:
         return dict(**row, gap="No recent TTF release")
-    if not all(known(ice, k) for k in (last, prior)):
+    if known(ice, last) and known(ice, prior):
+        delta = ice[last]["value"] - ice[prior]["value"]
+    elif known(ice, last) and known(data.get("tie", {}), last):
+        delta = 0
+        row["tieDate"] = data["tie"][last]["date"]
+    else:
         return dict(**row, gap="Missing ice report")
-    if origin not in price or target not in price:
-        return dict(**row, gap="Missing " + (origin if origin not in price else target) + " TTF")
+    label = outcome(data, target, origin)
+    if "gap" in label:
+        return dict(**row, **label)
     features = [int(target[-2:]) == i for i in range(1, 13)]
-    features.extend([log(price[key]["value"]), ice[last]["value"] - ice[prior]["value"]])
+    features.extend([log(price[key]["value"]), delta])
     return dict(
         **row,
         features=features,
@@ -47,10 +93,8 @@ def prepare(data, target):
         priceDate=price[key]["date"],
         priceSource=price[key]["source"],
         iceSource=ice[last]["source"],
-        outcomeSource=price[target]["source"],
         iceDate=ice[last]["date"],
-        known=max(price[t]["date"] for t in (target, origin)),
-        actual=price[target]["value"] > price[origin]["value"],
+        **label,
     )
 
 
@@ -113,9 +157,22 @@ def run(data):
     )
 
 
+def extended(data, supplement):
+    if data["ice"].keys() & supplement["ice"].keys():
+        raise ValueError("Supplement would replace original ice")
+    return {**data, **supplement, "ice": data["ice"] | supplement["ice"]}
+
+
 if __name__ == "__main__":
-    result = run(json.loads((ROOT / "data/ttf-releases.json").read_text()))
-    (ROOT / "web/data/dated-ttf.json").write_text(
-        json.dumps(result, indent=1, allow_nan=False) + "\n"
-    )
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--extended", action="store_true")
+    extra = parser.parse_args().extended
+    data = json.loads((ROOT / "data/ttf-releases.json").read_text())
+    if extra:
+        data = extended(data, json.loads((ROOT / "data/ttf-supplement.json").read_text()))
+    result = run(data)
+    output = "extended-ttf.json" if extra else "dated-ttf.json"
+    (ROOT / "web/data" / output).write_text(json.dumps(result, indent=1, allow_nan=False) + "\n")
     print({k: v for k, v in result.items() if k != "rows"})

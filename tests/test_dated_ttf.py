@@ -46,3 +46,44 @@ def test_late_report_and_leap_year():
     changed["ice"]["2020-01"]["date"] = "2020-03-01"
     assert "gap" in s["prepare"](changed, "2020-03")
     assert "gap" in s["prepare"](data, "2016-06")
+
+
+def test_extended_replay():
+    extra = json.loads((ROOT / "data/ttf-supplement.json").read_text())
+    panel = s["extended"](data, extra)
+    replay = s["run"](panel)
+    assert replay == json.loads((ROOT / "web/data/extended-ttf.json").read_text())
+    assert (replay["n"], replay["base"], replay["ice"]) == (131, 70, 66)
+    for r in replay["rows"]:
+        if "gap" in r:
+            assert r["target"] == "2016-06"
+            continue
+        assert (
+            max(r["priceDate"], r["iceDate"], r["through"], r.get("tieDate", ""))
+            <= r["cutoff"]
+            < r["known"]
+        )
+        if r["target"][-2:] in ("08", "09"):
+            assert r["known"][:7] == r["target"][:4] + "-10"
+            assert r["priceMonth"][-2:] == ("06" if r["target"].endswith("08") else "07")
+    assert "2016-04" not in panel["ice"]
+    assert s["prepare"](panel, "2017-06")["features"][-1] == 0
+    panel["tie"]["2017-04"]["date"] = "2017-06-01"
+    assert "gap" in s["prepare"](panel, "2017-06")
+
+
+def test_rounding_and_october_embargo():
+    direction = s["summer_direction"]
+    assert direction("2020-08", 100, 110, "10") is None
+    assert direction("2020-09", 100, 110, "0") is None
+    assert direction("2020-08", 100, 110, "11") is False
+    assert direction("2020-08", 100, 110, "9") is True
+    extra = json.loads((ROOT / "data/ttf-supplement.json").read_text())
+    panel = s["extended"](data, extra)
+    old = s["run"](panel)["rows"]
+    panel["septemberPct"]["2025"] = "10"
+    new = s["run"](panel)["rows"]
+    assert old[-4]["actual"] != new[-4]["actual"]
+    for a, b in zip(old[:-2], new[:-2], strict=True):
+        for key in ("base", "ice", "n", "through"):
+            assert a.get(key) == b.get(key)
