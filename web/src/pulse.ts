@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import checkpoint from "../data/checkpoint.json";
 import gate from "../data/confidence.json";
 import regime from "../data/regime.json";
 import hybrid from "../data/hybrid.json";
@@ -618,6 +619,74 @@ function regimeLedger(log: Log) {
  <small>Seven-session forecasts · <a href="/data/gaspulse.json">Full ledger</a></small>`;
 }
 
+function checkpointView() {
+  const { curve, blocks, exceeded } = checkpoint.all;
+  const latest = blocks[0]!;
+  const { n, signal, hitCI, base, changed } = latest;
+  const last = curve.length - 1;
+  const x = (i: number) => 6 + (388 * i) / last;
+  const y = (rate: number) => 8 + (75 - rate) * 5;
+  const path = curve
+    .map((p, i) => (i ? "L" : "M") + x(i).toFixed(2) + " " + y((100 * Number(p[3])) / n).toFixed(2))
+    .join("");
+  get("rolling").innerHTML =
+    `<div class="heading"><h2>Rolling accuracy</h2><small>252 forecasts per window</small></div>
+ <div class="plotLegend"><span>Conditional model</span><span>57.2% target</span></div>
+ <div class="plotArea"><div class="ticksY"><span>75%</span><span>60%</span><span>45%</span></div>
+ <div class="trace"><svg viewBox="0 0 400 166" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 8H400 M0 83H400 M0 158H400" stroke="#e0e3ee"/>
+ <path d="M0 ${y(57.2)}H400" stroke="#b64e22" stroke-width="1.8" stroke-dasharray="5 4"/>
+ <path d="${path}" stroke="#304ac5" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+ <line id="marker" y1="0" y2="166" stroke="#7480ad"/><circle id="pin" r="5" fill="#304ac5" stroke="white" stroke-width="2"/>
+ </svg><input type="range" min="0" max="${last}" value="${last}" aria-label="Inspect a historical forecast window"></div></div>
+ <div class="plotDates"><span>${fmt(String(curve[0]![1]))}</span><span>${fmt(latest.last)}</span></div>
+ <div class="readout"><span id="selectedDates"></span><b id="selectedScore"></b></div>
+ <small>${exceeded} of ${curve.length} overlapping windows exceeded 57.2% (${pct(exceeded, curve.length)}).</small>`;
+  const slider = get("rolling").querySelector("input")!;
+  slider.oninput = () => {
+    const i = slider.valueAsNumber;
+    const p = curve[i]!;
+    const rate = pct(Number(p[3]), n);
+    const dates = fmt(String(p[0])) + " – " + fmt(String(p[1]));
+    get("selectedDates").textContent = dates;
+    get("selectedScore").textContent = rate;
+    slider.setAttribute("aria-valuetext", dates + ", " + rate);
+    for (const key of ["x1", "x2"]) get("marker").setAttribute(key, String(x(i)));
+    get("pin").setAttribute("cx", String(x(i)));
+    get("pin").setAttribute("cy", String(y((100 * Number(p[3])) / n)));
+  };
+  slider.dispatchEvent(new Event("input"));
+  get("checkpoint").innerHTML = `<div class="meta">Latest historical window</div>
+ <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n} correct</span></div>
+ <div class="meta">${fmt(latest.start)} – ${fmt(latest.last)}</div>
+ <div class="gain"><div class="heading"><span>95% interval</span><b>${hitCI.map((v) => v.toFixed(1) + "%").join(" – ")}</b></div>
+ <div class="heading"><span>Price model</span><b>${pct(base, n)}</b></div>
+ <div class="heading"><span>Fundamental overrides</span><b>${changed}</b></div></div>
+ <div class="meta">Target exceeded · No gain over price</div>
+ <button id="openLive">View live evaluation</button>`;
+  get("openLive").onclick = () => buttons[3]!.click();
+  get("blocks").innerHTML = blocks
+    .slice()
+    .reverse()
+    .map(
+      (b) =>
+        `<div class="period"><span>${fmt(b.start)} – ${fmt(b.last)}</span><div class="meter" aria-hidden="true" style="--ref:57.2%"><i style="width:${pct(b.signal, n)}"></i></div><b>${pct(b.signal, n)}</b></div>`,
+    )
+    .join("");
+  get("coverage").innerHTML =
+    `<div class="formula labels"><span>Sample</span><span>Dates</span><span>Latest 252</span><span>Above target¹</span></div>${Object.entries(
+      checkpoint,
+    )
+      .map(
+        ([key, p]) =>
+          `<div class="formula"><span>${key === "all" ? "All dates" : key === "original" ? "Original" : "Matched"}</span><span>${p.origins.toLocaleString("en-US")}</span><b>${pct(p.blocks[0]!.signal, n)}</b><span>${pct(p.exceeded, p.curve.length)}</span></div>`,
+      )
+      .join("")}
+ <small>¹ Share of overlapping windows above 57.2%.</small>
+ <p>Latest window · ${latest.fallback} price-only forecasts. Final outcome on ${fmt(latest.end)}.</p>`;
+}
+checkpointView();
+
 function gateView() {
   const { base, n, signal, changed, disagreements, years } = gate;
   const eligible = Object.values(years).reduce((sum, r) => sum + r.n, 0);
@@ -636,8 +705,7 @@ function gateView() {
  <h2>Identical to the price benchmark</h2>
  <div class="meta">No override met both criteria.</div>
  <div class="gain"><div class="heading"><span>Price benchmark</span><b>${pct(base, n)}</b></div><div class="heading"><span>Accuracy difference</span><b>${delta(signal - base, n)} pp</b></div></div>
- <button id="openLive">View live evaluation</button>`;
-  get("openLive").onclick = () => buttons[3]!.click();
+ `;
 }
 gateView();
 
@@ -773,7 +841,7 @@ function render() {
   get("five").hidden = !five;
   get("standard").hidden = five || research;
   document.querySelector("h1")!.textContent = research
-    ? "Price benchmark and overrides"
+    ? "252-forecast simulation"
     : five
       ? "Five-year model evaluation"
       : forward

@@ -2,6 +2,8 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
+The [252-forecast simulation](docs/gaspulse-checkpoint.md) scored 152/252 (60.3%) in the latest period. Across 995 overlapping windows, 407 exceeded 57.2%. The conditional model and the price benchmark made identical forecasts. Historical windows are excluded from the live counter.
+
 The [conditional model](docs/gaspulse-confidence.md) retains the price benchmark unless fundamentals meet a predefined evidence threshold. No historical override qualified. Both models achieved 57.1% on the same 1,046 dates. The live evaluation uses the first 252 issued forecasts.
 
 The [regime selector](docs/gaspulse-regime.md) learns from settled disagreements between price and fundamentals under four return and volatility conditions. Its seven-session accuracy was 53.5% versus 57.1% for price on 1,046 matched dates.
