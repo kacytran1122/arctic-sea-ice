@@ -161,6 +161,7 @@ def monitor():
         discovery,
         fundamentals,
         hybrid,
+        matched,
         regime,
         selective,
     )
@@ -256,6 +257,19 @@ def monitor():
         except (ValueError, KeyError, OSError, IndexError) as e:
             report["calibrationFailed"] = True
             print("::warning::Calibration unavailable", type(e).__name__)
+        try:
+            matched.update(report, history, datetime.now(UTC))
+        except (
+            ValueError,
+            TypeError,
+            IndexError,
+            KeyError,
+            OSError,
+            subprocess.SubprocessError,
+            np.linalg.LinAlgError,
+        ) as e:
+            report["matchedFailed"] = True
+            print("::warning::Contract match unavailable", type(e).__name__)
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)

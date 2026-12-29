@@ -223,13 +223,27 @@
    }
   }
  },
- "checked": "2026-12-29T06:09:21.858576+00:00",
+ "checked": "2026-12-29T06:31:22.995686+00:00",
  "close": "2026-12-28",
  "failed": false,
  "marketState": {
   "day": "2026-12-28",
   "state": "nonpositive-elevated"
  },
+ "matched": {
+  "2026-12-28": {
+   "anchor": "19ac7b86da23aba3510342e436accabdb427da8a6ce784656244700cb9480f61",
+   "confidence": 0.5205479452054794,
+   "contract": "TTFF27.NYM",
+   "hits": 66,
+   "issued": "2026-12-29T06:31:22.762039+00:00",
+   "n": 126,
+   "progress": 0,
+   "signal": false,
+   "target": "2027-01-07"
+  }
+ },
+ "matchedFailed": false,
  "missing": [],
  "overrideBlocked": "2026-12-28",
  "progress7": {

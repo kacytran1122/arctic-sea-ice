@@ -2,6 +2,8 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
+The [daily direction forecast](docs/gaspulse-matched.md) checks the continuous Yahoo Finance price against dated NYMEX contracts from the same provider. This series includes low-confidence calls and is scored separately from the selective model.
+
 [Confidence calibration](docs/gaspulse-calibration.md) reduced mean overconfidence from 9.5 to 3.5 percentage points. Probability error increased, and the challenger lost 10 correct calls. The original direction remains primary. The dashboard tracks both prospectively.
 
 The [historical accuracy filter](docs/gaspulse-accuracy.md) forecasts seven-session TTF direction when similar past forecasts have a sufficiently high adjusted hit rate. It scored 209/345 (60.6%) at 27.7% coverage. Only 564 of 995 overlapping windows exceeded 57.2%. Live tracking starts with the first eligible, verified close and excludes the replay.

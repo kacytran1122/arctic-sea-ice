@@ -17,7 +17,21 @@ type Single = (typeof keys)[number];
 type Key = Single | "all";
 type H = (typeof horizons)[number];
 type Forecast = { issued: string; calls: Record<H, { signal: boolean; base: boolean }> };
+type Matched = {
+  issued: string;
+  contract: string;
+  signal: boolean;
+  confidence: number;
+  hits: number;
+  n: number;
+  progress: number;
+  target: string;
+  suspended?: boolean;
+  result?: { actual: boolean; end: string; checked: string };
+};
 type Log = {
+  matched?: Record<string, Matched>;
+  matchedFailed?: boolean;
   calibrationFailed?: boolean;
   accuracyFailed?: boolean;
   progress7?: Record<string, number | null>;
@@ -837,10 +851,50 @@ function gateLedger(log: Log) {
 }
 
 const direction = (v: boolean) => (v ? "Higher" : "Unchanged or lower");
+function outcome(row: Matched) {
+  return row.suspended
+    ? "Suspended"
+    : row.result
+      ? row.signal === row.result.actual
+        ? "Correct"
+        : "Incorrect"
+      : row.progress === 7
+        ? "Checking price"
+        : row.progress + " / 7 closes";
+}
+function expected(row: Matched) {
+  const day = new Date(row.target + "T00:00:00Z");
+  day.setUTCDate(day.getUTCDate() + 1);
+  return fmt(day.toISOString());
+}
 function banner() {
   const box = get("forecastBanner");
   box.hidden = !(research || forward) || !live;
   if (box.hidden || !live) return;
+  const latest = Object.entries(live.matched ?? {}).sort(([a], [b]) => b.localeCompare(a))[0];
+  box.classList.toggle("contract", !!latest);
+  if (latest) {
+    const [origin, r] = latest;
+    const label = r.suspended
+      ? "Suspended"
+      : r.result
+        ? "Scored"
+        : live.failed || error
+          ? "Last recorded"
+          : origin !== live.close
+            ? "Previous"
+            : "Daily";
+    const steps = Array.from(
+      { length: 7 },
+      (_, i) => `<i class="${i < r.progress ? "filled" : ""}"></i>`,
+    ).join("");
+    box.innerHTML = `<div><span>${label} TTF · 7 sessions</span><b>${direction(r.signal)}</b><span>${fmt(r.issued)} · ${r.issued.slice(11, 16)} UTC</span></div>
+   <div><span>Confidence estimate</span><b>${pct(r.confidence, 1)}</b><span>${r.hits} / ${r.n} similar calls correct</span></div>
+   <div><span>${outcome(r)}</span><div class="sessions" aria-hidden="true">${steps}</div>
+   <strong>${r.suspended ? "Reference price revised" : r.result ? "Closed " + fmt(r.result.end) : r.progress === 7 ? "Awaiting contract match" : "Est. close · " + fmt(r.target)}</strong>
+   <span>${r.result ? "Scored " + fmt(r.result.checked) : r.suspended ? "Scoring paused" : "Est. check · " + expected(r) + " · 03:17 UTC"}</span></div>`;
+    return;
+  }
   const day = live.close;
   const current = live.calls[day]?.signals;
   const decision = current?.accuracy;
@@ -905,10 +959,29 @@ function accuracyLedger(log: Log) {
           ) / paired.length
         ).toFixed(4)
       : "—";
+  const daily = Object.entries(log.matched ?? {}).sort(([a], [b]) => b.localeCompare(a));
+  const scored = daily.filter(([, r]) => r.result);
+  const dailyHits = scored.filter(([, r]) => r.signal === r.result!.actual).length;
+  const dailyTable = daily.length
+    ? `<div class="heading"><h2>Daily forecast log</h2><small>${scored.length ? pct(dailyHits, scored.length) + " correct" : "No results yet"}</small></div>
+ <div class="logrow labels"><span>Close</span><span>Direction</span><span>Conf.</span><span>Result</span></div>
+ ${daily
+   .slice(0, 10)
+   .map(
+     ([day, r]) =>
+       `<div class="logrow"><span>${fmt(day)}<small>${r.contract}</small></span><span>${direction(r.signal)}</span><b>${pct(r.confidence, 1)}</b><span>${outcome(r)}<small>${r.result ? fmt(r.result.end) : r.suspended ? "" : "Est. " + fmt(r.target)}</small></span></div>`,
+   )
+   .join("")}
+ <small>Yahoo Finance · NYMEX continuous and dated closes matched. Delivery month may change. <a href="/data/gaspulse.json">Full log</a></small>
+ ${log.matchedFailed ? "<small>Contract check unavailable</small>" : ""}
+ <details><summary>How forecasts are scored</summary><p>Compare the seventh TTF=F close with the reference close. Confidence uses similar past calls, adjusted toward 50%. The daily model includes low-confidence calls. The selective model requires at least 60% raw confidence and 30 matches.</p><p>Dates are estimates. Holidays and data delays can shift results.</p></details>`
+    : "";
   get("selectLive").innerHTML =
-    `${decision?.signal != null && challenge?.signal != null ? `<p>Raw confidence · ${pct(decision.estimate, 1)} &nbsp; Challenger · ${direction(challenge.signal)} (${pct(challenge.confidence!, 1)})</p>` : ""}
-<div class="heading picks"><h2>Live accuracy</h2><small>${done.length} settled · ${records.length - issued.length} abstentions</small></div>
- <div class="scoreline"><span>Issued <b>${issued.length}</b></span><span>Coverage <b>${records.length ? pct(issued.length, records.length) : "—"}</b></span><span>Correct <b>${done.length ? correct + " / " + done.length : "—"}</b></span><span>Accuracy <b>${done.length ? pct(correct, done.length) : "—"}</b></span></div>
+    `${dailyTable}${decision?.signal != null && challenge?.signal != null ? `<p>Raw confidence · ${pct(decision.estimate, 1)} &nbsp; Challenger · ${direction(challenge.signal)} (${pct(challenge.confidence!, 1)})</p>` : ""}
+<div class="heading picks"><h2>Selective model</h2><small>${done.length} settled · ${records.length - issued.length} abstentions</small></div>
+ ${log.progress7?.[log.close] === null ? "<small>Earlier reference revised · Original call excluded</small>" : decision?.signal != null ? `<p>Selective forecast · ${direction(decision.signal)}</p>` : ""}${
+   records.length
+     ? `<div class="scoreline"><span>Issued <b>${issued.length}</b></span><span>Coverage <b>${records.length ? pct(issued.length, records.length) : "—"}</b></span><span>Correct <b>${done.length ? correct + " / " + done.length : "—"}</b></span><span>Accuracy <b>${done.length ? pct(correct, done.length) : "—"}</b></span></div>
  ${
    records.length
      ? `<div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
@@ -924,9 +997,11 @@ function accuracyLedger(log: Log) {
  <div class="heading"><b>Calibration test</b><small>${paired.length} paired results</small></div>
  <div class="heading"><small>Brier score · Raw / calibrated</small><b>${brier(false)} / ${brier(true)}</b></div>
  <div class="heading"><small>Challenger accuracy</small><b>${paired.length ? pct(wins, paired.length) : "—"}</b></div>
- <div class="heading picks"><h2>Update schedule</h2><small>Every six hours</small></div>
+`
+     : ""
+ } <div class="heading picks"><h2>Update schedule</h2><small>Every six hours</small></div>
  <p>Next scheduled check · <b>${fmt(when)} · ${when.slice(11, 16)} UTC</b></p>
- <small>Decisions are scheduled for 03:17 or 09:17 UTC the day after a close. Results update after seven more trading closes. Data or scheduling delays may apply.</small>`;
+ <small>Daily forecast · 09:17 UTC after a close. Results follow seven trading closes. Feeds and checks can run late.</small>`;
 }
 
 function ledger() {

@@ -1344,3 +1344,40 @@ td small {
     font-size: 13px;
   }
 }
+#forecastBanner.contract:not([hidden]) {
+  grid-template-columns: 1.15fr 1fr 1.1fr;
+}
+#forecastBanner.contract b {
+  display: block;
+  line-height: 1.2;
+  margin: 6px 0;
+}
+.sessions {
+  display: flex;
+  gap: 4px;
+  margin: 9px 0;
+}
+.sessions i {
+  flex: 1;
+  height: 6px;
+  background: #515b88;
+  border-radius: 2px;
+}
+.sessions .filled {
+  background: #ffba88;
+}
+#selectLive .logrow {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  #forecastBanner.contract:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  #forecastBanner.contract > div:last-child {
+    grid-column: 1/-1;
+  }
+  #forecastBanner.contract b {
+    font-size: 20px;
+  }
+}
