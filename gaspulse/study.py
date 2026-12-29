@@ -166,6 +166,7 @@ def monitor():
         regime,
         reverse,
         selective,
+        selector,
     )
     from .agent import lock
 
@@ -279,6 +280,12 @@ def monitor():
         except (ValueError, TypeError, IndexError, KeyError, OSError) as e:
             report["adaptiveFailed"] = True
             print("::warning::Adaptive reversal unavailable", type(e).__name__)
+        try:
+            selector.update(report, history, datetime.now(UTC))
+            report.pop("selectorFailed", None)
+        except (ValueError, TypeError, IndexError, KeyError, OSError) as e:
+            report["selectorFailed"] = True
+            print("::warning::Selector unavailable", type(e).__name__)
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)

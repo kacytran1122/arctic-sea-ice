@@ -1643,3 +1643,26 @@ td small {
     font-size: 12px;
   }
 }
+.modelRow.four {
+  grid-template-columns: 1.35fr 1fr 0.9fr 1fr 1fr;
+  font-size: 13px;
+}
+#adaptiveView .dailyGrid .pairStat:nth-child(3) {
+  background: #edf0ff;
+}
+#adaptiveView .pairStat {
+  grid-template-columns: 1.15fr 1fr 1.3fr;
+}
+#adaptiveView .dailyGrid small {
+  display: block;
+  margin-top: 7px;
+}
+@media (max-width: 560px) {
+  .modelRow.four {
+    font-size: clamp(10px, 2.85vw, 13px);
+    gap: 2px;
+  }
+  #selectLive .modelRow.four small {
+    font-size: 10px;
+  }
+}

@@ -2,6 +2,8 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
+[Can switching beat 58.8%?](docs/gaspulse-selector.md) Switching scored 58.4% across 1,751 forecasts in 2020–26, eight fewer hits than fixed reversal. The dashboard compares all four policies on the same dates and tracks the selected model live.
+
 [Can market conditions tell us when to reverse?](docs/gaspulse-adaptive.md) The adaptive rule got 58.7% right across 1,751 calls from 2020–26. The original scored 58.0% and the fixed reversal scored 58.8%. The differences could be luck. We track all three on the same live closes.
 
 [Did it hold up before 2022?](docs/gaspulse-before-2022.md) No. The original got 61.6% right in 2020–21. Reversing 62 calls cut accuracy to 56.8%. These dates were outside the reversal score but had already contributed to training.
