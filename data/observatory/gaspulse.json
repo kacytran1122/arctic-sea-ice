@@ -4,6 +4,31 @@
   "2026-12-28": {
    "anchor": "8d47c6cbbd52c935a5517a92cb720500b4ada2ab66ceb4e858228acd821f3740",
    "signals": {
+    "all": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 576,
+       "signal": false
+      },
+      "14": {
+       "base": true,
+       "n": 563,
+       "signal": false
+      },
+      "3": {
+       "base": false,
+       "n": 574,
+       "signal": false
+      },
+      "7": {
+       "base": false,
+       "n": 570,
+       "signal": false
+      }
+     },
+     "issued": "2026-12-29T04:05:05.288564+00:00"
+    },
     "heat": {
      "calls": {
       "1": {
@@ -132,7 +157,7 @@
    }
   }
  },
- "checked": "2026-12-29T03:56:20.367439+00:00",
+ "checked": "2026-12-29T04:05:05.295396+00:00",
  "close": "2026-12-28",
  "failed": false,
  "missing": [],

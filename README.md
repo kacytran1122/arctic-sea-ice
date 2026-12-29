@@ -1,8 +1,8 @@
 # GasPulse
 
-[Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Protocol](docs/gaspulse.md)
+[Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
-Five separate tests of whether industrial activity, LNG anchorage, wind revisions or pipeline flows improve on calendar effects for Dutch TTF futures. GasPulse lives in `gaspulse/` alongside the original studies. Run `uv run python -m gaspulse.study` for the scheduled check. See the protocol for historical inputs and replay instructions.
+GasPulse compares seasonality with the same model plus greenhouse lights, factory heat, LNG anchorage, wind revisions and pipeline flow. The combined model improved direction accuracy at 7 and 14 sessions and lost accuracy at 1 and 3 in the historical replay. GasPulse lives in `gaspulse/` alongside the original studies. Run `uv run python -m gaspulse.study` for the scheduled check. See the protocol for historical inputs and replay instructions.
 
 ## Arctic sea ice and shipping costs
 

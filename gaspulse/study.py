@@ -26,7 +26,12 @@ def trade_days(market):
     return {d: v for d, v in sorted(market.items()) if d >= START}
 
 
-def pair(days, values, series, h, realtime=False):
+def combined(features):
+    common = set.intersection(*(set(features[k]) for k in KEYS))
+    return {stamp: [features[k][stamp] for k in KEYS] for stamp in common}
+
+
+def pair(days, values, series, h, realtime=False, *, width=1):
     calendar = np.array(
         [
             [
@@ -41,8 +46,10 @@ def pair(days, values, series, h, realtime=False):
             for a in [2 * np.pi * t.timetuple().tm_yday / 365.25]
         ]
     )
-    z = np.array([series.get(str(t), np.nan) for t in days])
-    valid = np.flatnonzero(np.isfinite(z))
+    z = np.array(
+        [series.get(str(t), [np.nan] * width if width > 1 else np.nan) for t in days]
+    ).reshape(len(days), width)
+    valid = np.flatnonzero(np.isfinite(z).all(axis=1))
     for i in valid:
         if days[i] < TEST or (realtime and i != len(days) - 1):
             continue
@@ -50,15 +57,18 @@ def pair(days, values, series, h, realtime=False):
         if len(train) < 160:
             continue
         x = z[train]
-        center = x.mean()
-        scale = x.std() or 1.0
+        center = x.mean(axis=0)
+        scale = x.std(axis=0)
+        scale[scale == 0] = 1.0
         aug = np.column_stack([calendar[train], (x - center) / scale])
         today = np.append(calendar[i], (z[i] - center) / scale)
         y = np.where(values[train + h] > values[train], 1.0, -1.0)
-        gram = aug.T @ aug + np.eye(13)
+        gram = aug.T @ aug + np.eye(12 + width)
         gram[0, 0] -= 1
         rhs = aug.T @ y
-        calls = [bool(today[:k] @ np.linalg.solve(gram[:k, :k], rhs[:k]) > 0) for k in (12, 13)]
+        calls = [
+            bool(today[:k] @ np.linalg.solve(gram[:k, :k], rhs[:k]) > 0) for k in (12, 12 + width)
+        ]
         row = dict(base=calls[0], signal=calls[1], n=len(train))
         if not realtime:
             if i + h >= len(days):
@@ -72,11 +82,11 @@ def replay(market, features):
     values = np.array(list(market.values()))
     results = {}
     audit = {}
-    for k in KEYS:
+    for k, series in {**features, "all": combined(features)}.items():
         results[k] = {}
         audit[k] = {}
         for h in H:
-            rows = dict(pair(days, values, features[k], h))
+            rows = dict(pair(days, values, series, h, width=len(KEYS) if k == "all" else 1))
             audit[k][h] = rows
             results[k][h] = dict(
                 n=len(rows),
@@ -84,6 +94,15 @@ def replay(market, features):
                 last=max(rows),
                 **{a: sum(r[a] == r["actual"] for r in rows.values()) for a in ("base", "signal")},
             )
+    for h, rows in audit["all"].items():
+        # Index by settlement date, so the line only moves after a close is known.
+        net = seasonal = 0
+        points = []
+        for row in rows.values():
+            net += int(row["signal"] == row["actual"]) - int(row["base"] == row["actual"])
+            seasonal += int(row["base"] == row["actual"])
+            points.append([row["end"], net, seasonal])
+        results["all"][h]["curve"] = points
     return results, audit
 
 
@@ -118,10 +137,14 @@ def update(report, market, features, now):
     )
     if saved["anchor"] != daily["fingerprint"](float(prices[-1])):
         return
-    for k in KEYS:
-        if k in saved["signals"] or stamp not in features[k]:
+    for k, series in {**features, "all": combined(features)}.items():
+        if k in saved["signals"] or stamp not in series:
             continue
-        calls = {str(h): r for h in H for _, r in pair(days, prices, features[k], h, True)}
+        calls = {
+            str(h): r
+            for h in H
+            for _, r in pair(days, prices, series, h, True, width=len(KEYS) if k == "all" else 1)
+        }
         if len(calls) == len(H):
             saved["signals"][k] = dict(issued=now.isoformat(), calls=calls)
 

@@ -18,34 +18,47 @@
       </div>
     </header>
     <main class="shell">
-      <div class="kicker">Dutch TTF futures</div>
-      <h1>What improves gas forecasts?</h1>
-      <div class="switch">
-        <div role="group" aria-label="Forecast view">
-          <button aria-pressed="true">Backtest</button><button aria-pressed="false">Live calls</button
-          ><button aria-pressed="false">Live accuracy</button>
+      <div class="top">
+        <div>
+          <div class="kicker">Dutch TTF futures</div>
+          <h1>Five signals vs seasonality</h1>
         </div>
-        <span id="range"></span>
+        <div class="switch" role="group" aria-label="Forecast view">
+          <button aria-pressed="true">Backtest</button><button aria-pressed="false">Live</button>
+        </div>
       </div>
-      <div id="matrix"></div>
-      <div id="footnote"></div>
-      <div id="inspect" aria-live="polite"></div>
+      <div id="status" role="status"></div>
+      <div class="board">
+        <section class="comparison" aria-label="Combined model">
+          <div class="heading">
+            <h2 id="metric">Direction accuracy</h2>
+            <span id="range"></span>
+          </div>
+          <div id="rows"></div>
+          <div id="caption"></div>
+        </section>
+        <section id="plot" aria-live="polite" aria-label="Selected forecast horizon"></section>
+      </div>
+      <details id="individual">
+        <summary>Individual signals</summary>
+        <div id="singles"></div>
+        <div id="inspect" aria-live="polite"></div>
+      </details>
       <details>
-        <summary>How we test</summary>
+        <summary>Method &amp; data</summary>
         <p>
-          Forecast whether the closing price rises over the next 1, 3, 7 or 14 trading sessions. A tie counts
-          as flat or down. Each signal gets its own comparison against seasonality on the same dates.
+          We predict whether TTF closes higher after 1, 3, 7 or 14 trading sessions. Flat counts with down.
+          The baseline uses weekday and time of year. The second model adds all five signals.
         </p>
         <p>
-          Training starts in April 2024. Each model learns from settled forecasts only. Archives may contain
-          later revisions. Futures rolls can move prices. Overlapping periods and 20 comparisons make apparent
-          gains easy to find by chance.
+          Both train on the same dates from April 2024, using settled outcomes only. Missing inputs skip the
+          call. Pipeline data can lag by 65 days. Archives may change.
         </p>
         <p>
-          New calls lock after a completed close. Checks run every six hours. If the price changes in the
-          archive, we hold the score for review. Missing signals stay blank.
+          The tests overlap. Gains could be luck. Live forecasts lock after the close and score separately.
         </p>
-        <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse.md">Test rules</a> ·
+        <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-combined.md">Rules</a>
+        ·
         <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/replay.json"
           >All backtests</a
         >
@@ -53,7 +66,7 @@
       </details>
       <footer>
         <a href="https://finance.yahoo.com/quote/TTF%3DF/history/">TTF=F · Yahoo Finance</a
-        ><span id="checked">Checking feeds…</span>
+        ><span id="checked">Checking feeds…</span><button id="retry" hidden>Retry</button>
       </footer>
     </main>
     <script type="module" src="/src/pulse.ts"></script>
