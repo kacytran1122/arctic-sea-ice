@@ -1,3 +1,4 @@
+import earlier from "../data/pre2020.json";
 import equal from "../data/equal.json";
 import risk from "../data/risk.json";
 import card from "../data/paper.json";
@@ -142,6 +143,29 @@ function liveRisk(orders: [string, Order][], failed: boolean, fmt: (d: string) =
    )
    .join("")}</details>`;
 }
+function earlierTest() {
+  const { ice, nymex } = earlier;
+  const limit = Math.max(...ice.net.concat(nymex.net).map(Math.abs));
+  const bar = (v: number) =>
+    `<span class="lossBar"><i style="width:${(Math.abs(v) * 100) / limit}%"></i><b>${eur(v, 2)}</b></span>`;
+  const comparison = (
+    name: string,
+    data: typeof ice,
+  ) => `<p><b>${name} · ${data.n} trades per model</b><br>${data.first} to ${data.last} · ${data.mean.toFixed(3)} MWh average</p>
+ ${row(["Model", "Drawdown", "Fixed lead", "95% range"], "labels earlyRow")}
+ ${[1, 0, 2, 3].map((i) => row([models[i]!, eur(-data.drawdown[i]!, 2), i === 1 ? "Fixed" : data.different[i] === 0 ? "Identical" : eur(data.gap[i]!, 2), i === 1 ? "Reference" : data.different[i] === 0 ? "Same trades" : eur(data.ci[0]![i]!) + " to " + eur(data.ci[1]![i]!)], "earlyRow")).join("")}`;
+  return `<div class="heading"><h2>2019 · All four lost money</h2><small>Simulated net P&amp;L</small></div>
+ <div class="earlyGrid labels"><span>Model</span><span>ICE · ${ice.n} trades</span><span>NYMEX · ${nymex.n} trades</span></div>
+ ${models.map((m, i) => `<div class="earlyGrid ${i === 1 ? "fixedLead" : ""}"><b>${m}</b>${bar(ice.net[i]!)}${bar(nymex.net[i]!)}</div>`).join("")}
+ <small>Same sizing rule · No stops · €0.12/MWh round trip</small>
+ <p>Fixed tied Switch on ICE and trailed Original on NYMEX. The earlier backtest used 2019 NYMEX prices for training.</p>
+ <details><summary>Why the results repeat</summary>
+ <p>On ICE, Fixed and Switch made the same calls. Adaptive matched Original. Four models produced two sets of trades.</p>
+ <p>ICE is a separate feed for the same market. NYMEX was used in training. Each replay starts with empty decision histories and learns only from settled outcomes. Each needs 274 closes before it can trade.</p>
+ ${comparison("ICE", ice)}${comparison("NYMEX", nymex)}
+ <p>Fixed lead measures Fixed minus each peer. Every adjusted range includes zero. The two feeds have different trading calendars and can roll contracts on different dates. Neither is an independent test.</p>
+ <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-pre2020.md">Sources and test rules</a></details>`;
+}
 function sameSize() {
   const rank = [1, 2, 3, 0];
   const rivals = rank.slice(1);
@@ -166,7 +190,7 @@ function sameSize() {
 }
 export function researchPaper() {
   const stats = (label: string, values: number[]) => row([label, ...values.map((v) => cell(v))], "breakdown");
-  return `${sameSize()}<details><summary>Stops vs sizing</summary>${riskPanel()}</details><details><summary>1 MWh baseline · P&amp;L history</summary>
+  return `${earlierTest()}<details><summary>2020–26 · Same risk budget</summary>${sameSize()}</details><details><summary>Stops vs sizing</summary>${riskPanel()}</details><details><summary>1 MWh baseline · P&amp;L history</summary>
  ${row(["Model", "Cumulative", "Net", "Max drawdown"], "labels")}
  ${models.map((m, i) => row([m, spark(i), cell(card.net[i]!), cell(-card.drawdown[i]!)])).join("")}
  <small>1 MWh per trade · €0.12 round trip · Roll gaps possible. All 95% ranges include zero.</small>

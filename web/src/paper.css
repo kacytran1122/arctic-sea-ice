@@ -146,3 +146,64 @@
   background: #edf0ff;
   font-weight: 700;
 }
+.earlyGrid {
+  display: grid;
+  grid-template-columns: 18% 38% 38%;
+  gap: 3%;
+  align-items: center;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.earlyGrid.labels {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.earlyGrid.labels span:first-child {
+  text-align: left;
+}
+.lossBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  margin-right: 74px;
+}
+.lossBar i {
+  display: block;
+  height: 9px;
+  background: #cf744b;
+  border-radius: 3px 0 0 3px;
+}
+.lossBar b {
+  position: absolute;
+  right: -74px;
+  color: #943917;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.pRow.earlyRow {
+  grid-template-columns: 19% 23% 22% 36%;
+  font-size: 13px;
+}
+@media (max-width: 580px) {
+  .earlyGrid,
+  .earlyGrid.labels,
+  .pRow.earlyRow {
+    font-size: clamp(10px, 3vw, 12px);
+  }
+  .earlyGrid {
+    padding-inline: 1px;
+    grid-template-columns: 19% 38% 39%;
+    gap: 2%;
+  }
+  .lossBar {
+    margin-right: 54px;
+  }
+  .lossBar b {
+    right: -54px;
+  }
+}

@@ -60,3 +60,10 @@ it("keeps no-stop results separate from full-size P&L", () => {
   expect(html).toContain("0.250 MWh");
   expect(researchPaper()).toContain("3 of 7 years");
 });
+it("distinguishes the earlier feeds from an independent holdout", () => {
+  const html = researchPaper();
+  expect(html).toContain("ICE · 232 trades");
+  expect(html).toContain("NYMEX · 245 trades");
+  expect(html).toContain("Neither is an independent test");
+  expect(html).toContain("€31.28");
+});
