@@ -6,7 +6,7 @@
     <title>GasPulse · Dutch TTF forecasts</title>
     <meta
       name="description"
-      content="Compare five physical signals with seasonality for Dutch TTF futures. Historical tests and daily forecasts."
+      content="Track Dutch TTF direction forecasts against a flat or down benchmark. Historical tests and daily forecasts."
     />
     <link rel="icon" href="/gaspulse.svg" />
   </head>
@@ -15,7 +15,8 @@
       <div class="shell">
         <a class="brand" href="/"><img alt="" src="/gaspulse.svg" width="34" height="34" />GasPulse</a>
         <div class="switch" role="group" aria-label="Forecast view">
-          <button aria-pressed="true">5 years</button><button>Horizons</button><button>Live</button>
+          <button aria-pressed="true">Agent</button><button>5 years</button><button>Horizons</button
+          ><button>Live</button>
         </div>
       </div>
     </header>
@@ -26,7 +27,35 @@
           <h1>Five signals vs seasonality</h1>
         </div>
       </div>
-      <div id="five">
+      <div id="research">
+        <div class="board">
+          <section class="comparison" id="candidates" aria-label="Individual model backtests"></section>
+          <section id="decision" aria-label="Adaptive policy"></section>
+        </div>
+        <details>
+          <summary>How the agent decides</summary>
+          <p>
+            At each close, the agent chooses the model with the most correct calls over the last 126 settled
+            forecasts. Ties favor flat or down. Each price model adds one signal to seasonality.
+          </p>
+          <p>
+            Return measures price change. Volatility measures how much daily returns vary. Gap measures
+            distance from the average log price. Windows use trading sessions.
+          </p>
+          <p>
+            All six signals were tested on the same history. The highest score may be luck. Only the agent’s
+            rule was the primary test.
+          </p>
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-agent.md"
+            >Six steps &amp; test rules</a
+          >
+          ·
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/agent.json"
+            >Backtest log</a
+          >
+        </details>
+      </div>
+      <div id="five" hidden>
         <div class="board">
           <section class="comparison" id="annual" aria-label="Annual scores"></section>
           <section id="verdict" aria-label="Five-year results"></section>
@@ -83,6 +112,7 @@
       </div>
       <div id="standard" hidden>
         <div id="status" role="status"></div>
+        <section id="ledger" class="comparison" hidden></section>
         <div class="board">
           <section class="comparison" aria-label="Combined model">
             <div class="heading">

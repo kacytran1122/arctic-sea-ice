@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import agent from "../data/agent.json";
 import history from "../data/gaspulse.json";
 const keys = ["light", "heat", "lng", "wind", "pipe"] as const;
 const horizons = ["1", "3", "7", "14"] as const;
@@ -8,12 +9,25 @@ type Key = Single | "all";
 type H = (typeof horizons)[number];
 type Forecast = { issued: string; calls: Record<H, { signal: boolean; base: boolean }> };
 type Log = {
+  agentFailed?: boolean;
   failed: boolean;
   blocked: number;
   checked: string;
   missing: Key[];
   close: string;
-  calls: Record<string, { signals: Partial<Record<Key, Forecast>> }>;
+  calls: Record<
+    string,
+    {
+      signals: Partial<Record<Key, Forecast>> & {
+        agent?: {
+          choice: Expert;
+          votes: Record<Expert, boolean>;
+          issued: string;
+          calls: { "7": { signal: boolean } };
+        };
+      };
+    }
+  >;
   scores: Record<string, Partial<Record<H, { end: string; actual: boolean }>>>;
 };
 const signals = {
@@ -189,7 +203,7 @@ function singles() {
   inspect();
 }
 import seven from "../data/seven.json";
-let five = !forward && location.hash !== "#test";
+let five = location.hash === "#five";
 const { full, original, early } = seven;
 function fiveYears() {
   const { n, signal, base, up, gainCI } = full;
@@ -226,20 +240,111 @@ function fiveYears() {
 }
 fiveYears();
 
-function render() {
-  get("five").hidden = !five;
-  get("standard").hidden = five;
-  document.querySelector("h1")!.textContent = five
-    ? "Does 52.4% hold up?"
-    : forward
-      ? "Live forecasts"
-      : "Five signals vs seasonality";
-  document.querySelector(".kicker")!.textContent = five
-    ? "Dutch TTF futures · 7 sessions"
-    : "Dutch TTF futures";
+const names = {
+  flat: "Flat / down",
+  return5: "5-session return",
+  return21: "21-session return",
+  vol5: "5-session volatility",
+  vol21: "21-session volatility",
+  gap5: "5-session gap",
+  gap21: "21-session gap",
+};
+type Expert = keyof typeof names;
+const options = Object.keys(names) as Expert[];
+let research = !forward && !five && location.hash !== "#test";
+function researchView() {
+  const { n, hits, signal, base, gainCI } = agent;
+  const scale = (count: number) => (((100 * count) / n - 50) * 10).toFixed(3) + "%";
+  get("candidates").innerHTML = `
+ <div class="heading"><h2>Individual signals</h2><small>2022–26 · 1,051 calls</small></div>
+ <div class="expert labels"><span>Signal</span><span class="ticks"><span>50%</span><b>54%</b><span>60%</span></span><span>Correct</span></div>
+ ${options
+   .filter((k) => k !== "flat")
+   .map(
+     (k) =>
+       `<div class="expert"><span>${names[k]}</span><div class="bar" aria-hidden="true"><i style="width:${scale(hits[k])}"></i></div><b>${pct(hits[k], n)}</b></div>`,
+   )
+   .join("")}
+ <small>Dashed line · always flat or down</small>`;
+  get("decision").innerHTML = `<div class="meta">Agent accuracy · 7 sessions</div>
+ <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
+ <h2>${agent.passes ? "Cleared both tests" : "Below the benchmark"}</h2>
+ <div>${base} correct by always calling flat or down (${pct(base, n)}).</div>
+ <div class="gain"><b>${delta(signal - base, n)} percentage points</b>
+ <div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 5}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${50 + (500 * (signal - base)) / n}%"></em></div>
+ <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
+ <div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
+ <button id="openLive">Check live results</button>`;
+  get("openLive").onclick = () => buttons[3]!.click();
+}
+researchView();
 
-  buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === (five ? 0 : forward ? 2 : 1))));
-  get("metric").textContent = forward ? "Latest forecast" : "Direction accuracy";
+function ledger() {
+  const box = get("ledger");
+  box.hidden = !forward;
+  if (!forward || !live) return;
+  const log = live;
+  const calls = Object.entries(log.calls)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .flatMap(([day, entry]) => {
+      const a = entry.signals.agent;
+      if (!a) return [];
+      return [{ day, a, actual: log.scores[day]?.["7"], pred: a.calls["7"].signal }];
+    });
+  const done = calls.filter((c) => c.actual);
+  const rate = (count: number) => (done.length ? pct(count, done.length) : "—");
+  const hits = done.filter((c) => c.pred === c.actual!.actual).length;
+  const mark = (pred: boolean, actual?: boolean) =>
+    actual === undefined
+      ? "<span>Pending</span>"
+      : pred === actual
+        ? '<b class="pos">Right</b>'
+        : '<b class="neg">Wrong</b>';
+  box.innerHTML = `
+ <div class="heading"><h2>Agent · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} pending</small></div>
+ <div class="scoreline"><span>Agent <b>${rate(hits)}</b></span><span>Flat / down <b>${rate(done.filter((c) => !c.actual!.actual).length)}</b></span><span>2022–26 benchmark <b>54.0%</b></span></div>
+ ${
+   calls.length
+     ? `<div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
+ ${calls
+   .slice(0, 20)
+   .map(
+     ({ day, a, actual, pred }) =>
+       `<div class="logrow"><span>${fmt(day)}<small>${names[a.choice]}</small></span><span>${dir(pred)}<small>Locked ${fmt(a.issued)} · ${a.issued.slice(11, 16)} UTC</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${mark(pred, actual?.actual)}</div>`,
+   )
+   .join("")}`
+     : "No agent calls yet."
+ }
+ <details><summary>Six signals · live scores</summary><div class="logrow labels"><span>Signal</span><span>Latest call</span><span>Accuracy</span><span>Right</span></div>${options
+   .slice(1)
+   .map(
+     (k) =>
+       `<div class="logrow"><span>${names[k]}</span><span>${calls[0] ? dir(calls[0].a.votes[k]) : "—"}</span><span>${rate(done.filter((c) => c.a.votes[k] === c.actual!.actual).length)}</span><span>${done.filter((c) => c.a.votes[k] === c.actual!.actual).length} / ${done.length}</span></div>`,
+   )
+   .join("")}</details>
+ <small>Scored after seven trading closes · <a href="/data/gaspulse.json">Full log</a></small>`;
+}
+
+function render() {
+  get("research").hidden = !research;
+  ledger();
+
+  get("five").hidden = !five;
+  get("standard").hidden = five || research;
+  document.querySelector("h1")!.textContent = research
+    ? "Can the agent beat 54%?"
+    : five
+      ? "Does 52.4% hold up?"
+      : forward
+        ? "Live forecasts"
+        : "Five signals vs seasonality";
+  document.querySelector(".kicker")!.textContent =
+    five || research ? "Dutch TTF futures · 7 sessions" : "Dutch TTF futures";
+
+  buttons.forEach((b, i) =>
+    b.setAttribute("aria-pressed", String(i === (research ? 0 : five ? 1 : forward ? 3 : 2))),
+  );
+  get("metric").textContent = forward ? "Five physical signals" : "Direction accuracy";
   get("range").textContent = forward
     ? live?.close
       ? "Close · " + fmt(live.close)
@@ -258,7 +363,7 @@ function render() {
             : live.missing.length
               ? "Missing " + live.missing.map((k) => signals[k as Single][0]).join(", ")
               : "";
-  get("status").textContent = forward ? problem : "";
+  get("status").textContent = forward ? problem || (live?.agentFailed ? "Agent check failed" : "") : "";
   get("checked").textContent = live
     ? `Checked ${fmt(live.checked)} · ${live.checked.slice(11, 16)} UTC`
     : problem;
@@ -292,9 +397,14 @@ function render() {
 buttons.forEach(
   (b, i) =>
     (b.onclick = () => {
-      five = i === 0;
-      forward = i === 2;
-      window.history.replaceState(null, "", five ? "#five" : forward ? "#live" : "#test");
+      research = i === 0;
+      five = i === 1;
+      forward = i === 3;
+      window.history.replaceState(
+        null,
+        "",
+        research ? "#agent" : five ? "#five" : forward ? "#live" : "#test",
+      );
       render();
     }),
 );

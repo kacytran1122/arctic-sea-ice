@@ -4,6 +4,25 @@
   "2026-12-28": {
    "anchor": "8d47c6cbbd52c935a5517a92cb720500b4ada2ab66ceb4e858228acd821f3740",
    "signals": {
+    "agent": {
+     "calls": {
+      "7": {
+       "base": false,
+       "signal": false
+      }
+     },
+     "choice": "return5",
+     "issued": "2026-12-29T04:30:44.117921+00:00",
+     "votes": {
+      "flat": false,
+      "gap21": false,
+      "gap5": false,
+      "return21": false,
+      "return5": false,
+      "vol21": false,
+      "vol5": false
+     }
+    },
     "all": {
      "calls": {
       "1": {
@@ -157,7 +176,7 @@
    }
   }
  },
- "checked": "2026-12-29T04:05:05.295396+00:00",
+ "checked": "2026-12-29T04:30:44.145127+00:00",
  "close": "2026-12-28",
  "failed": false,
  "missing": [],

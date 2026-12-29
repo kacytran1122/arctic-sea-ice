@@ -598,3 +598,133 @@ td small {
     height: 22px;
   }
 }
+#decision {
+  background: #1b204a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#decision strong {
+  color: #ffba88;
+  font-size: clamp(36px, 5vw, 54px);
+}
+#decision .value span {
+  color: #dce2ff;
+}
+#openLive {
+  color: white;
+  background: #374ebc;
+  font-weight: 600;
+  margin-top: 8px;
+}
+#openLive:hover {
+  background: #455ddd;
+}
+.expert,
+.logrow {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: 1.5fr 2fr 0.6fr;
+  min-height: 44px;
+  font-size: 14px;
+}
+.expert > b,
+.expert > :last-child,
+.logrow > :last-child {
+  text-align: right;
+}
+.expert > b {
+  color: var(--accent);
+}
+.expert.labels {
+  font-size: 12px;
+  min-height: 30px;
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+.ticks b {
+  position: absolute;
+  left: 40%;
+  transform: translateX(-50%);
+  color: var(--accent);
+}
+.bar {
+  height: 10px;
+  background: #eef0ff;
+  position: relative;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: #4a60dd;
+}
+.bar:after {
+  content: "";
+  height: 28px;
+  position: absolute;
+  top: -9px;
+  left: 40%;
+  border-left: 2px dashed #19204a;
+}
+#candidates > small {
+  display: block;
+  margin-top: 14px;
+}
+#ledger {
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.logrow {
+  grid-template-columns: 1.2fr 1fr 1fr 0.65fr;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.logrow small {
+  display: block;
+}
+.scoreline {
+  display: flex;
+  gap: 20px;
+  background: #eef0ff;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  justify-content: space-between;
+}
+#ledger details {
+  margin-bottom: 12px;
+}
+@media (max-width: 765px) {
+  #decision {
+    grid-row: 1;
+  }
+  .switch button {
+    font-size: 13px;
+    padding: 0 4px;
+  }
+  #ledger {
+    padding: 12px;
+  }
+  .logrow,
+  .scoreline,
+  .expert {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .logrow small,
+  .expert.labels {
+    font-size: 10px;
+  }
+  .scoreline b {
+    display: block;
+  }
+  .expert {
+    grid-template-columns: 1.45fr 1.3fr 0.6fr;
+  }
+}

@@ -150,12 +150,15 @@ def update(report, market, features, now):
 
 
 def monitor():
+    from .agent import lock
+
     now = datetime.now(UTC)
     report = json.loads(LIVE.read_text()) if LIVE.exists() else dict(calls={}, scores={})
     features = json.loads(FEATURES.read_text())
     report.update(checked=now.isoformat(), failed=True)
     try:
-        market = trade_days(daily["fetch"](now.date()))
+        history = daily["fetch"](now.date())
+        market = trade_days(history)
         d = max(market)
 
         def collect(k):
@@ -179,6 +182,12 @@ def monitor():
             list(pool.map(collect, KEYS))
         write(FEATURES, features)
         update(report, market, features, datetime.now(UTC))
+        try:
+            lock(report, history, datetime.now(UTC))
+            report.pop("agentFailed", None)
+        except (ValueError, KeyError, OSError, IndexError, np.linalg.LinAlgError) as e:
+            report["agentFailed"] = True
+            print("::warning::Agent unavailable", type(e).__name__)
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)
