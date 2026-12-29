@@ -13,7 +13,7 @@ from seaice.ledger import FIRST_FORECAST_YEAR, load_all
 from seaice.publish import opening_json, score
 from seaice.season import all_seasons, season
 
-URL = "https://gaspulse.career-kitchen.workers.dev"
+URL = "https://arctic-sea-ice.career-kitchen.workers.dev"
 PLANS = paths.ROOT / "data" / "planning"
 
 

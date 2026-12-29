@@ -1,6 +1,6 @@
 # GasPulse
 
-[Dashboard](https://gaspulse.career-kitchen.workers.dev/) · [Live calls](https://gaspulse.career-kitchen.workers.dev/#live) · [Protocol](docs/gaspulse.md)
+[Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Protocol](docs/gaspulse.md)
 
 Five separate tests of whether industrial activity, LNG anchorage, wind revisions or pipeline flows improve on calendar effects for Dutch TTF futures. GasPulse lives in `gaspulse/` alongside the original studies. Run `uv run python -m gaspulse.study` for the scheduled check. See the protocol for historical inputs and replay instructions.
 

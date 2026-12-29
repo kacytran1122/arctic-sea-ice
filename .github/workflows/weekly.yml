@@ -6,6 +6,11 @@ on:
     - cron: "17 3 * * *"
     - cron: "17 9,15,21 * * *"
   workflow_dispatch:
+    inputs:
+      publish_only:
+        description: Publish the latest committed data without refreshing feeds
+        type: boolean
+        default: false
 
 concurrency:
   group: weekly
@@ -16,6 +21,7 @@ permissions:
 
 jobs:
   data:
+    if: github.event_name != 'workflow_dispatch' || !inputs.publish_only
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -70,6 +76,9 @@ jobs:
   # A separate job, so that the web packages never run with permission to change the repo.
   page:
     needs: data
+    if: >-
+      always() && !cancelled() && (needs.data.result == 'success' ||
+      (github.event_name == 'workflow_dispatch' && inputs.publish_only))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -89,9 +98,7 @@ jobs:
       - run: npm --prefix web run build
       - name: Put the page online
         if: env.CAN_DEPLOY == 'true'
-        run: |
-          web/node_modules/.bin/wrangler deploy
-          web/node_modules/.bin/wrangler deploy --name gaspulse
+        run: web/node_modules/.bin/wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
