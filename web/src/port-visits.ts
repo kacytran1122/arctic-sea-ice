@@ -1,6 +1,7 @@
 import chart from "./east-sea.svg";
 import audit from "../data/ais-season.json";
 import visits from "../data/yamal-visits.json";
+import { viewHead } from "./viewHead";
 
 const source = "https://github.com/kacytran1122/arctic-sea-ice/blob/main/";
 export const gaspeil = (imo: string) => "https://www.gaspeil.nl/radar/schip/" + imo;
@@ -19,7 +20,7 @@ function calendar() {
 <span class="months">${["Jul", "Aug", "Sep", "Oct", "Nov"]
     .map((name, i) => {
       const rows = days.filter(([d]) => Number(d.slice(5, 7)) === i + 7);
-      return `<span>${name}<span class="hatch" aria-label="${rows.filter(([, r]) => Array.isArray(r)).length} days scanned">${rows.map(([d, r]) => `<i class="${Array.isArray(r) ? "read" : ""}" title="${stamp(d)} · ${Array.isArray(r) ? r[0]!.toLocaleString("en-US") + " messages" : "Unavailable"}"></i>`).join("")}</span><span class="satline" role="img" aria-label="${rows.reduce((n, [d]) => n + (events[d] ?? 0), 0)} satellite events">${rows.map(([d]) => `<i class="${events[d] ? "seen" : ""}" title="${stamp(d)} · ${events[d] ?? 0} events"></i>`).join("")}</span></span>`;
+      return `<span>${name}<span class="hatch" role="img" aria-label="${rows.filter(([, r]) => Array.isArray(r)).length} days scanned">${rows.map(([d, r]) => `<i class="${Array.isArray(r) ? "read" : ""}" title="${stamp(d)} · ${Array.isArray(r) ? r[0]!.toLocaleString("en-US") + " messages" : "Unavailable"}"></i>`).join("")}</span><span class="satline" role="img" aria-label="${rows.reduce((n, [d]) => n + (events[d] ?? 0), 0)} satellite events">${rows.map(([d]) => `<i class="${events[d] ? "seen" : ""}" title="${stamp(d)} · ${events[d] ?? 0} events"></i>`).join("")}</span></span>`;
     })
     .join("")}</span></summary>
 <p>NOAA · ${checked.length} of ${days.length} days · ${count(0)} US coastal messages · ${count(1)} in the Bering search area · ${count(2)} vessel candidates. Grey means no file or no listed event. Satellite visits include return trips and anchorages.</p>
@@ -39,8 +40,8 @@ function figure(i: number) {
   const url = gaspeil(t.imo);
   return `<div class="plot-window"><img src="${chart}" alt="Sabetta inset and East China Sea port locations">
 <svg viewBox="0 0 660 480" aria-hidden="true">
-${anchor ? '<g transform="translate(415.22 102)"><path d="M0 -8 L8 0 0 8 -8 0Z" fill="#ffde93"/><text x="-17" y="7" text-anchor="end">Anchorage</text></g>' : ""}
-${marker ? `<g transform="translate(${project(marker)})">` : '<g visibility="hidden">'}<circle r="17" fill="#62e3cd" fill-opacity=".24"/><circle r="8" fill="#79f4dc" stroke="#0b2b36" stroke-width="3"/><text x="20" y="7">${t.port}</text></g></svg>
+${anchor ? '<g transform="translate(415.22 102)"><path d="M0 -8 L8 0 0 8 -8 0Z" fill="var(--miss-light)"/><text x="-17" y="7" text-anchor="end">Anchorage</text></g>' : ""}
+${marker ? `<g transform="translate(${project(marker)})">` : '<g visibility="hidden">'}<circle r="17" fill="var(--ice-light)" fill-opacity=".24"/><circle r="8" fill="var(--ice-light)" stroke="var(--deep)" stroke-width="3"/><text x="20" y="7">${t.port}</text></g></svg>
 </div><div class="visit-dates"><a href="https://tankermap.com/vessel/${t.imo}"><small>${stamp(t.day)} · Left</small>Sabetta</a>
 ${anchor ? `<a href="${url}"><small>23 Oct · Korea</small>Anchorage</a>` : ""}
 <a href="${url}"><small>${stamp(t.visit)} · Visit</small>${t.port}</a></div>`;
@@ -51,9 +52,14 @@ export function portVisits() {
     0,
     trips.findIndex((t) => t.slow),
   );
-  return `<section class="pilot">
-<div class="reading"><div class="kicker">Yamal · Satellite port visits · 2026</div>
-<h3>${trips.length} of 33 matched.<br>One slow trip. No alert.</h3>
+  return `${viewHead({
+    id: "voyages-title",
+    kicker: "Yamal LNG, satellite port visits, 2026",
+    question: "Can ice forecasts flag slow LNG voyages?",
+    verdict: "One slow trip. No alert.",
+    note: `We could match ${trips.length} of 33 voyages to a port visit.`,
+  })}<section class="pilot" aria-label="Matched voyages">
+<div class="reading">
 <div class="comparisons">${trips
     .map(
       (

@@ -1,208 +1,163 @@
-#frequency,
-#daily-ttf {
-  font:
-    15px/1.4 "Encode Sans Variable",
-    system-ui,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-#frequency {
+.test-top {
   display: flex;
-  gap: 24px;
-  border-bottom: 1px solid #cbd9d7;
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.9rem 2rem;
 }
-#frequency button {
-  background: none;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  box-shadow: none;
-  color: #486368;
-  border-radius: 0;
-  padding: 9px 0;
-  font: inherit;
-  font-weight: 550;
-  cursor: pointer;
+.test-top .question {
+  margin: 0;
 }
-#frequency button[aria-pressed="true"] {
-  border-color: #00796b;
-  color: #00685f;
+#test .view-head {
+  margin-top: 1.25rem;
 }
-.df-head,
-.df-legend > span:nth-child(2) {
+
+/* Blocks shared by the daily and monthly views. */
+.ac-block {
+  margin: 2.5rem 0 0;
+}
+.block-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 0.6rem 1.5rem;
+  margin-bottom: 0.9rem;
 }
-.df-head {
-  margin: 20px 0 10px;
-}
-#daily-ttf h3 {
+main .ac-block h3,
+main .block-head h3 {
   margin: 0;
-  font-size: 20px;
-  letter-spacing: -0.03em;
 }
-.df-head select {
-  background: white;
-  border: 1px solid #bdcecb;
-  color: #153641;
-  border-radius: 5px;
-  padding: 6px 9px;
-  font: inherit;
-  cursor: pointer;
+.block-head :is(span, label),
+.block-note,
+.ac-finding {
+  color: var(--ink-soft);
+  font-size: var(--t-m);
 }
-.df-chart {
-  background: #103541;
-  color: white;
-  padding: 6px 22px;
+.block-head select {
+  margin-left: 0.4rem;
 }
-.df-row {
-  display: grid;
-  grid-template-columns: 90px 1fr 78px;
-  align-items: center;
-  gap: 15px;
-  padding: 10px 0;
+.ac-block > p {
+  margin: 0.4rem 0 1rem;
+  color: var(--ink-soft);
 }
-.df-rows .df-row {
-  border-top: 1px solid #365864;
+.ac-block > p.ac-finding,
+.ac-block > p.block-note {
+  margin: 0.85rem 0 0;
 }
-.df-row > :last-child,
-.df-cols > :last-child {
+
+/* Yearly gains grow up from the middle line, losses hang below it. */
+.yr-table {
+  table-layout: fixed;
+}
+.yr-table :is(th, td) {
+  position: static;
+  padding: 0.5rem 0.25rem;
+  background: none;
+  text-align: center;
+  font-size: var(--t-m);
+}
+.yr-table th:first-child {
+  width: 6rem;
+  padding-left: 0;
+  text-align: left;
+}
+.yr-table thead th {
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+  font-weight: 500;
+}
+.yr-table td {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.yr-table td.ac-up {
+  color: var(--ice);
+}
+.yr-table td.ac-down {
+  color: var(--miss);
+}
+.yr-table td span {
+  position: relative;
+  display: block;
+  height: 3.25rem;
+  margin-bottom: 0.25rem;
+  background: linear-gradient(var(--season-light), var(--season-light)) center / 100% 1px no-repeat;
+}
+.yr-table td i {
+  position: absolute;
+  left: calc(50% - 9px);
+  width: 18px;
+}
+.yr-table .ac-up i {
+  bottom: 50%;
+  border-radius: 3px 3px 0 0;
+  background: var(--ice);
+}
+.yr-table .ac-down i {
+  top: 50%;
+  border-radius: 0 0 3px 3px;
+  background: var(--hatch);
+}
+.yr-table .is-picked {
+  background: var(--wash);
+}
+
+.live-table :is(th, td) {
+  position: static;
+  padding: 0.65rem 1rem 0.65rem 0;
+  background: none;
+  font-size: var(--t-m);
+  vertical-align: top;
+  white-space: normal;
+}
+.live-table thead th {
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+  font-weight: 500;
+}
+.live-table small {
+  display: block;
+  color: var(--ink-soft);
+}
+.live-table :is(th, td):last-child {
+  padding-right: 0;
   text-align: right;
 }
-.df-row strong {
-  font-size: 19px;
-  font-weight: 580;
+.call-up::before,
+.call-down::before {
+  content: "↑" / "";
+  margin-right: 0.35rem;
+  color: var(--ink-soft);
 }
-.df-row small,
-.df-cols small {
-  display: block;
-  font-weight: 430;
-  font-size: 12px;
+.call-down::before {
+  content: "↓" / "";
 }
-.df-row small,
-.df-legend {
-  color: #cfe1e3;
+#daily-ttf details {
+  margin-top: 2rem;
 }
-.df-legend {
-  font-size: 13px;
+#daily-ttf details p,
+#dated details p {
+  max-width: 68ch;
 }
-.df-legend > span:nth-child(2) {
-  justify-content: flex-start;
+.method-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
-.df-legend i {
-  width: 9px;
-  height: 9px;
-  background: #bdd6ee;
-  display: inline-block;
-}
-.df-legend i + i {
-  margin-left: 12px;
-  background: #78e1c3;
-}
-.df-pair > div {
-  display: grid;
-  grid-template-columns: 1fr 56px;
-  align-items: center;
-  text-align: right;
-  color: #dbe8f4;
-}
-.df-pair b {
-  font-weight: 540;
-  font-size: 14px;
-}
-.df-pair span {
-  background: #345763;
-  height: 7px;
-}
-.df-pair i {
-  display: block;
-  height: 100%;
-  background: #bdd6ee;
-}
-.df-pair > div + div i {
-  background: #78e1c3;
-}
-.df-pair > div + div,
-.df-positive {
-  color: #87ebce;
-}
-.df-negative {
-  color: #ffc59c;
-}
-#daily-ttf .df-finding,
-.df-head span,
-.df-monitor > small,
-.df-cols:first-child,
-.df-cols small {
-  font-size: 13px;
-  color: #49646a;
-}
-#daily-ttf .df-finding {
-  margin: 9px 0 22px;
-}
-.df-cols {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr 1.2fr 1fr;
-  padding: 8px 10px;
-  border-bottom: 1px solid #d2e1e0;
-}
-.df-cols:first-child {
-  background: #e7f0ef;
-}
-#daily-ttf .df-monitor > small {
-  display: block;
-  margin: 9px 0 19px;
-}
-#daily-ttf details p {
-  font-size: 14px;
-  max-width: 69ch;
-}
-@media (max-width: 550px) {
-  #daily-ttf,
-  #frequency {
-    font-size: 13px;
+@media (max-width: 480px) {
+  .yr-table th:first-child {
+    width: 3.4rem;
   }
-  .df-head {
-    flex-wrap: wrap;
+  .yr-table :is(th, td) {
+    padding-inline: 0;
+    font-size: var(--t-s);
   }
-  #daily-ttf h3 {
-    font-size: 17px;
+  .yr-table thead th {
+    font-size: var(--t-xs);
   }
-  .df-chart {
-    padding: 3px 10px;
-  }
-  .df-row {
-    grid-template-columns: 52px 1fr 49px;
-    gap: 6px;
-  }
-  .df-row strong {
-    font-size: 16px;
-  }
-  .df-row small,
-  .df-legend {
-    font-size: 10px;
-    white-space: nowrap;
-  }
-  .df-legend > span:nth-child(2) {
-    gap: 4px;
-  }
-  .df-legend i + i {
-    margin-left: 4px;
-  }
-  .df-pair > div {
-    grid-template-columns: 1fr 45px;
-  }
-  .df-pair b,
-  .df-head span,
-  .df-monitor > small,
-  .df-cols,
-  .df-cols:first-child,
-  .df-cols small {
-    font-size: 11px;
-  }
-  .df-cols {
-    padding: 8px 4px;
+  .yr-table td i {
+    left: calc(50% - 6px);
+    width: 12px;
   }
 }

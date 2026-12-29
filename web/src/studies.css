@@ -1,0 +1,87 @@
+/* Earlier work stays on the page with its result showing. Nothing hides behind a second menu. */
+#past-tests {
+  margin-top: 3.5rem;
+}
+#past-tests > h3 {
+  margin: 0 0 0.35rem;
+  font-size: var(--t-xl);
+}
+#past-tests > p {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+}
+#past-tests > details > summary {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: 0.9rem 0;
+}
+#past-tests > details > summary::before {
+  margin: 0;
+  color: var(--ice);
+}
+#past-tests > details > summary :is(b, span, em) {
+  font-size: var(--t-m);
+}
+#past-tests > details > summary b {
+  font-weight: 650;
+}
+#past-tests > details > summary span {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+#past-tests > details > summary em {
+  font-style: normal;
+  font-weight: 500;
+}
+#past-tests > details[open] > summary {
+  margin-bottom: 1rem;
+}
+#past-tests > details > :not(summary) {
+  margin-left: 1.75rem;
+}
+#experiment-library {
+  margin-top: 2.5rem;
+}
+#experiment-library h3 {
+  margin: 0 0 0.75rem;
+}
+#experiment-library ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#experiment-library li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.35;
+}
+#experiment-library li a {
+  font-weight: 600;
+}
+#experiment-library li span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+}
+@media (max-width: 760px) {
+  #past-tests > details > summary {
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+  }
+  #past-tests > details > summary em {
+    grid-column: 2 / -1;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  #past-tests > details > :not(summary) {
+    margin-left: 0;
+  }
+  #experiment-library ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+  }
+}

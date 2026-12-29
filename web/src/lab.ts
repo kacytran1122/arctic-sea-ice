@@ -1,6 +1,7 @@
+import { viewHead } from "./viewHead";
 import {logbook,bindLog} from "./logbook";
 import { durationStrip, board, bindViews, type Arrivals } from "./arrivals";
-import { bindImpact, impact, type Impact, type Filter, type Audit } from "./impact";
+import { bindImpact, impact, impactHead, type Impact, type Filter, type Audit } from "./impact";
 import { summers, bindSummers, type Summer } from "./summers";
 import { decade, bindDecade, type Decade } from "./decade";
 import { observed, bindObserved, type Observed } from "./observed";
@@ -60,7 +61,7 @@ function plot(q: [string, number][]) {
     low = Math.min(...y),
     range = Math.max(...y) - low || 1;
   const points = y.map((v, i) => `${(i * 300) / (y.length - 1)},${56 - (50 * (v - low)) / range}`);
-  return `<svg preserveAspectRatio="none" viewBox="-4 0 309 62" role="img" aria-label="Last ${q.length} gas quotes, €${low.toFixed(2)} to €${Math.max(...y).toFixed(2)}"><path d="M0 62 L${points.join(" ")} L300 62 Z" fill="#edf5f0"/><polyline points="${points.join(" ")}" fill="none" stroke="#246343" stroke-width="2"/>${points.map((point, i) => `<circle cx="${point.split(",")[0]}" cy="${point.split(",")[1]}" r="${i === points.length - 1 ? 3 : 2}" fill="#246343"><title>${date(q[i]![0])} · €${y[i]}</title></circle>`).join("")}</svg>`;
+  return `<svg preserveAspectRatio="none" viewBox="-4 0 309 62" role="img" aria-label="Last ${q.length} gas quotes, €${low.toFixed(2)} to €${Math.max(...y).toFixed(2)}"><path d="M0 62 L${points.join(" ")} L300 62 Z" fill="var(--wash)"/><polyline points="${points.join(" ")}" fill="none" stroke="var(--ice)" stroke-width="2"/>${points.map((point, i) => `<circle cx="${point.split(",")[0]}" cy="${point.split(",")[1]}" r="${i === points.length - 1 ? 3 : 2}" fill="var(--ice)"><title>${date(q[i]![0])} · €${y[i]}</title></circle>`).join("")}</svg>`;
 }
 export async function showLab(maps: MapData) {
   const response = await fetch("/data/lab.json");
@@ -104,16 +105,17 @@ export async function showLab(maps: MapData) {
   );
   const root = document.getElementById("lab")!;
   root.innerHTML = `
-<div class="labhead"><h2>Yamal LNG</h2><div class="picker"><button data-open="ports" aria-pressed="true">Voyages</button><button data-open="history" aria-pressed="false">Ice test</button><button data-open="sim" aria-pressed="false">Simulator</button></div></div>
+<div class="switch view-switch picker" role="group" aria-label="Voyages view"><button data-open="ports" aria-pressed="true">Voyages</button><button data-open="history" aria-pressed="false">Ice test</button><button data-open="sim" aria-pressed="false">Simulator</button></div>
 <div data-view="ports">${logbook()}${arrivals ? board(arrivals) : "Arrival feed unavailable"}</div>
-<div data-view="history" hidden>${durationStrip()}<small>Yamal to Asia · 2021–24</small>
+<div data-view="history" hidden>${impacts ? impactHead(impacts) : ""}
 ${impacts ? impact(impacts, filter, audit) : "Shipping tests unavailable"}
-</div><div data-view="sim" hidden><details id="archive"><summary>Gas &amp; pipeline studies</summary><details id="gas-replay"><summary>European gas · Yamal cargoes &amp; pipelines</summary>${yamal ? summers(!!nine) : ""}</details>
-${longer ? '<details id="past"><summary>Pipeline history · 2004–26</summary>' + decade(longer) + "</details>" : ""}
-<details id="oldflows"><summary>Original 12 calls · Flows &amp; LNG destinations</summary>
-${flows ? observed(flows) : "<p>Observed flows unavailable</p>"}</details>
-<details id="earlier"><summary>Simulated network · 69 months · 2004–26</summary>${history(network)}</details>
-</details><div class="labgrid livepanel">
+<h3 class="part">Live test, 2026</h3>${durationStrip()}
+</div><div data-view="sim" hidden>${viewHead({
+    id: "sim-title",
+    kicker: "Live gas direction calls, plus a simulation",
+    question: "What if LNG goes east?",
+    note: "More open water could send cargoes to Asia, leaving Europe to buy replacements.",
+  })}<div class="labgrid livepanel">
 <div><div class="caption">German gas · THE day-ahead</div>
 <div class="quote">${last ? "€" + last[1].toFixed(2) : "—"} <small>/ MWh</small></div>
 ${plot(q)}<div class="labrow"><small>${q.length ? date(q[0]![0]) : ""}</small><small>${last ? date(last[0]) : "No quote"}</small></div></div>
@@ -124,14 +126,14 @@ ${
 <small>Open chance ${pct(w.p)} · usual ${pct(w.normal)} · ice map ${date(w.input)}</small>`
     : ""
 }
-<div class="verdict">${record(live.day.score)}</div>
+<div class="track-record">${record(live.day.score)}</div>
 <small>${w ? `Saved ${date(w.issued)} against €${w.price?.toFixed(2)} on ${date(w.start)}` : "One-day outlook"}</small></div></div>
 <details><summary>7 days · ${live.week.latest ? date(live.week.latest.target) : "Pending"} · ${record(live.week.score)}</summary>
 <p>${live.week.latest ? `Calendar ${direction(live.week.latest.calendar)} · With ice ${direction(live.week.latest.ice)} · Saved ${date(live.week.latest.issued)}` : "Pending"}</p></details>
 <details><summary>European gas · ${live.eu[0]} · $${live.eu[1].toFixed(2)}/MMBtu &nbsp; · &nbsp; Monthly test</summary>
 <p>${m ? `${m.target} · Calendar ${direction(m.calendar)} · With ice ${direction(m.ice)}` : "First forecast due at month-end."}</p>
 <p>Aug–Oct · ${record(live.month.primary)}<br>All months · ${record(live.month.score)}</p></details>
-<div class="labhead"><h3>What if LNG goes east?</h3><span class="caption">Simulation only</span></div>
+<div class="labhead"><h3>Send cargoes east</h3><span class="caption">Simulation only</span></div>
 <div class="labgrid">
 <div><div class="labrow"><label for="frame">Satellite map</label><select id="frame">${frames.map((f, i) => `<option value="${i}" ${i === 1 ? "selected" : ""}>${i ? "" : "Latest · "}${date(f.day)}</option>`).join("")}</select></div>
 <div id="polar" role="img" aria-label="Observed Arctic ice and simulated eastbound path"></div>
@@ -151,6 +153,12 @@ ${
 <div class="supply"><i></i><i></i></div>
 <div class="labrow"><small id="lngvol"></small><small id="premium"></small></div></div>
 </div>
+<details id="gas-studies"><summary>Gas &amp; pipeline studies</summary><details id="gas-replay"><summary>European gas · Yamal cargoes &amp; pipelines</summary>${yamal ? summers(!!nine) : ""}</details>
+${longer ? '<details id="past"><summary>Pipeline history · 2004–26</summary>' + decade(longer) + "</details>" : ""}
+<details id="oldflows"><summary>Original 12 calls · Flows &amp; LNG destinations</summary>
+${flows ? observed(flows) : "<p>Observed flows unavailable</p>"}</details>
+<details id="earlier"><summary>Simulated network · 69 months · 2004–26</summary>${history(network)}</details>
+</details>
 <details><summary>How it works &amp; data sources</summary>
 <p>More open water could send cargoes to Asia, leaving Europe to buy replacements. The sliders never change saved forecasts.</p>
 <p><a href="https://nsidc.org/data/g02202/versions/6">NOAA/NSIDC</a> and <a href="https://nsidc.org/data/g10016/versions/4">near-real-time ice</a> · The map stays observed. The line uses <a href="https://bas-logist.github.io/PolarRoute/">PolarRoute</a> research ship speeds, 1 m ice at 900 kg/m³, band midpoints and a 25 km grid. Above 80% is blocked. Static gate-to-gate path, no weather or escorts. Not for navigation.</p>

@@ -15,16 +15,8 @@
 #lab .labhead {
   margin: 26px 0 16px;
 }
-#lab h2,
-#lab h3 {
+#lab h3:not(.part) {
   margin: 0;
-  font:
-    normal clamp(25px, 3vw, 36px)/1.15 Georgia,
-    serif;
-  letter-spacing: -0.03em;
-}
-#lab h3 {
-  font-size: 28px;
 }
 #lab .labgrid {
   display: grid;
@@ -37,33 +29,30 @@
   border-top: 1px solid var(--line);
 }
 #lab .caption {
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #326848;
+  font-size:var(--t-xs);
+  color: var(--ice);
   font-weight: 650;
 }
 #lab .quote {
   font:
-    500 34px/1.25 Georgia,
-    serif;
+    500 var(--t-xxl)/1.25 var(--sans);
   margin: 5px 0;
 }
 #lab small,
 #lab summary,
 #lab a,
 #lab label,
-#lab p {
-  font: 400 14px/1.5 system-ui;
-  color: #49574f;
+#lab p:not([class]) {
+  font: 400 var(--t-m)/1.5 var(--sans);
+  color: var(--ink-soft);
 }
 #lab a,
 #lab output,
 #lab strong {
-  color: #286442;
+  color: var(--ice);
 }
 #lab small {
-  font-size: 13px;
+  font-size:var(--t-s);
 }
 #lab .livepanel svg {
   display: block;
@@ -75,14 +64,14 @@
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin: 14px 0 8px;
-  font-size: 14px;
+  font-size:var(--t-m);
 }
 #lab b {
   display: block;
-  font-size: clamp(15px, 2vw, 21px);
+  font-size:var(--t-l);
   font-weight: 550;
 }
-#lab .verdict {
+#lab .track-record {
   border-top: 1px solid var(--line);
   margin-top: 14px;
   padding-top: 12px;
@@ -93,19 +82,19 @@
   border: solid var(--line);
   border-width: 1px 0;
   padding: 12px 0;
-  background: white;
+  background: var(--panel);
 }
 #lab summary {
   cursor: pointer;
-  color: #286442;
+  color: var(--ice);
 }
 #lab select {
   font: inherit;
-  font-size: 14px;
+  font-size:var(--t-m);
   max-width: 100%;
   color: inherit;
-  background: white;
-  border: 1px solid #c6d0c9;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 5px;
   padding: 6px;
 }
@@ -124,7 +113,7 @@
 #lab input {
   width: 100%;
   display: block;
-  accent-color: #286442;
+  accent-color: var(--ice);
   margin: 5px 0 12px;
   height: 24px;
   padding: 0;
@@ -133,24 +122,24 @@
   font-weight: 650;
 }
 #lab .impact {
-  background: #eff5ef;
+  background: var(--wash);
   padding: 15px 20px;
   border-radius: 6px;
 }
 #lab .supply {
   height: 9px;
-  background: #dae4da;
+  background: var(--line);
   display: flex;
   margin: 10px 0 6px;
 }
 #lab i {
-  background: #327455;
+  background: var(--ice);
 }
 #lab i + i {
-  background: #ca7328;
+  background: var(--miss);
 }
 #lab #premium {
-  color: #944b10;
+  color: var(--miss);
 }
 @media (max-width: 720px) {
   #lab .labgrid {
@@ -166,7 +155,7 @@
   #lab .calls {
     margin: 6px 0;
   }
-  #lab .verdict {
+  #lab .track-record {
     margin-top: 8px;
     padding-top: 6px;
   }
@@ -197,21 +186,21 @@
   align-items: center;
   gap: 8px;
   margin: 12px 0;
-  font-size: 14px;
+  font-size:var(--t-m);
 }
 #lab .result-line > div {
   height: 12px;
-  background: #edf1ef;
+  background: var(--wash);
 }
 #lab .result-line i {
   display: block;
   height: 100%;
 }
 #lab .result-line:nth-child(2) i {
-  background: #8b9892;
+  background: var(--season-light);
 }
 #lab .result-line:nth-child(3) i {
-  background: #287995;
+  background: var(--ice);
 }
 #lab .month-matrix {
   margin: 10px 0 4px;
@@ -227,26 +216,26 @@
   padding: 0;
   height: 23px;
   min-height: 0;
-  background: #e1e8e5;
-  color: white;
+  background: var(--line);
+  color: var(--on-deep);
   border-radius: 2px;
   border: none;
   cursor: pointer;
-  font: bold 13px system-ui;
+  font: bold var(--t-s) var(--sans);
 }
 #lab .month-matrix button:hover,
 #lab .month-matrix button[aria-pressed="true"] {
-  outline: 2px solid #172b29;
+  outline: 2px solid var(--ink);
   z-index: 1;
 }
 #lab .month-matrix button.win {
-  background: #226045;
+  background: var(--ice);
 }
 #lab .month-matrix button.miss {
-  background: #b5531a;
+  background: var(--miss);
 }
 #lab .loss {
-  color: #a0420d;
+  color: var(--miss);
 }
 #lab #call-info {
   display: block;
@@ -254,7 +243,7 @@
 }
 #lab #pipes {
   display: block;
-  background: #f3f8f5;
+  background: var(--surface);
   border-radius: 5px;
   width: 100%;
   height: auto;
@@ -271,7 +260,7 @@
   padding: 10px 14px;
 }
 #lab .controls-eu .quote {
-  font-size: 26px;
+  font-size:var(--t-xl);
 }
 #lab .controls-eu .supply {
   margin: 5px 0;
@@ -304,11 +293,11 @@
   #lab .result-line {
     grid-template-columns: 98px 1fr 46px 39px;
     gap: 5px;
-    font-size: 13px;
+    font-size:var(--t-s);
   }
   #lab .labrow small,
   #lab #call-info {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   #lab .month-matrix > div {
     gap: 1px;
@@ -365,19 +354,19 @@
   min-height: 0;
   min-width: 0;
   padding: 0;
-  color: white;
-  background: #27734f;
-  font-size: 15px;
+  color: var(--on-deep);
+  background: var(--ice);
+  font-size:var(--t-m);
   border: 0;
   border-radius: 3px;
   cursor: pointer;
 }
 #observed .checks button.wrong {
-  background: #fae8db;
-  color: #8e3903;
+  background: var(--miss-wash);
+  color: var(--miss);
 }
 #observed .checks button[aria-pressed="true"] {
-  outline: 1.5px solid #142e26;
+  outline: 1.5px solid var(--ink);
 }
 #observed-read {
   margin-top: 8px;
@@ -385,7 +374,7 @@
   padding-top: 6px;
 }
 #observed-read small {
-  font-size: 12px;
+  font-size:var(--t-xs);
 }
 #lab #earlier[open] > summary {
   margin-bottom: 12px;
@@ -396,14 +385,14 @@
     gap: 2px;
   }
   #observed .checks small {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   #observed .checks button {
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
   #observed .result-line {
     grid-template-columns: 111px 1fr 44px 35px;
     gap: 4px;
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
 }

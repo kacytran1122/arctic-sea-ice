@@ -1,4 +1,6 @@
+import { barSelect } from "./barSelect";
 import data from "../data/acer-spread.json";
+import { viewHead } from "./viewHead";
 
 const steps = [
   ["Less Arctic sea ice", "M2 17l6-12 4 7 3-4 7 9M2 20h20M6 14l3-3 2 3"],
@@ -29,21 +31,25 @@ function score(k: "base" | "ice", name: string, n: number) {
 <div class="parts" aria-hidden="true">${data.rows.map((_, i) => `<i class="${i < n ? k : ""}"></i>`).join("")}</div></div>`;
 }
 export function study() {
-  return `<div class="study-grid">
+  return `${viewHead({
+    id: "spread-title",
+    kicker: "Direction of JKM − TTF, Asian minus European gas, Aug–Oct 2020–2025",
+    question: "Does Arctic ice predict the Asia–Europe gas spread?",
+    verdict: "Ice didn’t beat seasonality.",
+    note: `Ice was right ${data.hits} times out of ${data.rows.length}, seasonality ${data.base}.`,
+  })}<div class="study-grid">
 <div class="study-score">
-<div class="study-label">Spread direction · Aug–Oct 2020–2025</div>
-<h3>Ice didn’t beat seasonality.</h3>
 ${score("base", "Seasonality", data.base)}${score("ice", "Ice forecast", data.hits)}
-<div class="year-choice">${data.years.map((y) => `<button type="button" data-season="${y}" title="Review ${y}">${y}</button>`).join("")}</div>
+<div class="switch year-choice" role="group" aria-label="Year">${data.years.map((y) => `<button type="button" data-season="${y}" title="Review ${y}">${y}</button>`).join("")}</div>
 <div class="season-read" aria-live="polite"></div>
 <p>Five summers tied. Seasonality won in 2024.</p>
 </div>
-<aside class="idea"><div class="study-label">Our hypothesis</div>
+<aside class="idea" aria-labelledby="idea-title"><h3 id="idea-title">Our hypothesis</h3>
 <ol>${steps.map(([text, path]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg><span>${text}</span></li>`).join("")}</ol>
 <p>We expect the Asian price (JKM) to fall relative to the European price (TTF).</p></aside>
 </div>
-<div class="price-history"><div class="plot-heading"><h3>Monthly JKM − TTF</h3><output id="history-read"></output></div>
-<div class="ribbon" aria-label="Monthly spread in euros per megawatt-hour">
+<div class="price-history"><div class="plot-heading"><h3>Monthly JKM − TTF</h3>${barSelect("Month", prices.map(([m]) => label(m)))}<output id="history-read"></output></div>
+<div class="ribbon" role="group" aria-label="Monthly spread in euros per megawatt-hour">
 ${years
   .map(
     (y) =>
@@ -74,9 +80,12 @@ export function bindStudy(root: HTMLElement) {
   buttons.forEach((b) => (b.onclick = () => pick(b.dataset.season!)));
   pick("2024");
   const bars = root.querySelectorAll<HTMLButtonElement>("[data-price]");
+  const month = root.querySelector<HTMLSelectElement>(".price-history select")!;
+  month.onchange = () => read(Number(month.value));
   function read(i: number) {
-    const [m, v] = prices[i]!;
-    root.querySelector("output")!.textContent = label(m) + " · " + euro(v) + "/MWh";
+    const v = prices[i]![1];
+    root.querySelector("output")!.textContent = euro(v) + "/MWh";
+    month.value = String(i);
     bars.forEach((b, j) => {
       b.tabIndex = i === j ? 0 : -1;
       b.setAttribute("aria-pressed", String(i === j));

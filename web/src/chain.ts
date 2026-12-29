@@ -1,6 +1,7 @@
 import { lagStudy } from "./lags";
 import { monthly } from "./monthly";
 import years from "../data/yamal-chain.json";
+import { viewHead } from "./viewHead";
 import "./chain.css";
 
 const links = [
@@ -41,7 +42,7 @@ export function showChain(root: HTMLElement) {
     ["Same month", "ym-month", "monthly-title", monthly],
     ["Yearly", "ym-year", "chain-title", yearly],
   ] as const;
-  root.innerHTML = `<div class="ym-switch" role="group" aria-label="Yamal study period">
+  root.innerHTML = `<div class="switch view-switch ym-switch" role="group" aria-label="Yamal study period">
   ${views.map(([name, id]) => `<button type="button" aria-controls="${id}">${name}</button>`).join("")}</div>
   ${views.map(([, id]) => `<div id="${id}" hidden></div>`).join("")}`;
   const controls = root.querySelectorAll<HTMLButtonElement>(".ym-switch button");
@@ -62,10 +63,13 @@ export function showChain(root: HTMLElement) {
 }
 
 function yearly(root: HTMLElement) {
-  root.innerHTML = `<div class="ch-deck"><div><small>Yamal LNG &nbsp; / &nbsp; 2019–2025</small>
- <h2 id="chain-title">When Asia got more, did Europe get less?</h2>
- <p>Only in 2020. In 2021 and 2023, recorded voyages to both regions rose.</p></div>
- <div class="ch-total"><strong>${years.filter((y) => y.hits.every(Boolean)).length} / ${years.length}</strong>years matched every step</div></div>
+  root.innerHTML = `${viewHead({
+   id: "chain-title",
+   kicker: "Yamal LNG, 2019–2025",
+   question: "When Asia got more, did Europe get less?",
+   verdict: "Only in 2020.",
+   note: `In 2021 and 2023, recorded voyages to both regions rose. ${years.filter((y) => y.hits.every(Boolean)).length} of ${years.length} years matched every step.`,
+ })}
  <div class="ch-layout"><div>
  <div class="ch-grid">
  <div class="ch-labels"><small>Year vs prior</small>${links.map(([input, outcome]) => `<div><span>${input}</span><b>${outcome}</b></div>`).join("")}</div>

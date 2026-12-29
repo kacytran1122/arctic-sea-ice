@@ -1,35 +1,10 @@
-:root {
-  --ink: #132b50;
-  --ink-soft: #536789;
-  --line: #dce5f1;
-  --leaf: #2152cf;
-}
 body {
-  background: #f4f7fc;
+  background: var(--surface);
   color: var(--ink);
   font-family: system-ui, sans-serif;
 }
 header {
   border-bottom: 1px solid var(--line);
-}
-.mast h1,
-main.wrap h2,
-#lab h2,
-#lab h3 {
-  font-family: inherit;
-  font-weight: 720;
-  letter-spacing: -0.04em;
-}
-.mast a {
-  font-weight: 600;
-  text-decoration: none;
-}
-nav.links {
-  border-bottom: none;
-}
-nav.links a,
-nav.links summary {
-  font-weight: 620;
 }
 #lab .labhead {
   margin: 0 0 16px;
@@ -39,9 +14,9 @@ nav.links summary {
   color: var(--ink);
 }
 #lab summary {
-  color: #234a9d;
+  color: var(--ice);
   font-weight: 570;
-  font-size: 14px;
+  font-size:var(--t-m);
 }
 #lab details {
   background: transparent;
@@ -58,8 +33,8 @@ nav.links summary {
 #lab #imp,
 #lab .livepanel {
   border: 1px solid var(--line);
-  border-radius: 17px;
-  background: white;
+  border-radius: var(--radius);
+  background: var(--panel);
   padding: 21px;
   min-width: 0;
 }
@@ -68,40 +43,39 @@ nav.links summary {
   margin-top: 16px;
 }
 #voyages .durationPlot {
-  background: linear-gradient(117deg, #0a2048, #193f93 80%, #2354c6);
-  color: white;
-  font-size: 14px;
+  background: var(--wash);
+  font-size:var(--t-m);
   font-weight: 560;
   border: none;
 }
 .durationPlot > div:first-of-type {
-  font-size: 38px;
-  letter-spacing: -0.05em;
-  font-weight: 720;
+  font-size:var(--t-xxl);
+  font-weight: 680;
+  font-stretch: 78%;
 }
 .durationPlot div span {
-  font-size: 14px;
+  font-size:var(--t-m);
   letter-spacing: normal;
   font-weight: 500;
-  color: #dbebff;
+  color: var(--ink-soft);
 }
 .durationBars {
   display: flex;
   align-items: end;
   gap: 2px;
   height: 68px;
-  border-bottom: 1px solid #719ad5;
+  border-bottom: 1px solid var(--season-light);
 }
 #lab .durationBars i {
   flex: 1;
-  background: #79beff;
+  background: var(--season-light);
   border-radius: 2px 2px 0 0;
 }
 #lab .durationBars i.long {
-  background: #ffba67;
+  background: var(--miss);
 }
 #lab .durationBars i.selected {
-  outline: 1px solid white;
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 .durationPlot footer {
@@ -112,16 +86,16 @@ nav.links summary {
   border: none;
   padding: 0;
   margin: 8px 0 0;
-  color: #e0edff;
-  font-size: 12px;
+  color: var(--ink-soft);
+  font-size:var(--t-xs);
 }
 .durationPlot footer span {
-  color: #ffcc89;
+  color: var(--miss);
 }
 .coverage .labrow span {
-  font-size: 12px;
-  color: #814300;
-  background: #fff0d3;
+  font-size:var(--t-xs);
+  color: var(--miss);
+  background: var(--miss-wash);
   border-radius: 6px;
   padding: 3px 8px;
   font-weight: 620;
@@ -130,7 +104,7 @@ nav.links summary {
 .milestones {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  font-size: 13px;
+  font-size:var(--t-s);
   color: var(--ink-soft);
   margin: 16px 0 10px;
 }
@@ -140,7 +114,7 @@ nav.links summary {
   padding-left: 14px;
 }
 #lab .counts b {
-  font-size: 25px;
+  font-size:var(--t-xl);
   font-weight: 680;
   color: var(--ink);
 }
@@ -148,7 +122,7 @@ nav.links summary {
   margin: 12px 0 0;
   border-bottom: none;
   padding: 10px 0 0;
-  font-size: 14px;
+  font-size:var(--t-m);
 }
 #lab #replay {
   margin: 0;
@@ -160,7 +134,7 @@ nav.links summary {
   padding: 9px 7px;
 }
 #lab #replay button b {
-  font: 600 14px system-ui;
+  font: 600 var(--t-m) var(--sans);
 }
 #lab #replay .voyage-meter {
   width: 48%;
@@ -168,24 +142,24 @@ nav.links summary {
   border-radius: 2px;
 }
 #lab #replay .voyage-meter i {
-  background: #2659d9;
+  background: var(--ice);
   border-radius: 2px;
 }
 #lab #replay .voyage-pair > span:last-child i {
-  background: #d78035;
+  background: var(--hatch);
 }
 #lab #replay button[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 1.5px #3263e7;
-  background: #f3f7ff;
-  color: #1b4bc9;
+  box-shadow: inset 0 0 0 1.5px var(--ice);
+  background: var(--surface);
+  color: var(--ice);
 }
 #lab #imp .i-hit {
-  background: #ddeadf;
-  color: #145736;
+  background: var(--line);
+  color: var(--ice);
 }
 #lab #imp .i-miss {
-  background: #ffedd5;
-  color: #923b08;
+  background: var(--miss-wash);
+  color: var(--miss);
 }
 #lab #imp details {
   border-bottom: none;
@@ -195,7 +169,7 @@ nav.links summary {
 #lab #imp #price-tests .labgrid {
   display: block;
 }
-#lab #archive {
+#lab #gas-studies {
   border: none;
   margin-bottom: 0;
 }
@@ -225,19 +199,19 @@ nav.links summary {
 }
 @media (max-width: 400px) {
   #lab #replay .voyage-pair {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   #lab #replay button b {
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
   .counts,
   .milestones {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   #lab .coverage small {
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
   .mast h1 {
-    font-size: 16px;
+    font-size:var(--t-b);
   }
 }

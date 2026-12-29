@@ -1,4 +1,5 @@
 import data from "../data/monthly-chain.json";
+import { viewHead } from "./viewHead";
 import "./monthly.css";
 
 const fmt = (v: number, d = 2) => (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v).toFixed(d);
@@ -30,9 +31,13 @@ export function monthly(root: HTMLElement) {
   const years = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
   const head =
     '<div class="ym-line ym-head"><small>Monthly comparison</small><small>Estimate</small><small>95% interval</small></div>';
-  root.innerHTML = `<small>Yamal LNG &nbsp; / &nbsp; 2019–2025</small>
- <h2 id="monthly-title">Did Asia take supply from Europe?</h2>
- <p>One more Asia-bound voyage coincided with ${Math.abs(data.steps[2]![0]!).toFixed(2)} fewer Europe-bound voyages. EU imports showed no clear decline.</p>
+  root.innerHTML = `${viewHead({
+   id: "monthly-title",
+   kicker: "Yamal LNG, 2019–2025",
+   question: "Did Asia take supply from Europe?",
+   verdict: "EU imports showed no clear decline.",
+   note: `One more Asia-bound voyage coincided with ${Math.abs(data.steps[2]![0]!).toFixed(2)} fewer Europe-bound voyages.`,
+ })}
  <div class="ym-study">
  <div><h3>Six checks · 2020–2025</h3>${head}${rows([0, 1, 2, 3, 4, 5], data.steps)}
  <p>Adjusted for month, year and total recorded Yamal departures.</p></div>

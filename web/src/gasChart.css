@@ -1,7 +1,7 @@
 #model-chart {
-  font: 14px/1.4 system-ui;
+  font: var(--t-m)/1.4 var(--sans);
   font-variant-numeric: tabular-nums;
-  color: #183456;
+  color: var(--ink);
 }
 .base-line,
 .month-key,
@@ -24,7 +24,7 @@
   min-width: 0;
 }
 #model-chart button:is(:hover, :focus-visible) {
-  outline: 2px solid #215dda;
+  outline: 2px solid var(--ice);
   outline-offset: 1px;
   z-index: 1;
 }
@@ -50,17 +50,17 @@
 .month-key,
 .effect small,
 .month-grid span {
-  color: #536982;
-  font-size: 12px;
+  color: var(--ink-soft);
+  font-size:var(--t-xs);
 }
 #model-chart .effect {
   background: none;
   border-radius: 7px;
 }
 #model-chart button.effect[aria-pressed="true"] {
-  background: #edf4ff;
-  box-shadow: inset 3px 0 #2563eb;
-  color: #143e88;
+  background: var(--wash);
+  box-shadow: inset 3px 0 var(--ice);
+  color: var(--ice);
 }
 .effect span:nth-child(4) {
   font-weight: 600;
@@ -71,7 +71,7 @@
   background: linear-gradient(
     to right,
     transparent calc(50% - 1px),
-    #7990ad 50%,
+    var(--season) 50%,
     transparent calc(50% + 1px)
   );
 }
@@ -84,19 +84,19 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: #cad6e6;
+  background: var(--line);
 }
 .range i {
   height: 5px;
   margin-top: -2px;
-  background: #87b4fd;
+  background: var(--ice-light);
   border-radius: 4px;
 }
 .range b {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #1554c6;
+  background: var(--ice);
   transform: translate(-50%, -45%);
 }
 .ice-scale span:first-child {
@@ -106,21 +106,21 @@
   font-style: normal;
 }
 .month-key {
-  border-top: 1px solid #dae4ef;
+  border-top: 1px solid var(--line);
   margin-top: 12px;
   padding: 17px 0 10px;
   gap: 12px;
 }
 .month-key strong {
   margin-right: auto;
-  color: #183456;
-  font-size: 14px;
+  color: var(--ink);
+  font-size:var(--t-m);
 }
 #model-chart .help {
-  color: #067565;
+  color: var(--ice);
 }
 #model-chart .hurt {
-  color: #a44214;
+  color: var(--miss);
 }
 .month-grid {
   display: grid;
@@ -130,36 +130,36 @@
   text-align: center;
 }
 #model-chart .month-grid button {
-  background: #e8eef6;
+  background: var(--wash);
   height: 26px;
   border-radius: 4px;
   padding: 0;
 }
 #model-chart .month-grid .win-cell {
-  background: #087b69;
-  color: white;
+  background: var(--ice);
+  color: var(--on-deep);
 }
 #model-chart .month-grid .loss-cell {
-  background: #bd4e16;
-  color: white;
+  background: var(--miss);
+  color: var(--on-deep);
 }
 #model-chart .month-grid [aria-pressed="true"] {
-  outline: 2px solid #154ec8;
+  outline: 2px solid var(--ice);
   outline-offset: 0;
 }
 .month-info {
   margin: 12px 0 20px;
-  background: #f5f8fc;
-  border-radius: 8px;
+  background: var(--surface);
+  border-radius: var(--radius);
   padding: 12px;
 }
 .month-info b {
-  color: #183456;
+  color: var(--ink);
   margin-top: 3px;
 }
 @media (max-width: 640px) {
   #model-chart {
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
   #model-chart .effect {
     grid-template-columns: 1.2fr 1fr 1fr 1fr;
@@ -167,7 +167,7 @@
     gap: 2px;
   }
   .effect strong {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   .range,
   .ice-scale span:last-child {
@@ -189,7 +189,7 @@
   .headings,
   .effect small,
   .ice-scale {
-    font-size: 11px;
+    font-size:var(--t-xs);
     gap: 4px;
   }
   .month-grid {
@@ -197,10 +197,10 @@
     grid-template-columns: 22px repeat(23, minmax(0, 1fr));
   }
   .month-grid span {
-    font-size: 10px;
+    font-size:var(--t-xs);
   }
   #model-chart .month-grid button {
-    font-size: 10px;
+    font-size:var(--t-xs);
     height: 30px;
     border-radius: 2px;
   }
@@ -217,10 +217,10 @@
   text-align: right;
 }
 #model-mode {
-  background: #e8eef6;
+  background: var(--wash);
 }
 #model-mode button[aria-pressed="false"] {
-  color: #466080;
+  color: var(--ice);
 }
 @media (max-width: 640px) {
   .month-grid {
@@ -232,7 +232,7 @@
   .month-grid span:nth-child(24n + 1) {
     position: sticky;
     left: 0;
-    background: #f4f7fc;
+    background: var(--surface);
     z-index: 2;
   }
 }

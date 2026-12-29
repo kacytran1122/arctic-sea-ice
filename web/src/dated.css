@@ -1,115 +1,11 @@
-header .study-nav,
-#execution:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 28px;
-  letter-spacing: 0;
-  margin: 0;
-}
-header .study-nav a,
-#execution a {
-  display: block;
-  padding: 22px 0 20px;
-  font-size: 14px;
-  line-height: 1.4;
-  font-weight: 580;
-  color: #50676c;
-  border-bottom: 3px solid transparent;
-}
-header .study-nav a[aria-current],
-#execution a[aria-current],
-header .study-nav a:hover,
-#execution a:hover {
-  border-color: #00786c;
-  color: #00685f;
-}
-#execution:not([hidden]) {
-  border-bottom: 1px solid #cbd9d7;
-  margin: -14px 0 20px;
-}
-#execution a {
-  padding: 10px 0;
-}
-#experiment-library div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-block: 12px;
-}
 #dated {
   font:
-    15px/1.4 "Encode Sans Variable",
-    system-ui,
-    sans-serif;
+    var(--t-m)/1.4 var(--sans);
   font-variant-numeric: tabular-nums;
 }
-#dated .dt-answer {
-  margin: 0 0 18px;
-  font-size: 17px;
-  color: #37555d;
-}
-.dt-scores {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 42px;
-  background: #103541;
-  color: white;
-  padding: 18px 26px 22px;
-}
-.dt-scores > div {
-  display: grid;
-  align-items: baseline;
-  grid-template-columns: 1fr auto;
-  gap: 3px;
-}
-.dt-scores span:first-child {
-  grid-column: span 2;
-  font-size: 14px;
-  font-weight: 560;
-}
-.dt-scores strong {
-  font-weight: 580;
-  font-size: 32px;
-  letter-spacing: -0.04em;
-}
-.dt-scores span:last-of-type {
-  color: #d0e4e6;
-  font-size: 13px;
-}
-.dt-scores > div > div {
-  grid-column: span 2;
-  height: 6px;
-  background: #365864;
-  margin-top: 6px;
-}
-.dt-scores i {
-  height: 100%;
-  display: block;
-  background: #bbe1ee;
-}
-.dt-scores > div + div i {
-  background: #7fe4c7;
-}
-.dt-tools,
-.dt-receipt > div,
-.dt-key {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-}
-.dt-tools {
-  margin: 24px 0 12px;
-}
 #dated h3 {
-  font-size: 20px;
+  font-size:var(--t-l);
   margin: 0;
-}
-.dt-tools span,
-.dt-key {
-  font-size: 13px;
-  color: #415f67;
 }
 .dt-layout {
   display: grid;
@@ -123,8 +19,8 @@ header .study-nav a:hover,
   grid-template-columns: 40px repeat(12, minmax(0, 1fr));
   align-items: center;
   text-align: center;
-  font-size: 12px;
-  color: #455e66;
+  font-size:var(--t-xs);
+  color: var(--ink-soft);
 }
 .dt-grid b {
   text-align: left;
@@ -142,26 +38,19 @@ header .study-nav a:hover,
   background: var(--paint);
 }
 #dated .dt-grid button:is(:hover, :focus-visible, [aria-pressed="true"]) {
-  outline: 2px solid #123945;
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
   z-index: 1;
 }
-#dated .dt-Correct,
-#dated .dt-Helped {
-  --paint: #00796b;
-}
-#dated .dt-Missed,
-#dated .dt-Hurt {
-  --paint: repeating-linear-gradient(135deg, #a94a1b 0 2px, #edaf83 2px 5px);
-}
-#dated .dt-Same {
-  --paint: #cedfdf;
-}
-#dated .dt-Gap {
-  --paint: linear-gradient(transparent 44%, #859d9e 44% 56%, transparent 56%);
+.dt-months {
+  margin-top: 2.5rem;
 }
 .dt-key {
-  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
 }
 .dt-key i {
   background: var(--paint);
@@ -172,73 +61,52 @@ header .study-nav a:hover,
   vertical-align: middle;
 }
 .dt-receipt {
-  background: #edf3f1;
+  border-radius: var(--radius);
+  background: var(--wash);
   padding: 14px 18px;
   align-self: start;
-  font-size: 14px;
+  font-size:var(--t-m);
 }
 .dt-receipt > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
   min-height: 33px;
 }
 .dt-receipt b {
   font-weight: 570;
 }
 .dt-receipt strong {
-  font-size: 19px;
+  font-size:var(--t-l);
   letter-spacing: -0.025em;
 }
 .dt-receipt > div:first-child {
   padding-bottom: 7px;
-  border-bottom: 1px solid #c4d6d4;
+  border-bottom: 1px solid var(--line);
   margin-bottom: 5px;
 }
 .dt-cut {
   padding-top: 8px;
   margin-top: 6px;
-  border-top: 1px solid #c4d6d4;
+  border-top: 1px solid var(--line);
 }
 #dated details p {
   max-width: 68ch;
-  font-size: 14px;
-}
-@media (max-width: 930px) {
-  header .study-nav a {
-    padding: 10px 0;
-  }
-  header .study-nav {
-    border-top: 1px solid #d8e2e1;
-  }
-  #execution:not([hidden]) {
-    margin: -10px 0 18px;
-  }
+  font-size:var(--t-m);
 }
 @media (max-width: 720px) {
   .dt-layout {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .dt-scores {
-    padding: 14px;
-    gap: 19px;
-  }
-  .dt-scores strong {
-    font-size: 26px;
-  }
-  .dt-scores span:last-of-type {
-    font-size: 12px;
-    grid-column: span 2;
-  }
   .dt-grid {
     grid-template-columns: 31px repeat(12, minmax(0, 1fr));
     gap: 3px;
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   #dated .dt-grid button {
-    height: 19px;
-  }
-  .dt-key,
-  .dt-tools span {
-    font-size: 11px;
+    height: 24px;
   }
   .dt-key i {
     margin-right: 3px;
@@ -246,23 +114,14 @@ header .study-nav a:hover,
     height: 10px;
   }
   .dt-receipt {
-    font-size: 13px;
+    font-size:var(--t-s);
     padding: 9px 14px;
   }
   .dt-receipt > div {
     min-height: 27px;
   }
-  #dated .dt-answer {
-    font-size: 15px;
-  }
   #dated h3 {
-    font-size: 17px;
-  }
-  .dt-tools {
-    margin: 18px 0 10px;
-  }
-  header .study-nav a {
-    font-size: 13px;
+    font-size:var(--t-b);
   }
 }
 #dated .dt-grid button {
@@ -270,80 +129,22 @@ header .study-nav a:hover,
   max-height: 24px;
 }
 #dated .dt-receipt a {
-  color: #00665e;
+  color: var(--ice);
   text-underline-offset: 3px;
-}
-#past-tests > details {
-  margin-left: 10px;
-}
-.dt-switch,
-.dt-switch > div {
-  display: flex;
-  align-items: center;
-}
-.dt-switch {
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 0 0 16px;
-}
-#dated .dt-switch p {
-  margin: 0;
-}
-.dt-switch > div {
-  background: #e7eeec;
-  padding: 3px;
-  border-radius: 6px;
-}
-#dated .dt-switch button {
-  font: inherit;
-  font-size: 13px;
-  min-height: 32px;
-  padding: 4px 10px;
-  border: 0;
-  cursor: pointer;
-  background: none;
-  color: #37555d;
-  border-radius: 4px;
-}
-#dated .dt-switch button[aria-pressed="true"] {
-  background: white;
-  box-shadow: 0 1px 3px #15324126;
-  color: #00685f;
-  font-weight: 600;
 }
 .dt-receipt small {
   display: block;
   margin-top: 8px;
-  color: #00665e;
-  font-size: 12px;
-}
-.dt-tools {
-  flex-wrap: wrap;
-}
-@media (max-width: 480px) {
-  .dt-switch > div {
-    width: 100%;
-  }
-  #dated .dt-switch button {
-    flex: 1;
-    padding-inline: 3px;
-  }
-  .dt-tools span {
-    width: 100%;
-    font-size: 13px;
-  }
-}
-#dated .dt-Pending {
-  --paint: repeating-linear-gradient(135deg, #dee6e7 0 2px, white 2px 5px);
+  color: var(--ink-soft);
+  font-size: var(--t-s);
 }
 .rt-live {
-  border-top: 1px solid #cadbd9;
+  border-top: 1px solid var(--line);
   padding: 14px 0;
   margin-top: 18px;
   display: grid;
   gap: 7px;
-  font-size: 14px;
+  font-size:var(--t-m);
 }
 .rt-live > div {
   display: flex;
@@ -358,10 +159,10 @@ header .study-nav a:hover,
   column-gap: 14px;
 }
 .rt-live small {
-  color: #45616b;
+  color: var(--ink-soft);
 }
 .rt-live a {
-  color: #00685f;
+  color: var(--ice);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -369,18 +170,10 @@ header .study-nav a:hover,
   .rt-live > div:nth-child(2) {
     grid-template-columns: 1fr auto;
   }
-  .dt-switch > div {
-    width: 100%;
-  }
-  #dated .dt-switch button {
-    flex: 1;
-    padding-inline: 2px;
-    font-size: 12px;
-  }
 }
 #dated .rt-live small {
   margin: 0;
-  font-size: 12px;
+  font-size:var(--t-xs);
 }
 #dated .rt-bars {
   display: grid;
@@ -390,8 +183,37 @@ header .study-nav a:hover,
 }
 .rt-bars i {
   height: 5px;
-  background: #00796b;
+  background: var(--ice);
 }
 .rt-bars i + i {
-  background: #78939b;
+  background: var(--season);
+}
+/* On the narrowest phones each year gets its own line, so every month stays wide enough to tap. */
+@media (max-width: 360px) {
+  .dt-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .dt-grid > span:first-child {
+    display: none;
+  }
+  .dt-grid > b {
+    grid-column: 1 / -1;
+  }
+}
+/* Helped and correct share one colour, and so do hurt and missed. */
+#dated :is(.dt-Correct, .dt-Helped) {
+  --paint: var(--ice);
+}
+#dated :is(.dt-Missed, .dt-Hurt) {
+  --paint: var(--hatch);
+}
+#dated .dt-Same {
+  --paint: var(--line);
+  box-shadow: inset 0 0 0 1px var(--season);
+}
+#dated .dt-Gap {
+  --paint: linear-gradient(transparent 44%, var(--season) 44% 56%, transparent 56%);
+}
+#dated .dt-Pending {
+  --paint: repeating-linear-gradient(135deg, var(--line) 0 2px, var(--panel) 2px 5px);
 }

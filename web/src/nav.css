@@ -1,0 +1,54 @@
+/* Two levels: study areas in the masthead, pages within the open area below it. */
+.study-nav,
+#execution:not([hidden]) {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1.75rem;
+}
+.study-nav a,
+#execution a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  border-block: 3px solid transparent;
+  font-size: var(--t-m);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+.study-nav a {
+  min-height: 3.5rem;
+  color: var(--on-deep-soft);
+}
+.study-nav a:is(:hover, [aria-current]) {
+  border-bottom-color: currentColor;
+  color: var(--on-deep);
+}
+.study-nav a:focus-visible {
+  outline-color: var(--on-deep);
+}
+#execution:not([hidden]) {
+  border-bottom: 1px solid var(--line);
+}
+#execution a {
+  color: var(--ink-soft);
+}
+#execution a:is(:hover, [aria-current]) {
+  border-bottom-color: var(--ice);
+  color: var(--ice);
+}
+main > section,
+#outlook,
+#execution:not([hidden]) ~ section {
+  margin-top: 2rem;
+  /* Opening a page by its link keeps the navigation in view. */
+  scroll-margin-top: 12rem;
+}
+@media (max-width: 480px) {
+  header .mast {
+    min-height: 3rem;
+  }
+  .study-nav a {
+    min-height: 2.75rem;
+  }
+}

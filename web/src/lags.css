@@ -1,38 +1,4 @@
-#chain .ym-switch {
-  float: none;
-  display: flex;
-  width: fit-content;
-  margin-bottom: 20px;
-}
-#chain .ym-switch button {
-  height: auto;
-  min-height: 36px;
-}
-#ym-lag {
-  --lag: #006f69;
-}
-#chain #lag-title {
-  font-size: clamp(28px, 3vw, 39px);
-  margin-bottom: 20px;
-}
-.lag-lead {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  background: #103541;
-  color: white;
-  padding: 15px 24px;
-  font-size: 16px;
-}
-.lag-lead strong {
-  white-space: nowrap;
-  color: #97ebcf;
-  font:
-    normal 32px Georgia,
-    serif;
-  padding-right: 20px;
-  border-right: 1px solid #48717a;
-}
+
 .lag-tools,
 .lag-caption,
 .lag-tools label,
@@ -44,47 +10,28 @@
 }
 .lag-tools {
   margin: 18px 0 12px;
-  border-bottom: 1px solid #b6caca;
-}
-#chain .lag-tools button {
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  color: #46646a;
-  background: none;
-  padding: 8px 1px 10px;
-  box-shadow: none;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  margin-right: 22px;
-  cursor: pointer;
-  border-radius: 0;
-}
-#chain .lag-tools button[aria-pressed="true"] {
-  color: var(--lag);
-  border-color: currentColor;
 }
 .lag-tools label {
   cursor: pointer;
-  font-size: 13px;
+  font-size:var(--t-s);
 }
 .lag-tools input {
   width: 16px;
   height: 16px;
-  accent-color: var(--lag);
+  accent-color: var(--ice);
   margin: 0;
 }
 .lag-caption {
   font-weight: 600;
-  font-size: 15px;
+  font-size:var(--t-m);
 }
 .lag-caption span,
 .lag-unit,
 .lag-axis,
 .lag-range,
 .lag-key {
-  color: #50656a;
-  font-size: 13px;
+  color: var(--ink-soft);
+  font-size:var(--t-s);
   font-weight: 440;
 }
 .lag-pair {
@@ -93,13 +40,9 @@
   gap: 44px;
   margin: 22px 0 12px;
 }
-.lag-plot.ttf {
-  --lag: #995021;
-}
 #chain .lag-plot h3 {
-  font-size: 19px;
+  font-size:var(--t-l);
   letter-spacing: -0.025em;
-  color: var(--lag);
   margin: 0;
 }
 .lag-unit {
@@ -118,9 +61,9 @@
 }
 .lag-row {
   padding: 9px 0 7px;
-  border-block-start: 1px solid #d4e3df;
+  border-block-start: 1px solid var(--line);
   position: relative;
-  font-size: 14px;
+  font-size:var(--t-m);
 }
 .lag-row:before {
   content: "";
@@ -128,12 +71,11 @@
   top: 0;
   bottom: 0;
   left: 50%;
-  border-left: 1px dashed #a4baba;
+  border-left: 1px dashed var(--season-light);
 }
 .lag-row strong {
   float: right;
-  font-size: 17px;
-  color: var(--lag);
+  font-size:var(--t-b);
 }
 .lag-track {
   height: 18px;
@@ -142,7 +84,7 @@
 }
 .lag-track i,
 .lag-key i {
-  background: var(--lag);
+  background: var(--ice);
   height: 3px;
   display: block;
   position: absolute;
@@ -156,13 +98,13 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--lag);
-  box-shadow: 0 0 0 2px #fafbf9;
+  background: var(--ice);
+  box-shadow: 0 0 0 2px var(--surface);
   transform: translate(-50%, -50%);
 }
 .lag-range {
   text-align: right;
-  font-size: 12px;
+  font-size:var(--t-xs);
 }
 .lag-key {
   justify-content: start;
@@ -179,21 +121,9 @@
   width: 9px;
   height: 9px;
 }
-#chain .lag-tools button:focus-visible {
-  outline: 2px solid #bc5c26;
-}
 @media (max-width: 720px) {
   .lag-pair {
     gap: 18px;
-  }
-  .lag-lead {
-    font-size: 14px;
-    padding: 12px;
-    gap: 12px;
-  }
-  .lag-lead strong {
-    font-size: 24px;
-    padding-right: 12px;
   }
   .lag-caption {
     align-items: flex-start;
@@ -213,38 +143,10 @@
   }
   .lag-tools label,
   .lag-key {
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
-  #chain .lag-tools button {
-    margin-right: 12px;
-    font-size: 13px;
-  }
-  .lag-lead strong {
-    font-size: 22px;
-  }
-  #chain .ym-switch {
-    width: 100%;
-    margin-bottom: 14px;
-  }
-  #chain .ym-switch button {
-    flex: 1 1 auto;
-    padding-inline: 5px;
-  }
-}
-#chain .ym-switch button {
-  white-space: nowrap;
 }
 #chain .lag-row span {
-  font-size: 12px;
-  color: #50656a;
-}
-@media (min-width: 721px) {
-  #chain .ym-switch {
-    float: right;
-    margin-bottom: 6px;
-  }
-  #chain #lag-title {
-    clear: both;
-    padding-top: 6px;
-  }
+  font-size:var(--t-xs);
+  color: var(--ink-soft);
 }
