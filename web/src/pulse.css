@@ -598,18 +598,46 @@ td small {
     height: 22px;
   }
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult, #gateResult, #checkpoint) {
+:is(
+  #decision,
+  #searchResult,
+  #fundResult,
+  #hybridResult,
+  #regimeResult,
+  #gateResult,
+  #checkpoint,
+  #selectResult
+) {
   background: #1b204a;
   color: white;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult, #gateResult, #checkpoint) strong {
+:is(
+    #decision,
+    #searchResult,
+    #fundResult,
+    #hybridResult,
+    #regimeResult,
+    #gateResult,
+    #checkpoint,
+    #selectResult
+  )
+  strong {
   color: #ffba88;
   font-size: clamp(36px, 5vw, 54px);
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult, #gateResult, #checkpoint)
+:is(
+    #decision,
+    #searchResult,
+    #fundResult,
+    #hybridResult,
+    #regimeResult,
+    #gateResult,
+    #checkpoint,
+    #selectResult
+  )
   .value
   span {
   color: #dce2ff;
@@ -677,7 +705,7 @@ td small {
   display: block;
   margin-top: 14px;
 }
-:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger) {
+:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger, #selectLive) {
   border-radius: 15px;
   padding: 20px;
   margin-bottom: 20px;
@@ -699,18 +727,28 @@ td small {
   font-size: 14px;
   justify-content: space-between;
 }
-:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger) details {
+:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger, #selectLive)
+  details {
   margin-bottom: 12px;
 }
 @media (max-width: 765px) {
-  :is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult, #gateResult, #checkpoint) {
+  :is(
+    #decision,
+    #searchResult,
+    #fundResult,
+    #hybridResult,
+    #regimeResult,
+    #gateResult,
+    #checkpoint,
+    #selectResult
+  ) {
     grid-row: 1;
   }
   .switch button {
     font-size: 13px;
     padding: 0 4px;
   }
-  :is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger) {
+  :is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger, #selectLive) {
     padding: 12px;
   }
   .logrow,
@@ -1157,5 +1195,60 @@ td small {
   .plotDates,
   #coverage .labels {
     font-size: 10px;
+  }
+}
+.board.previous {
+  grid-template-columns: 1fr;
+}
+.plotLegend .allDates:before {
+  border-color: #8d97b2;
+}
+#rolling small,
+#selectLive small {
+  display: block;
+}
+#winCounts {
+  margin: 12px 0 6px;
+}
+#selectLive .issue {
+  padding: 15px;
+  background: #1b204a;
+  color: white;
+  border-radius: 9px;
+}
+.issue b,
+.issue span,
+#selectLive .scoreline b {
+  display: block;
+}
+.issue b {
+  color: #ffba88;
+  font-size: 22px;
+}
+#selectLive .scoreline {
+  margin-bottom: 12px;
+}
+#selectLive .logrow {
+  grid-template-columns: 1.25fr 1fr 0.8fr 1fr;
+}
+#selectResult .value {
+  flex-wrap: wrap;
+}
+@media (max-width: 500px) {
+  .plotLegend {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .plotLegend span:before {
+    width: 12px;
+    margin-right: 4px;
+  }
+  #selectLive .scoreline,
+  #selectLive .logrow,
+  #selectLive small {
+    font-size: 11px;
+  }
+  #selectResult .gain {
+    font-size: 14px;
   }
 }

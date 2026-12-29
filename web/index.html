@@ -30,32 +30,58 @@
       <div id="research">
         <div class="board">
           <section id="rolling" class="comparison" aria-label="Rolling historical accuracy"></section>
-          <section id="checkpoint" aria-label="Latest simulated results"></section>
+          <section id="selectResult" aria-label="Selective forecast results"></section>
         </div>
         <details>
-          <summary>Four separate 252-forecast periods</summary>
-          <div id="blocks"></div>
-          <p>Each forecast appears once. Seven-session price changes can overlap at period boundaries.</p>
+          <summary>Confidence filter and coverage</summary>
+          <div id="selectStats"></div>
+          <p>
+            The model issues a forecast only if the absolute price-model score exceeds its trailing 75th
+            percentile and the conditional model agrees. Signal strength is a ranking, not a probability of
+            success.
+          </p>
+          <p>
+            Each window covers 252 forecast opportunities. Abstentions reduce coverage and are excluded from
+            accuracy. Adjacent windows share 251 dates.
+          </p>
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-selective.md"
+            >Research protocol</a
+          >
+          ·
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/selective.json"
+            >Decision archive</a
+          >
         </details>
         <details>
-          <summary>Sample coverage and uncertainty</summary>
-          <div id="coverage"></div>
-          <p>
-            All dates include price forecasts when fundamentals were unavailable. The original sample produced
-            the 57.2% benchmark. Matched dates require both models.
-          </p>
-          <p>
-            Each forecast compares the seventh subsequent trading close with the reference close. Adjacent
-            windows share 251 forecasts. Their success rate is descriptive. Historical data may include
-            revisions.
-          </p>
-          <p>
-            The 95% interval uses 10,000 resamples of 21 consecutive forecasts. The live evaluation counts
-            only newly issued forecasts.
-          </p>
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-checkpoint.md"
-            >Simulation protocol</a
-          >
+          <summary>Unfiltered forecast simulation</summary>
+          <div class="board previous">
+            <section id="checkpoint" aria-label="Latest unfiltered simulation"></section>
+          </div>
+          <details>
+            <summary>Four separate 252-forecast periods</summary>
+            <div id="blocks"></div>
+            <p>Each forecast appears once. Seven-session price changes can overlap at period boundaries.</p>
+          </details>
+          <details>
+            <summary>Sample coverage and uncertainty</summary>
+            <div id="coverage"></div>
+            <p>
+              All dates include price forecasts when fundamentals were unavailable. The original sample
+              produced the 57.2% benchmark. Matched dates require both models.
+            </p>
+            <p>
+              Each forecast compares the seventh subsequent trading close with the reference close. Adjacent
+              windows share 251 forecasts. Their success rate is descriptive. Historical data may include
+              revisions.
+            </p>
+            <p>
+              The 95% interval uses 10,000 resamples of 21 consecutive forecasts. The live evaluation counts
+              only newly issued forecasts.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-checkpoint.md"
+              >Simulation protocol</a
+            >
+          </details>
         </details>
         <details>
           <summary>Price benchmark and overrides</summary>
@@ -349,7 +375,11 @@
       </div>
       <div id="standard" hidden>
         <div id="status" role="status"></div>
-        <section id="gateLedger" class="comparison" aria-label="Forward test"></section>
+        <section class="comparison" id="selectLive" aria-label="Selective forecast history"></section>
+        <details id="gateLive">
+          <summary>Unfiltered forward test</summary>
+          <section id="gateLedger" class="comparison" aria-label="Forward test"></section>
+        </details>
         <details id="regimeLive">
           <summary>Market regime model</summary>
           <section id="regimeLedger" class="comparison" aria-label="Market regime forecasts"></section>

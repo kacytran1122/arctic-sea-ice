@@ -31,7 +31,7 @@ def combined(features):
     return {stamp: [features[k][stamp] for k in KEYS] for stamp in common}
 
 
-def pair(days, values, series, h, realtime=False, *, width=1, test_start=TEST):
+def pair(days, values, series, h, realtime=False, *, width=1, test_start=TEST, strength=False):
     calendar = np.array(
         [
             [
@@ -70,6 +70,8 @@ def pair(days, values, series, h, realtime=False, *, width=1, test_start=TEST):
             bool(today[:k] @ np.linalg.solve(gram[:k, :k], rhs[:k]) > 0) for k in (12, 12 + width)
         ]
         row = dict(base=calls[0], signal=calls[1], n=len(train))
+        if strength:
+            row["strength"] = abs(float(today @ np.linalg.solve(gram, rhs)))
         if not realtime:
             if i + h >= len(days):
                 continue
@@ -152,7 +154,7 @@ def update(report, market, features, now):
 def monitor():
     from zipfile import BadZipFile
 
-    from . import confidence, discovery, fundamentals, hybrid, regime
+    from . import confidence, discovery, fundamentals, hybrid, regime, selective
     from .agent import lock
 
     now = datetime.now(UTC)
@@ -227,6 +229,12 @@ def monitor():
         except (ValueError, KeyError, OSError, IndexError) as e:
             report["confidenceFailed"] = True
             print("::warning::Conditional forecast unavailable", type(e).__name__)
+        try:
+            selective.update(report, history, datetime.now(UTC))
+            report.pop("selectiveFailed", None)
+        except (ValueError, KeyError, OSError, IndexError, np.linalg.LinAlgError) as e:
+            report["selectiveFailed"] = True
+            print("::warning::Selective forecast unavailable", type(e).__name__)
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)

@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import selective from "../data/selective.json";
 import checkpoint from "../data/checkpoint.json";
 import gate from "../data/confidence.json";
 import regime from "../data/regime.json";
@@ -15,6 +16,8 @@ type Key = Single | "all";
 type H = (typeof horizons)[number];
 type Forecast = { issued: string; calls: Record<H, { signal: boolean; base: boolean }> };
 type Log = {
+  selectiveFailed?: boolean;
+  progress7?: Record<string, number | null>;
   agentFailed?: boolean;
   confidenceFailed?: boolean;
   overrideBlocked?: string;
@@ -39,6 +42,7 @@ type Log = {
     string,
     {
       signals: Partial<Record<Key, Forecast>> & {
+        selective?: { issued: string; signal: boolean | null };
         confidence?: {
           issued: string;
           signal: boolean;
@@ -625,35 +629,50 @@ function checkpointView() {
   const { n, signal, hitCI, base, changed } = latest;
   const last = curve.length - 1;
   const x = (i: number) => 6 + (388 * i) / last;
-  const y = (rate: number) => 8 + (75 - rate) * 5;
+  const y = (rate: number) => 8 + (90 - rate) * 1.875;
+  const filtered = selective.curve
+    .map(
+      ([issued, hits], i) => (i ? "L" : "M") + x(i).toFixed(2) + " " + y((100 * hits!) / issued!).toFixed(2),
+    )
+    .join("");
   const path = curve
     .map((p, i) => (i ? "L" : "M") + x(i).toFixed(2) + " " + y((100 * Number(p[3])) / n).toFixed(2))
     .join("");
   get("rolling").innerHTML =
-    `<div class="heading"><h2>Rolling accuracy</h2><small>252 forecasts per window</small></div>
- <div class="plotLegend"><span>Conditional model</span><span>57.2% target</span></div>
- <div class="plotArea"><div class="ticksY"><span>75%</span><span>60%</span><span>45%</span></div>
+    `<div class="heading"><h2>Rolling accuracy</h2><small>252 sessions per window</small></div>
+ <div class="plotLegend"><span>Selective</span><span class="allDates">All dates</span><span>57.2% target</span></div>
+ <div class="plotArea"><div class="ticksY"><span>90%</span><span>50%</span><span>10%</span></div>
  <div class="trace"><svg viewBox="0 0 400 166" preserveAspectRatio="none" aria-hidden="true">
  <path d="M0 8H400 M0 83H400 M0 158H400" stroke="#e0e3ee"/>
  <path d="M0 ${y(57.2)}H400" stroke="#b64e22" stroke-width="1.8" stroke-dasharray="5 4"/>
- <path d="${path}" stroke="#304ac5" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+ <path d="${path}" stroke="#8d97b2" fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+ <path d="${filtered}" stroke="#304ac5" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
  <line id="marker" y1="0" y2="166" stroke="#7480ad"/><circle id="pin" r="5" fill="#304ac5" stroke="white" stroke-width="2"/>
  </svg><input type="range" min="0" max="${last}" value="${last}" aria-label="Inspect a historical forecast window"></div></div>
  <div class="plotDates"><span>${fmt(String(curve[0]![1]))}</span><span>${fmt(latest.last)}</span></div>
  <div class="readout"><span id="selectedDates"></span><b id="selectedScore"></b></div>
- <small>${exceeded} of ${curve.length} overlapping windows exceeded 57.2% (${pct(exceeded, curve.length)}).</small>`;
+ <small id="winCounts"></small><small>${selective.exceeded} of ${curve.length} windows exceeded 57.2% · ${exceeded} without filtering</small>`;
   const slider = get("rolling").querySelector("input")!;
   slider.oninput = () => {
     const i = slider.valueAsNumber;
     const p = curve[i]!;
-    const rate = pct(Number(p[3]), n);
+    const [issued, hits] = selective.curve[i]!;
+    const rate = pct(hits!, issued!);
+    get("winCounts").textContent =
+      hits +
+      " / " +
+      issued +
+      " correct · " +
+      (252 - issued!) +
+      " abstentions · All dates " +
+      pct(Number(p[3]), n);
     const dates = fmt(String(p[0])) + " – " + fmt(String(p[1]));
     get("selectedDates").textContent = dates;
     get("selectedScore").textContent = rate;
     slider.setAttribute("aria-valuetext", dates + ", " + rate);
     for (const key of ["x1", "x2"]) get("marker").setAttribute(key, String(x(i)));
     get("pin").setAttribute("cx", String(x(i)));
-    get("pin").setAttribute("cy", String(y((100 * Number(p[3])) / n)));
+    get("pin").setAttribute("cy", String(y((100 * hits!) / issued!)));
   };
   slider.dispatchEvent(new Event("input"));
   get("checkpoint").innerHTML = `<div class="meta">Latest historical window</div>
@@ -663,7 +682,18 @@ function checkpointView() {
  <div class="heading"><span>Price model</span><b>${pct(base, n)}</b></div>
  <div class="heading"><span>Fundamental overrides</span><b>${changed}</b></div></div>
  <div class="meta">Target exceeded · No gain over price</div>
- <button id="openLive">View live evaluation</button>`;
+ `;
+  const s = selective;
+  get("selectStats").innerHTML =
+    `<p>Across ${s.n.toLocaleString("en-US")} dates, the filter issued ${s.issued} forecasts and abstained ${s.n - s.issued} times. The 95% interval for selective accuracy was ${s.ci.map((v) => v.toFixed(1) + "%").join(" to ")}.</p><p>Filtering changed accuracy by ${(100 * (s.hits / s.issued - s.base / s.n)).toFixed(1)} percentage points (95% interval ${s.gain.map((v) => v.toFixed(1)).join(" to ")}). On issued dates the direction always matched the price model.</p>`;
+  get("selectResult").innerHTML = `<div class="meta">Selective accuracy · 2022–26</div>
+ <div class="value"><strong>${pct(s.hits, s.issued)}</strong><span>${s.hits} / ${s.issued} correct</span></div>
+ <h2>Below the 57.2% target</h2>
+ <div class="gain">
+ <div class="heading"><span>Unfiltered accuracy</span><b>${pct(s.base, s.n)}</b></div>
+ <div class="heading"><span>Forecast coverage</span><b>${pct(s.issued, s.n)}</b></div>
+ <div class="heading"><span>Windows above target</span><b>${pct(s.exceeded, curve.length)}</b></div></div>
+ <button id="openLive">View live forecasts</button>`;
   get("openLive").onclick = () => buttons[3]!.click();
   get("blocks").innerHTML = blocks
     .slice()
@@ -771,11 +801,68 @@ function gateLedger(log: Log) {
  <small><a href="/data/gaspulse.json">Forecast ledger</a></small>`;
 }
 
+function selectiveLedger(log: Log) {
+  const current = log.calls[log.close]?.signals;
+  const reference = current?.agent?.votes.return21;
+  const decision = current?.selective;
+  const direction = (v: boolean) => (v ? "Higher" : "Unchanged or lower");
+  const suspended = log.progress7?.[log.close] === null;
+  const records = Object.entries(log.calls)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .flatMap(([day, c]) => {
+      const v = c.signals.selective;
+      return v ? [{ day, v, result: log.scores[day]?.["7"], progress: log.progress7?.[day] }] : [];
+    });
+  const issued = records.filter((r) => r.v.signal !== null);
+  const done = issued.filter((r) => r.result);
+  const correct = done.filter((r) => r.v.signal === r.result!.actual).length;
+  const next = new Date();
+  next.setUTCHours(3, 17, 0, 0);
+  while (next.getTime() <= Date.now()) next.setUTCHours(next.getUTCHours() + 6);
+  const when = next.toISOString();
+  const title = suspended
+    ? "Reference price revised"
+    : !decision
+      ? "No eligible forecast"
+      : decision.signal === null
+        ? "Abstained"
+        : direction(decision.signal);
+  const detail = suspended
+    ? "Scoring suspended. The published close changed after the price forecast was recorded."
+    : !decision
+      ? "Awaiting verified inputs."
+      : decision.signal === null
+        ? "The confidence filter did not pass."
+        : "Issued " + fmt(decision.issued) + " · " + decision.issued.slice(11, 16) + " UTC";
+  get("selectLive").innerHTML =
+    `<div class="heading"><h2>Seven-session forecast</h2><small>Reference close · ${fmt(log.close)}</small></div>
+ <div class="issue"><b>${title}</b><span>${detail}</span></div>
+ ${suspended && reference !== undefined ? `<p>Archived price forecast · <b>${direction(reference)}</b> <small>Excluded from scoring</small></p>` : ""}
+ <div class="heading picks"><h2>Live accuracy</h2><small>${done.length} settled · ${records.length - issued.length} abstentions</small></div>
+ <div class="scoreline"><span>Issued <b>${issued.length}</b></span><span>Coverage <b>${records.length ? pct(issued.length, records.length) : "—"}</b></span><span>Correct <b>${done.length ? correct + " / " + done.length : "—"}</b></span><span>Accuracy <b>${done.length ? pct(correct, done.length) : "—"}</b></span></div>
+ ${
+   records.length
+     ? `<div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
+ ${records
+   .slice(0, 20)
+   .map(
+     ({ day, v, result, progress }) =>
+       `<div class="logrow"><span>${fmt(day)}</span><span>${v.signal === null ? "Abstained" : dir(v.signal)}</span><span>${result ? dir(result.actual) : "—"}</span>${v.signal === null ? "Unscored" : result ? (result.actual === v.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>') : progress === null ? "Suspended" : `<span>Pending<small>${progress ?? 0} / 7 closes</small></span>`}</div>`,
+   )
+   .join("")}`
+     : ""
+ }
+ <div class="heading picks"><h2>Update schedule</h2><small>Every six hours</small></div>
+ <p>Next scheduled check · <b>${fmt(when)} · ${when.slice(11, 16)} UTC</b></p>
+ <small>Decisions are scheduled for 03:17 or 09:17 UTC the day after a close. Results update after seven more trading closes. Data or scheduling delays may apply.</small>`;
+}
+
 function ledger() {
   const box = get("ledger");
   box.hidden = !forward;
   if (!forward || !live) return;
   const log = live;
+  selectiveLedger(log);
   gateLedger(log);
   regimeLedger(log);
   hybridLedger(log);
@@ -830,7 +917,8 @@ function render() {
     legacy.dataset.mode = String(forward);
     legacy.querySelector("summary")!.hidden = !forward;
   }
-  get("gateLedger").hidden =
+  get("selectLive").hidden =
+    get("gateLive").hidden =
     get("regimeLive").hidden =
     get("combinedLive").hidden =
     get("physicalLive").hidden =
@@ -841,7 +929,7 @@ function render() {
   get("five").hidden = !five;
   get("standard").hidden = five || research;
   document.querySelector("h1")!.textContent = research
-    ? "252-forecast simulation"
+    ? "Selective TTF forecasts"
     : five
       ? "Five-year model evaluation"
       : forward
@@ -875,6 +963,7 @@ function render() {
   get("status").textContent =
     forward && !(live?.overrideBlocked === live?.close && live?.blocked && !error && !live.failed)
       ? problem ||
+        (live?.selectiveFailed ? "Selective forecast unavailable" : "") ||
         (live?.confidenceFailed ? "Conditional forecast unavailable" : "") ||
         (live?.regimeFailed ? "Regime forecast unavailable" : "") ||
         (live?.hybridFailed ? "Combined forecast unavailable" : "") ||
