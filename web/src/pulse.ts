@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import hybrid from "../data/hybrid.json";
 import physical from "../data/fundamentals.json";
 import discovery from "../data/discovery.json";
 import agent from "../data/agent.json";
@@ -12,6 +13,7 @@ type H = (typeof horizons)[number];
 type Forecast = { issued: string; calls: Record<H, { signal: boolean; base: boolean }> };
 type Log = {
   agentFailed?: boolean;
+  hybridFailed?: boolean;
   physicalFailed?: boolean;
   failed: boolean;
   blocked: number;
@@ -22,6 +24,7 @@ type Log = {
     string,
     {
       signals: Partial<Record<Key, Forecast>> & {
+        hybrid?: { issued: string; signal: boolean; control: boolean; base: boolean };
         physical?: {
           issued: string;
           searched: string;
@@ -342,7 +345,7 @@ ${[["21-session return", base], ["Fundamentals", signal], ...Object.entries(hits
 <h2>Below the return benchmark</h2>
 <div class="meta">24 candidate rules · 4 monthly selections</div>
 <div class="gain"><b>${delta(signal - base, n)} percentage points</b><div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 2.5}%;width:${(gainCI[1]! - gainCI[0]!) * 2.5}%"></i><em style="left:${50 + (250 * (signal - base)) / n}%"></em></div><div class="axis"><span>−20</span><span>0</span><span>+20</span></div><div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
-<button id="openLive">View live forecasts</button>`;
+`;
   get("fundYears").innerHTML =
     `<div class="formula labels"><span>Year</span><span>Return</span><span>Model</span><span>N</span></div>${Object.entries(
       years,
@@ -352,7 +355,6 @@ ${[["21-session return", base], ["Fundamentals", signal], ...Object.entries(hits
           `<div class="formula"><span>${y}</span><span>${pct(r.base, r.n)}</span><b>${pct(r.signal, r.n)}</b><span>${r.n}</span></div>`,
       )
       .join("")}`;
-  get("openLive").onclick = () => buttons[3]!.click();
 }
 fundamentalsView();
 
@@ -415,11 +417,89 @@ function discoveryLedger(log: Log, kind: "physical" | "discovery") {
  <details><summary>Signal definitions</summary>${fundamental ? `<p>The forecast requires three positive signals for a price increase. A two–two split implies a nonpositive return. A rule forecasts a price increase when its condition holds. Lag counts complete observations. Storage is in billion cubic metres, heating in degree days and pipeline flow in weekly change in GWh/day. Counts include settled forecasts for that exact rule.</p><p>Heating demand and LNG carrier activity cover seven days ending three days before the reference close. Vessel positions indicate terminal visits, without confirming cargo volumes.</p>` : `<p>Each rule compares two observation windows. A true condition predicts a price increase. Drift measures mean daily log return, breadth measures the proportion of positive returns, volatility measures return dispersion and efficiency measures net change relative to total absolute movement.</p>`}<a href="/data/gaspulse.json">Forecast ledger</a></details>`;
 }
 
+function hybridView() {
+  const { n, signal, control, base, years, changed, corrected, gainCI, controlCI } = hybrid;
+  const scale = (v: number) => 1000 * (v / n - 0.5);
+  const metrics: [string, number][] = [
+    ["21-session return", base],
+    ["Combined model", signal],
+    ["Price ensemble", control],
+    ["Fundamentals", physical.signal],
+  ];
+  get("modelComparison").innerHTML =
+    `<div class="heading"><h2>Directional accuracy</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
+ <div class="factor labels"><span>Model</span><div class="axis"><span>50%</span><span>55%</span><span>60%</span></div><span>Accuracy</span></div>
+ ${metrics.map(([name, v], i) => `<div class="factor ${i === 1 ? "ensemble" : ""}"><span>${name}</span><div class="meter" aria-hidden="true" style="--ref:${scale(base)}%"><i style="width:${scale(v)}%"></i></div><b>${pct(v, n)}</b></div>`).join("")}
+ <div class="changes"><b>${changed} forecasts differed from the benchmark</b>
+ <div class="split" aria-hidden="true"><i style="width:${pct(corrected, changed)}"></i></div>
+ <div class="heading"><span class="pos">${corrected} errors corrected</span><span class="neg">${changed - corrected} errors introduced</span></div></div>`;
+  get("hybridResult").innerHTML = `<div class="meta">Combined model · 7 trading sessions</div>
+ <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
+ <h2>${delta(signal - base, n)} percentage points</h2>
+ <div class="meta">Relative to the 21-session return model</div>
+ <div class="gain"><div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 5}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${50 + (500 * (signal - base)) / n}%"></em></div>
+ <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
+ <div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
+ <button id="openLive">View live forecasts</button>`;
+  get("openLive").onclick = () => buttons[3]!.click();
+  get("increment").innerHTML =
+    `<p>Adding fundamentals to the price ensemble changed accuracy by ${delta(signal - control, n)} percentage points (95% interval ${controlCI.map((v) => v.toFixed(1)).join(" to ")}).</p>`;
+  get("hybridYears").innerHTML =
+    `<div class="formula labels"><span>Year</span><span>Benchmark</span><span>Combined</span><span>N</span></div>${Object.entries(
+      years,
+    )
+      .map(
+        ([y, r]) =>
+          `<div class="formula"><span>${y}</span><span>${pct(r.base, r.n)}</span><b>${pct(r.signal, r.n)}</b><span>${r.n}</span></div>`,
+      )
+      .join("")}`;
+}
+hybridView();
+
+function hybridLedger(log: Log) {
+  const box = get("hybridLedger");
+  const forecasts = Object.entries(log.calls)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .flatMap(([day, entry]) => {
+      const forecast = entry.signals.hybrid;
+      return forecast ? [{ day, forecast, result: log.scores[day]?.["7"] }] : [];
+    });
+  const latest = forecasts[0];
+  if (!latest) {
+    box.textContent = "Awaiting the first complete forecast.";
+    return;
+  }
+  const settled = forecasts.filter((c) => c.result);
+  const labels = { signal: "Combined model", control: "Price ensemble", base: "21-session return" };
+  const pending = forecasts.length - settled.length;
+  box.innerHTML = `<div class="heading"><h2>Seven-session outlook</h2><small>Reference close · ${fmt(latest.day)}</small></div>
+ ${latest.day !== log.close ? "<p>No combined forecast for the latest close.</p>" : ""}
+ <div class="formula labels"><span>Model</span><span>Forecast</span><span>Correct</span><span>Accuracy</span></div>
+ ${(Object.keys(labels) as (keyof typeof labels)[])
+   .map((k) => {
+     const hits = settled.filter((c) => c.forecast[k] === c.result!.actual).length;
+     return `<div class="formula"><span>${labels[k]}</span><b>${dir(latest.forecast[k])}</b><span>${settled.length ? hits + " / " + settled.length : "—"}</span><span>${settled.length ? pct(hits, settled.length) : "—"}</span></div>`;
+   })
+   .join("")}
+ <small>Issued ${fmt(latest.forecast.issued)} · ${latest.forecast.issued.slice(11, 16)} UTC</small>
+ <div class="heading picks"><h2>Combined forecast history</h2><small>${settled.length} settled · ${pending} pending</small></div>
+ <div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
+ ${forecasts
+   .slice(0, 20)
+   .map(
+     ({ day, forecast, result }) =>
+       `<div class="logrow"><span>${fmt(day)}</span><span>${dir(forecast.signal)}</span><span>${result ? dir(result.actual) : "—"}<small>${result ? fmt(result.end) : ""}</small></span>${!result ? "Pending" : result.actual === forecast.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
+   )
+   .join("")}
+ <small>Return direction after seven trading sessions · <a href="/data/gaspulse.json">Full ledger</a></small>`;
+}
+
 function ledger() {
   const box = get("ledger");
   box.hidden = !forward;
   if (!forward || !live) return;
   const log = live;
+  hybridLedger(log);
   discoveryLedger(log, "physical");
   discoveryLedger(log, "discovery");
   const calls = Object.entries(log.calls)
@@ -471,13 +551,13 @@ function render() {
     legacy.dataset.mode = String(forward);
     legacy.querySelector("summary")!.hidden = !forward;
   }
-  get("physicalLedger").hidden = get("priceLive").hidden = !forward || !live;
+  get("hybridLedger").hidden = get("physicalLive").hidden = get("priceLive").hidden = !forward || !live;
   ledger();
 
   get("five").hidden = !five;
   get("standard").hidden = five || research;
   document.querySelector("h1")!.textContent = research
-    ? "Gas market fundamentals"
+    ? "Price and gas fundamentals"
     : five
       ? "Five-year model evaluation"
       : forward
@@ -510,6 +590,7 @@ function render() {
               : "";
   get("status").textContent = forward
     ? problem ||
+      (live?.hybridFailed ? "Combined forecast unavailable" : "") ||
       (live?.physicalFailed ? "Fundamentals update unavailable" : "") ||
       (live?.agentFailed ? "Agent check failed" : "")
     : "";

@@ -152,7 +152,7 @@ def update(report, market, features, now):
 def monitor():
     from zipfile import BadZipFile
 
-    from . import discovery, fundamentals
+    from . import discovery, fundamentals, hybrid
     from .agent import lock
 
     now = datetime.now(UTC)
@@ -207,6 +207,13 @@ def monitor():
         ) as e:
             report["physicalFailed"] = True
             print("::warning::Fundamentals unavailable", type(e).__name__)
+        try:
+            hybrid.lock(report, history, datetime.now(UTC))
+            if "hybrid" in report["calls"].get(str(d), {}).get("signals", {}):
+                report.pop("hybridFailed", None)
+        except (ValueError, KeyError, OSError, IndexError, np.linalg.LinAlgError) as e:
+            report["hybridFailed"] = True
+            print("::warning::Hybrid forecast unavailable", type(e).__name__)
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)

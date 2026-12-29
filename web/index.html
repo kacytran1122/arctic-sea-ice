@@ -29,55 +29,98 @@
       </div>
       <div id="research">
         <div class="board">
-          <section class="comparison" id="fundChart" aria-label="Model comparison"></section>
-          <section id="fundResult" aria-label="Fundamentals backtest"></section>
+          <section
+            class="comparison"
+            id="modelComparison"
+            aria-label="Matched directional accuracy"
+          ></section>
+          <section id="hybridResult" aria-label="Combined model performance"></section>
         </div>
         <details>
           <summary>Annual performance</summary>
-          <div id="fundYears"></div>
+          <div id="hybridYears"></div>
         </details>
         <details>
-          <summary>Data coverage and methodology</summary>
+          <summary>Model specification and coverage</summary>
           <p>
-            Each month, the model evaluates 24 rules on 100 settled forecasts. Each indicator is compared with
-            its level 5, 10 or 21 complete observations earlier. The highest-ranked rule per indicator
-            contributes one forecast. A price increase requires at least three of four signals.
+            The price ensemble combines six forecasts based on returns, volatility and deviations from moving
+            averages. The combined model adds changes in EU gas storage, Berlin heating degree days, pipeline
+            inflows at Dornum and LNG carrier activity at Melkøya.
           </p>
           <p>
-            Five dates lacked vessel coverage. The 21-session return benchmark scored 57.2% across all 1,051
-            dates and 57.1% on the 1,046 matched dates. The paired interval uses 21-observation blocks.
-            Historical revisions may affect results.
+            Both models refit at each close using settled outcomes. The 21-session return benchmark scored
+            57.2% on 1,051 dates. Five dates lacked vessel coverage. All comparisons above use the remaining
+            1,046 dates.
           </p>
-          <ul>
-            <li>
-              <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_gasm/default/table?lang=en"
-                >Eurostat</a
-              >
-              · EU closing gas stocks, three-month lag
-            </li>
-            <li>
-              <a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/"
-                >DWD</a
-              >
-              · Berlin heating degree days, 18°C base
-            </li>
-            <li>
-              <a href="https://transparency.entsog.eu/">ENTSOG</a> · Weekly change in gas inflows at Dornum,
-              Germany
-            </li>
-            <li>
-              <a href="https://kystdatahuset.kystverket.no/">Kystverket</a> · LNG carriers at Melkøya, Norway.
-              Reported arrival estimates through January 2025, then AIS detections at the export terminal.
-              Cargo volumes and discharge destinations are unverified.
-            </li>
-          </ul>
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-fundamentals.md"
+          <p>
+            Historical data may include revisions. LNG activity uses estimated arrivals through January 2025
+            and terminal AIS detections thereafter. Intervals use 10,000 paired resamples of 21 consecutive
+            forecasts.
+          </p>
+          <div id="increment"></div>
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-hybrid.md"
             >Research protocol</a
           >
           ·
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/fundamentals.json"
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/hybrid.json"
             >Forecast archive</a
           >
+        </details>
+        <details>
+          <summary>Fundamental indicators</summary>
+
+          <div class="board">
+            <section class="comparison" id="fundChart" aria-label="Model comparison"></section>
+            <section id="fundResult" aria-label="Fundamentals backtest"></section>
+          </div>
+          <details>
+            <summary>Annual performance</summary>
+            <div id="fundYears"></div>
+          </details>
+          <details>
+            <summary>Data coverage and methodology</summary>
+            <p>
+              Each month, the model evaluates 24 rules on 100 settled forecasts. Each indicator is compared
+              with its level 5, 10 or 21 complete observations earlier. The highest-ranked rule per indicator
+              contributes one forecast. A price increase requires at least three of four signals.
+            </p>
+            <p>
+              Five dates lacked vessel coverage. The 21-session return benchmark scored 57.2% across all 1,051
+              dates and 57.1% on the 1,046 matched dates. The paired interval uses 21-observation blocks.
+              Historical revisions may affect results.
+            </p>
+            <ul>
+              <li>
+                <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_gasm/default/table?lang=en"
+                  >Eurostat</a
+                >
+                · EU closing gas stocks, three-month lag
+              </li>
+              <li>
+                <a
+                  href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/"
+                  >DWD</a
+                >
+                · Berlin heating degree days, 18°C base
+              </li>
+              <li>
+                <a href="https://transparency.entsog.eu/">ENTSOG</a> · Weekly change in gas inflows at Dornum,
+                Germany
+              </li>
+              <li>
+                <a href="https://kystdatahuset.kystverket.no/">Kystverket</a> · LNG carriers at Melkøya,
+                Norway. Reported arrival estimates through January 2025, then AIS detections at the export
+                terminal. Cargo volumes and discharge destinations are unverified.
+              </li>
+            </ul>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-fundamentals.md"
+              >Research protocol</a
+            >
+            ·
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/fundamentals.json"
+              >Forecast archive</a
+            >
+          </details>
         </details>
         <details>
           <summary>Price-based models</summary>
@@ -194,7 +237,11 @@
       </div>
       <div id="standard" hidden>
         <div id="status" role="status"></div>
-        <section id="physicalLedger" class="comparison" aria-label="Live fundamentals forecasts"></section>
+        <section id="hybridLedger" class="comparison" aria-label="Combined forecast evaluation"></section>
+        <details id="physicalLive">
+          <summary>Fundamental indicators</summary>
+          <section id="physicalLedger" class="comparison" aria-label="Live fundamentals forecasts"></section>
+        </details>
         <details id="priceLive">
           <summary>Price-based signal forecasts</summary>
           <section id="discoveryLedger" class="comparison" aria-label="Discovery live results"></section>

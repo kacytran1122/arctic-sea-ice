@@ -2,6 +2,8 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
+The [combined TTF model](docs/gaspulse-hybrid.md) fits six price signals and four fundamental indicators on settled outcomes. Over 1,046 matched seven-session forecasts, the combined model scored 53.0%, the price ensemble 54.6% and the 21-session benchmark 57.1%. All three are tracked prospectively.
+
 The [fundamentals model](docs/gaspulse-fundamentals.md) evaluates EU gas stocks, Berlin heating degree days, pipeline inflows at Dornum and LNG carrier arrivals at Melkøya. Seven-session accuracy was 52.7% against 57.1% for the return model on 1,046 matched forecasts. Monthly selection and prospective scoring run with the existing monitor.
 
 The [discovery agent](docs/gaspulse-discovery.md) compares 120 price formulas each month and locks three votes. It got 537 of 1,051 directions right (51.1%) against 601 (57.2%) for the 21-session return model. Live calls and individual votes are scored separately.

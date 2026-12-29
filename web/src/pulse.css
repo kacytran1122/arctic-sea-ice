@@ -598,18 +598,18 @@ td small {
     height: 22px;
   }
 }
-:is(#decision, #searchResult, #fundResult) {
+:is(#decision, #searchResult, #fundResult, #hybridResult) {
   background: #1b204a;
   color: white;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-:is(#decision, #searchResult, #fundResult) strong {
+:is(#decision, #searchResult, #fundResult, #hybridResult) strong {
   color: #ffba88;
   font-size: clamp(36px, 5vw, 54px);
 }
-:is(#decision, #searchResult, #fundResult) .value span {
+:is(#decision, #searchResult, #fundResult, #hybridResult) .value span {
   color: #dce2ff;
 }
 #openLive {
@@ -675,7 +675,7 @@ td small {
   display: block;
   margin-top: 14px;
 }
-:is(#ledger, #discoveryLedger, #physicalLedger) {
+:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger) {
   border-radius: 15px;
   padding: 20px;
   margin-bottom: 20px;
@@ -697,18 +697,18 @@ td small {
   font-size: 14px;
   justify-content: space-between;
 }
-:is(#ledger, #discoveryLedger, #physicalLedger) details {
+:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger) details {
   margin-bottom: 12px;
 }
 @media (max-width: 765px) {
-  :is(#decision, #searchResult, #fundResult) {
+  :is(#decision, #searchResult, #fundResult, #hybridResult) {
     grid-row: 1;
   }
   .switch button {
     font-size: 13px;
     padding: 0 4px;
   }
-  :is(#ledger, #discoveryLedger, #physicalLedger) {
+  :is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger) {
     padding: 12px;
   }
   .logrow,
@@ -879,5 +879,49 @@ td small {
   #physicalLedger .formula.labels,
   #physicalLedger .formula small {
     font-size: 10px;
+  }
+}
+.changes {
+  margin-top: 18px;
+  font-size: 13px;
+}
+.split {
+  margin: 10px 0 6px;
+  height: 10px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #cb6131;
+}
+.split i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-right: 2px solid white;
+}
+.changes .heading {
+  margin: 0;
+}
+#hybridLedger small {
+  display: block;
+}
+#hybridLedger > small {
+  margin-top: 10px;
+}
+#hybridYears .formula {
+  grid-template-columns: 1fr 1.3fr 1.2fr 0.55fr;
+}
+#hybridLedger .formula {
+  grid-template-columns: 1.6fr 1fr 0.9fr 0.95fr;
+}
+@media (max-width: 480px) {
+  .changes {
+    font-size: 11px;
+  }
+  #hybridLedger .formula.labels,
+  #hybridYears .labels {
+    font-size: 10px;
+  }
+  #hybridLedger small {
+    font-size: 11px;
   }
 }
