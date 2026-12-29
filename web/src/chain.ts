@@ -1,3 +1,4 @@
+import { monthly } from "./monthly";
 import years from "../data/yamal-chain.json";
 import "./chain.css";
 
@@ -34,6 +35,26 @@ function detail(row: (typeof years)[number]) {
  <div><span>JKM − TTF</span><strong>${delta(row.spread)}</strong></div>`;
 }
 export function showChain(root: HTMLElement) {
+  root.innerHTML = `<div class="ym-switch" role="group" aria-label="Yamal study period">
+  <button type="button" aria-pressed="true">Monthly</button><button type="button" aria-pressed="false">Yearly</button></div>
+  <div id="ym-month"></div><div id="ym-year" hidden></div>`;
+  const month = root.querySelector<HTMLElement>("#ym-month")!;
+  const year = root.querySelector<HTMLElement>("#ym-year")!;
+  monthly(month);
+  yearly(year);
+  const controls = root.querySelectorAll<HTMLButtonElement>(".ym-switch button");
+  controls.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        month.hidden = i === 1;
+        year.hidden = i === 0;
+        root.setAttribute("aria-labelledby", i === 1 ? "chain-title" : "monthly-title");
+        controls.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      }),
+  );
+}
+
+function yearly(root: HTMLElement) {
   root.innerHTML = `<div class="ch-deck"><div><small>Yamal LNG &nbsp; / &nbsp; 2019–2025</small>
  <h2 id="chain-title">When Asia got more, did Europe get less?</h2>
  <p>Only in 2020. In 2021 and 2023, recorded voyages to both regions rose.</p></div>

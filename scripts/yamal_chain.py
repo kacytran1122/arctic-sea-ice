@@ -53,13 +53,18 @@ def ice(rows):
     return out
 
 
-def markets(html):
+def monthly_prices(html):
     spreads = run_path(str(ROOT / "scripts/acer_spread.py"))["parse"](html)
     ttf = {}
     for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", html, re.S):
         cells = re.findall(r'<td data-order="([^"]+)"', row)
         if cells and cells[0][:7] in spreads:
             ttf[cells[0][:7]] = Decimal(cells[1])
+    return ttf, spreads
+
+
+def markets(html):
+    ttf, spreads = monthly_prices(html)
     return {
         y: tuple(sum(s[f"{y}-{m:02}"] for m in range(1, 13)) / 12 for s in (ttf, spreads))
         for y in YEARS
