@@ -150,6 +150,7 @@ def update(report, market, features, now):
 
 
 def monitor():
+    from . import discovery
     from .agent import lock
 
     now = datetime.now(UTC)
@@ -184,6 +185,7 @@ def monitor():
         update(report, market, features, datetime.now(UTC))
         try:
             lock(report, history, datetime.now(UTC))
+            discovery.lock(report, history, datetime.now(UTC))
             report.pop("agentFailed", None)
         except (ValueError, KeyError, OSError, IndexError, np.linalg.LinAlgError) as e:
             report["agentFailed"] = True

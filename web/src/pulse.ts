@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import discovery from "../data/discovery.json";
 import agent from "../data/agent.json";
 import history from "../data/gaspulse.json";
 const keys = ["light", "heat", "lng", "wind", "pipe"] as const;
@@ -19,6 +20,13 @@ type Log = {
     string,
     {
       signals: Partial<Record<Key, Forecast>> & {
+        discovery?: {
+          issued: string;
+          searched: string;
+          votes: Record<string, boolean>;
+          signal: boolean;
+          base: boolean;
+        };
         agent?: {
           choice: Expert;
           votes: Record<Expert, boolean>;
@@ -274,16 +282,86 @@ function researchView() {
  <div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 5}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${50 + (500 * (signal - base)) / n}%"></em></div>
  <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
  <div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
- <button id="openLive">Check live results</button>`;
-  get("openLive").onclick = () => buttons[3]!.click();
+`;
 }
 researchView();
+
+function discoveryView() {
+  const { n, signal, base, gainCI, years } = discovery;
+  get("searchChart").innerHTML =
+    `<div class="heading"><h2>Direction accuracy</h2><small>2022–26 · 7 sessions</small></div>
+ <div class="annual labels"><span>Year</span><span>Return</span><span>Gap (pp)</span><span>Agent</span><span>Calls</span></div>
+ ${Object.entries(years)
+   .map(([y, r]) => {
+     const gap = (100 * (r.signal - r.base)) / r.n;
+     return `<div class="annual"><b>${y}</b><span>${pct(r.base, r.n)}</span><div class="diff ${gap < 0 ? "loss" : ""}" title="${delta(r.signal - r.base, r.n)} points"><i style="width:${Math.abs(gap) * 2}%"></i></div><b>${pct(r.signal, r.n)}</b><span>${r.n}</span></div>`;
+   })
+   .join("")}
+ <div class="annual sum"><b>All</b><b>${pct(base, n)}</b><span>${delta(signal - base, n)}</span><b>${pct(signal, n)}</b><b>${n.toLocaleString("en-US")}</b></div>
+ <small>Return = 21-session model · Gap in percentage points</small>`;
+  get("searchResult").innerHTML = `<div class="meta">Discovery agent · majority vote</div>
+ <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
+ <h2>${base - signal} fewer correct calls</h2>
+ <div class="meta">120 formulas · 3 selected monthly</div>
+ <div class="gain"><b>${delta(signal - base, n)} percentage points</b>
+ <div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 2.5}%;width:${(gainCI[1]! - gainCI[0]!) * 2.5}%"></i><em style="left:${50 + (250 * (signal - base)) / n}%"></em></div>
+ <div class="axis"><span>−20</span><span>0</span><span>+20</span></div>
+ <div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
+ <button id="openLive">See live votes</button>`;
+  get("openLive").onclick = () => buttons[3]!.click();
+}
+discoveryView();
+
+function discoveryLedger(log: Log) {
+  const box = get("discoveryLedger");
+  const calls = Object.entries(log.calls)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .flatMap(([day, entry]) => {
+      const v = entry.signals.discovery;
+      return v ? [{ day, v, actual: log.scores[day]?.["7"] }] : [];
+    });
+  const latest = calls[0];
+  if (!latest) {
+    box.textContent = "No discovery calls yet.";
+    return;
+  }
+  const done = calls.filter((r) => r.actual);
+  const rate = (k: "signal" | "base") =>
+    done.length ? pct(done.filter((c) => c.v[k] === c.actual!.actual).length, done.length) : "—";
+  const all = [...new Set(calls.flatMap((c) => Object.keys(c.v.votes)))];
+  const row = (key: string) => {
+    const scored = done.filter((c) => Object.hasOwn(c.v.votes, key));
+    const hits = scored.filter((c) => c.v.votes[key] === c.actual!.actual).length;
+    const call = latest.v.votes[key];
+    const safe = key.replace(/[^A-Za-z0-9 ]/g, "");
+    return `<div class="formula"><span>${safe}</span><b>${call === undefined ? "—" : dir(call)}</b><span>${scored.length ? hits + " / " + scored.length : "—"}</span><span>${scored.length ? pct(hits, scored.length) : "—"}</span></div>`;
+  };
+  const older = all.filter((k) => !Object.hasOwn(latest.v.votes, k));
+  const header =
+    '<div class="formula labels"><span>Signal</span><span>Vote</span><span>Right</span><span>Accuracy</span></div>';
+  box.innerHTML = `<div class="heading"><h2>Discovery · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} pending</small></div>
+ <div class="scoreline"><span>Agent <b>${rate("signal")}</b></span><span>21-session return <b>${rate("base")}</b></span><span>Latest call <b>${dir(latest.v.signal)}</b></span></div>
+ <div class="logrow labels"><span>Close</span><span>Agent</span><span>Actual</span><span>Result</span></div>
+ ${calls
+   .slice(0, 20)
+   .map(
+     ({ day, v, actual }) =>
+       `<div class="logrow"><span>${fmt(day)}</span><span>${dir(v.signal)}<small>21-session model · ${dir(v.base)}</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${!actual ? "Pending" : v.signal === actual.actual ? '<b class="pos">Right</b>' : '<b class="neg">Wrong</b>'}</div>`,
+   )
+   .join("")}
+ <div class="heading picks"><h2>Latest votes</h2><small>Close · ${fmt(latest.day)}</small></div>
+ ${header}${Object.keys(latest.v.votes).map(row).join("")}
+ <small>Selected ${fmt(latest.v.searched)} · Locked ${fmt(latest.v.issued)} at ${latest.v.issued.slice(11, 16)} UTC</small>
+ ${older.length ? `<details><summary>Past selections</summary>${header}${older.map(row).join("")}</details>` : ""}
+ <details><summary>How to read the votes</summary><p>A rule votes up when the comparison holds. Otherwise it votes flat or down. Two votes decide. Each signal’s accuracy counts only its settled live calls.</p><p>Drift measures average daily log return. Breadth counts the share of rising days. Volatility measures return swings. Efficiency divides net log price change by total absolute movement.</p><a href="/data/gaspulse.json">All calls</a></details>`;
+}
 
 function ledger() {
   const box = get("ledger");
   box.hidden = !forward;
   if (!forward || !live) return;
   const log = live;
+  discoveryLedger(log);
   const calls = Object.entries(log.calls)
     .sort(([a], [b]) => b.localeCompare(a))
     .flatMap(([day, entry]) => {
@@ -301,7 +379,7 @@ function ledger() {
         ? '<b class="pos">Right</b>'
         : '<b class="neg">Wrong</b>';
   box.innerHTML = `
- <div class="heading"><h2>Agent · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} pending</small></div>
+ <div class="heading"><h2>Original agent · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} pending</small></div>
  <div class="scoreline"><span>Agent <b>${rate(hits)}</b></span><span>Flat / down <b>${rate(done.filter((c) => !c.actual!.actual).length)}</b></span><span>2022–26 benchmark <b>54.0%</b></span></div>
  ${
    calls.length
@@ -327,12 +405,19 @@ function ledger() {
 
 function render() {
   get("research").hidden = !research;
+  const legacy = document.querySelector<HTMLDetailsElement>(".legacy")!;
+  if (legacy.dataset.mode !== String(forward)) {
+    legacy.open = !forward;
+    legacy.dataset.mode = String(forward);
+    legacy.querySelector("summary")!.hidden = !forward;
+  }
+  get("discoveryLedger").hidden = !forward || !live;
   ledger();
 
   get("five").hidden = !five;
   get("standard").hidden = five || research;
   document.querySelector("h1")!.textContent = research
-    ? "Can the agent beat 54%?"
+    ? "Can new signals beat 57.2%?"
     : five
       ? "Does 52.4% hold up?"
       : forward

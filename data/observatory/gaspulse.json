@@ -48,6 +48,22 @@
      },
      "issued": "2026-12-29T04:05:05.288564+00:00"
     },
+    "discovery": {
+     "base": false,
+     "issued": "2026-12-29T04:41:10.086981+00:00",
+     "searched": "2026-12-28",
+     "selected": {
+      "Breadth 3 above 5": 282,
+      "Efficiency 21 below 42": 279,
+      "Volatility 42 below 63": 287
+     },
+     "signal": false,
+     "votes": {
+      "Breadth 3 above 5": false,
+      "Efficiency 21 below 42": true,
+      "Volatility 42 below 63": false
+     }
+    },
     "heat": {
      "calls": {
       "1": {
@@ -176,7 +192,7 @@
    }
   }
  },
- "checked": "2026-12-29T04:30:44.145127+00:00",
+ "checked": "2026-12-29T04:41:10.089842+00:00",
  "close": "2026-12-28",
  "failed": false,
  "missing": [],

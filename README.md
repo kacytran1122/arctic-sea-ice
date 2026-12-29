@@ -2,7 +2,9 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
-The [seven-session agent](docs/gaspulse-agent.md) chooses among six price signals and flat/down using the last 126 settled calls. It scored 52.8% against 54.0% on the same 1,051 dates. The live log tracks the agent and all six candidates separately.
+The [discovery agent](docs/gaspulse-discovery.md) compares 120 price formulas each month and locks three votes. It got 537 of 1,051 directions right (51.1%) against 601 (57.2%) for the 21-session return model. Live calls and individual votes are scored separately.
+
+The original [seven-session agent](docs/gaspulse-agent.md) chooses among six price signals and flat/down using the last 126 settled calls. It scored 52.8% against 54.0% on the same 1,051 dates. The live log tracks the agent and all six candidates separately.
 
 GasPulse compares seasonality with the same model plus greenhouse lights, factory heat, LNG anchorage, wind revisions and pipeline flow. In the five-year seven-session test, accuracy was 50.7% versus 49.1% for seasonality, within sampling uncertainty. In the shorter replay, the combined model improved direction accuracy at 7 and 14 sessions and lost accuracy at 1 and 3. GasPulse lives in `gaspulse/` alongside the original studies. Run `uv run python -m gaspulse.study` for the scheduled check. See the protocol for historical inputs and replay instructions.
 

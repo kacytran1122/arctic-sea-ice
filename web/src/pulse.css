@@ -598,18 +598,18 @@ td small {
     height: 22px;
   }
 }
-#decision {
+:is(#decision, #searchResult) {
   background: #1b204a;
   color: white;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-#decision strong {
+:is(#decision, #searchResult) strong {
   color: #ffba88;
   font-size: clamp(36px, 5vw, 54px);
 }
-#decision .value span {
+:is(#decision, #searchResult) .value span {
   color: #dce2ff;
 }
 #openLive {
@@ -675,7 +675,7 @@ td small {
   display: block;
   margin-top: 14px;
 }
-#ledger {
+:is(#ledger, #discoveryLedger) {
   border-radius: 15px;
   padding: 20px;
   margin-bottom: 20px;
@@ -697,18 +697,18 @@ td small {
   font-size: 14px;
   justify-content: space-between;
 }
-#ledger details {
+:is(#ledger, #discoveryLedger) details {
   margin-bottom: 12px;
 }
 @media (max-width: 765px) {
-  #decision {
+  :is(#decision, #searchResult) {
     grid-row: 1;
   }
   .switch button {
     font-size: 13px;
     padding: 0 4px;
   }
-  #ledger {
+  :is(#ledger, #discoveryLedger) {
     padding: 12px;
   }
   .logrow,
@@ -726,5 +726,65 @@ td small {
   }
   .expert {
     grid-template-columns: 1.45fr 1.3fr 0.6fr;
+  }
+}
+.diff {
+  height: 100%;
+  position: relative;
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 1px),
+    #a7afcf 50%,
+    transparent calc(50% + 1px)
+  );
+}
+.diff i {
+  position: absolute;
+  top: calc(50% - 6px);
+  height: 12px;
+  left: 50%;
+  background: #405ada;
+  border-radius: 0 2px 2px 0;
+}
+.loss i {
+  left: auto;
+  right: 50%;
+  background: #c85c32;
+  border-radius: 2px 0 0 2px;
+}
+.formula {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 1fr 0.65fr 0.8fr;
+  gap: 6px;
+  min-height: 42px;
+  border-bottom: 1px solid var(--line);
+}
+.formula > :last-child {
+  text-align: right;
+}
+.formula b {
+  color: var(--accent);
+}
+.heading.picks {
+  margin: 24px 0 0;
+}
+#discoveryLedger > small {
+  display: block;
+  margin-top: 12px;
+}
+#discoveryLedger details {
+  border-bottom: 0;
+}
+.legacy:not([open]) {
+  margin-top: -12px;
+}
+@media (max-width: 765px) {
+  .formula {
+    font-size: 12px;
+    grid-template-columns: 1.75fr 1fr 0.55fr 0.8fr;
+  }
+  .formula.labels {
+    font-size: 11px;
   }
 }

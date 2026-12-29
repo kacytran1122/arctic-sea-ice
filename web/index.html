@@ -29,30 +29,56 @@
       </div>
       <div id="research">
         <div class="board">
-          <section class="comparison" id="candidates" aria-label="Individual model backtests"></section>
-          <section id="decision" aria-label="Adaptive policy"></section>
+          <section class="comparison" id="searchChart" aria-label="Annual comparison"></section>
+          <section id="searchResult" aria-label="Discovery results"></section>
         </div>
         <details>
-          <summary>How the agent decides</summary>
+          <summary>Monthly search</summary>
           <p>
-            At each close, the agent chooses the model with the most correct calls over the last 126 settled
-            forecasts. Ties favor flat or down. Each price model adds one signal to seasonality.
+            The agent compares short and long windows for price drift, volatility, share of rising days and
+            trend efficiency. It ranks 120 formulas on 504 settled calls and keeps three from different
+            groups. Two votes decide.
           </p>
           <p>
-            Return measures price change. Volatility measures how much daily returns vary. Gap measures
-            distance from the average log price. Windows use trading sessions.
+            Each month uses only earlier results. The 57.2% benchmark came from the same historical sample.
+            Live scores are separate.
           </p>
-          <p>
-            All six signals were tested on the same history. The highest score may be luck. Only the agent’s
-            rule was the primary test.
-          </p>
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-agent.md"
-            >Six steps &amp; test rules</a
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-discovery.md"
+            >Rules</a
           >
           ·
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/agent.json"
-            >Backtest log</a
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/discovery.json"
+            >All selections</a
           >
+        </details>
+        <details>
+          <summary>Original agent · six signals</summary>
+          <div class="board">
+            <section class="comparison" id="candidates" aria-label="Individual model backtests"></section>
+            <section id="decision" aria-label="Adaptive policy"></section>
+          </div>
+          <details>
+            <summary>How the agent decides</summary>
+            <p>
+              At each close, the agent chooses the model with the most correct calls over the last 126 settled
+              forecasts. Ties favor flat or down. Each price model adds one signal to seasonality.
+            </p>
+            <p>
+              Return measures price change. Volatility measures how much daily returns vary. Gap measures
+              distance from the average log price. Windows use trading sessions.
+            </p>
+            <p>
+              All six signals were tested on the same history. The highest score may be luck. Only the agent’s
+              rule was the primary test.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-agent.md"
+              >Six steps &amp; test rules</a
+            >
+            ·
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/agent.json"
+              >Backtest log</a
+            >
+          </details>
         </details>
       </div>
       <div id="five" hidden>
@@ -112,44 +138,49 @@
       </div>
       <div id="standard" hidden>
         <div id="status" role="status"></div>
-        <section id="ledger" class="comparison" hidden></section>
-        <div class="board">
-          <section class="comparison" aria-label="Combined model">
-            <div class="heading">
-              <h2 id="metric">Direction accuracy</h2>
-              <span id="range"></span>
-            </div>
-            <div id="rows"></div>
-            <div id="caption"></div>
-          </section>
-          <section id="plot" aria-live="polite" aria-label="Selected forecast horizon"></section>
-        </div>
-        <details id="individual">
-          <summary>Individual signals</summary>
-          <div id="singles"></div>
-          <div id="inspect" aria-live="polite"></div>
-        </details>
-        <details>
-          <summary>Method &amp; data</summary>
-          <p>
-            We predict whether TTF closes higher after 1, 3, 7 or 14 trading sessions. Flat counts with down.
-            The baseline uses weekday and time of year. The second model adds all five signals.
-          </p>
-          <p>
-            Both train on the same dates from April 2024, using settled outcomes only. Missing inputs skip the
-            call. Pipeline data can lag by 65 days. Archives may change.
-          </p>
-          <p>
-            The tests overlap. Gains could be luck. Live forecasts lock after the close and score separately.
-          </p>
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-combined.md"
-            >Rules</a
-          >
-          ·
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/replay.json"
-            >All backtests</a
-          >
-          · <a href="/data/gaspulse.json">Live log</a>
+        <section id="discoveryLedger" class="comparison" aria-label="Discovery live results"></section>
+        <details class="legacy">
+          <summary>Original agent &amp; physical signals</summary>
+          <section id="ledger" class="comparison" hidden></section>
+          <div class="board">
+            <section class="comparison" aria-label="Combined model">
+              <div class="heading">
+                <h2 id="metric">Direction accuracy</h2>
+                <span id="range"></span>
+              </div>
+              <div id="rows"></div>
+              <div id="caption"></div>
+            </section>
+            <section id="plot" aria-live="polite" aria-label="Selected forecast horizon"></section>
+          </div>
+          <details id="individual">
+            <summary>Individual signals</summary>
+            <div id="singles"></div>
+            <div id="inspect" aria-live="polite"></div>
+          </details>
+          <details>
+            <summary>Method &amp; data</summary>
+            <p>
+              We predict whether TTF closes higher after 1, 3, 7 or 14 trading sessions. Flat counts with
+              down. The baseline uses weekday and time of year. The second model adds all five signals.
+            </p>
+            <p>
+              Both train on the same dates from April 2024, using settled outcomes only. Missing inputs skip
+              the call. Pipeline data can lag by 65 days. Archives may change.
+            </p>
+            <p>
+              The tests overlap. Gains could be luck. Live forecasts lock after the close and score
+              separately.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-combined.md"
+              >Rules</a
+            >
+            ·
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/replay.json"
+              >All backtests</a
+            >
+            · <a href="/data/gaspulse.json">Live log</a>
+          </details>
         </details>
       </div>
       <footer>
