@@ -87,6 +87,8 @@ def verify_gaspulse(public, expected, now):
         raise ValueError("TTF close missing or not final")
     if public.get("matchedFailed") or public.get("adaptiveFailed") or public.get("selectorFailed"):
         raise ValueError("Live TTF forecast or contract check failed")
+    if public.get("paperFailed"):
+        raise ValueError("Paper book missing a contract price or update")
     for day, row in public.get("matched", {}).items():
         if row.get("suspended"):
             print(f"::warning::TTF forecast suspended for {day}")

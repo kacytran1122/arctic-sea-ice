@@ -72,6 +72,7 @@ def test_public_ledger():
         dict(lastSuccess="2026-12-28T19:17:00+00:00"),
         dict(close="2026-12-30"),
         dict(matchedFailed=True),
+        dict(paperFailed=True),
         dict(matched={"2026-12-21": dict(progress=6, result={"actual": True})}),
     ]:
         bad = good | change

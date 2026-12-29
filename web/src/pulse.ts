@@ -1,3 +1,4 @@
+import { researchPaper, livePaper, type Book } from "./paper";
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
 import snapshot from "../../data/observatory/gaspulse.json";
@@ -37,6 +38,8 @@ type Matched = {
 };
 const modelNames = { fixed: "Fixed", base: "Original", signal: "Adaptive", consensus: "Consensus" };
 type Log = {
+  paper?: Book;
+  paperFailed?: boolean;
   lastSuccess?: string;
   selector?: Record<
     string,
@@ -1363,6 +1366,13 @@ function render() {
     get("priceLive").hidden =
       !forward || !live;
   ledger();
+  get("paperLive").hidden = !forward;
+  if (forward) {
+    const el = get("paperLive");
+    const expanded = el.querySelector("details")?.open;
+    el.innerHTML = livePaper(live?.paper, !!live?.paperFailed, fmt);
+    if (expanded) el.querySelector("details")?.setAttribute("open", "");
+  }
 
   get("five").hidden = !five;
   get("standard").hidden = five || research;
@@ -1482,6 +1492,7 @@ async function check() {
   if (forward) render();
   else get("checked").textContent = refreshLabel(live!);
 }
+get("paperStudy").innerHTML = researchPaper();
 render();
 void check();
 setInterval(() => {
