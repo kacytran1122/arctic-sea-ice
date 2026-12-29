@@ -29,42 +29,86 @@
       </div>
       <div id="research">
         <div class="board">
-          <section
-            class="comparison"
-            id="modelComparison"
-            aria-label="Matched directional accuracy"
-          ></section>
-          <section id="hybridResult" aria-label="Combined model performance"></section>
+          <section class="comparison" id="regimeChart" aria-label="Accuracy by regime"></section>
+          <section id="regimeResult" aria-label="Regime selection results"></section>
         </div>
         <details>
-          <summary>Annual performance</summary>
-          <div id="hybridYears"></div>
+          <summary>Model allocation by regime</summary>
+          <div id="allocation"></div>
         </details>
         <details>
-          <summary>Model specification and coverage</summary>
+          <summary>Annual performance</summary>
+          <div id="regimeYears"></div>
+        </details>
+        <details>
+          <summary>Selection criteria and sample</summary>
           <p>
-            The price ensemble combines six forecasts based on returns, volatility and deviations from moving
-            averages. The combined model adds changes in EU gas storage, Berlin heating degree days, pipeline
-            inflows at Dornum and LNG carrier activity at Melkøya.
+            The model groups forecasts by the sign of the 21-session return and by volatility relative to its
+            trailing 252-session median.
           </p>
           <p>
-            Both models refit at each close using settled outcomes. The 21-session return benchmark scored
-            57.2% on 1,051 dates. Five dates lacked vessel coverage. All comparisons above use the remaining
-            1,046 dates.
+            Within each regime, the selector reviews the last 60 settled disagreements. It selects
+            fundamentals after at least 12 disagreements and a lead of three or more correct forecasts.
+            Otherwise it uses the 21-session return model.
           </p>
           <p>
-            Historical data may include revisions. LNG activity uses estimated arrivals through January 2025
-            and terminal AIS detections thereafter. Intervals use 10,000 paired resamples of 21 consecutive
-            forecasts.
+            The price benchmark scored 57.2% across 1,051 dates. Five dates lacked vessel coverage. The
+            comparison uses the remaining 1,046 dates. The 95% interval uses blocks of 21 forecasts to account
+            for overlapping outcomes.
           </p>
-          <div id="increment"></div>
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-hybrid.md"
+          <p>
+            Results are exploratory. Historical inputs may include revisions. Only forecasts issued
+            prospectively enter the live evaluation.
+          </p>
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-regime.md"
             >Research protocol</a
           >
           ·
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/hybrid.json"
-            >Forecast archive</a
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/regime.json"
+            >Decision history</a
           >
+        </details>
+        <details>
+          <summary>Combined model</summary>
+
+          <div class="board">
+            <section
+              class="comparison"
+              id="modelComparison"
+              aria-label="Matched directional accuracy"
+            ></section>
+            <section id="hybridResult" aria-label="Combined model performance"></section>
+          </div>
+          <details>
+            <summary>Annual performance</summary>
+            <div id="hybridYears"></div>
+          </details>
+          <details>
+            <summary>Model specification and coverage</summary>
+            <p>
+              The price ensemble combines six forecasts based on returns, volatility and deviations from
+              moving averages. The combined model adds changes in EU gas storage, Berlin heating degree days,
+              pipeline inflows at Dornum and LNG carrier activity at Melkøya.
+            </p>
+            <p>
+              Both models refit at each close using settled outcomes. The 21-session return benchmark scored
+              57.2% on 1,051 dates. Five dates lacked vessel coverage. All comparisons above use the remaining
+              1,046 dates.
+            </p>
+            <p>
+              Historical data may include revisions. LNG activity uses estimated arrivals through January 2025
+              and terminal AIS detections thereafter. Intervals use 10,000 paired resamples of 21 consecutive
+              forecasts.
+            </p>
+            <div id="increment"></div>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-hybrid.md"
+              >Research protocol</a
+            >
+            ·
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/hybrid.json"
+              >Forecast archive</a
+            >
+          </details>
         </details>
         <details>
           <summary>Fundamental indicators</summary>
@@ -237,7 +281,11 @@
       </div>
       <div id="standard" hidden>
         <div id="status" role="status"></div>
-        <section id="hybridLedger" class="comparison" aria-label="Combined forecast evaluation"></section>
+        <section id="regimeLedger" class="comparison" aria-label="Market regime forecasts"></section>
+        <details id="combinedLive">
+          <summary>Combined model</summary>
+          <section id="hybridLedger" class="comparison" aria-label="Combined forecast evaluation"></section>
+        </details>
         <details id="physicalLive">
           <summary>Fundamental indicators</summary>
           <section id="physicalLedger" class="comparison" aria-label="Live fundamentals forecasts"></section>

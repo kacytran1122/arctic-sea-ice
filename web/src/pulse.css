@@ -598,18 +598,18 @@ td small {
     height: 22px;
   }
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult) {
+:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult) {
   background: #1b204a;
   color: white;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult) strong {
+:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult) strong {
   color: #ffba88;
   font-size: clamp(36px, 5vw, 54px);
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult) .value span {
+:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult) .value span {
   color: #dce2ff;
 }
 #openLive {
@@ -675,7 +675,7 @@ td small {
   display: block;
   margin-top: 14px;
 }
-:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger) {
+:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger) {
   border-radius: 15px;
   padding: 20px;
   margin-bottom: 20px;
@@ -697,18 +697,18 @@ td small {
   font-size: 14px;
   justify-content: space-between;
 }
-:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger) details {
+:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger) details {
   margin-bottom: 12px;
 }
 @media (max-width: 765px) {
-  :is(#decision, #searchResult, #fundResult, #hybridResult) {
+  :is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult) {
     grid-row: 1;
   }
   .switch button {
     font-size: 13px;
     padding: 0 4px;
   }
-  :is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger) {
+  :is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger) {
     padding: 12px;
   }
   .logrow,
@@ -924,4 +924,59 @@ td small {
   #hybridLedger small {
     font-size: 11px;
   }
+}
+.regrow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2.3fr repeat(3, 1fr);
+  gap: 8px;
+  text-align: right;
+  min-height: 42px;
+  font-size: 14px;
+}
+.regrow.labels {
+  font-size: 12px;
+  min-height: 28px;
+}
+.regrow > :first-child {
+  text-align: left;
+}
+.regrow b {
+  color: var(--accent);
+}
+.overall {
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+}
+#regimeLedger small {
+  display: block;
+}
+#regimeLedger > small {
+  margin-top: 10px;
+}
+#regimeLedger .formula {
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+}
+#regimeLedger .logrow {
+  grid-template-columns: 1.3fr 1.25fr 0.7fr 1fr;
+}
+@media (max-width: 540px) {
+  .regrow {
+    font-size: 12px;
+    gap: 4px;
+    grid-template-columns: 2.4fr repeat(3, 1fr);
+  }
+  .regrow.labels,
+  #regimeLedger small,
+  #regimeLedger .formula.labels {
+    font-size: 10px;
+  }
+  #regimeLedger .logrow {
+    font-size: 11px;
+  }
+}
+.split.allocation {
+  background: #f1ae78;
+  margin: 0 0 10px;
+  height: 7px;
 }

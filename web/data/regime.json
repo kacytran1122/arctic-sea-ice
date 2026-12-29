@@ -1,0 +1,133 @@
+{
+ "base": 597,
+ "changed": 205,
+ "corrected": 84,
+ "gainCI": [
+  -8.6042,
+  1.2428
+ ],
+ "hitCI": [
+  47.4187,
+  59.6558
+ ],
+ "last": "2026-12-16",
+ "n": 1046,
+ "passes": false,
+ "physical": 551,
+ "preferred": 440,
+ "signal": 560,
+ "start": "2022-01-03",
+ "states": {
+  "nonpositive-elevated": {
+   "base": 94,
+   "changed": 37,
+   "corrected": 10,
+   "last": "2026-12-16",
+   "n": 186,
+   "physical": 86,
+   "preferred": 85,
+   "signal": 77,
+   "start": "2022-01-03",
+   "up": 106
+  },
+  "nonpositive-normal": {
+   "base": 238,
+   "changed": 11,
+   "corrected": 1,
+   "last": "2026-10-09",
+   "n": 359,
+   "physical": 215,
+   "preferred": 78,
+   "signal": 229,
+   "start": "2022-04-22",
+   "up": 136
+  },
+  "positive-elevated": {
+   "base": 132,
+   "changed": 104,
+   "corrected": 50,
+   "last": "2026-10-07",
+   "n": 253,
+   "physical": 125,
+   "preferred": 208,
+   "signal": 128,
+   "start": "2022-01-05",
+   "up": 134
+  },
+  "positive-normal": {
+   "base": 133,
+   "changed": 53,
+   "corrected": 23,
+   "last": "2026-11-03",
+   "n": 248,
+   "physical": 125,
+   "preferred": 69,
+   "signal": 126,
+   "start": "2022-04-26",
+   "up": 106
+  }
+ },
+ "up": 482,
+ "years": {
+  "2022": {
+   "base": 113,
+   "changed": 24,
+   "corrected": 9,
+   "last": "2022-12-30",
+   "n": 230,
+   "physical": 132,
+   "preferred": 73,
+   "signal": 107,
+   "start": "2022-01-03",
+   "up": 93
+  },
+  "2023": {
+   "base": 147,
+   "changed": 41,
+   "corrected": 17,
+   "last": "2023-12-29",
+   "n": 190,
+   "physical": 125,
+   "preferred": 117,
+   "signal": 140,
+   "start": "2023-01-03",
+   "up": 49
+  },
+  "2024": {
+   "base": 121,
+   "changed": 15,
+   "corrected": 4,
+   "last": "2024-12-31",
+   "n": 251,
+   "physical": 119,
+   "preferred": 29,
+   "signal": 114,
+   "start": "2024-01-02",
+   "up": 134
+  },
+  "2025": {
+   "base": 89,
+   "changed": 34,
+   "corrected": 22,
+   "last": "2025-12-31",
+   "n": 160,
+   "physical": 90,
+   "preferred": 68,
+   "signal": 99,
+   "start": "2025-01-02",
+   "up": 74
+  },
+  "2026": {
+   "base": 127,
+   "changed": 91,
+   "corrected": 32,
+   "last": "2026-12-16",
+   "n": 215,
+   "physical": 85,
+   "preferred": 153,
+   "signal": 100,
+   "start": "2026-01-02",
+   "up": 132
+  }
+ }
+}

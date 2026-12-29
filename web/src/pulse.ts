@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import regime from "../data/regime.json";
 import hybrid from "../data/hybrid.json";
 import physical from "../data/fundamentals.json";
 import discovery from "../data/discovery.json";
@@ -13,6 +14,8 @@ type H = (typeof horizons)[number];
 type Forecast = { issued: string; calls: Record<H, { signal: boolean; base: boolean }> };
 type Log = {
   agentFailed?: boolean;
+  regimeFailed?: boolean;
+  marketState?: { day: string; state: string };
   hybridFailed?: boolean;
   physicalFailed?: boolean;
   failed: boolean;
@@ -24,6 +27,16 @@ type Log = {
     string,
     {
       signals: Partial<Record<Key, Forecast>> & {
+        regime?: {
+          issued: string;
+          state: string;
+          wins: number;
+          n: number;
+          selected: string;
+          physical: boolean;
+          base: boolean;
+          signal: boolean;
+        };
         hybrid?: { issued: string; signal: boolean; control: boolean; base: boolean };
         physical?: {
           issued: string;
@@ -440,8 +453,8 @@ function hybridView() {
  <div class="gain"><div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 5}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${50 + (500 * (signal - base)) / n}%"></em></div>
  <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
  <div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
- <button id="openLive">View live forecasts</button>`;
-  get("openLive").onclick = () => buttons[3]!.click();
+ `;
+
   get("increment").innerHTML =
     `<p>Adding fundamentals to the price ensemble changed accuracy by ${delta(signal - control, n)} percentage points (95% interval ${controlCI.map((v) => v.toFixed(1)).join(" to ")}).</p>`;
   get("hybridYears").innerHTML =
@@ -494,11 +507,103 @@ function hybridLedger(log: Log) {
  <small>Return direction after seven trading sessions · <a href="/data/gaspulse.json">Full ledger</a></small>`;
 }
 
+const stateName = (state: string) =>
+  (state.startsWith("positive") ? "Positive" : "Nonpositive") +
+  " · " +
+  (state.endsWith("elevated") ? "Elevated" : "Normal");
+function regimeView() {
+  const { signal, base, n, states, changed, corrected, gainCI, years } = regime;
+  const row = (label: string, r: (typeof states)["positive-normal"]) =>
+    `<div class="regrow"><span>${label}</span><span>${pct(r.base, r.n)}</span><span>${pct(r.physical, r.n)}</span><b>${pct(r.signal, r.n)}</b></div>`;
+  const heading = (name: string) =>
+    `<div class="regrow labels"><span>${name}</span><span>Price</span><span>Fund.</span><span>Selector</span></div>`;
+  get("regimeChart").innerHTML =
+    `<div class="heading"><h2>Directional accuracy</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
+ ${heading("Return · Volatility")}${Object.entries(states)
+   .map(([key, r]) => row(stateName(key), r))
+   .join("")}
+ <div class="overall">${row("All regimes", regime)}</div>
+ <div class="changes"><b>${changed} changes to the price forecast</b>
+ <div class="split" aria-hidden="true"><i style="width:${pct(corrected, changed)}"></i></div>
+ <div class="heading"><span class="pos">${corrected} errors corrected</span><span class="neg">${changed - corrected} errors introduced</span></div></div>`;
+  get("allocation").innerHTML =
+    `<div class="regrow labels"><span>Return · Volatility</span><span>Price</span><span>Fund.</span><span>N</span></div>${Object.entries(
+      states,
+    )
+      .map(
+        ([key, r]) =>
+          `<div class="regrow"><span>${stateName(key)}</span><span>${pct(r.n - r.preferred, r.n)}</span><span>${pct(r.preferred, r.n)}</span><b>${r.n}</b></div><div class="split allocation" aria-hidden="true"><i style="width:${pct(r.n - r.preferred, r.n)}"></i></div>`,
+      )
+      .join(
+        "",
+      )}<small>Price selected for ${n - regime.preferred} forecasts · Fundamentals selected for ${regime.preferred}</small>`;
+  get("regimeYears").innerHTML =
+    heading("Year") +
+    Object.entries(years)
+      .map(([key, r]) => row(key, r))
+      .join("");
+  get("regimeResult").innerHTML = `<div class="meta">Regime selector · 7 trading sessions</div>
+ <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
+ <h2>${delta(signal - base, n)} percentage points</h2>
+ <div class="meta">Relative to the 21-session return model</div>
+ <div class="gain"><div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 5}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${50 + (500 * (signal - base)) / n}%"></em></div>
+ <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
+ <div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
+ <button id="openLive">View live forecasts</button>`;
+  get("openLive").onclick = () => buttons[3]!.click();
+}
+regimeView();
+
+function regimeLedger(log: Log) {
+  const box = get("regimeLedger");
+  const calls = Object.entries(log.calls)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .flatMap(([day, c]) => {
+      const v = c.signals.regime;
+      return v ? [{ day, v, result: log.scores[day]?.["7"] }] : [];
+    });
+  const latest = calls[0];
+  const state = log.marketState;
+  const headline = `<div class="heading"><h2>Market regime</h2><small>${state ? fmt(state.day) : ""}</small></div>
+ ${state ? `<div class="scoreline"><span>21-session return <b>${state.state.startsWith("positive") ? "> 0%" : "≤ 0%"}</b></span><span>Volatility <b>${state.state.endsWith("elevated") ? "Elevated" : "Normal"}</b></span></div>` : ""}`;
+  if (!latest) {
+    box.innerHTML =
+      headline +
+      `<p>${log.regimeFailed && log.blocked ? "Forecast withheld after a revision to the reference close." : "Awaiting the first eligible forecast."}</p><small>Scoring begins seven trading sessions after the first forecast.</small>`;
+    return;
+  }
+  const done = calls.filter((c) => c.result);
+  const labels = { signal: "Regime selector", base: "Price", physical: "Fundamentals" };
+  box.innerHTML =
+    headline +
+    `<div class="heading picks"><h2>Latest selection · ${latest.v.selected === "price" ? "Price" : "Fundamentals"}</h2><small>${fmt(latest.day)}</small></div>
+ <small>Settled disagreements · Price ${latest.v.n - latest.v.wins} correct · Fundamentals ${latest.v.wins} correct</small>
+ <div class="formula labels"><span>Model</span><span>Forecast</span><span>Correct</span><span>Accuracy</span></div>
+ ${(Object.keys(labels) as (keyof typeof labels)[])
+   .map((k) => {
+     const hits = done.filter((c) => c.v[k] === c.result!.actual).length;
+     return `<div class="formula"><span>${labels[k]}</span><b>${dir(latest.v[k])}</b><span>${done.length ? hits + " / " + done.length : "—"}</span><span>${done.length ? pct(hits, done.length) : "—"}</span></div>`;
+   })
+   .join("")}
+ <small>Issued ${fmt(latest.v.issued)} · ${latest.v.issued.slice(11, 16)} UTC</small>
+ <div class="heading picks"><h2>Forecast history</h2><small>${done.length} settled · ${calls.length - done.length} pending</small></div>
+ <div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
+ ${calls
+   .slice(0, 20)
+   .map(
+     ({ day, v, result }) =>
+       `<div class="logrow"><span>${fmt(day)}<small>${stateName(v.state)}</small></span><span>${dir(v.signal)}<small>${v.selected === "price" ? "Price" : "Fundamentals"}</small></span><span>${result ? dir(result.actual) : "—"}</span>${!result ? "Pending" : result.actual === v.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
+   )
+   .join("")}
+ <small>Seven-session forecasts · <a href="/data/gaspulse.json">Full ledger</a></small>`;
+}
+
 function ledger() {
   const box = get("ledger");
   box.hidden = !forward;
   if (!forward || !live) return;
   const log = live;
+  regimeLedger(log);
   hybridLedger(log);
   discoveryLedger(log, "physical");
   discoveryLedger(log, "discovery");
@@ -551,13 +656,17 @@ function render() {
     legacy.dataset.mode = String(forward);
     legacy.querySelector("summary")!.hidden = !forward;
   }
-  get("hybridLedger").hidden = get("physicalLive").hidden = get("priceLive").hidden = !forward || !live;
+  get("regimeLedger").hidden =
+    get("combinedLive").hidden =
+    get("physicalLive").hidden =
+    get("priceLive").hidden =
+      !forward || !live;
   ledger();
 
   get("five").hidden = !five;
   get("standard").hidden = five || research;
   document.querySelector("h1")!.textContent = research
-    ? "Price and gas fundamentals"
+    ? "Market regime selection"
     : five
       ? "Five-year model evaluation"
       : forward
@@ -582,7 +691,7 @@ function render() {
       : live.failed
         ? "TTF feed unavailable"
         : live.blocked
-          ? "Price revision under review"
+          ? "Reference price revised · Affected forecasts suspended"
           : Date.now() - Date.parse(live.checked) > 36 * 3600000
             ? "Check overdue"
             : live.missing.length
@@ -590,6 +699,7 @@ function render() {
               : "";
   get("status").textContent = forward
     ? problem ||
+      (live?.regimeFailed ? "Regime forecast unavailable" : "") ||
       (live?.hybridFailed ? "Combined forecast unavailable" : "") ||
       (live?.physicalFailed ? "Fundamentals update unavailable" : "") ||
       (live?.agentFailed ? "Agent check failed" : "")

@@ -1,5 +1,5 @@
 {
- "blocked": 0,
+ "blocked": 1,
  "calls": {
   "2026-12-28": {
    "anchor": "8d47c6cbbd52c935a5517a92cb720500b4ada2ab66ceb4e858228acd821f3740",
@@ -223,10 +223,15 @@
    }
   }
  },
- "checked": "2026-12-29T04:58:56.194022+00:00",
+ "checked": "2026-12-29T05:04:04.081309+00:00",
  "close": "2026-12-28",
  "failed": false,
+ "marketState": {
+  "day": "2026-12-28",
+  "state": "nonpositive-elevated"
+ },
  "missing": [],
+ "regimeFailed": true,
  "scores": {
   "2026-12-28": {}
  }
