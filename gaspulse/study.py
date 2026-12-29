@@ -154,7 +154,7 @@ def update(report, market, features, now):
 def monitor():
     from zipfile import BadZipFile
 
-    from . import confidence, discovery, fundamentals, hybrid, regime, selective
+    from . import accuracy, confidence, discovery, fundamentals, hybrid, regime, selective
     from .agent import lock
 
     now = datetime.now(UTC)
@@ -235,6 +235,12 @@ def monitor():
         except (ValueError, KeyError, OSError, IndexError, np.linalg.LinAlgError) as e:
             report["selectiveFailed"] = True
             print("::warning::Selective forecast unavailable", type(e).__name__)
+        try:
+            accuracy.update(report, history, datetime.now(UTC))
+            report.pop("accuracyFailed", None)
+        except (ValueError, KeyError, OSError, IndexError) as e:
+            report["accuracyFailed"] = True
+            print("::warning::Accuracy filter unavailable", type(e).__name__)
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)

@@ -2,7 +2,9 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
-The [selective model](docs/gaspulse-selective.md) issues only strong, aligned price forecasts. It classified 133 of 253 correctly (52.6%) and exceeded the target in 480 of 995 windows. The Live view distinguishes abstentions, unavailable prices and pending outcomes.
+The [historical accuracy filter](docs/gaspulse-accuracy.md) forecasts seven-session TTF direction when similar past forecasts have a sufficiently high adjusted hit rate. It scored 209/345 (60.6%) at 27.7% coverage. Only 564 of 995 overlapping windows exceeded 57.2%. Live tracking starts with the first eligible, verified close and excludes the replay.
+
+The earlier [selective model](docs/gaspulse-selective.md) issues only strong, aligned price forecasts. It classified 133 of 253 correctly (52.6%) and exceeded the target in 480 of 995 windows. The Live view distinguishes abstentions, unavailable prices and pending outcomes.
 
 The [252-forecast simulation](docs/gaspulse-checkpoint.md) scored 152/252 (60.3%) in the latest period. Across 995 overlapping windows, 407 exceeded 57.2%. The conditional model and the price benchmark made identical forecasts. Historical windows are excluded from the live counter.
 

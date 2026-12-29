@@ -1252,3 +1252,14 @@ td small {
     font-size: 14px;
   }
 }
+.thinKey {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  background: #ffecd0;
+  margin-right: 6px;
+}
+#selectStats .formula {
+  grid-template-columns: 1.2fr 1fr 1fr 1.3fr;
+  font-size: clamp(11px, 2.6vw, 14px);
+}

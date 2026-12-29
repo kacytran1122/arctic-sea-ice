@@ -33,22 +33,22 @@
           <section id="selectResult" aria-label="Selective forecast results"></section>
         </div>
         <details>
-          <summary>Confidence filter and coverage</summary>
+          <summary>Model comparison and method</summary>
           <div id="selectStats"></div>
           <p>
-            The model issues a forecast only if the absolute price-model score exceeds its trailing 75th
-            percentile and the conditional model agrees. Signal strength is a ranking, not a probability of
-            success.
+            The filter uses the last 126 settled forecasts with matching direction, trend and volatility
+            regime. It requires at least 30 matches and 60% estimated accuracy after adjustment toward 50%. It
+            keeps the original price forecast or abstains.
           </p>
           <p>
-            Each window covers 252 forecast opportunities. Abstentions reduce coverage and are excluded from
-            accuracy. Adjacent windows share 251 dates.
+            Exploratory replay · 1,246 dates. Each window covers 252 forecast opportunities. Abstentions
+            reduce coverage and are excluded from accuracy. Adjacent windows share 251 dates.
           </p>
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-selective.md"
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-accuracy.md"
             >Research protocol</a
           >
           ·
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/selective.json"
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/accuracy.json"
             >Decision archive</a
           >
         </details>
