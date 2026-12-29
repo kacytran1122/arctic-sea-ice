@@ -152,7 +152,7 @@ def update(report, market, features, now):
 def monitor():
     from zipfile import BadZipFile
 
-    from . import discovery, fundamentals, hybrid, regime
+    from . import confidence, discovery, fundamentals, hybrid, regime
     from .agent import lock
 
     now = datetime.now(UTC)
@@ -221,6 +221,12 @@ def monitor():
         except (ValueError, KeyError, OSError, IndexError) as e:
             report["regimeFailed"] = True
             print("::warning::Regime forecast unavailable", type(e).__name__)
+        try:
+            confidence.update(report, history, datetime.now(UTC))
+            report.pop("confidenceFailed", None)
+        except (ValueError, KeyError, OSError, IndexError) as e:
+            report["confidenceFailed"] = True
+            print("::warning::Conditional forecast unavailable", type(e).__name__)
         report.update(failed=False, missing=[k for k in KEYS if str(d) not in features[k]])
     except (ValueError, TypeError, IndexError, KeyError, OSError, subprocess.SubprocessError) as e:
         print("::warning::TTF unavailable", type(e).__name__)

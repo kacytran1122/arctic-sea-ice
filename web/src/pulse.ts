@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import gate from "../data/confidence.json";
 import regime from "../data/regime.json";
 import hybrid from "../data/hybrid.json";
 import physical from "../data/fundamentals.json";
@@ -14,6 +15,16 @@ type H = (typeof horizons)[number];
 type Forecast = { issued: string; calls: Record<H, { signal: boolean; base: boolean }> };
 type Log = {
   agentFailed?: boolean;
+  confidenceFailed?: boolean;
+  overrideBlocked?: string;
+  forwardTest?: {
+    n: number;
+    passes: boolean;
+    signal: number;
+    base: number;
+    changed: number;
+    gainCI: number[];
+  };
   regimeFailed?: boolean;
   marketState?: { day: string; state: string };
   hybridFailed?: boolean;
@@ -27,6 +38,16 @@ type Log = {
     string,
     {
       signals: Partial<Record<Key, Forecast>> & {
+        confidence?: {
+          issued: string;
+          signal: boolean;
+          base: boolean;
+          physical: boolean | null;
+          switched: boolean;
+          wins: number;
+          n: number;
+          lower: number;
+        };
         regime?: {
           issued: string;
           state: string;
@@ -549,8 +570,7 @@ function regimeView() {
  <div class="gain"><div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 5}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${50 + (500 * (signal - base)) / n}%"></em></div>
  <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
  <div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
- <button id="openLive">View live forecasts</button>`;
-  get("openLive").onclick = () => buttons[3]!.click();
+ `;
 }
 regimeView();
 
@@ -598,11 +618,97 @@ function regimeLedger(log: Log) {
  <small>Seven-session forecasts · <a href="/data/gaspulse.json">Full ledger</a></small>`;
 }
 
+function gateView() {
+  const { base, n, signal, changed, disagreements, years } = gate;
+  const eligible = Object.values(years).reduce((sum, r) => sum + r.n, 0);
+  get("gateChart").innerHTML = `<div class="heading"><h2>Override threshold</h2><small>2022–26</small></div>
+ <div class="bound labels"><span>Year</span><span>Peak lower bound</span><b>50%</b></div>
+ ${Object.entries(years)
+   .map(
+     ([year, r]) =>
+       `<div class="bound"><span>${year}</span><div class="threshold" aria-hidden="true"><i style="width:${pct(r.peak ?? 0, 0.5)}"></i></div><b>${r.peak === null ? "—" : pct(r.peak, 1)}</b></div>`,
+   )
+   .join("")}
+ <small>Highest eligible 95% lower bound per year. No eligible comparisons in 2022.</small>
+ <div class="scoreline"><span>Disagreements <b>${disagreements}</b></span><span>Eligible <b>${eligible}</b></span><span>Overrides <b>${changed}</b></span></div>`;
+  get("gateResult").innerHTML = `<div class="meta">Conditional model · 7 trading sessions</div>
+ <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
+ <h2>Identical to the price benchmark</h2>
+ <div class="meta">No override met both criteria.</div>
+ <div class="gain"><div class="heading"><span>Price benchmark</span><b>${pct(base, n)}</b></div><div class="heading"><span>Accuracy difference</span><b>${delta(signal - base, n)} pp</b></div></div>
+ <button id="openLive">View live evaluation</button>`;
+  get("openLive").onclick = () => buttons[3]!.click();
+}
+gateView();
+
+function gateLedger(log: Log) {
+  const box = get("gateLedger");
+  const calls = Object.entries(log.calls)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .flatMap(([day, c]) => {
+      const v = c.signals.confidence;
+      return v ? [{ day, v, result: log.scores[day]?.["7"] }] : [];
+    });
+  const latest = calls[0];
+  const done = calls.filter((c) => c.result);
+  const count = done.length;
+  const wins = done.filter((c) => c.result!.actual === c.v.signal).length;
+  const base = done.filter((c) => c.result!.actual === c.v.base).length;
+  const changes = done.filter((c) => c.v.switched);
+  const fixed = changes.filter((c) => c.result!.actual === c.v.signal).length;
+  const progress = calls.slice(-252).filter((c) => c.result).length;
+  const test = log.forwardTest;
+  const blocked = log.overrideBlocked === log.close;
+  const verdict = !test
+    ? "Awaiting evaluation"
+    : test.changed === 0
+      ? "No overrides observed"
+      : test.gainCI[0]! > 0
+        ? "Evidence of improvement"
+        : test.gainCI[1]! < 0
+          ? "Evidence of underperformance"
+          : "Inconclusive";
+  const direction = (b: boolean) => (b ? "Higher" : "Unchanged or lower");
+  box.innerHTML = `<div class="heading"><h2>Seven-session forecast</h2><small>${latest ? "Issued " + fmt(latest.v.issued) + " · " + latest.v.issued.slice(11, 16) + " UTC" : log.close ? "Reference close · " + fmt(log.close) : ""}</small></div>
+ ${blocked ? "<p>Forecast withheld after a revision to the reference close.</p>" : ""}
+ ${
+   latest
+     ? `<div class="scoreline"><span>Reference close <b>${fmt(latest.day)}</b></span><span>Selected model <b>${latest.v.switched ? "Fundamentals" : "Price"}</b></span><span>Forecast <b>${direction(latest.v.signal)}</b></span></div>
+ <small>${latest.v.physical === null ? "Fundamental data unavailable" : latest.v.physical === latest.v.base ? "Models agree" : `Fundamentals won ${latest.v.wins} of ${latest.v.n} prior disagreements · Lower bound ${latest.v.n ? pct(latest.v.lower, 1) : "—"}`}</small>`
+     : blocked
+       ? ""
+       : "<p>Awaiting the first eligible forecast.</p>"
+ }
+ <div class="heading picks"><h2>Do overrides improve accuracy?</h2><small>${progress} / 252 settled</small></div>
+ <progress aria-label="Forward evaluation" max="252" value="${progress}"></progress>
+ <div class="heading"><b>${verdict}</b><small>${changes.length} settled overrides</small></div>
+ ${test ? `<p>First 252 forecasts · ${pct(test.signal, test.n)} accuracy · ${delta(test.signal - test.base, test.n)} pp relative to price · 95% interval ${test.gainCI.map((v) => v.toFixed(1)).join(" to ")} pp. ${test.passes ? "Both criteria met." : "Both criteria required for validation."}</p>` : ""}
+ <div class="scoreline"><span>Conditional <b>${count ? pct(wins, count) : "—"}</b></span><span>Price benchmark <b>${count ? pct(base, count) : "—"}</b></span><span>Difference <b>${count ? delta(wins - base, count) + " pp" : "—"}</b></span></div>
+ <details><summary>Evaluation criteria</summary>
+ <p>A forecast is correct if the seventh subsequent TTF close matches the predicted direction relative to the reference close. Unchanged prices count with declines.</p>
+ <p>After the first 252 issued forecasts settle, the lower bound of the paired 95% interval for the accuracy difference must exceed zero. The separate accuracy target is above 57.2%. Identical predictions cannot demonstrate an advantage.</p>
+ <p>All settled overrides · ${fixed} errors corrected, ${changes.length - fixed} introduced.</p></details>
+ ${
+   calls.length
+     ? `<div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
+ ${calls
+   .slice(0, 20)
+   .map(
+     ({ day, v, result }) =>
+       `<div class="logrow"><span>${fmt(day)}<small>${v.switched ? "Fundamentals" : "Price"}</small></span><span>${dir(v.signal)}</span><span>${result ? dir(result.actual) : "—"}<small>${result ? fmt(result.end) : ""}</small></span>${!result ? "Pending" : result.actual === v.signal ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
+   )
+   .join("")}`
+     : ""
+ }
+ <small><a href="/data/gaspulse.json">Forecast ledger</a></small>`;
+}
+
 function ledger() {
   const box = get("ledger");
   box.hidden = !forward;
   if (!forward || !live) return;
   const log = live;
+  gateLedger(log);
   regimeLedger(log);
   hybridLedger(log);
   discoveryLedger(log, "physical");
@@ -656,7 +762,8 @@ function render() {
     legacy.dataset.mode = String(forward);
     legacy.querySelector("summary")!.hidden = !forward;
   }
-  get("regimeLedger").hidden =
+  get("gateLedger").hidden =
+    get("regimeLive").hidden =
     get("combinedLive").hidden =
     get("physicalLive").hidden =
     get("priceLive").hidden =
@@ -666,7 +773,7 @@ function render() {
   get("five").hidden = !five;
   get("standard").hidden = five || research;
   document.querySelector("h1")!.textContent = research
-    ? "Market regime selection"
+    ? "Price benchmark and overrides"
     : five
       ? "Five-year model evaluation"
       : forward
@@ -697,13 +804,15 @@ function render() {
             : live.missing.length
               ? "Missing " + live.missing.map((k) => signals[k as Single][0]).join(", ")
               : "";
-  get("status").textContent = forward
-    ? problem ||
-      (live?.regimeFailed ? "Regime forecast unavailable" : "") ||
-      (live?.hybridFailed ? "Combined forecast unavailable" : "") ||
-      (live?.physicalFailed ? "Fundamentals update unavailable" : "") ||
-      (live?.agentFailed ? "Agent check failed" : "")
-    : "";
+  get("status").textContent =
+    forward && !(live?.overrideBlocked === live?.close && live?.blocked && !error && !live.failed)
+      ? problem ||
+        (live?.confidenceFailed ? "Conditional forecast unavailable" : "") ||
+        (live?.regimeFailed ? "Regime forecast unavailable" : "") ||
+        (live?.hybridFailed ? "Combined forecast unavailable" : "") ||
+        (live?.physicalFailed ? "Fundamentals update unavailable" : "") ||
+        (live?.agentFailed ? "Agent check failed" : "")
+      : "";
   get("checked").textContent = live
     ? `Checked ${fmt(live.checked)} · ${live.checked.slice(11, 16)} UTC`
     : problem;

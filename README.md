@@ -2,6 +2,8 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
+The [conditional model](docs/gaspulse-confidence.md) retains the price benchmark unless fundamentals meet a predefined evidence threshold. No historical override qualified. Both models achieved 57.1% on the same 1,046 dates. The live evaluation uses the first 252 issued forecasts.
+
 The [regime selector](docs/gaspulse-regime.md) learns from settled disagreements between price and fundamentals under four return and volatility conditions. Its seven-session accuracy was 53.5% versus 57.1% for price on 1,046 matched dates.
 
 The [combined TTF model](docs/gaspulse-hybrid.md) fits six price signals and four fundamental indicators on settled outcomes. Over 1,046 matched seven-session forecasts, the combined model scored 53.0%, the price ensemble 54.6% and the 21-session benchmark 57.1%. All three are tracked prospectively.

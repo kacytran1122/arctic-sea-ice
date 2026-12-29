@@ -223,7 +223,7 @@
    }
   }
  },
- "checked": "2026-12-29T05:04:04.081309+00:00",
+ "checked": "2026-12-29T05:08:28.672803+00:00",
  "close": "2026-12-28",
  "failed": false,
  "marketState": {
@@ -231,6 +231,7 @@
   "state": "nonpositive-elevated"
  },
  "missing": [],
+ "overrideBlocked": "2026-12-28",
  "regimeFailed": true,
  "scores": {
   "2026-12-28": {}

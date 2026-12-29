@@ -598,18 +598,18 @@ td small {
     height: 22px;
   }
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult) {
+:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult, #gateResult) {
   background: #1b204a;
   color: white;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult) strong {
+:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult, #gateResult) strong {
   color: #ffba88;
   font-size: clamp(36px, 5vw, 54px);
 }
-:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult) .value span {
+:is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult, #gateResult) .value span {
   color: #dce2ff;
 }
 #openLive {
@@ -675,7 +675,7 @@ td small {
   display: block;
   margin-top: 14px;
 }
-:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger) {
+:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger) {
   border-radius: 15px;
   padding: 20px;
   margin-bottom: 20px;
@@ -697,18 +697,18 @@ td small {
   font-size: 14px;
   justify-content: space-between;
 }
-:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger) details {
+:is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger) details {
   margin-bottom: 12px;
 }
 @media (max-width: 765px) {
-  :is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult) {
+  :is(#decision, #searchResult, #fundResult, #hybridResult, #regimeResult, #gateResult) {
     grid-row: 1;
   }
   .switch button {
     font-size: 13px;
     padding: 0 4px;
   }
-  :is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger) {
+  :is(#ledger, #discoveryLedger, #physicalLedger, #hybridLedger, #regimeLedger, #gateLedger) {
     padding: 12px;
   }
   .logrow,
@@ -979,4 +979,71 @@ td small {
   background: #f1ae78;
   margin: 0 0 10px;
   height: 7px;
+}
+.bound {
+  display: grid;
+  grid-template-columns: 1fr 4fr 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+}
+.bound b {
+  text-align: right;
+}
+.threshold {
+  height: 9px;
+  background: #eef0fc;
+  position: relative;
+}
+.threshold:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -8px;
+  height: 25px;
+  border-right: 2px dashed #243578;
+}
+.threshold i {
+  display: block;
+  height: 100%;
+  background: #4059d8;
+}
+#gateChart .scoreline,
+#gateLedger .scoreline {
+  margin: 14px 0;
+}
+#gateChart .scoreline b,
+#gateLedger .scoreline b,
+#gateLedger small {
+  display: block;
+}
+#gateChart > small {
+  display: block;
+  margin-top: 10px;
+}
+#gateLedger progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--accent);
+  margin-bottom: 10px;
+}
+#gateLedger .logrow {
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+}
+#gateResult .gain .heading {
+  margin-bottom: 10px;
+}
+@media (max-width: 500px) {
+  #gateLedger small {
+    font-size: 11px;
+  }
+  .bound {
+    font-size: 13px;
+  }
+  .bound.labels {
+    font-size: 11px;
+  }
+  #gateLedger .scoreline {
+    font-size: 11px;
+  }
 }
