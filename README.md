@@ -2,6 +2,8 @@
 
 [Dashboard](https://arctic-sea-ice.career-kitchen.workers.dev/) · [Live calls](https://arctic-sea-ice.career-kitchen.workers.dev/#live) · [Five-year check](docs/gaspulse-five-years.md) · [Combined test](docs/gaspulse-combined.md) · [Individual tests](docs/gaspulse.md)
 
+[Did it hold up before 2022?](docs/gaspulse-before-2022.md) No. The original got 61.6% right in 2020–21. Reversing 62 calls cut accuracy to 56.8%. These dates were outside the reversal score but had already contributed to training.
+
 [What if we reverse calls from 50% to below 55%?](docs/gaspulse-reverse.md) We got 746 of 1,246 right (59.9%). We beat 57.2% in 695 of 995 windows. We chose the range after seeing historical results, so we track both directions live.
 
 [How often was 52.1% right?](docs/gaspulse-daily-replay.md) We got 11 of 23 right across 1,246 daily forecasts. We could replay the price rule across all 995 windows. None of those 23 calls had enough dated contract history to repeat both live checks.

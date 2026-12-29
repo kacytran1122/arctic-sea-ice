@@ -1560,3 +1560,29 @@ td small {
     flex-wrap: wrap;
   }
 }
+.periodChoice {
+  display: flex;
+  background: #edf0fb;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+.periodChoice button {
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 38px;
+}
+.periodChoice button[aria-pressed="true"] {
+  background: white;
+  color: var(--accent);
+  box-shadow: 0 1px 4px #16245c18;
+}
+#reverseView:has(.periodChoice button:first-child[aria-pressed="true"]) .dailyGrid .pairStat:nth-child(3),
+#reverseView:has(.periodChoice button:last-child[aria-pressed="true"]) .dailyGrid .pairStat:nth-child(4) {
+  background: #eef0ff;
+}
+#liveArchive > details,
+#researchArchive > details {
+  margin-left: 10px;
+}
