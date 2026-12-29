@@ -84,7 +84,7 @@ def inputs(d, file):
     return panel
 
 
-def fit(panel, x, y, scale, control="total"):
+def fit(panel, x, y, scale, control="total", *, comparisons=1):
     def col(key):
         return np.array([r[key] for r in panel], float)
 
@@ -107,7 +107,7 @@ def fit(panel, x, y, scale, control="total"):
     sums = [(inverse[0] * error)[year == g].sum() for g in groups]
     g = len(groups)
     se = np.linalg.norm(sums) * np.sqrt(g / (g - 1) * (n - 1) / (n - k))
-    bound = t.ppf(0.975, g - 1) * se
+    bound = t.ppf(1 - 0.025 / comparisons, g - 1) * se
     return [round(float(i), 6) for i in (beta[0], beta[0] - bound, beta[0] + bound)]
 
 

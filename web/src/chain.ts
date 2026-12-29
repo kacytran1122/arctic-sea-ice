@@ -1,3 +1,4 @@
+import { lagStudy } from "./lags";
 import { monthly } from "./monthly";
 import years from "../data/yamal-chain.json";
 import "./chain.css";
@@ -35,23 +36,29 @@ function detail(row: (typeof years)[number]) {
  <div><span>JKM − TTF</span><strong>${delta(row.spread)}</strong></div>`;
 }
 export function showChain(root: HTMLElement) {
+  const views = [
+    ["1–3 months", "ym-lag", "lag-title", lagStudy],
+    ["Same month", "ym-month", "monthly-title", monthly],
+    ["Yearly", "ym-year", "chain-title", yearly],
+  ] as const;
   root.innerHTML = `<div class="ym-switch" role="group" aria-label="Yamal study period">
-  <button type="button" aria-pressed="true">Monthly</button><button type="button" aria-pressed="false">Yearly</button></div>
-  <div id="ym-month"></div><div id="ym-year" hidden></div>`;
-  const month = root.querySelector<HTMLElement>("#ym-month")!;
-  const year = root.querySelector<HTMLElement>("#ym-year")!;
-  monthly(month);
-  yearly(year);
+  ${views.map(([name, id]) => `<button type="button" aria-controls="${id}">${name}</button>`).join("")}</div>
+  ${views.map(([, id]) => `<div id="${id}" hidden></div>`).join("")}`;
   const controls = root.querySelectorAll<HTMLButtonElement>(".ym-switch button");
-  controls.forEach(
-    (button, i) =>
-      (button.onclick = () => {
-        month.hidden = i === 1;
-        year.hidden = i === 0;
-        root.setAttribute("aria-labelledby", i === 1 ? "chain-title" : "monthly-title");
-        controls.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-      }),
-  );
+  const panels = views.map(([, id, , render]) => {
+    const panel = root.querySelector<HTMLElement>("#" + id)!;
+    render(panel);
+    return panel;
+  });
+  function switchView(i: number) {
+    root.setAttribute("aria-labelledby", views[i]![2]);
+    controls.forEach((button, j) => {
+      button.setAttribute("aria-pressed", String(i === j));
+      panels[j]!.hidden = i !== j;
+    });
+  }
+  controls.forEach((b, i) => (b.onclick = () => switchView(i)));
+  switchView(0);
 }
 
 function yearly(root: HTMLElement) {

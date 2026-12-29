@@ -1,5 +1,5 @@
 #chain .ym-switch {
-  float: right;
+  float: none;
   display: flex;
   gap: 2px;
   background: #dfecea;
