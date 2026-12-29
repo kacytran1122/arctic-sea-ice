@@ -1,3 +1,4 @@
+import { showDailyTTF } from "./dailyTTF";
 import { showDated } from "./dated";
 import { showControls } from "./controls";
 import { showChain } from "./chain";
@@ -413,6 +414,7 @@ async function start() {
 showControls(byId("control-study"));
 showChain(byId("chain"));
 showDated(byId("dated"));
+showDailyTTF();
 const topLinks = document.querySelectorAll<HTMLAnchorElement>(".study-nav a");
 const execution = byId("execution");
 const subLinks = Array.from(execution.querySelectorAll("a"));

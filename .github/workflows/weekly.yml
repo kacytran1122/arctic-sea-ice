@@ -43,6 +43,8 @@ jobs:
         run: uv run --no-dev python -m seaice.live_gas
       - name: Match JKM and TTF with daily ECB rates and score ice calls
         run: uv run --no-dev python -m seaice.gas_spread
+      - name: Check daily TTF futures, lock paired directions and settle completed sessions
+        run: uv run --no-dev python scripts/daily_ttf.py
       - name: Check GME releases and lock monthly route calls
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *' || github.event.schedule == '17 21 * * *'
         continue-on-error: true
