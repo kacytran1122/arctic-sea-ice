@@ -235,10 +235,10 @@
    }
   }
  },
- "checked": "2026-12-29T10:56:09.687782+00:00",
+ "checked": "2026-12-29T17:17:31.027071+00:00",
  "close": "2026-12-28",
  "failed": false,
- "lastSuccess": "2026-12-29T10:56:09.687782+00:00",
+ "lastSuccess": "2026-12-29T17:17:31.027071+00:00",
  "marketState": {
   "day": "2026-12-28",
   "state": "nonpositive-elevated"
@@ -298,7 +298,6 @@
  "progress7": {
   "2026-12-28": null
  },
- "regimeFailed": true,
  "reverse": {
   "2026-12-28": {
    "issued": "2026-12-29T06:58:21.478623+00:00",
