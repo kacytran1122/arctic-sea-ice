@@ -1,0 +1,14 @@
+# Seven-session TTF check
+
+Frozen before scoring. The 52.4% historical result (176/336) and other horizons are known. This is an exploratory extension. It cannot be a blind replication. Keep the original replay, model and live calls unchanged.
+
+Use the [joint rules](gaspulse-combined.md) with training origins starting January 2021. Score seven observed TTF sessions ahead for origins in January 2022 through December 2026, limited to settlements by December 28. Keep the 160 completed training pair minimum, expanding fit, calendar baseline, feature standardization and date intersection. Fit both models on identical rows. Ignore missing predictors without dropping price sessions. Never train on an unsettled outcome.
+
+Keep the original five inputs from April 2024. Before that boundary, extend the same economic signals with public archives as follows. These proxies differ from the live inputs. No alternate specifications or tuning after scoring.
+
+* Use the same NASA GIBS processing and boxes for Westland lights and Ludwigshafen heat. For lights use Suomi NPP VIIRS until NOAA-20 begins March 25 2024. Keep NOAA-20 I5 heat throughout.
+* Use Kystverket Hammerfest anchorage events for areas 7010–12 through February 2024. Count distinct ships classified as LNG Tanker with a completed event of at least 30 minutes on its recorded end date. Count no recorded event as zero in returned annual archives. No inferred occupancy before an event ends. This assumes archive coverage and can miss unclassified ships. From March 2024 use the existing slow AIS position method. Keep the original seven-day window and three-day lag for imagery and shipping.
+* Use archived NOAA GFS 1 degree 100 m wind at 54 N 8 E, valid noon UTC next day, 48-hour minus 72-hour speed in km/h. The original series from April 2024 averages hourly revisions. Use the same [ENTSOG](https://transparency.entsog.eu/) gate, requiring published updates before the origin, for the same Dornum entry.
+* Archive processing and retrospective corrections can differ from what was accessible at the time. This is not a certified vintage test.
+
+Report joint and seasonal accuracy, gain in percentage points and eligible counts by origin year and overall. Show the earlier subset settling before July 18 2025 separately. The full window overlaps the original test. For the original, earlier and full panels show 95% percentile intervals on accuracy and paired gain by circular moving-block bootstrap (21 consecutive scored origins per block, truncate to sample length, 10,000 draws, NumPy default_rng seed 20261229 for each panel). Require a lower bound above 50% for evidence over an even coin and above zero for evidence over seasonality. Also report the always-up and always-flat/down rates. Intervals describe observed hit sequences, not model selection or all sources of uncertainty. No profitability claim.
