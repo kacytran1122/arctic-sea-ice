@@ -1,0 +1,121 @@
+"""Publication-gated one-month replay. Protocol in docs/dated-ttf.md."""
+
+import json
+from calendar import monthrange
+from datetime import date
+from itertools import product
+from math import isfinite, log
+from pathlib import Path
+
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def shift(month, delta):
+    y, m = map(int, month.split("-"))
+    carry, index = divmod(m - 1 + delta, 12)
+    return f"{y + carry}-{index + 1:02}"
+
+
+def prepare(data, target):
+    origin = shift(target, -1)
+    cutoff = origin + "-" + str(monthrange(*map(int, origin.split("-")))[1])
+    price, ice = data["ttf"], data["ice"]
+    row = dict(target=target, cutoff=cutoff)
+
+    def known(series, month):
+        return month in series and series[month]["date"] <= cutoff
+
+    last, prior = shift(origin, -1), shift(origin, -13)
+    key = next((k for k in (last, shift(last, -1)) if known(price, k)), None)
+    if key is None:
+        return dict(**row, gap="No recent TTF release")
+    if not all(known(ice, k) for k in (last, prior)):
+        return dict(**row, gap="Missing ice report")
+    if origin not in price or target not in price:
+        return dict(**row, gap="Missing " + (origin if origin not in price else target) + " TTF")
+    features = [int(target[-2:]) == i for i in range(1, 13)]
+    features.extend([log(price[key]["value"]), ice[last]["value"] - ice[prior]["value"]])
+    return dict(
+        **row,
+        features=features,
+        priceMonth=key,
+        iceMonth=last,
+        priceDate=price[key]["date"],
+        priceSource=price[key]["source"],
+        iceSource=ice[last]["source"],
+        outcomeSource=price[target]["source"],
+        iceDate=ice[last]["date"],
+        known=max(price[t]["date"] for t in (target, origin)),
+        actual=price[target]["value"] > price[origin]["value"],
+    )
+
+
+def predict(history, row):
+    train = [r for r in history if "actual" in r and r["known"] <= row["cutoff"]]
+    if len(train) < 12:
+        return dict(target=row["target"], cutoff=row["cutoff"], gap="Training history too short")
+    calls = {}
+    for name, end in (("base", 13), ("ice", 14)):
+        model = make_pipeline(StandardScaler(), Ridge(alpha=1))
+        model.fit([r["features"][:end] for r in train], [1 if r["actual"] else -1 for r in train])
+        calls[name] = bool(model.predict([row["features"][:end]])[0] > 0)
+    return dict(
+        **{k: v for k, v in row.items() if k != "features"},
+        **calls,
+        n=len(train),
+        through=max(r["known"] for r in train),
+    )
+
+
+def run(data):
+    for series in ("ice", "ttf"):
+        for m, r in data[series].items():
+            if (
+                date.fromisoformat(r["date"]).isoformat()[:7] <= m
+                or not isfinite(r["value"])
+                or r["value"] <= 0
+            ):
+                raise ValueError((series, m))
+    history = []
+    rows = []
+    for year in range(2012, 2026):
+        for month in range(1, 13):
+            row = prepare(data, f"{year}-{month:02}")
+            if year >= 2015:
+                rows.append(row if "gap" in row else predict(history, row))
+            history.append(row)
+    calls = [r for r in rows if "actual" in r]
+
+    def difference(r):
+        return int(r["ice"] == r["actual"]) - int(r["base"] == r["actual"])
+
+    gains = [
+        sum(difference(r) for r in calls if r["target"].startswith(str(y)))
+        for y in range(2015, 2026)
+    ]
+    p = sum(
+        sum(a * b for a, b in zip(signs, gains, strict=True)) >= sum(gains)
+        for signs in product([-1, 1], repeat=len(gains))
+    ) / 2 ** len(gains)
+    return dict(
+        n=len(calls),
+        base=sum(r["base"] == r["actual"] for r in calls),
+        ice=sum(r["ice"] == r["actual"] for r in calls),
+        wins=sum(difference(r) > 0 for r in calls),
+        losses=sum(difference(r) < 0 for r in calls),
+        p=p,
+        gains=gains,
+        rows=rows,
+    )
+
+
+if __name__ == "__main__":
+    result = run(json.loads((ROOT / "data/ttf-releases.json").read_text()))
+    (ROOT / "web/data/dated-ttf.json").write_text(
+        json.dumps(result, indent=1, allow_nan=False) + "\n"
+    )
+    print({k: v for k, v in result.items() if k != "rows"})

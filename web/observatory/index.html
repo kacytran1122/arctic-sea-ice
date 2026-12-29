@@ -24,30 +24,27 @@
               <circle cx="27" cy="4" r="2" fill="currentColor" /></svg
             >Arctic Observatory
           </h1>
-          <a href="/">Seasonal study</a>
         </div>
-        <nav class="links" aria-label="Research views">
-          <a href="#test">Gas</a><a href="#chain">Yamal</a><a href="#lab">Voyages</a><a href="#spread">Spread</a>
-          <details id="more">
-            <summary>More</summary>
-            <div>
-              <a href="#outlook">Outlook</a><a href="#lng">LNG shipping</a><a href="#yamal">Yamal markets</a
-              ><a href="#signals">Freight &amp; gas</a><a href="#markets-panel">Market prices</a
-              ><a href="#live">Live accuracy</a><a href="#backtest">Ice history</a
-              ><a href="#traffic">Port traffic</a>
-            </div>
-          </details>
+        <nav class="study-nav" aria-label="Research">
+          <a href="#test">Experiment</a><a href="#chain">Execution Analysis</a>
         </nav>
       </div>
     </header>
     <main class="wrap">
+      <nav id="execution" aria-label="Execution Analysis" hidden>
+        <a href="#chain">Yamal</a><a href="#lab">Voyages</a><a href="#spread">Spread</a>
+      </nav>
       <section id="chain" hidden aria-labelledby="lag-title"></section>
       <section id="lab" hidden aria-label="LNG voyages and simulator">Loading voyages…</section>
       <section id="spread" aria-label="JKM minus Dutch TTF" hidden>Loading gas spread…</section>
       <section id="test" aria-labelledby="test-title">
         <span class="period">Dutch TTF &nbsp; / &nbsp; One month ahead</span>
         <h2 id="test-title">Does Arctic ice improve gas forecasts?</h2>
-        <div id="control-study"></div>
+        <div id="dated"></div>
+        <details id="past-tests"><summary>Earlier studies</summary>
+        <details id="prior-control"><summary>Yamal &amp; revised data · 2020–2025</summary>
+          <div id="control-study"></div>
+        </details>
         <details id="summer-models"><summary>Summer forecasts · 2004–2026</summary>
         <div id="model-status" role="status">Comparing 23 summers…</div>
         <div id="model-body" hidden>
@@ -165,6 +162,14 @@
               · <a href="/combined.json" download>Download scores</a>
             </details>
           </div>
+        </details>
+        <details id="experiment-library"><summary>Research archive</summary>
+          <div><a href="#outlook">Outlook</a><a href="#lng">LNG shipping</a><a href="#yamal">Yamal markets</a
+              ><a href="#signals">Freight &amp; gas</a><a href="#markets-panel">Market prices</a
+              ><a href="#live">Live accuracy</a><a href="#backtest">Ice history</a
+              ><a href="#traffic">Port traffic</a>
+            <a href="/">Seasonal study</a></div>
+        </details>
         </details>
       </section>
       <section id="lng" aria-labelledby="ship-title">

@@ -1,0 +1,1601 @@
+{
+ "ttf": {
+  "2011-12": {
+   "date": "2012-01-19",
+   "value": 22.31,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20120119newsletter.pdf#page=21"
+  },
+  "2012-01": {
+   "date": "2012-02-17",
+   "value": 21.72,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20120217newsletter.pdf#page=19"
+  },
+  "2012-02": {
+   "date": "2012-03-15",
+   "value": 26.08,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20120315newsletter.pdf#page=20"
+  },
+  "2012-03": {
+   "date": "2012-04-17",
+   "value": 23.8,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20120417newsletter.pdf#page=20"
+  },
+  "2012-04": {
+   "date": "2012-05-16",
+   "value": 24.81,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20120516newsletter.pdf#page=20"
+  },
+  "2012-05": {
+   "date": "2012-06-15",
+   "value": 24.15,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20120615newsletter.pdf#page=20"
+  },
+  "2012-06": {
+   "date": "2012-07-13",
+   "value": 23.82,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20120713newsletter.pdf#page=20"
+  },
+  "2012-07": {
+   "date": "2012-08-10",
+   "value": 24.34,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20120810newsletter.pdf#page=20"
+  },
+  "2012-09": {
+   "date": "2012-10-15",
+   "value": 25.79,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20121015Newsletter.pdf#page=20"
+  },
+  "2012-10": {
+   "date": "2012-11-15",
+   "value": 26.69,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20121115newsletter.pdf#page=20"
+  },
+  "2012-11": {
+   "date": "2012-12-14",
+   "value": 27.25,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20121214Newsletter.pdf#page=20"
+  },
+  "2012-12": {
+   "date": "2013-01-16",
+   "value": 27.32,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20130116Newsletter.pdf#page=16"
+  },
+  "2013-01": {
+   "date": "2013-02-14",
+   "value": 26.55,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20130214Newsletter.pdf#page=16"
+  },
+  "2013-02": {
+   "date": "2013-03-14",
+   "value": 26.38,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20130314Newsletter.pdf#page=16"
+  },
+  "2013-03": {
+   "date": "2013-04-17",
+   "value": 31.96,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20130417Newsletter.pdf#page=16"
+  },
+  "2013-04": {
+   "date": "2013-05-16",
+   "value": 28.16,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20130516Newsletter.pdf#page=16"
+  },
+  "2013-05": {
+   "date": "2013-06-13",
+   "value": 26.77,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20130613Newsletter.pdf#page=16"
+  },
+  "2013-06": {
+   "date": "2013-07-15",
+   "value": 26.25,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20130715newsletter.pdf#page=16"
+  },
+  "2013-07": {
+   "date": "2013-08-09",
+   "value": 26.05,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20130809newsletter.pdf#page=16"
+  },
+  "2013-09": {
+   "date": "2013-10-14",
+   "value": 26.47,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20131014Newsletter.pdf#page=18"
+  },
+  "2013-10": {
+   "date": "2013-11-15",
+   "value": 25.91,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20131115newsletter.pdf#page=16"
+  },
+  "2013-11": {
+   "date": "2013-12-16",
+   "value": 27.18,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20131216Newsletter.pdf#page=16"
+  },
+  "2013-12": {
+   "date": "2014-01-16",
+   "value": 27.75,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20140116newsletter.pdf#page=16"
+  },
+  "2014-01": {
+   "date": "2014-02-14",
+   "value": 26.3,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20140214Newsletter.pdf#page=16"
+  },
+  "2014-02": {
+   "date": "2014-03-14",
+   "value": 23.86,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20140314Newsletter.pdf#page=16"
+  },
+  "2014-03": {
+   "date": "2014-04-15",
+   "value": 22.86,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20140415newsletter.pdf#page=16"
+  },
+  "2014-04": {
+   "date": "2014-05-16",
+   "value": 20.35,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20140516Newsletter.pdf#page=16"
+  },
+  "2014-05": {
+   "date": "2014-06-16",
+   "value": 19.04,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20140616newsletter.pdf#page=16"
+  },
+  "2014-06": {
+   "date": "2014-07-17",
+   "value": 17.41,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20140717Newsletter.pdf#page=17"
+  },
+  "2014-07": {
+   "date": "2014-08-08",
+   "value": 16.41,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20140808newsletter.pdf#page=17"
+  },
+  "2014-09": {
+   "date": "2014-10-16",
+   "value": 20.79,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20141016newsletter.pdf#page=17"
+  },
+  "2014-10": {
+   "date": "2014-11-14",
+   "value": 21.21,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20141114Newsletter.pdf#page=17"
+  },
+  "2014-11": {
+   "date": "2014-12-12",
+   "value": 22.9,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20141212Newsletter.pdf#page=16"
+  },
+  "2014-12": {
+   "date": "2015-01-15",
+   "value": 22.6,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20150115Newsletter.pdf#page=16"
+  },
+  "2015-01": {
+   "date": "2015-02-13",
+   "value": 19.67,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20150213Newsletter.pdf#page=17"
+  },
+  "2015-02": {
+   "date": "2015-03-16",
+   "value": 22.41,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20150316Newsletter.pdf#page=18"
+  },
+  "2015-03": {
+   "date": "2015-04-16",
+   "value": 21.8,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20150416Newsletter.pdf#page=18"
+  },
+  "2015-04": {
+   "date": "2015-05-14",
+   "value": 22.03,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20150514Newsletter.pdf#page=18"
+  },
+  "2015-05": {
+   "date": "2015-06-15",
+   "value": 20.55,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20150615Newsletter.pdf#page=18"
+  },
+  "2015-06": {
+   "date": "2015-07-15",
+   "value": 20.51,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20150715Newsletter.pdf#page=18"
+  },
+  "2015-07": {
+   "date": "2015-08-07",
+   "value": 20.86,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20150807Newsletter.pdf#page=18"
+  },
+  "2015-09": {
+   "date": "2015-10-15",
+   "value": 19.22,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20151015Newsletter.pdf#page=18"
+  },
+  "2015-10": {
+   "date": "2015-11-17",
+   "value": 18.27,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20151117newsletter.pdf#page=18"
+  },
+  "2015-11": {
+   "date": "2015-12-15",
+   "value": 17.11,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20151215Newsletter.pdf#page=18"
+  },
+  "2015-12": {
+   "date": "2016-01-19",
+   "value": 15.85,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20160119Newsletter.pdf#page=16"
+  },
+  "2016-01": {
+   "date": "2016-02-16",
+   "value": 13.91,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20160216newsletter.pdf#page=17"
+  },
+  "2016-02": {
+   "date": "2016-03-14",
+   "value": 12.47,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20160314Newsletter.pdf#page=17"
+  },
+  "2016-03": {
+   "date": "2016-04-13",
+   "value": 12.28,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20160413Newsletter.pdf#page=17"
+  },
+  "2016-04": {
+   "date": "2016-05-16",
+   "value": 12.07,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20160516newsletter.pdf#page=17"
+  },
+  "2016-05": {
+   "date": "2016-06-15",
+   "value": 12.93,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20160615newsletter.pdf#page=17"
+  },
+  "2016-06": {
+   "date": "2016-07-15",
+   "value": 14.44,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20160715newsletter.pdf#page=17"
+  },
+  "2016-07": {
+   "date": "2016-08-09",
+   "value": 14.28,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20160809newsletter.pdf#page=17"
+  },
+  "2016-09": {
+   "date": "2016-10-17",
+   "value": 12.23,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20161017Newsletter.pdf#page=17"
+  },
+  "2016-10": {
+   "date": "2016-11-15",
+   "value": 16.01,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20161115newsletter.pdf#page=16"
+  },
+  "2016-11": {
+   "date": "2016-12-16",
+   "value": 18.01,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20161216newsletter.pdf#page=16"
+  },
+  "2016-12": {
+   "date": "2017-01-17",
+   "value": 17.59,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20170117newsletter.pdf#page=17"
+  },
+  "2017-01": {
+   "date": "2017-02-15",
+   "value": 20.07,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20170215Newsletter.pdf#page=16"
+  },
+  "2017-02": {
+   "date": "2017-03-15",
+   "value": 19.68,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20170315newsletter.pdf#page=17"
+  },
+  "2017-03": {
+   "date": "2017-04-13",
+   "value": 15.82,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20170413newsletter.pdf#page=17"
+  },
+  "2017-04": {
+   "date": "2017-05-16",
+   "value": 16.03,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20170516newsletter.pdf#page=17"
+  },
+  "2017-05": {
+   "date": "2017-06-15",
+   "value": 15.69,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20170615newsletter.pdf#page=17"
+  },
+  "2017-06": {
+   "date": "2017-07-13",
+   "value": 15.12,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20170713Newsletter.pdf#page=17"
+  },
+  "2017-07": {
+   "date": "2017-08-09",
+   "value": 15.1,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20170809Newsletter.pdf#page=18"
+  },
+  "2017-09": {
+   "date": "2017-10-12",
+   "value": 17.35,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20171012newsletter.pdf#page=18"
+  },
+  "2017-10": {
+   "date": "2017-11-16",
+   "value": 17.07,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20171116Newsletter.pdf#page=18"
+  },
+  "2017-11": {
+   "date": "2017-12-15",
+   "value": 19.52,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20171215Newsletter.pdf#page=18"
+  },
+  "2017-12": {
+   "date": "2018-01-17",
+   "value": 20.87,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20180117Newsletter.pdf#page=19"
+  },
+  "2018-01": {
+   "date": "2018-02-14",
+   "value": 18.64,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20180214Newsletter.pdf#page=19"
+  },
+  "2018-02": {
+   "date": "2018-03-15",
+   "value": 20.32,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20180315Newsletter.pdf#page=20"
+  },
+  "2018-03": {
+   "date": "2018-04-13",
+   "value": 24.79,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20180413Newsletter.pdf#page=20"
+  },
+  "2018-04": {
+   "date": "2018-05-16",
+   "value": 19.58,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20180516Newsletter.pdf#page=20"
+  },
+  "2018-05": {
+   "date": "2018-06-14",
+   "value": 21.52,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20180614Newsletter.pdf#page=20"
+  },
+  "2018-06": {
+   "date": "2018-07-16",
+   "value": 21.97,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20180716Newsletter.pdf#page=20"
+  },
+  "2018-07": {
+   "date": "2018-08-10",
+   "value": 22.23,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20180810Newsletter.pdf#page=20"
+  },
+  "2018-09": {
+   "date": "2018-10-12",
+   "value": 27.78,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20181012Newsletter.pdf#page=20"
+  },
+  "2018-10": {
+   "date": "2018-11-15",
+   "value": 25.7,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20181115Newsletter.pdf#page=20"
+  },
+  "2018-11": {
+   "date": "2018-12-17",
+   "value": 24.6,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20181217Newsletter.pdf#page=20"
+  },
+  "2018-12": {
+   "date": "2019-01-17",
+   "value": 23.75,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20190117Newsletter.pdf#page=19"
+  },
+  "2019-01": {
+   "date": "2019-02-14",
+   "value": 21.46,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20190214Newsletter.pdf#page=20"
+  },
+  "2019-02": {
+   "date": "2019-03-13",
+   "value": 18.11,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20190313Newsletter.pdf#page=20"
+  },
+  "2019-03": {
+   "date": "2019-04-15",
+   "value": 15.84,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20190415Newsletter.pdf#page=20"
+  },
+  "2019-04": {
+   "date": "2019-05-15",
+   "value": 15.07,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20190515Newsletter.pdf#page=20"
+  },
+  "2019-05": {
+   "date": "2019-06-17",
+   "value": 13.46,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20190617Newsletter.pdf#page=20"
+  },
+  "2019-06": {
+   "date": "2019-07-12",
+   "value": 10.57,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20190712Newsletter.pdf#page=20"
+  },
+  "2019-07": {
+   "date": "2019-08-09",
+   "value": 10.91,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20190809Newsletter.pdf#page=20"
+  },
+  "2019-09": {
+   "date": "2019-10-15",
+   "value": 9.6,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20191015Newsletter.pdf#page=20"
+  },
+  "2019-10": {
+   "date": "2019-11-15",
+   "value": 10.23,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20191115Newsletter.pdf#page=20"
+  },
+  "2019-11": {
+   "date": "2019-12-16",
+   "value": 14.49,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20191216Newsletter.pdf#page=20"
+  },
+  "2019-12": {
+   "date": "2020-01-17",
+   "value": 13.44,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20200117Newsletter.pdf#page=19"
+  },
+  "2020-01": {
+   "date": "2020-02-14",
+   "value": 11.2,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20200214Newsletter.pdf#page=20"
+  },
+  "2020-02": {
+   "date": "2020-03-13",
+   "value": 9.4,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20200313Newsletter.pdf#page=20"
+  },
+  "2020-03": {
+   "date": "2020-04-16",
+   "value": 8.72,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20200416Newsletter.pdf#page=20"
+  },
+  "2020-04": {
+   "date": "2020-05-14",
+   "value": 6.58,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20200514Newsletter.pdf#page=20"
+  },
+  "2020-05": {
+   "date": "2020-06-15",
+   "value": 4.65,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20200615Newsletter.pdf#page=20"
+  },
+  "2020-06": {
+   "date": "2020-07-15",
+   "value": 4.91,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20200715Newsletter.pdf#page=20"
+  },
+  "2020-07": {
+   "date": "2020-08-13",
+   "value": 4.89,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20200813Newsletter.pdf#page=20"
+  },
+  "2020-09": {
+   "date": "2020-10-15",
+   "value": 11.1,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20201015Newsletter.pdf#page=20"
+  },
+  "2020-10": {
+   "date": "2020-11-16",
+   "value": 13.91,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20201116Newsletter.pdf#page=20"
+  },
+  "2020-11": {
+   "date": "2020-12-16",
+   "value": 13.73,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20201216Newsletter.pdf#page=20"
+  },
+  "2020-12": {
+   "date": "2021-01-18",
+   "value": 16.05,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20210118Newsletter.pdf#page=19"
+  },
+  "2021-01": {
+   "date": "2021-02-15",
+   "value": 20.4,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20210215Newsletter.pdf#page=19"
+  },
+  "2021-02": {
+   "date": "2021-03-15",
+   "value": 17.62,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20210315Newsletter.pdf#page=19"
+  },
+  "2021-03": {
+   "date": "2021-04-15",
+   "value": 17.66,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20210415Newsletter.pdf#page=19"
+  },
+  "2021-04": {
+   "date": "2021-05-17",
+   "value": 20.69,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20210517Newsletter.pdf#page=19"
+  },
+  "2021-05": {
+   "date": "2021-06-15",
+   "value": 25.22,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20210615Newsletter.pdf#page=19"
+  },
+  "2021-06": {
+   "date": "2021-07-14",
+   "value": 28.78,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20210714Newsletter.pdf#page=19"
+  },
+  "2021-07": {
+   "date": "2021-08-12",
+   "value": 35.99,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20210812Newsletter.pdf#page=19"
+  },
+  "2021-09": {
+   "date": "2021-10-14",
+   "value": 62.87,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20211014Newsletter.pdf#page=20"
+  },
+  "2021-10": {
+   "date": "2021-11-15",
+   "value": 89.26,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20211115Newsletter.pdf#page=20"
+  },
+  "2021-11": {
+   "date": "2021-12-15",
+   "value": 80.5,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20211215Newsletter.pdf#page=20"
+  },
+  "2021-12": {
+   "date": "2022-01-17",
+   "value": 114.22,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20220117Newsletter.pdf#page=19"
+  },
+  "2022-01": {
+   "date": "2022-02-14",
+   "value": 84.17,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20220214Newsletter.pdf#page=20"
+  },
+  "2022-02": {
+   "date": "2022-03-15",
+   "value": 79.2,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20220315Newsletter.pdf#page=20"
+  },
+  "2022-03": {
+   "date": "2022-04-15",
+   "value": 128.25,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20220415Newsletter.pdf#page=20"
+  },
+  "2022-04": {
+   "date": "2022-05-17",
+   "value": 102.71,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20220517Newsletter.pdf#page=20"
+  },
+  "2022-05": {
+   "date": "2022-06-15",
+   "value": 88.86,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20220615Newsletter.pdf#page=20"
+  },
+  "2022-06": {
+   "date": "2022-07-15",
+   "value": 105.8,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20220715Newsletter.pdf#page=20"
+  },
+  "2022-07": {
+   "date": "2022-08-12",
+   "value": 169.42,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20220812Newsletter.pdf#page=19"
+  },
+  "2022-09": {
+   "date": "2022-10-14",
+   "value": 193.32,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20221014Newsletter.pdf#page=20"
+  },
+  "2022-10": {
+   "date": "2022-11-15",
+   "value": 79.41,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20221115Newsletter.pdf#page=20"
+  },
+  "2022-11": {
+   "date": "2022-12-15",
+   "value": 91.26,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20221215Newsletter.pdf#page=20"
+  },
+  "2022-12": {
+   "date": "2023-01-17",
+   "value": 120.26,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20230117Newsletter.pdf#page=18"
+  },
+  "2023-01": {
+   "date": "2023-02-15",
+   "value": 63.27,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20230215Newsletter.pdf#page=20"
+  },
+  "2023-02": {
+   "date": "2023-03-15",
+   "value": 53.8,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20230315Newsletter.pdf#page=20"
+  },
+  "2023-03": {
+   "date": "2023-04-17",
+   "value": 44.25,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20230417Newsletter.pdf#page=20"
+  },
+  "2023-04": {
+   "date": "2023-05-16",
+   "value": 42.96,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20230516Newsletter.pdf#page=20"
+  },
+  "2023-05": {
+   "date": "2023-06-15",
+   "value": 31.76,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20230615Newsletter.pdf#page=20"
+  },
+  "2023-06": {
+   "date": "2023-07-13",
+   "value": 31.97,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20230713Newsletter.pdf#page=20"
+  },
+  "2023-07": {
+   "date": "2023-08-10",
+   "value": 30.04,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20230810Newsletter.pdf#page=20"
+  },
+  "2023-09": {
+   "date": "2023-10-13",
+   "value": 36.26,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20231013Newsletter.pdf#page=20"
+  },
+  "2023-10": {
+   "date": "2023-11-14",
+   "value": 43.12,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20231114Newsletter.pdf#page=20"
+  },
+  "2023-11": {
+   "date": "2023-12-14",
+   "value": 43.26,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20231214Newsletter.pdf#page=20"
+  },
+  "2023-12": {
+   "date": "2024-01-17",
+   "value": 35.95,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20240117Newsletter.pdf#page=20"
+  },
+  "2024-01": {
+   "date": "2024-02-15",
+   "value": 29.84,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20240215Newsletter.pdf#page=19"
+  },
+  "2024-02": {
+   "date": "2024-03-15",
+   "value": 25.83,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20240315Newsletter.pdf#page=19"
+  },
+  "2024-03": {
+   "date": "2024-04-15",
+   "value": 26.54,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20240415Newsletter.pdf#page=19"
+  },
+  "2024-04": {
+   "date": "2024-05-15",
+   "value": 29.07,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20240515Newsletter.pdf#page=19"
+  },
+  "2024-05": {
+   "date": "2024-06-17",
+   "value": 31.66,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20240617Newsletter.pdf#page=19"
+  },
+  "2024-06": {
+   "date": "2024-07-15",
+   "value": 34.29,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20240715Newsletter.pdf#page=19"
+  },
+  "2024-07": {
+   "date": "2024-08-12",
+   "value": 32.17,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20240812Newsletter.pdf#page=19"
+  },
+  "2024-09": {
+   "date": "2024-10-15",
+   "value": 36.16,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20241015Newsletter.pdf#page=19"
+  },
+  "2024-10": {
+   "date": "2024-11-14",
+   "value": 39.98,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20241114Newsletter.pdf#page=19"
+  },
+  "2024-11": {
+   "date": "2024-12-16",
+   "value": 44.1,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20241216Newsletter.pdf#page=19"
+  },
+  "2024-12": {
+   "date": "2025-01-17",
+   "value": 44.87,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20250117Newsletter.pdf#page=20"
+  },
+  "2025-01": {
+   "date": "2025-02-14",
+   "value": 48.39,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20250214Newsletter.pdf#page=20"
+  },
+  "2025-02": {
+   "date": "2025-03-14",
+   "value": 50.83,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20250314Newsletter.pdf#page=20"
+  },
+  "2025-03": {
+   "date": "2025-04-14",
+   "value": 41.65,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20250414Newsletter.pdf#page=19"
+  },
+  "2025-04": {
+   "date": "2025-05-14",
+   "value": 35.55,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20250514Newsletter.pdf#page=19"
+  },
+  "2025-05": {
+   "date": "2025-06-12",
+   "value": 35.02,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20250612Newsletter.pdf#page=19"
+  },
+  "2025-06": {
+   "date": "2025-07-14",
+   "value": 36.52,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20250714Newsletter.pdf#page=19"
+  },
+  "2025-07": {
+   "date": "2025-08-08",
+   "value": 33.42,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20250808Newsletter.pdf#page=19"
+  },
+  "2025-09": {
+   "date": "2025-10-14",
+   "value": 31.96,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20251014Newsletter.pdf#page=19"
+  },
+  "2025-10": {
+   "date": "2025-11-14",
+   "value": 32.02,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20251114Newsletter.pdf#page=19"
+  },
+  "2025-11": {
+   "date": "2025-12-12",
+   "value": 30.64,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20251212Newsletter.pdf#page=19"
+  },
+  "2025-12": {
+   "date": "2026-01-16",
+   "value": 27.58,
+   "source": "https://gme.mercatoelettrico.org/Portals/0/Documents/Newsletter/20260116Newsletter.pdf#page=18"
+  }
+ },
+ "ice": {
+  "2011-12": {
+   "date": "2012-01-05",
+   "value": 12.38,
+   "source": "https://nsidc.org/sea-ice-today/analyses/positively-arctic-arctic-oscillation-switches-phase"
+  },
+  "2012-01": {
+   "date": "2012-02-08",
+   "value": 13.73,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-ice-extent-low-overall-high-bering-sea"
+  },
+  "2012-02": {
+   "date": "2012-03-06",
+   "value": 14.56,
+   "source": "https://nsidc.org/sea-ice-today/analyses/february-ice-extent-low-barents-sea-high-bering-sea"
+  },
+  "2012-03": {
+   "date": "2012-04-04",
+   "value": 15.21,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-enters-spring-melt-season"
+  },
+  "2012-04": {
+   "date": "2012-05-03",
+   "value": 14.73,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-reaches-near-average-extent-april"
+  },
+  "2012-05": {
+   "date": "2012-06-06",
+   "value": 13.13,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-variable-ends-may-below-average"
+  },
+  "2012-06": {
+   "date": "2012-07-05",
+   "value": 10.97,
+   "source": "https://nsidc.org/sea-ice-today/analyses/rapid-sea-ice-retreat-june"
+  },
+  "2012-07": {
+   "date": "2012-08-06",
+   "value": 7.94,
+   "source": "https://nsidc.org/sea-ice-today/analyses/most-interesting-arctic-summer"
+  },
+  "2012-08": {
+   "date": "2012-09-05",
+   "value": 4.72,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-falls-below-4-million-square-kilometers"
+  },
+  "2012-09": {
+   "date": "2012-10-02",
+   "value": 3.61,
+   "source": "https://nsidc.org/sea-ice-today/analyses/poles-apart-record-breaking-summer-and-winter"
+  },
+  "2012-10": {
+   "date": "2012-11-05",
+   "value": 7.0,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-rapidly-gaining-winter-ice"
+  },
+  "2012-11": {
+   "date": "2012-12-04",
+   "value": 9.9,
+   "source": "https://nsidc.org/sea-ice-today/analyses/winds-and-warmth-influence-freeze"
+  },
+  "2012-12": {
+   "date": "2013-01-08",
+   "value": 12.2,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-oscillation-switches-negative-phase"
+  },
+  "2013-01": {
+   "date": "2013-02-05",
+   "value": 13.78,
+   "source": "https://nsidc.org/sea-ice-today/analyses/wintry-mix-dynamic-cryosphere"
+  },
+  "2013-02": {
+   "date": "2013-03-06",
+   "value": 14.66,
+   "source": "https://nsidc.org/sea-ice-today/analyses/fractured-winter"
+  },
+  "2013-03": {
+   "date": "2013-04-02",
+   "value": 15.04,
+   "source": "https://nsidc.org/sea-ice-today/analyses/spring-has-sprung-arctic"
+  },
+  "2013-04": {
+   "date": "2013-05-02",
+   "value": 14.37,
+   "source": "https://nsidc.org/sea-ice-today/analyses/april-average"
+  },
+  "2013-05": {
+   "date": "2013-06-04",
+   "value": 13.1,
+   "source": "https://nsidc.org/sea-ice-today/analyses/un-baked-alaska"
+  },
+  "2013-06": {
+   "date": "2013-07-02",
+   "value": 11.58,
+   "source": "https://nsidc.org/sea-ice-today/analyses/new-normal-arctic-sea-ice"
+  },
+  "2013-07": {
+   "date": "2013-08-07",
+   "value": 8.45,
+   "source": "https://nsidc.org/sea-ice-today/analyses/month-two-halves-and-no-hole"
+  },
+  "2013-08": {
+   "date": "2013-09-04",
+   "value": 6.09,
+   "source": "https://nsidc.org/sea-ice-today/analyses/real-hole-near-pole"
+  },
+  "2013-09": {
+   "date": "2013-10-03",
+   "value": 5.35,
+   "source": "https://nsidc.org/sea-ice-today/analyses/better-year-cryosphere"
+  },
+  "2013-10": {
+   "date": "2013-11-06",
+   "value": 8.1,
+   "source": "https://nsidc.org/sea-ice-today/analyses/typical-october-arctic"
+  },
+  "2013-11": {
+   "date": "2013-12-04",
+   "value": 10.24,
+   "source": "https://nsidc.org/sea-ice-today/analyses/slow-growth-atlantic-side-arctic-antarctic-ice-extent-remains-high"
+  },
+  "2013-12": {
+   "date": "2014-01-08",
+   "value": 12.38,
+   "source": "https://nsidc.org/sea-ice-today/analyses/slow-and-bumpy-climb"
+  },
+  "2014-01": {
+   "date": "2014-02-05",
+   "value": 13.73,
+   "source": "https://nsidc.org/sea-ice-today/analyses/thicker-top-more-down-under"
+  },
+  "2014-02": {
+   "date": "2014-03-03",
+   "value": 14.44,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-winters-might-doesnt-have-much-bite"
+  },
+  "2014-03": {
+   "date": "2014-04-02",
+   "value": 14.8,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-fifth-lowest-annual-maximum"
+  },
+  "2014-04": {
+   "date": "2014-05-07",
+   "value": 14.14,
+   "source": "https://nsidc.org/sea-ice-today/analyses/spring-unloaded"
+  },
+  "2014-05": {
+   "date": "2014-06-03",
+   "value": 12.78,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sea-ice-tracking-low-north-high-south"
+  },
+  "2014-06": {
+   "date": "2014-07-02",
+   "value": 11.31,
+   "source": "https://nsidc.org/sea-ice-today/analyses/june-changes-its-tune"
+  },
+  "2014-07": {
+   "date": "2014-08-06",
+   "value": 8.25,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sled-dog-days-summer"
+  },
+  "2014-08": {
+   "date": "2014-09-02",
+   "value": 6.22,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sea-ice-wears-white-after-labor-day"
+  },
+  "2014-09": {
+   "date": "2014-10-07",
+   "value": 5.28,
+   "source": "https://nsidc.org/sea-ice-today/analyses/2014-melt-season-review"
+  },
+  "2014-10": {
+   "date": "2014-11-04",
+   "value": 8.06,
+   "source": "https://nsidc.org/sea-ice-today/analyses/almost-frozen-north"
+  },
+  "2014-11": {
+   "date": "2014-12-02",
+   "value": 10.36,
+   "source": "https://nsidc.org/sea-ice-today/analyses/extremely-ordinary"
+  },
+  "2014-12": {
+   "date": "2015-01-07",
+   "value": 12.52,
+   "source": "https://nsidc.org/sea-ice-today/analyses/december-ends-2014-review"
+  },
+  "2015-01": {
+   "date": "2015-02-03",
+   "value": 13.62,
+   "source": "https://nsidc.org/sea-ice-today/analyses/vary-january"
+  },
+  "2015-02": {
+   "date": "2015-03-04",
+   "value": 14.41,
+   "source": "https://nsidc.org/sea-ice-today/analyses/possibly-low-maximum-north-high-minimum-south"
+  },
+  "2015-03": {
+   "date": "2015-04-07",
+   "value": 14.39,
+   "source": "https://nsidc.org/sea-ice-today/analyses/double-dip"
+  },
+  "2015-04": {
+   "date": "2015-05-06",
+   "value": 14.0,
+   "source": "https://nsidc.org/sea-ice-today/analyses/third-dimension-new-tools-sea-ice-thickness"
+  },
+  "2015-05": {
+   "date": "2015-06-03",
+   "value": 12.65,
+   "source": "https://nsidc.org/sea-ice-today/analyses/may-decline"
+  },
+  "2015-06": {
+   "date": "2015-07-08",
+   "value": 11.0,
+   "source": "https://nsidc.org/sea-ice-today/analyses/downwardly-mobile"
+  },
+  "2015-07": {
+   "date": "2015-08-05",
+   "value": 8.77,
+   "source": "https://nsidc.org/sea-ice-today/analyses/open-and-shut"
+  },
+  "2015-08": {
+   "date": "2015-09-02",
+   "value": 5.61,
+   "source": "https://nsidc.org/sea-ice-today/analyses/steady-decline-seasonal-minimum-approaching"
+  },
+  "2015-09": {
+   "date": "2015-10-06",
+   "value": 4.63,
+   "source": "https://nsidc.org/sea-ice-today/analyses/2015-melt-season-review"
+  },
+  "2015-10": {
+   "date": "2015-11-04",
+   "value": 7.72,
+   "source": "https://nsidc.org/sea-ice-today/analyses/winter-coming-arctic"
+  },
+  "2015-11": {
+   "date": "2015-12-01",
+   "value": 10.06,
+   "source": "https://nsidc.org/sea-ice-today/analyses/variable-rate-ice-growth"
+  },
+  "2015-12": {
+   "date": "2016-01-05",
+   "value": 12.3,
+   "source": "https://nsidc.org/sea-ice-today/analyses/2015-review"
+  },
+  "2016-01": {
+   "date": "2016-02-04",
+   "value": 13.53,
+   "source": "https://nsidc.org/sea-ice-today/analyses/january-hits-new-record-low-arctic"
+  },
+  "2016-02": {
+   "date": "2016-03-02",
+   "value": 14.22,
+   "source": "https://nsidc.org/sea-ice-today/analyses/february-continues-streak-record-low-arctic-sea-ice-extent"
+  },
+  "2016-03": {
+   "date": "2016-04-06",
+   "value": 14.43,
+   "source": "https://nsidc.org/sea-ice-today/analyses/march-ends-most-interesting-winter"
+  },
+  "2016-05": {
+   "date": "2016-06-07",
+   "value": 12.0,
+   "source": "https://nsidc.org/sea-ice-today/analyses/low-ice-low-snow-both-poles"
+  },
+  "2016-06": {
+   "date": "2016-07-06",
+   "value": 10.6,
+   "source": "https://nsidc.org/sea-ice-today/analyses/extent-loss-slows-then-merges-back-fast-lane"
+  },
+  "2016-07": {
+   "date": "2016-08-03",
+   "value": 8.13,
+   "source": "https://nsidc.org/sea-ice-today/analyses/cool-and-stormy-arctic-july"
+  },
+  "2016-08": {
+   "date": "2016-09-07",
+   "value": 5.6,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-nears-its-minimum-extent-year"
+  },
+  "2016-09": {
+   "date": "2016-10-05",
+   "value": 4.72,
+   "source": "https://nsidc.org/sea-ice-today/analyses/rapid-ice-growth-follows-seasonal-minimum-rapid-drop-antarctic-extent"
+  },
+  "2016-10": {
+   "date": "2016-11-02",
+   "value": 6.4,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sluggish-ice-growth-arctic"
+  },
+  "2016-11": {
+   "date": "2016-12-06",
+   "value": 9.08,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sea-ice-hits-record-lows"
+  },
+  "2016-12": {
+   "date": "2017-01-05",
+   "value": 12.1,
+   "source": "https://nsidc.org/sea-ice-today/analyses/low-sea-ice-extent-continues-both-poles"
+  },
+  "2017-01": {
+   "date": "2017-02-07",
+   "value": 13.38,
+   "source": "https://nsidc.org/sea-ice-today/analyses/2017-ushers-record-low-extent"
+  },
+  "2017-02": {
+   "date": "2017-03-06",
+   "value": 14.28,
+   "source": "https://nsidc.org/sea-ice-today/analyses/another-warm-month-arctic"
+  },
+  "2017-03": {
+   "date": "2017-04-11",
+   "value": 14.43,
+   "source": "https://nsidc.org/sea-ice-today/analyses/another-record-somewhat-cooler-arctic-ocean"
+  },
+  "2017-04": {
+   "date": "2017-05-03",
+   "value": 13.83,
+   "source": "https://nsidc.org/sea-ice-today/analyses/warm-arctic-cool-continents"
+  },
+  "2017-05": {
+   "date": "2017-06-07",
+   "value": 12.74,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sluggish-ice-retreat-except-chukchi-sea"
+  },
+  "2017-06": {
+   "date": "2017-07-05",
+   "value": 11.06,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-ice-extent-near-levels-recorded-2012"
+  },
+  "2017-07": {
+   "date": "2017-08-03",
+   "value": 8.21,
+   "source": "https://nsidc.org/sea-ice-today/analyses/which-august-will-we-get"
+  },
+  "2017-08": {
+   "date": "2017-09-06",
+   "value": 5.51,
+   "source": "https://nsidc.org/sea-ice-today/analyses/end-summer-nears"
+  },
+  "2017-09": {
+   "date": "2017-10-05",
+   "value": 4.87,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-2017-tapping-brakes-september"
+  },
+  "2017-10": {
+   "date": "2017-11-02",
+   "value": 6.71,
+   "source": "https://nsidc.org/sea-ice-today/analyses/freezing-dark"
+  },
+  "2017-11": {
+   "date": "2017-12-06",
+   "value": 9.46,
+   "source": "https://nsidc.org/sea-ice-today/analyses/record-low-extent-chukchi-sea"
+  },
+  "2017-12": {
+   "date": "2018-01-03",
+   "value": 11.75,
+   "source": "https://nsidc.org/sea-ice-today/analyses/baked-alaska-and-2017-review"
+  },
+  "2018-01": {
+   "date": "2018-02-06",
+   "value": 13.06,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sea-ice-tracking-low-both-hemispheres"
+  },
+  "2018-02": {
+   "date": "2018-03-06",
+   "value": 13.95,
+   "source": "https://nsidc.org/sea-ice-today/analyses/warm-approach-equinox"
+  },
+  "2018-03": {
+   "date": "2018-04-04",
+   "value": 14.3,
+   "source": "https://nsidc.org/sea-ice-today/analyses/2018-winter-arctic-sea-ice-bering-down"
+  },
+  "2018-04": {
+   "date": "2018-05-03",
+   "value": 13.71,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-winter-warms-low-summer-ice-season"
+  },
+  "2018-05": {
+   "date": "2018-06-06",
+   "value": 12.2,
+   "source": "https://nsidc.org/sea-ice-today/analyses/springtime-arctic"
+  },
+  "2018-06": {
+   "date": "2018-07-04",
+   "value": 10.7,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sluggish-june"
+  },
+  "2018-07": {
+   "date": "2018-08-02",
+   "value": 8.22,
+   "source": "https://nsidc.org/sea-ice-today/analyses/ice-loss-speeds-during-second-half-july"
+  },
+  "2018-08": {
+   "date": "2018-09-04",
+   "value": 5.61,
+   "source": "https://nsidc.org/sea-ice-today/analyses/no-endless-summer-arctic"
+  },
+  "2018-09": {
+   "date": "2018-10-08",
+   "value": 4.71,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-summer-2018-september-extent-ties-sixth-lowest"
+  },
+  "2018-10": {
+   "date": "2018-11-06",
+   "value": 6.06,
+   "source": "https://nsidc.org/sea-ice-today/analyses/unusual-warmth-continues"
+  },
+  "2018-11": {
+   "date": "2018-12-04",
+   "value": 9.8,
+   "source": "https://nsidc.org/sea-ice-today/analyses/autumn-freeze-amps"
+  },
+  "2018-12": {
+   "date": "2019-01-07",
+   "value": 11.86,
+   "source": "https://nsidc.org/sea-ice-today/analyses/new-year-lows-once-again"
+  },
+  "2019-01": {
+   "date": "2019-02-05",
+   "value": 13.56,
+   "source": "https://nsidc.org/sea-ice-today/analyses/polar-vortex-breakdown"
+  },
+  "2019-02": {
+   "date": "2019-03-04",
+   "value": 14.4,
+   "source": "https://nsidc.org/sea-ice-today/analyses/ho-hum-february-it-may-be-unless-we-speak-bering-sea"
+  },
+  "2019-03": {
+   "date": "2019-04-03",
+   "value": 14.55,
+   "source": "https://nsidc.org/sea-ice-today/analyses/spring-arrives-arctic"
+  },
+  "2019-04": {
+   "date": "2019-05-02",
+   "value": 13.45,
+   "source": "https://nsidc.org/sea-ice-today/analyses/rapid-ice-loss-early-april-leads-new-record-low"
+  },
+  "2019-05": {
+   "date": "2019-06-04",
+   "value": 12.16,
+   "source": "https://nsidc.org/sea-ice-today/analyses/warm-may-arctic-sets-stage"
+  },
+  "2019-06": {
+   "date": "2019-07-02",
+   "value": 10.53,
+   "source": "https://nsidc.org/sea-ice-today/analyses/melt-season-shifts-high-gear"
+  },
+  "2019-07": {
+   "date": "2019-08-06",
+   "value": 7.59,
+   "source": "https://nsidc.org/sea-ice-today/analyses/europes-heat-wave-moves-north"
+  },
+  "2019-08": {
+   "date": "2019-09-05",
+   "value": 5.03,
+   "source": "https://nsidc.org/sea-ice-today/analyses/summers-not-over-until-bottom-melt-ends"
+  },
+  "2019-09": {
+   "date": "2019-10-03",
+   "value": 4.32,
+   "source": "https://nsidc.org/sea-ice-today/analyses/falling"
+  },
+  "2019-10": {
+   "date": "2019-11-05",
+   "value": 5.66,
+   "source": "https://nsidc.org/sea-ice-today/analyses/wild-ride-october"
+  },
+  "2019-11": {
+   "date": "2019-12-05",
+   "value": 9.33,
+   "source": "https://nsidc.org/sea-ice-today/analyses/low-steady-growth"
+  },
+  "2019-12": {
+   "date": "2020-01-07",
+   "value": 11.95,
+   "source": "https://nsidc.org/sea-ice-today/analyses/thats-wrap-look-back-2019-and-past-decade"
+  },
+  "2020-01": {
+   "date": "2020-02-04",
+   "value": 13.65,
+   "source": "https://nsidc.org/sea-ice-today/analyses/mostly-ho-hum-january"
+  },
+  "2020-02": {
+   "date": "2020-03-04",
+   "value": 14.68,
+   "source": "https://nsidc.org/sea-ice-today/analyses/positively-persistent-persistently-positive-arctic-oscillation"
+  },
+  "2020-03": {
+   "date": "2020-04-02",
+   "value": 14.78,
+   "source": "https://nsidc.org/sea-ice-today/analyses/polar-sunrise"
+  },
+  "2020-04": {
+   "date": "2020-05-06",
+   "value": 13.73,
+   "source": "https://nsidc.org/sea-ice-today/analyses/storm-damage"
+  },
+  "2020-05": {
+   "date": "2020-06-02",
+   "value": 12.36,
+   "source": "https://nsidc.org/sea-ice-today/analyses/holey-ozone"
+  },
+  "2020-06": {
+   "date": "2020-07-02",
+   "value": 10.58,
+   "source": "https://nsidc.org/sea-ice-today/analyses/laptev-sea-lapping-heat-june"
+  },
+  "2020-07": {
+   "date": "2020-08-04",
+   "value": 7.28,
+   "source": "https://nsidc.org/sea-ice-today/analyses/steep-decline-sputters-out"
+  },
+  "2020-08": {
+   "date": "2020-09-02",
+   "value": 5.08,
+   "source": "https://nsidc.org/sea-ice-today/analyses/tapping-brakes"
+  },
+  "2020-09": {
+   "date": "2020-10-05",
+   "value": 3.92,
+   "source": "https://nsidc.org/sea-ice-today/analyses/lingering-seashore-days"
+  },
+  "2020-10": {
+   "date": "2020-11-04",
+   "value": 5.28,
+   "source": "https://nsidc.org/sea-ice-today/analyses/ocean-waves-november-arctic"
+  },
+  "2020-11": {
+   "date": "2020-12-02",
+   "value": 8.99,
+   "source": "https://nsidc.org/sea-ice-today/analyses/persistently-peculiar"
+  },
+  "2020-12": {
+   "date": "2021-01-05",
+   "value": 11.77,
+   "source": "https://nsidc.org/sea-ice-today/analyses/ho-ho-ho-hum-december"
+  },
+  "2021-01": {
+   "date": "2021-02-02",
+   "value": 13.48,
+   "source": "https://nsidc.org/sea-ice-today/analyses/lopsided-january"
+  },
+  "2021-02": {
+   "date": "2021-03-09",
+   "value": 14.39,
+   "source": "https://nsidc.org/sea-ice-today/analyses/fluctuating-pressures"
+  },
+  "2021-03": {
+   "date": "2021-04-06",
+   "value": 14.64,
+   "source": "https://nsidc.org/sea-ice-today/analyses/dark-winter-ends"
+  },
+  "2021-04": {
+   "date": "2021-05-05",
+   "value": 13.84,
+   "source": "https://nsidc.org/sea-ice-today/analyses/step-our-spring"
+  },
+  "2021-05": {
+   "date": "2021-06-08",
+   "value": 12.66,
+   "source": "https://nsidc.org/sea-ice-today/analyses/storms-were-norm"
+  },
+  "2021-06": {
+   "date": "2021-07-07",
+   "value": 10.71,
+   "source": "https://nsidc.org/sea-ice-today/analyses/keeping-pace-record-holder"
+  },
+  "2021-07": {
+   "date": "2021-08-03",
+   "value": 7.69,
+   "source": "https://nsidc.org/sea-ice-today/analyses/change-pace-july"
+  },
+  "2021-08": {
+   "date": "2021-09-02",
+   "value": 5.75,
+   "source": "https://nsidc.org/sea-ice-today/analyses/beaufort-breakup"
+  },
+  "2021-09": {
+   "date": "2021-10-05",
+   "value": 4.92,
+   "source": "https://nsidc.org/sea-ice-today/analyses/september-turning"
+  },
+  "2021-10": {
+   "date": "2021-11-02",
+   "value": 6.77,
+   "source": "https://nsidc.org/sea-ice-today/analyses/winter-settling"
+  },
+  "2021-11": {
+   "date": "2021-12-02",
+   "value": 9.77,
+   "source": "https://nsidc.org/sea-ice-today/analyses/mixed-bag-arctic-sea-ice"
+  },
+  "2021-12": {
+   "date": "2022-01-05",
+   "value": 12.19,
+   "source": "https://nsidc.org/sea-ice-today/analyses/good-winter-relatively-speaking"
+  },
+  "2022-01": {
+   "date": "2022-02-03",
+   "value": 13.88,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-january-so-last-decade"
+  },
+  "2022-02": {
+   "date": "2022-03-08",
+   "value": 14.61,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-approaches-maximum-record-low-minimum-south"
+  },
+  "2022-03": {
+   "date": "2022-04-05",
+   "value": 14.59,
+   "source": "https://nsidc.org/sea-ice-today/analyses/spring-fits-and-starts"
+  },
+  "2022-04": {
+   "date": "2022-05-03",
+   "value": 14.06,
+   "source": "https://nsidc.org/sea-ice-today/analyses/springtime-arctic-0"
+  },
+  "2022-05": {
+   "date": "2022-06-06",
+   "value": 12.88,
+   "source": "https://nsidc.org/sea-ice-today/analyses/high-side-low"
+  },
+  "2022-06": {
+   "date": "2022-07-05",
+   "value": 10.86,
+   "source": "https://nsidc.org/sea-ice-today/analyses/clear-solstice-skies-over-arctic"
+  },
+  "2022-07": {
+   "date": "2022-08-02",
+   "value": 8.25,
+   "source": "https://nsidc.org/sea-ice-today/analyses/unknowns-lie-ahead"
+  },
+  "2022-08": {
+   "date": "2022-09-06",
+   "value": 5.99,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctics-bald-spot"
+  },
+  "2022-09": {
+   "date": "2022-10-04",
+   "value": 4.87,
+   "source": "https://nsidc.org/sea-ice-today/analyses/aint-no-sunshine-when-shes-gone"
+  },
+  "2022-10": {
+   "date": "2022-11-03",
+   "value": 6.61,
+   "source": "https://nsidc.org/sea-ice-today/analyses/iced"
+  },
+  "2022-11": {
+   "date": "2022-12-05",
+   "value": 9.71,
+   "source": "https://nsidc.org/sea-ice-today/analyses/lingering-open-water-areas"
+  },
+  "2022-12": {
+   "date": "2023-01-05",
+   "value": 11.92,
+   "source": "https://nsidc.org/sea-ice-today/analyses/december-lows"
+  },
+  "2023-01": {
+   "date": "2023-02-06",
+   "value": 13.35,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-low-antarctic-lower"
+  },
+  "2023-02": {
+   "date": "2023-03-02",
+   "value": 14.18,
+   "source": "https://nsidc.org/sea-ice-today/analyses/transition-time"
+  },
+  "2023-03": {
+   "date": "2023-04-05",
+   "value": 14.44,
+   "source": "https://nsidc.org/sea-ice-today/analyses/polar-dawn-dusk"
+  },
+  "2023-04": {
+   "date": "2023-05-03",
+   "value": 13.99,
+   "source": "https://nsidc.org/sea-ice-today/analyses/slow-start-arctic-spring"
+  },
+  "2023-05": {
+   "date": "2023-06-05",
+   "value": 12.83,
+   "source": "https://nsidc.org/sea-ice-today/analyses/springing-summer"
+  },
+  "2023-06": {
+   "date": "2023-07-06",
+   "value": 10.96,
+   "source": "https://nsidc.org/sea-ice-today/analyses/mid-summer-bliss"
+  },
+  "2023-07": {
+   "date": "2023-08-02",
+   "value": 8.18,
+   "source": "https://nsidc.org/sea-ice-today/analyses/odd-summer"
+  },
+  "2023-08": {
+   "date": "2023-09-05",
+   "value": 5.57,
+   "source": "https://nsidc.org/sea-ice-today/analyses/late-summer-heat-wave-avoids-central-arctic"
+  },
+  "2023-09": {
+   "date": "2023-10-04",
+   "value": 4.37,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sun-sets-arctic-melt-season"
+  },
+  "2023-10": {
+   "date": "2023-11-02",
+   "value": 6.37,
+   "source": "https://nsidc.org/sea-ice-today/analyses/long-arctic-winter-sets"
+  },
+  "2023-11": {
+   "date": "2023-12-05",
+   "value": 9.66,
+   "source": "https://nsidc.org/sea-ice-today/analyses/brief-winter-pause"
+  },
+  "2023-12": {
+   "date": "2024-01-04",
+   "value": 12.0,
+   "source": "https://nsidc.org/sea-ice-today/analyses/fast-december-expansion"
+  },
+  "2024-01": {
+   "date": "2024-02-05",
+   "value": 13.92,
+   "source": "https://nsidc.org/sea-ice-today/analyses/nothing-swift-about-januarys-arctic-sea-ice"
+  },
+  "2024-02": {
+   "date": "2024-03-04",
+   "value": 14.61,
+   "source": "https://nsidc.org/sea-ice-today/analyses/leaping-toward-spring"
+  },
+  "2024-03": {
+   "date": "2024-04-23",
+   "value": 14.87,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-walking-sunshine"
+  },
+  "2024-04": {
+   "date": "2024-05-07",
+   "value": 14.12,
+   "source": "https://nsidc.org/sea-ice-today/analyses/western-arctic-leads-way-springtime-decline"
+  },
+  "2024-05": {
+   "date": "2024-06-04",
+   "value": 12.78,
+   "source": "https://nsidc.org/sea-ice-today/analyses/early-hudson-bay-opening"
+  },
+  "2024-06": {
+   "date": "2024-07-03",
+   "value": 10.9,
+   "source": "https://nsidc.org/sea-ice-today/analyses/arctic-ice-thinner-near-canada-thicker-elsewhere"
+  },
+  "2024-07": {
+   "date": "2024-08-06",
+   "value": 7.89,
+   "source": "https://nsidc.org/sea-ice-today/analyses/chill-gone"
+  },
+  "2024-08": {
+   "date": "2024-09-04",
+   "value": 5.21,
+   "source": "https://nsidc.org/sea-ice-today/analyses/race-bottom"
+  },
+  "2024-09": {
+   "date": "2024-10-03",
+   "value": 4.38,
+   "source": "https://nsidc.org/sea-ice-today/analyses/new-abnormal"
+  },
+  "2024-10": {
+   "date": "2024-11-04",
+   "value": 5.94,
+   "source": "https://nsidc.org/sea-ice-today/analyses/darkening-skies-north"
+  },
+  "2024-11": {
+   "date": "2024-12-04",
+   "value": 9.11,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sluggish-freeze-warming-north"
+  },
+  "2024-12": {
+   "date": "2025-01-07",
+   "value": 11.42,
+   "source": "https://nsidc.org/sea-ice-today/analyses/ringing-new-year-warm-arctic"
+  },
+  "2025-01": {
+   "date": "2025-02-04",
+   "value": 13.13,
+   "source": "https://nsidc.org/sea-ice-today/analyses/sea-ice-climbs-second-lowest-january"
+  },
+  "2025-02": {
+   "date": "2025-03-04",
+   "value": 13.75,
+   "source": "https://nsidc.org/sea-ice-today/analyses/february-made-me-shiver-not-arctic"
+  },
+  "2025-03": {
+   "date": "2025-04-03",
+   "value": 14.14,
+   "source": "https://nsidc.org/sea-ice-today/analyses/spring-air"
+  },
+  "2025-04": {
+   "date": "2025-05-06",
+   "value": 13.91,
+   "source": "https://nsidc.org/sea-ice-today/analyses/april-falls-flat"
+  },
+  "2025-05": {
+   "date": "2025-06-03",
+   "value": 12.56,
+   "source": "https://nsidc.org/sea-ice-today/analyses/may-sea-icealways-grace-our-planets-poles"
+  },
+  "2025-06": {
+   "date": "2025-07-09",
+   "value": 10.48,
+   "source": "https://nsidc.org/sea-ice-today/analyses/ssmis-sunsets-amsr2-rises"
+  },
+  "2025-07": {
+   "date": "2025-08-11",
+   "value": 7.66,
+   "source": "https://nsidc.org/sea-ice-today/analyses/peak-summer-depths-winter"
+  },
+  "2025-08": {
+   "date": "2025-09-10",
+   "value": 5.41,
+   "source": "https://nsidc.org/sea-ice-today/analyses/taking-bite-out-beaufort"
+  }
+ }
+}

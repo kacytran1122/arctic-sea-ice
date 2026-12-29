@@ -1,3 +1,4 @@
+import { showDated } from "./dated";
 import { showControls } from "./controls";
 import { showChain } from "./chain";
 import {showSpread} from "./spread";
@@ -411,32 +412,29 @@ async function start() {
 }
 showControls(byId("control-study"));
 showChain(byId("chain"));
-const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".links a"));
+showDated(byId("dated"));
+const topLinks = document.querySelectorAll<HTMLAnchorElement>(".study-nav a");
+const execution = byId("execution");
+const subLinks = Array.from(execution.querySelectorAll("a"));
+const views = [topLinks[0]!, ...subLinks, ...document.querySelectorAll<HTMLAnchorElement>('#experiment-library a[href^="#"]')];
 function navigate() {
-  const active = links.find((a) => a.hash === location.hash) ?? links[0]!;
-  if(active.hash==="#spread") void showSpread();
-  for (const link of links) {
-    byId(link.hash.slice(1)).hidden = active !== link;
-    if (active === link) link.setAttribute("aria-current", "page");
+  const active = views.find(a=>a.hash===location.hash) ?? views[0]!;
+  const analysis = subLinks.includes(active);
+  execution.hidden=!analysis;
+  if (active.hash==="#spread") void showSpread();
+  for(const link of views) {
+    byId(link.hash.slice(1)).hidden = active!==link;
+    if(active===link)link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   }
-  const menu = byId<HTMLDetailsElement>("more");
-  menu.open = false;
-  menu.querySelector("summary")!.textContent = menu.contains(active) ? active.textContent : "More";
-  window.scrollTo(0, 0);
+  topLinks.forEach((a,i)=>{
+    if(i===Number(analysis))a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
 }
 navigate();
-window.addEventListener("hashchange", navigate);
-const menu = byId<HTMLDetailsElement>("more");
-document.addEventListener("click", (e) => {
-  if (!menu.contains(e.target as Node) || (e.target as Element).closest("a")) menu.open = false;
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menu.open) {
-    menu.open = false;
-    menu.querySelector("summary")!.focus();
-  }
-});
+window.addEventListener("hashchange",navigate);
 showModels().catch(() => txt("model-status", "Model study unavailable. Refresh to retry."));
 showGas().catch(() => txt("gas-status", "Gas replay unavailable. Refresh to retry."));
 showCombined().catch(() => txt("blend-status", "Comparison unavailable. Refresh to retry."));
