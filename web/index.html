@@ -6,7 +6,7 @@
     <title>GasPulse · Dutch TTF forecasts</title>
     <meta
       name="description"
-      content="Track Dutch TTF direction forecasts against a flat or down benchmark. Historical tests and daily forecasts."
+      content="Dutch TTF futures forecasts, market fundamentals and matched historical benchmarks. Historical tests and daily forecasts."
     />
     <link rel="icon" href="/gaspulse.svg" />
   </head>
@@ -15,7 +15,7 @@
       <div class="shell">
         <a class="brand" href="/"><img alt="" src="/gaspulse.svg" width="34" height="34" />GasPulse</a>
         <div class="switch" role="group" aria-label="Forecast view">
-          <button aria-pressed="true">Agent</button><button>5 years</button><button>Horizons</button
+          <button aria-pressed="true">Research</button><button>Archive</button><button>Horizons</button
           ><button>Live</button>
         </div>
       </div>
@@ -29,55 +29,111 @@
       </div>
       <div id="research">
         <div class="board">
-          <section class="comparison" id="searchChart" aria-label="Annual comparison"></section>
-          <section id="searchResult" aria-label="Discovery results"></section>
+          <section class="comparison" id="fundChart" aria-label="Model comparison"></section>
+          <section id="fundResult" aria-label="Fundamentals backtest"></section>
         </div>
         <details>
-          <summary>Monthly search</summary>
+          <summary>Annual performance</summary>
+          <div id="fundYears"></div>
+        </details>
+        <details>
+          <summary>Data coverage and methodology</summary>
           <p>
-            The agent compares short and long windows for price drift, volatility, share of rising days and
-            trend efficiency. It ranks 120 formulas on 504 settled calls and keeps three from different
-            groups. Two votes decide.
+            Each month, the model evaluates 24 rules on 100 settled forecasts. Each indicator is compared with
+            its level 5, 10 or 21 complete observations earlier. The highest-ranked rule per indicator
+            contributes one forecast. A price increase requires at least three of four signals.
           </p>
           <p>
-            Each month uses only earlier results. The 57.2% benchmark came from the same historical sample.
-            Live scores are separate.
+            Five dates lacked vessel coverage. The 21-session return benchmark scored 57.2% across all 1,051
+            dates and 57.1% on the 1,046 matched dates. The paired interval uses 21-observation blocks.
+            Historical revisions may affect results.
           </p>
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-discovery.md"
-            >Rules</a
+          <ul>
+            <li>
+              <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_gasm/default/table?lang=en"
+                >Eurostat</a
+              >
+              · EU closing gas stocks, three-month lag
+            </li>
+            <li>
+              <a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/"
+                >DWD</a
+              >
+              · Berlin heating degree days, 18°C base
+            </li>
+            <li>
+              <a href="https://transparency.entsog.eu/">ENTSOG</a> · Weekly change in gas inflows at Dornum,
+              Germany
+            </li>
+            <li>
+              <a href="https://kystdatahuset.kystverket.no/">Kystverket</a> · LNG carriers at Melkøya, Norway.
+              Reported arrival estimates through January 2025, then AIS detections at the export terminal.
+              Cargo volumes and discharge destinations are unverified.
+            </li>
+          </ul>
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-fundamentals.md"
+            >Research protocol</a
           >
           ·
-          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/discovery.json"
-            >All selections</a
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/fundamentals.json"
+            >Forecast archive</a
           >
         </details>
         <details>
-          <summary>Original agent · six signals</summary>
+          <summary>Price-based models</summary>
+
           <div class="board">
-            <section class="comparison" id="candidates" aria-label="Individual model backtests"></section>
-            <section id="decision" aria-label="Adaptive policy"></section>
+            <section class="comparison" id="searchChart" aria-label="Annual comparison"></section>
+            <section id="searchResult" aria-label="Discovery results"></section>
           </div>
           <details>
-            <summary>How the agent decides</summary>
+            <summary>Monthly calibration</summary>
             <p>
-              At each close, the agent chooses the model with the most correct calls over the last 126 settled
-              forecasts. Ties favor flat or down. Each price model adds one signal to seasonality.
+              The agent compares short and long windows for price drift, volatility, share of rising days and
+              trend efficiency. It ranks 120 formulas on 504 settled forecasts and keeps three from different
+              groups. The majority determines the forecast.
             </p>
             <p>
-              Return measures price change. Volatility measures how much daily returns vary. Gap measures
-              distance from the average log price. Windows use trading sessions.
+              Each month uses only earlier results. The 57.2% benchmark came from the same historical sample.
+              Live scores are separate.
             </p>
-            <p>
-              All six signals were tested on the same history. The highest score may be luck. Only the agent’s
-              rule was the primary test.
-            </p>
-            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-agent.md"
-              >Six steps &amp; test rules</a
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-discovery.md"
+              >Rules</a
             >
             ·
-            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/agent.json"
-              >Backtest log</a
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/discovery.json"
+              >All selections</a
             >
+          </details>
+          <details>
+            <summary>Adaptive model · six signals</summary>
+            <div class="board">
+              <section class="comparison" id="candidates" aria-label="Individual model backtests"></section>
+              <section id="decision" aria-label="Adaptive policy"></section>
+            </div>
+            <details>
+              <summary>Selection methodology</summary>
+              <p>
+                At each close, the agent chooses the model with the most correct forecasts over the last 126
+                settled forecasts. Ties favor the nonpositive-return benchmark. Each price model adds one
+                signal to seasonality.
+              </p>
+              <p>
+                Return measures price change. Volatility measures how much daily returns vary. Gap measures
+                distance from the average log price. Windows use trading sessions.
+              </p>
+              <p>
+                All six signals were tested on the same history. Selection across multiple tests can inflate
+                estimated accuracy. Only the agent’s rule was the primary test.
+              </p>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-agent.md"
+                >Six steps &amp; test rules</a
+              >
+              ·
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/agent.json"
+                >Backtest log</a
+              >
+            </details>
           </details>
         </details>
       </div>
@@ -87,32 +143,32 @@
           <section id="verdict" aria-label="Five-year results"></section>
         </div>
         <details>
-          <summary>What happened to 52.4%?</summary>
+          <summary>Original and extended samples</summary>
           <p>
-            The original test began in July 2025. On earlier dates alone, the model got 47.3% right. The
-            five-year test includes the original dates and trains from 2021.
+            The original test began in July 2025. On earlier dates alone, the model achieved 47.3% accuracy.
+            The five-year test includes the original dates and trains from 2021.
           </p>
           <div class="scroll" tabindex="0" role="region" aria-label="Score comparison">
             <table>
               <caption>
-                Direction accuracy · 95% intervals below each estimate
+                Directional accuracy · 95% intervals below each estimate
               </caption>
               <thead>
                 <tr>
                   <th>Test</th>
-                  <th>Calls</th>
+                  <th>N</th>
                   <th>All five</th>
                   <th>Seasonal</th>
                   <th>Gain (points)</th>
-                  <th>Up only</th>
-                  <th>Flat / down only</th>
+                  <th>Positive only</th>
+                  <th>Nonpositive only</th>
                 </tr>
               </thead>
               <tbody id="breakdown"></tbody>
             </table>
           </div>
           <p>
-            Overlapping forecasts can win or lose together. We resampled blocks of 21 consecutive calls 10,000
+            Overlapping outcomes may be correlated. We resampled blocks of 21 consecutive forecasts 10,000
             times. The intervals exclude uncertainty from choosing the model.
           </p>
         </details>
@@ -124,7 +180,7 @@
           </p>
           <p>
             Before April 2024, we used a different light sensor, noon wind forecasts and, through February,
-            completed anchorage visits. Archives can change. Missing pipeline data ruled out calls from 7
+            completed anchorage visits. Archives can change. Missing pipeline data excluded forecasts from 7
             March to 17 July 2025.
           </p>
           <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-five-years.md"
@@ -138,14 +194,18 @@
       </div>
       <div id="standard" hidden>
         <div id="status" role="status"></div>
-        <section id="discoveryLedger" class="comparison" aria-label="Discovery live results"></section>
+        <section id="physicalLedger" class="comparison" aria-label="Live fundamentals forecasts"></section>
+        <details id="priceLive">
+          <summary>Price-based signal forecasts</summary>
+          <section id="discoveryLedger" class="comparison" aria-label="Discovery live results"></section>
+        </details>
         <details class="legacy">
-          <summary>Original agent &amp; physical signals</summary>
+          <summary>Adaptive model &amp; physical signals</summary>
           <section id="ledger" class="comparison" hidden></section>
           <div class="board">
             <section class="comparison" aria-label="Combined model">
               <div class="heading">
-                <h2 id="metric">Direction accuracy</h2>
+                <h2 id="metric">Directional accuracy</h2>
                 <span id="range"></span>
               </div>
               <div id="rows"></div>
@@ -161,15 +221,16 @@
           <details>
             <summary>Method &amp; data</summary>
             <p>
-              We predict whether TTF closes higher after 1, 3, 7 or 14 trading sessions. Flat counts with
-              down. The baseline uses weekday and time of year. The second model adds all five signals.
+              We predict whether TTF closes higher after 1, 3, 7 or 14 trading sessions. Unchanged prices are
+              grouped with declines. The baseline uses weekday and time of year. The second model adds all
+              five signals.
             </p>
             <p>
-              Both train on the same dates from April 2024, using settled outcomes only. Missing inputs skip
-              the call. Pipeline data can lag by 65 days. Archives may change.
+              Both train on the same dates from April 2024, using settled outcomes only. Incomplete
+              observations are excluded. Pipeline data can lag by 65 days. Archives may change.
             </p>
             <p>
-              The tests overlap. Gains could be luck. Live forecasts lock after the close and score
+              Overlapping forecasts limit statistical precision. Live forecasts lock after the close and score
               separately.
             </p>
             <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-combined.md"

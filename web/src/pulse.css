@@ -598,18 +598,18 @@ td small {
     height: 22px;
   }
 }
-:is(#decision, #searchResult) {
+:is(#decision, #searchResult, #fundResult) {
   background: #1b204a;
   color: white;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-:is(#decision, #searchResult) strong {
+:is(#decision, #searchResult, #fundResult) strong {
   color: #ffba88;
   font-size: clamp(36px, 5vw, 54px);
 }
-:is(#decision, #searchResult) .value span {
+:is(#decision, #searchResult, #fundResult) .value span {
   color: #dce2ff;
 }
 #openLive {
@@ -675,7 +675,7 @@ td small {
   display: block;
   margin-top: 14px;
 }
-:is(#ledger, #discoveryLedger) {
+:is(#ledger, #discoveryLedger, #physicalLedger) {
   border-radius: 15px;
   padding: 20px;
   margin-bottom: 20px;
@@ -697,18 +697,18 @@ td small {
   font-size: 14px;
   justify-content: space-between;
 }
-:is(#ledger, #discoveryLedger) details {
+:is(#ledger, #discoveryLedger, #physicalLedger) details {
   margin-bottom: 12px;
 }
 @media (max-width: 765px) {
-  :is(#decision, #searchResult) {
+  :is(#decision, #searchResult, #fundResult) {
     grid-row: 1;
   }
   .switch button {
     font-size: 13px;
     padding: 0 4px;
   }
-  :is(#ledger, #discoveryLedger) {
+  :is(#ledger, #discoveryLedger, #physicalLedger) {
     padding: 12px;
   }
   .logrow,
@@ -776,8 +776,14 @@ td small {
 #discoveryLedger details {
   border-bottom: 0;
 }
-.legacy:not([open]) {
-  margin-top: -12px;
+#physicalLedger small {
+  display: block;
+}
+#physicalLedger details {
+  border: 0;
+}
+#physicalLedger > small {
+  margin-top: 12px;
 }
 @media (max-width: 765px) {
   .formula {
@@ -786,5 +792,92 @@ td small {
   }
   .formula.labels {
     font-size: 11px;
+  }
+}
+.factor {
+  display: grid;
+  grid-template-columns: 1.15fr 1.35fr 0.56fr;
+  align-items: center;
+  min-height: 45px;
+  gap: 12px;
+  font-size: 14px;
+}
+.factor > :last-child {
+  text-align: right;
+}
+.factor.labels {
+  font-size: 12px;
+  min-height: 28px;
+}
+.factor .axis {
+  color: var(--muted);
+}
+.meter {
+  position: relative;
+  background: #edeff8;
+  height: 9px;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: #94a5de;
+}
+.factor:nth-child(3) i {
+  background: #454d73;
+}
+.meter:after {
+  position: absolute;
+  left: var(--ref);
+  top: -7px;
+  height: 23px;
+  border-left: 2px dashed #1b204a;
+  content: "";
+}
+.ensemble {
+  color: var(--accent);
+  font-weight: 680;
+  border-bottom: 1px solid var(--line);
+}
+.ensemble i {
+  background: var(--accent);
+}
+#fundChart > small {
+  display: block;
+  padding-top: 12px;
+}
+#physicalLedger .formula {
+  min-height: 52px;
+}
+#physicalLedger .formula.labels {
+  min-height: 30px;
+}
+@media (max-width: 765px) {
+  .factor {
+    font-size: 12px;
+    gap: 6px;
+    grid-template-columns: 1.12fr 1fr 0.53fr;
+  }
+  .factor.labels,
+  .factor .axis {
+    font-size: 10px;
+  }
+  .logrow {
+    grid-template-columns: 1.1fr 1fr 0.7fr 0.9fr;
+  }
+}
+#physicalLedger .formula:not(.labels) {
+  padding: 7px 0;
+}
+#physicalLedger .formula small {
+  font-size: 12px;
+}
+@media (max-width: 480px) {
+  #physicalLedger .formula {
+    grid-template-columns: 1.65fr 0.95fr 0.75fr 0.85fr;
+    gap: 4px;
+  }
+  #physicalLedger .formula.labels,
+  #physicalLedger .formula small {
+    font-size: 10px;
   }
 }

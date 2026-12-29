@@ -1,5 +1,6 @@
 import "@fontsource-variable/encode-sans/standard.css";
 import "./pulse.css";
+import physical from "../data/fundamentals.json";
 import discovery from "../data/discovery.json";
 import agent from "../data/agent.json";
 import history from "../data/gaspulse.json";
@@ -11,6 +12,7 @@ type H = (typeof horizons)[number];
 type Forecast = { issued: string; calls: Record<H, { signal: boolean; base: boolean }> };
 type Log = {
   agentFailed?: boolean;
+  physicalFailed?: boolean;
   failed: boolean;
   blocked: number;
   checked: string;
@@ -20,6 +22,14 @@ type Log = {
     string,
     {
       signals: Partial<Record<Key, Forecast>> & {
+        physical?: {
+          issued: string;
+          searched: string;
+          votes: Record<string, boolean>;
+          signal: boolean;
+          base: boolean;
+          inputs: Record<string, number>;
+        };
         discovery?: {
           issued: string;
           searched: string;
@@ -92,7 +102,7 @@ const fmt = (s: string) =>
     year: "numeric",
     timeZone: "UTC",
   });
-const dir = (v: boolean) => (v ? "Up" : "Flat / down");
+const dir = (v: boolean) => (v ? "> 0%" : "≤ 0%");
 const buttons = document.querySelectorAll<HTMLButtonElement>(".switch button");
 function counts(k: Key, t: H) {
   if (!forward) return history[k][t];
@@ -137,7 +147,7 @@ function detail() {
   const { n, base, signal } = counts("all", t);
   const panel = get("plot");
   if (!forward) {
-    panel.innerHTML = `<div class="meta">Net correct calls · ${session(t)}</div>
+    panel.innerHTML = `<div class="meta">Net correct forecasts · ${session(t)}</div>
  <div class="value"><strong id="net">${signed(signal - base)}</strong><span id="when"></span></div>
  ${spark(t)}
  <div class="totals"><span>Seasonality <b id="season-count"></b></span><span>All five <b id="joint-count"></b></span></div>`;
@@ -149,7 +159,7 @@ function detail() {
       get("joint-count").textContent = seasonal + v + "/" + (i + 1);
       get("net").textContent = signed(v);
       get("when").textContent = "Through " + fmt(stamp);
-      slider.setAttribute("aria-valuetext", fmt(stamp) + ", " + signed(v) + " net correct calls");
+      slider.setAttribute("aria-valuetext", fmt(stamp) + ", " + signed(v) + " net correct forecasts");
       const pos = String(4 + (392 * i) / Number(slider.max));
       get("cursor").setAttribute("x1", pos);
       get("cursor").setAttribute("x2", pos);
@@ -162,7 +172,7 @@ function detail() {
     panel.innerHTML = `<div class="meta">Live accuracy · ${session(t)}</div>
  <div class="value"><strong>${n ? pct(signal, n) : "Pending"}</strong><span>${n ? n + " scored" : ""}</span></div>
  <div class="totals"><span>Seasonality <b>${n ? base + "/" + n : "—"}</b></span><span>All five <b>${n ? signal + "/" + n : "—"}</b></span></div>
- <div class="meta">${issued && f ? `Locked ${fmt(issued)} · ${issued.slice(11, 16)} UTC` : "No combined call for this close"}</div>
+ <div class="meta">${issued && f ? `Issued ${fmt(issued)} · ${issued.slice(11, 16)} UTC` : "No combined forecast for this close"}</div>
  ${outcome && f ? `<small>Actual · ${dir(outcome.actual)}</small>` : ""}`;
   }
   get("rows")
@@ -173,7 +183,9 @@ function inspect() {
   const [name, place, note, url, source] = signals[selected];
   const { n, base, signal } = counts(selected, period),
     f = forecast(selected, period);
-  const a = n ? `${pct(base, n)} seasonal · ${pct(signal, n)} with signal · ${n} calls` : "No settled calls";
+  const a = n
+    ? `${pct(base, n)} seasonal · ${pct(signal, n)} with signal · ${n} forecasts`
+    : "No settled forecasts";
   get("inspect").innerHTML =
     `<b>${name} · ${session(period)}</b><p>${forward && f ? `Seasonal ${dir(f.base)} · With signal ${dir(f.signal)}<br>` : ""}${a}</p><a href="${url}">${source}</a> · ${place} · ${note}`;
   get("singles")
@@ -218,8 +230,8 @@ function fiveYears() {
   const range = (ci: number[]) => ci.map((v) => v.toFixed(1)).join(" to ");
   const marker = (v: number) => 50 + v * 5;
   get("annual").innerHTML = `
- <div class="heading"><h2>Direction accuracy</h2><small>7 trading sessions</small></div>
- <div class="annual labels"><span>Year</span><span>Seasonal</span><span aria-hidden="true">50%</span><span>All five</span><span>Calls</span></div>
+ <div class="heading"><h2>Directional accuracy</h2><small>7 trading sessions</small></div>
+ <div class="annual labels"><span>Year</span><span>Seasonal</span><span aria-hidden="true">50%</span><span>All five</span><span>N</span></div>
  ${Object.entries(seven.years)
    .map(([year, r]) => {
      const x = 50 + 3 * ((100 * r.base) / r.n - 50),
@@ -230,11 +242,11 @@ function fiveYears() {
    })
    .join("")}
  <div class="annual sum"><b>All</b><b>${pct(base, n)}</b><span></span><b>${pct(signal, n)}</b><b>${n.toLocaleString("en-US")}</b></div>
- <small>Always up ${pct(up, n)} &nbsp; · &nbsp; Always flat or down ${pct(n - up, n)}</small>`;
+ <small>Positive only ${pct(up, n)} &nbsp; · &nbsp; Nonpositive only ${pct(n - up, n)}</small>`;
   get("verdict").innerHTML = `<div class="meta">Five signals · 2022–26</div>
  <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} of ${n.toLocaleString("en-US")} correct</span></div>
- <h2>No clear edge</h2>
- <div>${signal - base} more correct than seasonality. The difference could be luck.</div>
+ <h2>Inconclusive improvement</h2>
+ <div>${signal - base} additional correct forecasts. The interval includes zero.</div>
  <div class="gain"><b>${delta(signal - base, n)} percentage points</b>
  <div class="track" aria-hidden="true"><i style="left:${marker(gainCI[0]!)}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${marker((100 * (signal - base)) / n)}%"></em></div>
  <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
@@ -249,7 +261,7 @@ function fiveYears() {
 fiveYears();
 
 const names = {
-  flat: "Flat / down",
+  flat: "≤ 0%",
   return5: "5-session return",
   return21: "21-session return",
   vol5: "5-session volatility",
@@ -264,7 +276,7 @@ function researchView() {
   const { n, hits, signal, base, gainCI } = agent;
   const scale = (count: number) => (((100 * count) / n - 50) * 10).toFixed(3) + "%";
   get("candidates").innerHTML = `
- <div class="heading"><h2>Individual signals</h2><small>2022–26 · 1,051 calls</small></div>
+ <div class="heading"><h2>Individual signals</h2><small>2022–26 · 1,051 forecasts</small></div>
  <div class="expert labels"><span>Signal</span><span class="ticks"><span>50%</span><b>54%</b><span>60%</span></span><span>Correct</span></div>
  ${options
    .filter((k) => k !== "flat")
@@ -273,11 +285,11 @@ function researchView() {
        `<div class="expert"><span>${names[k]}</span><div class="bar" aria-hidden="true"><i style="width:${scale(hits[k])}"></i></div><b>${pct(hits[k], n)}</b></div>`,
    )
    .join("")}
- <small>Dashed line · always flat or down</small>`;
+ <small>Dashed line · nonpositive return</small>`;
   get("decision").innerHTML = `<div class="meta">Agent accuracy · 7 sessions</div>
  <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
  <h2>${agent.passes ? "Cleared both tests" : "Below the benchmark"}</h2>
- <div>${base} correct by always calling flat or down (${pct(base, n)}).</div>
+ <div>${base} correct under the nonpositive-return benchmark (${pct(base, n)}).</div>
  <div class="gain"><b>${delta(signal - base, n)} percentage points</b>
  <div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 5}%;width:${(gainCI[1]! - gainCI[0]!) * 5}%"></i><em style="left:${50 + (500 * (signal - base)) / n}%"></em></div>
  <div class="axis"><span>−10</span><span>0</span><span>+10</span></div>
@@ -289,8 +301,8 @@ researchView();
 function discoveryView() {
   const { n, signal, base, gainCI, years } = discovery;
   get("searchChart").innerHTML =
-    `<div class="heading"><h2>Direction accuracy</h2><small>2022–26 · 7 sessions</small></div>
- <div class="annual labels"><span>Year</span><span>Return</span><span>Gap (pp)</span><span>Agent</span><span>Calls</span></div>
+    `<div class="heading"><h2>Directional accuracy</h2><small>2022–26 · 7 sessions</small></div>
+ <div class="annual labels"><span>Year</span><span>Return</span><span>Gap (pp)</span><span>Model</span><span>N</span></div>
  ${Object.entries(years)
    .map(([y, r]) => {
      const gap = (100 * (r.signal - r.base)) / r.n;
@@ -298,31 +310,65 @@ function discoveryView() {
    })
    .join("")}
  <div class="annual sum"><b>All</b><b>${pct(base, n)}</b><span>${delta(signal - base, n)}</span><b>${pct(signal, n)}</b><b>${n.toLocaleString("en-US")}</b></div>
- <small>Return = 21-session model · Gap in percentage points</small>`;
-  get("searchResult").innerHTML = `<div class="meta">Discovery agent · majority vote</div>
+ <small>21-session return model · Differences in percentage points</small>`;
+  get("searchResult").innerHTML = `<div class="meta">Price model · majority vote</div>
  <div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
- <h2>${base - signal} fewer correct calls</h2>
+ <h2>${base - signal} fewer correct forecasts</h2>
  <div class="meta">120 formulas · 3 selected monthly</div>
  <div class="gain"><b>${delta(signal - base, n)} percentage points</b>
  <div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 2.5}%;width:${(gainCI[1]! - gainCI[0]!) * 2.5}%"></i><em style="left:${50 + (250 * (signal - base)) / n}%"></em></div>
  <div class="axis"><span>−20</span><span>0</span><span>+20</span></div>
  <div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
- <button id="openLive">See live votes</button>`;
-  get("openLive").onclick = () => buttons[3]!.click();
+ `;
 }
 discoveryView();
 
-function discoveryLedger(log: Log) {
-  const box = get("discoveryLedger");
+const family: Record<string, string> = {
+  Storage: "EU gas storage",
+  Heating: "Heating degree days",
+  Pipeline: "Pipeline inflows",
+  LNG: "LNG carrier arrivals",
+};
+function fundamentalsView() {
+  const { n, signal, base, gainCI, hits, years } = physical;
+  const x = (v: number) => (100 * ((v / n) * 100 - 40)) / 20;
+  get("fundChart").innerHTML =
+    `<div class="heading"><h2>Directional accuracy</h2><small>2022–26 · ${n.toLocaleString("en-US")} forecasts</small></div>
+<div class="factor labels"><span>Model</span><div class="axis"><span>40%</span><span>50%</span><span>60%</span></div><span>Accuracy</span></div>
+${[["21-session return", base], ["Fundamentals", signal], ...Object.entries(hits).map(([key, v]) => [family[key], v])].map(([name, v], i) => `<div class="factor ${i === 1 ? "ensemble" : ""}"><span>${name}</span><div class="meter" style="--ref:${x(base)}%" aria-hidden="true"><i style="width:${x(Number(v))}%"></i></div><b>${pct(Number(v), n)}</b></div>`).join("")}
+<small>Dashed line · return benchmark on matched dates</small>`;
+  get("fundResult").innerHTML = `<div class="meta">Fundamentals · 7 trading sessions</div>
+<div class="value"><strong>${pct(signal, n)}</strong><span>${signal} / ${n.toLocaleString("en-US")} correct</span></div>
+<h2>Below the return benchmark</h2>
+<div class="meta">24 candidate rules · 4 monthly selections</div>
+<div class="gain"><b>${delta(signal - base, n)} percentage points</b><div class="track" aria-hidden="true"><i style="left:${50 + gainCI[0]! * 2.5}%;width:${(gainCI[1]! - gainCI[0]!) * 2.5}%"></i><em style="left:${50 + (250 * (signal - base)) / n}%"></em></div><div class="axis"><span>−20</span><span>0</span><span>+20</span></div><div class="meta">95% interval &nbsp; ${gainCI.map((v) => v.toFixed(1)).join(" to ")} points</div></div>
+<button id="openLive">View live forecasts</button>`;
+  get("fundYears").innerHTML =
+    `<div class="formula labels"><span>Year</span><span>Return</span><span>Model</span><span>N</span></div>${Object.entries(
+      years,
+    )
+      .map(
+        ([y, r]) =>
+          `<div class="formula"><span>${y}</span><span>${pct(r.base, r.n)}</span><b>${pct(r.signal, r.n)}</b><span>${r.n}</span></div>`,
+      )
+      .join("")}`;
+  get("openLive").onclick = () => buttons[3]!.click();
+}
+fundamentalsView();
+
+function discoveryLedger(log: Log, kind: "physical" | "discovery") {
+  const fundamental = kind === "physical";
+
+  const box = get(kind + "Ledger");
   const calls = Object.entries(log.calls)
     .sort(([a], [b]) => b.localeCompare(a))
     .flatMap(([day, entry]) => {
-      const v = entry.signals.discovery;
+      const v = entry.signals[kind];
       return v ? [{ day, v, actual: log.scores[day]?.["7"] }] : [];
     });
   const latest = calls[0];
   if (!latest) {
-    box.textContent = "No discovery calls yet.";
+    box.textContent = "Awaiting the initial forecast.";
     return;
   }
   const done = calls.filter((r) => r.actual);
@@ -333,27 +379,40 @@ function discoveryLedger(log: Log) {
     const scored = done.filter((c) => Object.hasOwn(c.v.votes, key));
     const hits = scored.filter((c) => c.v.votes[key] === c.actual!.actual).length;
     const call = latest.v.votes[key];
-    const safe = key.replace(/[^A-Za-z0-9 ]/g, "");
+    const clean = key.replace(/[^A-Za-z0-9 ]/g, "");
+    const [id, op, lag] = clean.split(" ");
+    const observed = log.calls[latest.day]?.signals.physical?.inputs[id!];
+    const units: Record<string, string> = {
+      Storage: "bcm",
+      Heating: "HDD",
+      Pipeline: "GWh/day",
+      LNG: observed === 1 ? "arrival" : "arrivals",
+    };
+    const value =
+      observed === undefined || call === undefined
+        ? ""
+        : `<small>${(id === "Storage" ? observed / 1000 : observed).toFixed(id === "LNG" ? 0 : 1)} ${units[id!]}</small>`;
+    const safe = fundamental ? `${family[id!] ?? id}${value}<small>Rule · ${op} lag ${lag}</small>` : clean;
     return `<div class="formula"><span>${safe}</span><b>${call === undefined ? "—" : dir(call)}</b><span>${scored.length ? hits + " / " + scored.length : "—"}</span><span>${scored.length ? pct(hits, scored.length) : "—"}</span></div>`;
   };
   const older = all.filter((k) => !Object.hasOwn(latest.v.votes, k));
   const header =
-    '<div class="formula labels"><span>Signal</span><span>Vote</span><span>Right</span><span>Accuracy</span></div>';
-  box.innerHTML = `<div class="heading"><h2>Discovery · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} pending</small></div>
- <div class="scoreline"><span>Agent <b>${rate("signal")}</b></span><span>21-session return <b>${rate("base")}</b></span><span>Latest call <b>${dir(latest.v.signal)}</b></span></div>
- <div class="logrow labels"><span>Close</span><span>Agent</span><span>Actual</span><span>Result</span></div>
+    '<div class="formula labels"><span>Signal</span><span>Forecast</span><span>Correct</span><span>Accuracy</span></div>';
+  box.innerHTML = `<div class="heading"><h2>${fundamental ? "Fundamentals" : "Price indicators"} · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} pending</small></div>
+ <div class="scoreline"><span>Model accuracy <b>${rate("signal")}</b></span><span>Benchmark accuracy <b>${rate("base")}</b></span><span>Latest forecast <b>${dir(latest.v.signal)}</b></span></div>
+ <div class="logrow labels"><span>Close</span><span>Model</span><span>Actual</span><span>Result</span></div>
  ${calls
    .slice(0, 20)
    .map(
      ({ day, v, actual }) =>
-       `<div class="logrow"><span>${fmt(day)}</span><span>${dir(v.signal)}<small>21-session model · ${dir(v.base)}</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${!actual ? "Pending" : v.signal === actual.actual ? '<b class="pos">Right</b>' : '<b class="neg">Wrong</b>'}</div>`,
+       `<div class="logrow"><span>${fmt(day)}</span><span>${dir(v.signal)}<small>21-session model · ${dir(v.base)}</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${!actual ? "Pending" : v.signal === actual.actual ? '<b class="pos">Correct</b>' : '<b class="neg">Incorrect</b>'}</div>`,
    )
    .join("")}
- <div class="heading picks"><h2>Latest votes</h2><small>Close · ${fmt(latest.day)}</small></div>
+ <div class="heading picks"><h2>${fundamental ? "Fundamental signals" : "Price signals"}</h2><small>Close · ${fmt(latest.day)}</small></div>
  ${header}${Object.keys(latest.v.votes).map(row).join("")}
- <small>Selected ${fmt(latest.v.searched)} · Locked ${fmt(latest.v.issued)} at ${latest.v.issued.slice(11, 16)} UTC</small>
+ <small>Selected ${fmt(latest.v.searched)} · Issued ${fmt(latest.v.issued)} at ${latest.v.issued.slice(11, 16)} UTC</small>
  ${older.length ? `<details><summary>Past selections</summary>${header}${older.map(row).join("")}</details>` : ""}
- <details><summary>How to read the votes</summary><p>A rule votes up when the comparison holds. Otherwise it votes flat or down. Two votes decide. Each signal’s accuracy counts only its settled live calls.</p><p>Drift measures average daily log return. Breadth counts the share of rising days. Volatility measures return swings. Efficiency divides net log price change by total absolute movement.</p><a href="/data/gaspulse.json">All calls</a></details>`;
+ <details><summary>Signal definitions</summary>${fundamental ? `<p>The forecast requires three positive signals for a price increase. A two–two split implies a nonpositive return. A rule forecasts a price increase when its condition holds. Lag counts complete observations. Storage is in billion cubic metres, heating in degree days and pipeline flow in weekly change in GWh/day. Counts include settled forecasts for that exact rule.</p><p>Heating demand and LNG carrier activity cover seven days ending three days before the reference close. Vessel positions indicate terminal visits, without confirming cargo volumes.</p>` : `<p>Each rule compares two observation windows. A true condition predicts a price increase. Drift measures mean daily log return, breadth measures the proportion of positive returns, volatility measures return dispersion and efficiency measures net change relative to total absolute movement.</p>`}<a href="/data/gaspulse.json">Forecast ledger</a></details>`;
 }
 
 function ledger() {
@@ -361,7 +420,8 @@ function ledger() {
   box.hidden = !forward;
   if (!forward || !live) return;
   const log = live;
-  discoveryLedger(log);
+  discoveryLedger(log, "physical");
+  discoveryLedger(log, "discovery");
   const calls = Object.entries(log.calls)
     .sort(([a], [b]) => b.localeCompare(a))
     .flatMap(([day, entry]) => {
@@ -376,11 +436,11 @@ function ledger() {
     actual === undefined
       ? "<span>Pending</span>"
       : pred === actual
-        ? '<b class="pos">Right</b>'
-        : '<b class="neg">Wrong</b>';
+        ? '<b class="pos">Correct</b>'
+        : '<b class="neg">Incorrect</b>';
   box.innerHTML = `
- <div class="heading"><h2>Original agent · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} pending</small></div>
- <div class="scoreline"><span>Agent <b>${rate(hits)}</b></span><span>Flat / down <b>${rate(done.filter((c) => !c.actual!.actual).length)}</b></span><span>2022–26 benchmark <b>54.0%</b></span></div>
+ <div class="heading"><h2>Adaptive model · 7 sessions</h2><small>${done.length} scored · ${calls.length - done.length} pending</small></div>
+ <div class="scoreline"><span>Model <b>${rate(hits)}</b></span><span>≤ 0% <b>${rate(done.filter((c) => !c.actual!.actual).length)}</b></span><span>2022–26 benchmark <b>54.0%</b></span></div>
  ${
    calls.length
      ? `<div class="logrow labels"><span>Close</span><span>Forecast</span><span>Actual</span><span>Result</span></div>
@@ -388,12 +448,12 @@ function ledger() {
    .slice(0, 20)
    .map(
      ({ day, a, actual, pred }) =>
-       `<div class="logrow"><span>${fmt(day)}<small>${names[a.choice]}</small></span><span>${dir(pred)}<small>Locked ${fmt(a.issued)} · ${a.issued.slice(11, 16)} UTC</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${mark(pred, actual?.actual)}</div>`,
+       `<div class="logrow"><span>${fmt(day)}<small>${names[a.choice]}</small></span><span>${dir(pred)}<small>Issued ${fmt(a.issued)} · ${a.issued.slice(11, 16)} UTC</small></span><span>${actual ? dir(actual.actual) : "—"}<small>${actual ? fmt(actual.end) : ""}</small></span>${mark(pred, actual?.actual)}</div>`,
    )
    .join("")}`
-     : "No agent calls yet."
+     : "Awaiting the initial forecast."
  }
- <details><summary>Six signals · live scores</summary><div class="logrow labels"><span>Signal</span><span>Latest call</span><span>Accuracy</span><span>Right</span></div>${options
+ <details><summary>Six signals · live scores</summary><div class="logrow labels"><span>Signal</span><span>Latest forecast</span><span>Accuracy</span><span>Correct</span></div>${options
    .slice(1)
    .map(
      (k) =>
@@ -411,15 +471,15 @@ function render() {
     legacy.dataset.mode = String(forward);
     legacy.querySelector("summary")!.hidden = !forward;
   }
-  get("discoveryLedger").hidden = !forward || !live;
+  get("physicalLedger").hidden = get("priceLive").hidden = !forward || !live;
   ledger();
 
   get("five").hidden = !five;
   get("standard").hidden = five || research;
   document.querySelector("h1")!.textContent = research
-    ? "Can new signals beat 57.2%?"
+    ? "Gas market fundamentals"
     : five
-      ? "Does 52.4% hold up?"
+      ? "Five-year model evaluation"
       : forward
         ? "Live forecasts"
         : "Five signals vs seasonality";
@@ -429,7 +489,7 @@ function render() {
   buttons.forEach((b, i) =>
     b.setAttribute("aria-pressed", String(i === (research ? 0 : five ? 1 : forward ? 3 : 2))),
   );
-  get("metric").textContent = forward ? "Five physical signals" : "Direction accuracy";
+  get("metric").textContent = forward ? "Five physical signals" : "Directional accuracy";
   get("range").textContent = forward
     ? live?.close
       ? "Close · " + fmt(live.close)
@@ -448,7 +508,11 @@ function render() {
             : live.missing.length
               ? "Missing " + live.missing.map((k) => signals[k as Single][0]).join(", ")
               : "";
-  get("status").textContent = forward ? problem || (live?.agentFailed ? "Agent check failed" : "") : "";
+  get("status").textContent = forward
+    ? problem ||
+      (live?.physicalFailed ? "Fundamentals update unavailable" : "") ||
+      (live?.agentFailed ? "Agent check failed" : "")
+    : "";
   get("checked").textContent = live
     ? `Checked ${fmt(live.checked)} · ${live.checked.slice(11, 16)} UTC`
     : problem;
@@ -475,7 +539,7 @@ function render() {
     );
   get("caption").textContent = forward
     ? "Forecasts use the latest completed close."
-    : "Gain in percentage points. Results may reflect chance.";
+    : "Accuracy difference in percentage points.";
   detail();
   singles();
 }

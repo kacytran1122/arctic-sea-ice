@@ -139,6 +139,30 @@
      },
      "issued": "2026-12-29T03:44:11.874881+00:00"
     },
+    "physical": {
+     "base": false,
+     "inputs": {
+      "Heating": 93.3,
+      "LNG": 1,
+      "Pipeline": 6.576352,
+      "Storage": 77181.891
+     },
+     "issued": "2026-12-29T04:53:31.322966+00:00",
+     "searched": "2026-12-28",
+     "selected": {
+      "Heating below 5": 55,
+      "LNG below 5": 48,
+      "Pipeline above 21": 50,
+      "Storage above 21": 66
+     },
+     "signal": false,
+     "votes": {
+      "Heating below 5": true,
+      "LNG below 5": false,
+      "Pipeline above 21": false,
+      "Storage above 21": true
+     }
+    },
     "pipe": {
      "calls": {
       "1": {
@@ -192,7 +216,7 @@
    }
   }
  },
- "checked": "2026-12-29T04:41:10.089842+00:00",
+ "checked": "2026-12-29T04:53:31.323372+00:00",
  "close": "2026-12-28",
  "failed": false,
  "missing": [],

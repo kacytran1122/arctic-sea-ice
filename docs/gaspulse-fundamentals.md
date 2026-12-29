@@ -20,3 +20,19 @@ Generate 24 rules. For each input, compare its value with that 5, 10 and 21 comp
 Test the ensemble on eligible dates in the 1,051-origin 2022–26 archive. Use the stored 21-session return forecasts on exactly the same dates and verify target agreement. Report coverage, annual results, individual diagnostics and paired gain. Apply the [same block procedure](gaspulse-five-years.md) with seed 20261229, 10,000 draws and 21-observation blocks. Require accuracy above 57.2% and the 95% lower bound on matched gain above zero. No production replacement.
 
 Live tracking begins during the first open issue window. Use the latest eligible snapshot once per origin, preserve monthly selections, store all four predictions, the ensemble and the contemporaneous return benchmark. Score against the same live TTF ledger as earlier experiments. Do not fill missed live forecasts.
+
+## Findings
+
+The fundamentals model classified 551 of 1,046 outcomes correctly (52.7%). The matched 21-session return model classified 597 (57.1%). The difference was −4.4 percentage points, with a paired 95% interval from −12.1 to +3.3. The model did not meet either threshold. Five reference dates fell outside complete AIS windows in 2026 (November 4 and December 7–10).
+
+The four individual rule families recorded 520 correct forecasts for storage, 490 for heating, 508 for pipeline flows and 555 for LNG carriers. These are diagnostics. The initial LNG series reflects reported schedules at one export port. The later series detects terminal presence. Neither measures confirmed European cargo deliveries.
+
+## Replication
+
+The [historical inputs](../data/gaspulse/physical-inputs.json), [monthly selections and individual forecasts](../data/gaspulse/fundamentals.json) and [published summary](../web/data/fundamentals.json) are fixed. To verify with a Yahoo Finance TTF=F daily chart file covering 2021 through December 28 2026, run from the repository root.
+
+```sh
+uv run python -c 'from gaspulse.fundamentals import INPUTS, market, evaluate; from pathlib import Path; import json; print(evaluate(market(Path("chart.json")),json.loads(INPUTS.read_text()))[1])'
+```
+
+The optional archive builder reads the Eurostat JSON file stock, DWD station 00433 hist.zip and recent.zip, Kystverket voyage/arrivals/for-locations JSON arr for 2020–26, and aisYYYY-MM-DD responses from ais/positions/within-bbox-time for 28-day windows starting December 29 2024. See [the implementation](../gaspulse/fundamentals.py) for outage boundaries and the [live ledger](../data/observatory/gaspulse.json) for subsequent observations. A nonempty AIS response can still omit a vessel. Annual registry matching can incorporate later classification information. Monthly stock availability is assumed from the lag, without historical release snapshots.
