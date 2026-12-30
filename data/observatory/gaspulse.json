@@ -6,11 +6,19 @@
    "n": 40,
    "signal": true,
    "state": "nonpositive-elevated"
+  },
+  "2026-12-29": {
+   "errors": 26,
+   "issued": "2026-12-30T10:44:06.837418+00:00",
+   "n": 40,
+   "signal": true,
+   "state": "nonpositive-elevated"
   }
  },
- "blocked": 1,
+ "blocked": 2,
  "blockedDates": [
-  "2026-12-28"
+  "2026-12-28",
+  "2026-12-29"
  ],
  "calls": {
   "2026-12-28": {
@@ -499,10 +507,10 @@
    }
   }
  },
- "checked": "2026-12-30T00:43:04.843797+00:00",
+ "checked": "2026-12-30T10:44:06.846337+00:00",
  "close": "2026-12-29",
  "failed": false,
- "lastSuccess": "2026-12-30T00:43:04.843797+00:00",
+ "lastSuccess": "2026-12-30T10:44:06.846337+00:00",
  "marketState": {
   "day": "2026-12-29",
   "state": "nonpositive-elevated"
@@ -518,6 +526,17 @@
    "progress": 1,
    "signal": false,
    "target": "2027-01-07"
+  },
+  "2026-12-29": {
+   "anchor": "2743ab5f63c0d62191302bd4731bf8bf215384190a8d1776502ce8ba9919d006",
+   "confidence": 0.5205479452054794,
+   "contract": "TTFF27.NYM",
+   "hits": 66,
+   "issued": "2026-12-30T10:44:06.662436+00:00",
+   "n": 126,
+   "progress": 0,
+   "signal": false,
+   "target": "2027-01-08"
   }
  },
  "matchedFailed": false,
@@ -578,26 +597,57 @@
      "size": 0.14321632977052637
     },
     "symbol": "TTFG27.NYM"
+   },
+   "2026-12-29": {
+    "queued": "2026-12-30T10:44:06.843397+00:00",
+    "risk": {
+     "distance": 6.83402123345531,
+     "locked": "2026-12-30T10:44:06.843397+00:00",
+     "positions": [
+      {},
+      {},
+      {},
+      {}
+     ],
+     "seen": [],
+     "size": 0.14632673294964227
+    },
+    "sides": [
+     -1,
+     1,
+     1,
+     -1
+    ],
+    "sizing": {
+     "locked": "2026-12-30T10:44:06.843397+00:00",
+     "size": 0.14632673294964227
+    },
+    "symbol": "TTFG27.NYM"
    }
   },
   "quotes": {
    "TTFG27.NYM/2026-12-29": 63.99
   },
-  "reference": 63.99
+  "reference": 64.014
  },
  "paperFailed": false,
  "progress7": {
   "2026-12-28": null,
-  "2026-12-29": 0
+  "2026-12-29": null
  },
  "reverse": {
   "2026-12-28": {
    "issued": "2026-12-29T06:58:21.478623+00:00",
    "signal": true
+  },
+  "2026-12-29": {
+   "issued": "2026-12-30T10:44:06.837356+00:00",
+   "signal": true
   }
  },
  "scores": {
-  "2026-12-28": {}
+  "2026-12-28": {},
+  "2026-12-29": {}
  },
  "selector": {
   "2026-12-28": {
@@ -610,11 +660,35 @@
     "signal": 24
    },
    "signal": false
+  },
+  "2026-12-29": {
+   "choice": "base",
+   "issued": "2026-12-30T10:44:06.840641+00:00",
+   "n": 40,
+   "scores": {
+    "base": 24,
+    "fixed": 22,
+    "signal": 24
+   },
+   "signal": false
   }
  },
  "trial252": {
   "lock": "d24cb4a686ce26d2c02b4529f0bd76e05ca74b373d5fe30c63f1a6a13b0af80c",
-  "members": {},
+  "members": {
+   "2026-12-29": {
+    "issued": "2026-12-30T10:44:06.845946+00:00",
+    "sides": [
+     -1,
+     1,
+     1,
+     -1
+    ],
+    "size": 0.14632673294964227,
+    "symbol": "TTFG27.NYM",
+    "target": "2027-01-08"
+   }
+  },
   "missed": [],
   "target": 252
  }
