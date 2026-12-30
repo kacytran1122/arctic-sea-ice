@@ -45,17 +45,17 @@ def files_needed(table: list[DayRow], available: list[DailyFile]) -> list[DailyF
     return [f for f in available if f.day not in have or (f.final and not have[f.day].final)]
 
 
-def update(today: date) -> list[DayRow]:
+def update(today: date) -> tuple[list[DayRow], list[DailyFile]]:
     """Add the days since the last run. A few megabytes a week."""
     fetch(GRID_URL, paths.GRID)
     table = read_table(paths.DAILY_TABLE)
     oldest_open = min((r.day for r in table if not r.final), default=table[-1].day)
     years = range(oldest_open.year, today.year + 1)
-    needed = files_needed(table, [f for year in years for f in list_daily_files(year)])
+    available = [f for year in years for f in list_daily_files(year)]
+    needed = files_needed(table, available)
     new = [row for f in needed for row in _rows_for(f)]
     merged = fill_gaps(merge(table, new))
-    write_table(merged, paths.DAILY_TABLE)
-    return merged
+    return merged, [f for f in available if f.day.year == merged[-1].day.year]
 
 
 def _rows_for(file: DailyFile) -> list[DayRow]:

@@ -1,8 +1,11 @@
-/** UTC schedule in .github/workflows/weekly.yml. A scheduled check may run late. */
+/** UTC schedule in .github/workflows/gaspulse.yml. A scheduled check may run late. */
 export function nextPriceCheck(now: number) {
   const date = new Date(now);
-  date.setUTCHours(3, 17, 0, 0);
-  while (date.getTime() <= now) date.setUTCHours(date.getUTCHours() + 6);
+  for (const hour of [3, 6, 8, 9, 10, 15, 21]) {
+    date.setUTCHours(hour, 17, 0, 0);
+    if (date.getTime() > now) return date.toISOString();
+  }
+  date.setUTCHours(27, 17, 0, 0);
   return date.toISOString();
 }
 export function lastRefresh(log: { checked: string; lastSuccess?: string; failed: boolean }) {

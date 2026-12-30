@@ -1,0 +1,49 @@
+name: GasPulse update
+on:
+  schedule:
+    # Redundant attempts inside the existing 06:00–12:00 UTC issuance window.
+    - cron: "17 3,6,8,9,10,15,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: gaspulse-ledger
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --no-dev
+      - name: Refresh GasPulse and record eligible forecasts
+        run: uv run --no-dev python -m gaspulse.study
+      - name: Preserve the ledger before any deployment
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gaspulse/features.json data/observatory/gaspulse.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: refresh GasPulse ledger"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+
+  page:
+    needs: prices
+    uses: ./.github/workflows/publish.yml
+    with:
+      gas: true
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

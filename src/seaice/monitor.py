@@ -37,7 +37,10 @@ def verify(today, rows, site, maps, saved, plans, max_age):
         site["dataThrough"] != latest.day.isoformat()
         or maps["latest"]["day"] != site["dataThrough"]
     ):
-        raise ValueError("Live observations or map out of sync with daily.csv")
+        raise ValueError(
+            f"Arctic dates out of sync: csv={latest.day}, site={site['dataThrough']}, "
+            f"map={maps['latest']['day']}"
+        )
     year = today.year
     if latest.day >= date(year, 6, 1):
         observed = season(rows, year)
@@ -70,7 +73,11 @@ def verify(today, rows, site, maps, saved, plans, max_age):
 
 def fetch(path):
     with urlopen(
-        Request(URL + path, headers={"User-Agent": "ArcticSeaIceMonitor/1.0"}), timeout=20
+        Request(
+            URL + path,
+            headers={"User-Agent": "ArcticSeaIceMonitor/1.0", "Cache-Control": "no-cache"},
+        ),
+        timeout=20,
     ) as response:
         return response.read()
 
@@ -116,50 +123,61 @@ def verify_gaspulse(public, expected, now):
     print(f"GasPulse price history through {public['close']}, refreshed {success.isoformat()}")
 
 
+def check_gas():
+    if b"GasPulse" not in fetch("/"):
+        raise ValueError("Homepage unavailable")
+    verify_gaspulse(
+        json.loads(fetch("/data/gaspulse.json")),
+        json.loads((paths.ROOT / "data/observatory/gaspulse.json").read_text()),
+        datetime.now(UTC),
+    )
+
+
+def check_arctic():
+    today = datetime.now(UTC).date()
+    rows = read_table(paths.DAILY_TABLE)
+    snapshot = json.loads(fetch("/data/arctic.json"))
+    if b"GasPulse" not in fetch("/arctic/"):
+        raise ValueError("Observatory unavailable")
+    public = snapshot["observatory"]
+    if public != outlook.dashboard(rows):
+        raise ValueError("Observatory differs from committed issues or observations")
+    issues = public["issues"]
+    if not issues or (today - date.fromisoformat(issues[-1]["issued"][:10])).days > 1:
+        raise ValueError("No recent short-range outlook")
+    if not issues[-1]["trendIssued"]:
+        raise ValueError("Latest outlook lacks an ice-trend forecast")
+    verify(today, rows, snapshot["site"], snapshot["maps"], load_all(paths.FORECASTS), PLANS, 5)
+    for name in ("maps", "site", "observatory"):
+        if json.loads(fetch(f"/data/{name}.json")) != snapshot[name]:
+            raise ValueError(f"Public {name}.json differs from Arctic snapshot")
+    print("Verified daily outlook", issues[-1]["issued"])
+
+
+def check_with_retries(check):
+    # Cloudflare can serve a previous asset during rollout. Always recheck the entire set.
+    for delay in (0, 5, 10, 20, 40, 60):
+        if delay:
+            time.sleep(delay)
+        try:
+            check()
+            return
+        except (OSError, ValueError, KeyError, IndexError, StopIteration) as exc:
+            if delay == 60:
+                raise
+            print(f"{check.__name__}: retry after {exc}", flush=True)
+
+
 def main():
     import sys
 
-    rows = read_table(paths.DAILY_TABLE)
-    today = datetime.now(UTC).date()
     if "--record" in sys.argv:
-        record_plan(today, rows, PLANS)
+        record_plan(datetime.now(UTC).date(), read_table(paths.DAILY_TABLE), PLANS)
         return
-    for attempt in range(3):
-        try:
-            if b"GasPulse" not in fetch("/"):
-                raise ValueError("Homepage unavailable")
-            verify_gaspulse(
-                json.loads(fetch("/data/gaspulse.json")),
-                json.loads((paths.ROOT / "data/observatory/gaspulse.json").read_text()),
-                datetime.now(UTC),
-            )
-            site = json.loads(fetch("/data/site.json"))
-            maps = json.loads(fetch("/data/maps.json"))
-            if b"GasPulse" not in fetch("/arctic/"):
-                raise ValueError("Observatory unavailable")
-            public = json.loads(fetch("/data/observatory.json"))
-            if public != outlook.dashboard(rows):
-                raise ValueError("Observatory differs from committed issues or observations")
-            issues = public["issues"]
-            if not issues or (today - date.fromisoformat(issues[-1]["issued"][:10])).days > 1:
-                raise ValueError("No recent short-range outlook")
-            if not issues[-1].get("trendIssued"):
-                raise ValueError("Latest outlook lacks an ice-trend forecast")
-            print("Verified daily outlook", issues[-1]["issued"])
-            verify(
-                today,
-                rows,
-                site,
-                maps,
-                load_all(paths.FORECASTS),
-                PLANS,
-                5,
-            )
-            return
-        except (OSError, ValueError, KeyError, StopIteration):
-            if attempt == 2:
-                raise
-            time.sleep(15)
+    if "--arctic-only" not in sys.argv:
+        check_with_retries(check_gas)
+    if "--gas-only" not in sys.argv:
+        check_with_retries(check_arctic)
 
 
 if __name__ == "__main__":

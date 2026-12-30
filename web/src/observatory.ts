@@ -349,10 +349,7 @@ function offlineLab() {
   bindLog(root);
 }
 async function start() {
-  const [{ maps, site }, data] = await Promise.all([
-    loadAll(),
-    fetch("/data/observatory.json").then((r) => r.json() as Promise<Data>),
-  ]);
+  const { maps, site, observatory: data } = await loadAll();
   const last = data.ice.at(-1)!;
   showLab(maps).catch((error) => {
     console.error(error);

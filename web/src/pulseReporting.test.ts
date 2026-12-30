@@ -2,6 +2,9 @@ import { expect, it } from "vitest";
 import { nextPriceCheck, overdue, lastRefresh, liveSummary } from "./pulseReporting";
 it("rolls UTC checks over midnight", () => {
   expect(nextPriceCheck(Date.parse("2026-12-31T21:17Z"))).toBe("2027-01-01T03:17:00.000Z");
+  expect(nextPriceCheck(Date.parse("2026-12-31T03:17Z"))).toBe("2026-12-31T06:17:00.000Z");
+  expect(nextPriceCheck(Date.parse("2026-12-31T06:17Z"))).toBe("2026-12-31T08:17:00.000Z");
+  expect(nextPriceCheck(Date.parse("2026-12-31T09:17Z"))).toBe("2026-12-31T10:17:00.000Z");
   expect(nextPriceCheck(Date.parse("2026-12-31T09:16Z"))).toBe("2026-12-31T09:17:00.000Z");
 });
 it("keeps the last good timestamp on failure", () => {

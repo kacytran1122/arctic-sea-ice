@@ -1268,7 +1268,7 @@ function accuracyLedger(log: Log) {
  <small>Accuracy updates after seven closes and a contract match. Only dates with all four forecasts count.</small>
  <details><summary>When do the numbers update?</summary>
  <p>Latest TTF close · ${fmt(log.close)}<br>Last check · ${utcStamp(log.checked)}<br>Last successful refresh · ${utcStamp(lastRefresh(log))}<br>Next scheduled check · ${utcStamp(nextPriceCheck(Date.now()))}<br>Last scored result · ${utcStamp(summary.latest)}</p>
- <p>Price checks run at 03:17, 09:17, 15:17 and 21:17 UTC. The daily forecast runs at 09:17 UTC after a close. Data and schedules can slip. The backtest stays fixed.</p></details>
+ <p>Forecast attempts · 06:17, 08:17, 09:17 and 10:17 UTC. One per eligible date. Additional price checks · 03:17, 15:17 and 21:17 UTC. Jobs can run late.</p></details>
  ${log.matchedFailed || log.adaptiveFailed || log.selectorFailed ? "<small>Forecast check unavailable</small>" : ""}
  <details><summary>Forecast rules</summary><p>Original estimate · ${today.hits} of ${today.n} similar calls were right. We add 10 hits and 10 misses to reduce overconfidence. The estimate applies to the original model only.</p><p>Fixed reverses all calls from 50% to below 55% confidence. Adaptive reverses only if at least 60% of the last 40 comparable calls missed, with at least 12 results. Switch scores the last 40 settled disagreements. A correct call earns two points in similar markets and one otherwise. Ties favor fixed, then original. The result date depends on price availability.</p>
  <p>Yahoo Finance · NYMEX TTF · <a href="/data/gaspulse.json">Full log</a></p></details>`

@@ -16,6 +16,14 @@ runs daily at 21:43 UTC with read-only access. Its summary reports observed
 first opening and days so far once the season begins. These observations can
 change when the five-day filter gets more data.
 
+## GasPulse and the Arctic map
+
+[GasPulse update](https://github.com/kacytran1122/arctic-sea-ice/actions/workflows/gaspulse.yml) owns the two GasPulse data files. It can run without downloading ice data, contacting ports or building maps. Price checks run at 03:17, 06:17, 08:17, 09:17, 10:17, 15:17 and 21:17 UTC. The four morning attempts use the existing 06:00–12:00 UTC window. The actual run time and price availability determine eligibility. No duplicate entries or late backfills. The ledger commits before deployment. If a price check fails, rerun GasPulse update while the window is open. Recheck the clock and the last successful price pull separately. A delayed schedule or missing required quote can still cost a date.
+
+The Arctic job uses a single satellite listing and validates observation, map and site dates before committing data/published. The browser gets all three from /data/arctic.json. Both jobs publish from the latest main through one serialized upload queue. A GasPulse deployment stages the last validated Arctic release without running the Arctic pipeline. Each job monitors its own output. The daily monitor checks both. During a rollout the monitor retries mismatches for up to 135 seconds of backoff and still fails on persistent discrepancies.
+
+To republish the latest committed site without fetching feeds, select publish_only on Observatory update. To stage it locally, run `python scripts/stage_site.py` before the web build. Manual Arctic data changes require regenerating the snapshot with `uv run seaice site` and including the resulting arctic.json and lab.json from web/public/data in data/published.
+
 ## If a check fails
 
 1. Open the failing step. Both checks allow five calendar days of satellite lag. These operational limits do not affect the research definition.
