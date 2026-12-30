@@ -80,3 +80,15 @@ def test_snapshot_is_consistent():
         == bundle["site"]["dataThrough"]
         == bundle["observatory"]["ice"][-1]["day"]
     )
+
+
+def test_price_commit_does_not_invalidate_ice_snapshot(tmp_path):
+    from seaice.outlook import dashboard
+
+    (tmp_path / "ice-source.json").write_text('{"x":1}')
+    before = dashboard([], tmp_path)
+    (tmp_path / "gaspulse.json").write_text('{"checked":"later"}')
+    assert dashboard([], tmp_path) == before
+    assert before["feeds"] == {"ice-source": {"x": 1}}
+    snapshot = json.loads((paths.ROOT / "data/published/arctic.json").read_text())
+    assert "gaspulse" not in snapshot["observatory"]["feeds"]
