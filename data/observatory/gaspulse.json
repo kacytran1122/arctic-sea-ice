@@ -505,14 +505,278 @@
      "issued": "2026-12-30T00:42:58.526586+00:00"
     }
    }
+  },
+  "2026-12-30": {
+   "anchor": "17c79df94059a94e5316d54de5b6c807c46c08e715b70fd02f1703cb659f56da",
+   "signals": {
+    "accuracy": {
+     "base": false,
+     "estimate": 0.5205479452054794,
+     "hits": 66,
+     "issued": "2026-12-31T10:53:15.164426+00:00",
+     "n": 126,
+     "signal": null,
+     "state": "nonpositive-elevated"
+    },
+    "agent": {
+     "calls": {
+      "7": {
+       "base": false,
+       "signal": false
+      }
+     },
+     "choice": "return5",
+     "issued": "2026-12-31T10:53:08.598799+00:00",
+     "votes": {
+      "flat": false,
+      "gap21": false,
+      "gap5": false,
+      "return21": false,
+      "return5": false,
+      "vol21": false,
+      "vol5": false
+     }
+    },
+    "all": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 578,
+       "signal": true
+      },
+      "14": {
+       "base": true,
+       "n": 565,
+       "signal": false
+      },
+      "3": {
+       "base": true,
+       "n": 576,
+       "signal": true
+      },
+      "7": {
+       "base": true,
+       "n": 572,
+       "signal": false
+      }
+     },
+     "issued": "2026-12-31T10:53:08.533025+00:00"
+    },
+    "calibration": {
+     "confidence": null,
+     "issued": "2026-12-31T10:53:15.166944+00:00",
+     "probability": null,
+     "signal": null
+    },
+    "confidence": {
+     "base": false,
+     "issued": "2026-12-31T10:53:15.138821+00:00",
+     "lower": 0.1914927237627384,
+     "n": 19,
+     "physical": true,
+     "signal": false,
+     "state": "nonpositive-elevated",
+     "switched": false,
+     "wins": 7
+    },
+    "discovery": {
+     "base": false,
+     "issued": "2026-12-31T10:53:08.656958+00:00",
+     "searched": "2026-12-28",
+     "selected": {
+      "Breadth 3 above 5": 282,
+      "Efficiency 21 below 42": 279,
+      "Volatility 42 below 63": 287
+     },
+     "signal": true,
+     "votes": {
+      "Breadth 3 above 5": true,
+      "Efficiency 21 below 42": true,
+      "Volatility 42 below 63": false
+     }
+    },
+    "heat": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 691,
+       "signal": true
+      },
+      "14": {
+       "base": false,
+       "n": 678,
+       "signal": true
+      },
+      "3": {
+       "base": true,
+       "n": 689,
+       "signal": true
+      },
+      "7": {
+       "base": true,
+       "n": 685,
+       "signal": true
+      }
+     },
+     "issued": "2026-12-31T10:53:08.533025+00:00"
+    },
+    "hybrid": {
+     "base": false,
+     "control": false,
+     "issued": "2026-12-31T10:53:15.136773+00:00",
+     "n": 1196,
+     "signal": false
+    },
+    "light": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 691,
+       "signal": true
+      },
+      "14": {
+       "base": false,
+       "n": 678,
+       "signal": true
+      },
+      "3": {
+       "base": true,
+       "n": 689,
+       "signal": true
+      },
+      "7": {
+       "base": true,
+       "n": 685,
+       "signal": true
+      }
+     },
+     "issued": "2026-12-31T10:53:08.533025+00:00"
+    },
+    "lng": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 670,
+       "signal": true
+      },
+      "14": {
+       "base": true,
+       "n": 657,
+       "signal": false
+      },
+      "3": {
+       "base": true,
+       "n": 668,
+       "signal": true
+      },
+      "7": {
+       "base": true,
+       "n": 664,
+       "signal": false
+      }
+     },
+     "issued": "2026-12-31T10:53:08.533025+00:00"
+    },
+    "physical": {
+     "base": false,
+     "inputs": {
+      "Heating": 87.8,
+      "LNG": 1,
+      "Pipeline": 8.737517,
+      "Storage": 77181.891
+     },
+     "issued": "2026-12-31T10:53:15.129508+00:00",
+     "searched": "2026-12-28",
+     "selected": {
+      "Heating below 5": 55,
+      "LNG below 5": 48,
+      "Pipeline above 21": 50,
+      "Storage above 21": 66
+     },
+     "signal": true,
+     "votes": {
+      "Heating below 5": true,
+      "LNG below 5": true,
+      "Pipeline above 21": true,
+      "Storage above 21": true
+     }
+    },
+    "pipe": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 599,
+       "signal": true
+      },
+      "14": {
+       "base": true,
+       "n": 586,
+       "signal": false
+      },
+      "3": {
+       "base": true,
+       "n": 597,
+       "signal": true
+      },
+      "7": {
+       "base": true,
+       "n": 593,
+       "signal": true
+      }
+     },
+     "issued": "2026-12-31T10:53:08.533025+00:00"
+    },
+    "regime": {
+     "base": false,
+     "issued": "2026-12-31T10:53:15.136964+00:00",
+     "n": 60,
+     "physical": true,
+     "selected": "price",
+     "signal": false,
+     "state": "nonpositive-elevated",
+     "wins": 25
+    },
+    "selective": {
+     "cutoff": 0.2329791024558724,
+     "issued": "2026-12-31T10:53:15.142129+00:00",
+     "n": 252,
+     "signal": false,
+     "strength": 0.3202723358985801
+    },
+    "wind": {
+     "calls": {
+      "1": {
+       "base": true,
+       "n": 691,
+       "signal": true
+      },
+      "14": {
+       "base": false,
+       "n": 678,
+       "signal": false
+      },
+      "3": {
+       "base": true,
+       "n": 689,
+       "signal": true
+      },
+      "7": {
+       "base": true,
+       "n": 685,
+       "signal": true
+      }
+     },
+     "issued": "2026-12-31T10:53:08.533025+00:00"
+    }
+   }
   }
  },
- "checked": "2026-12-30T21:23:22.848469+00:00",
- "close": "2026-12-29",
+ "checked": "2026-12-31T10:53:15.308333+00:00",
+ "close": "2026-12-30",
  "failed": false,
- "lastSuccess": "2026-12-30T21:23:22.848469+00:00",
+ "lastSuccess": "2026-12-31T10:53:15.308333+00:00",
  "marketState": {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "state": "nonpositive-elevated"
  },
  "matched": {
@@ -523,7 +787,7 @@
    "hits": 66,
    "issued": "2026-12-29T06:31:22.762039+00:00",
    "n": 126,
-   "progress": 1,
+   "progress": 2,
    "signal": false,
    "target": "2027-01-07"
   },
@@ -534,28 +798,23 @@
    "hits": 66,
    "issued": "2026-12-30T10:44:06.662436+00:00",
    "n": 126,
-   "progress": 0,
+   "progress": 1,
    "signal": false,
    "target": "2027-01-08"
   }
  },
- "matchedFailed": false,
+ "matchedFailed": true,
  "missing": [],
  "paper": {
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "cost": 0.12,
-  "missing": [],
+  "missing": [
+   "TTFG27.NYM/2026-12-30"
+  ],
   "orders": {
    "2026-12-28": {
     "entry": 63.99,
     "entryDay": "2026-12-29",
-    "mark": 63.99,
-    "open": [
-     -0.12,
-     -0.12,
-     -0.12,
-     -0.12
-    ],
     "queued": "2026-12-29T07:30:50.068889+00:00",
     "risk": {
      "distance": 6.982443982486402,
@@ -588,17 +847,12 @@
     ],
     "sizing": {
      "locked": "2026-12-29T07:42:28.491025+00:00",
-     "open": [
-      -0.01718596,
-      -0.01718596,
-      -0.01718596,
-      -0.01718596
-     ],
      "size": 0.14321632977052637
     },
     "symbol": "TTFG27.NYM"
    },
    "2026-12-29": {
+    "entryDay": "2026-12-30",
     "queued": "2026-12-30T10:44:06.843397+00:00",
     "risk": {
      "distance": 6.83402123345531,
@@ -628,12 +882,13 @@
   "quotes": {
    "TTFG27.NYM/2026-12-29": 63.99
   },
-  "reference": 64.014
+  "reference": 63.907
  },
- "paperFailed": false,
+ "paperFailed": true,
  "progress7": {
   "2026-12-28": null,
-  "2026-12-29": null
+  "2026-12-29": null,
+  "2026-12-30": 0
  },
  "reverse": {
   "2026-12-28": {
