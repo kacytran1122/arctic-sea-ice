@@ -1,0 +1,31 @@
+{
+ "issued": "2026-12-31T01:43:06.446265+00:00",
+ "input": "2026-12-29",
+ "open": false,
+ "forecasts": [
+  {
+   "lead": 1,
+   "target": "2027-01-01",
+   "p": 0.0,
+   "fallback": false
+  },
+  {
+   "lead": 3,
+   "target": "2027-01-03",
+   "p": 0.0,
+   "fallback": false
+  },
+  {
+   "lead": 7,
+   "target": "2027-01-07",
+   "p": 0.0,
+   "fallback": false
+  },
+  {
+   "lead": 14,
+   "target": "2027-01-14",
+   "p": 0.0,
+   "fallback": false
+  }
+ ]
+}
