@@ -430,6 +430,10 @@
    {
     "eta": "2027-01-05T23:00:00+00:00",
     "seen": "2026-12-30T10:41:46+00:00"
+   },
+   {
+    "eta": "2027-01-06T23:00:00+00:00",
+    "seen": "2026-12-31T17:11:36+00:00"
    }
   ],
   "9308479 dapeng-lng": [
@@ -515,97 +519,97 @@
  },
  "checks": {
   "yamal-lng": {
-   "checked": "2026-12-31T10:46:43+00:00",
+   "checked": "2026-12-31T17:11:18+00:00",
    "failed": false,
    "count": 16
   },
   "beihai-lng": {
-   "checked": "2026-12-31T10:46:49+00:00",
+   "checked": "2026-12-31T17:11:24+00:00",
    "failed": false,
    "count": 0
   },
   "dalian-lng": {
-   "checked": "2026-12-31T10:46:54+00:00",
+   "checked": "2026-12-31T17:11:30+00:00",
    "failed": false,
    "count": 1
   },
   "dapeng-lng": {
-   "checked": "2026-12-31T10:47:00+00:00",
+   "checked": "2026-12-31T17:11:36+00:00",
    "failed": false,
    "count": 2
   },
   "rudong-lng": {
-   "checked": "2026-12-31T10:47:06+00:00",
+   "checked": "2026-12-31T17:11:42+00:00",
    "failed": false,
    "count": 0
   },
   "tianjin-lng": {
-   "checked": "2026-12-31T10:47:11+00:00",
+   "checked": "2026-12-31T17:11:47+00:00",
    "failed": false,
    "count": 0
   },
   "yangshan-lng": {
-   "checked": "2026-12-31T10:47:17+00:00",
+   "checked": "2026-12-31T17:11:53+00:00",
    "failed": false,
    "count": 0
   },
   "zhuhai-lng": {
-   "checked": "2026-12-31T10:47:22+00:00",
+   "checked": "2026-12-31T17:11:59+00:00",
    "failed": false,
    "count": 0
   },
   "futtsu-lng": {
-   "checked": "2026-12-31T10:47:28+00:00",
+   "checked": "2026-12-31T17:12:05+00:00",
    "failed": false,
    "count": 0
   },
   "higashi-ohgishima-lng": {
-   "checked": "2026-12-31T10:47:34+00:00",
+   "checked": "2026-12-31T17:12:11+00:00",
    "failed": false,
    "count": 23
   },
   "negishi-lng": {
-   "checked": "2026-12-31T10:47:40+00:00",
+   "checked": "2026-12-31T17:12:17+00:00",
    "failed": false,
    "count": 10
   },
   "senboku-lng": {
-   "checked": "2026-12-31T10:47:45+00:00",
+   "checked": "2026-12-31T17:12:22+00:00",
    "failed": false,
    "count": 0
   },
   "shin-minato-lng": {
-   "checked": "2026-12-31T10:47:51+00:00",
+   "checked": "2026-12-31T17:12:28+00:00",
    "failed": false,
    "count": 0
   },
   "sodegaura-lng": {
-   "checked": "2026-12-31T10:47:56+00:00",
+   "checked": "2026-12-31T17:12:34+00:00",
    "failed": false,
    "count": 0
   },
   "tobata-lng": {
-   "checked": "2026-12-31T10:48:02+00:00",
+   "checked": "2026-12-31T17:12:40+00:00",
    "failed": false,
    "count": 0
   },
   "incheon-lng": {
-   "checked": "2026-12-31T10:48:08+00:00",
+   "checked": "2026-12-31T17:12:46+00:00",
    "failed": false,
-   "count": 5
+   "count": 6
   },
   "pyeongtaek-lng": {
-   "checked": "2026-12-31T10:48:13+00:00",
+   "checked": "2026-12-31T17:12:51+00:00",
    "failed": false,
    "count": 3
   },
   "samcheok-lng": {
-   "checked": "2026-12-31T10:48:19+00:00",
+   "checked": "2026-12-31T17:12:57+00:00",
    "failed": false,
    "count": 0
   },
   "tongyeong-lng": {
-   "checked": "2026-12-31T10:48:25+00:00",
+   "checked": "2026-12-31T17:13:03+00:00",
    "failed": false,
    "count": 0
   },
@@ -690,17 +694,17 @@
    "count": 4
   },
   "jp/-1": {
-   "checked": "2026-12-31T10:48:31+00:00",
+   "checked": "2026-12-31T17:13:09+00:00",
    "failed": false,
    "count": 0
   },
   "jp/0": {
-   "checked": "2026-12-31T10:48:32+00:00",
+   "checked": "2026-12-31T17:13:11+00:00",
    "failed": false,
    "count": 0
   },
   "jp/1": {
-   "checked": "2026-12-31T10:48:34+00:00",
+   "checked": "2026-12-31T17:13:13+00:00",
    "failed": false,
    "count": 0
   },
