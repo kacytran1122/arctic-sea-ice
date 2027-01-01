@@ -525,97 +525,97 @@
  "checks": {
   "yamal-lng": {
    "checked": "2027-01-01T01:54:59+00:00",
-   "failed": false,
+   "failed": true,
    "count": 16
   },
   "beihai-lng": {
    "checked": "2027-01-01T01:55:05+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "dalian-lng": {
    "checked": "2027-01-01T01:55:11+00:00",
-   "failed": false,
+   "failed": true,
    "count": 1
   },
   "dapeng-lng": {
    "checked": "2027-01-01T01:55:17+00:00",
-   "failed": false,
+   "failed": true,
    "count": 2
   },
   "rudong-lng": {
    "checked": "2027-01-01T01:55:22+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "tianjin-lng": {
    "checked": "2027-01-01T01:55:28+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "yangshan-lng": {
    "checked": "2027-01-01T01:55:34+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "zhuhai-lng": {
    "checked": "2027-01-01T01:55:40+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "futtsu-lng": {
    "checked": "2027-01-01T01:55:46+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "higashi-ohgishima-lng": {
    "checked": "2027-01-01T01:55:51+00:00",
-   "failed": false,
+   "failed": true,
    "count": 23
   },
   "negishi-lng": {
    "checked": "2027-01-01T01:55:57+00:00",
-   "failed": false,
+   "failed": true,
    "count": 8
   },
   "senboku-lng": {
    "checked": "2027-01-01T01:56:03+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "shin-minato-lng": {
    "checked": "2027-01-01T01:56:09+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "sodegaura-lng": {
    "checked": "2027-01-01T01:56:15+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "tobata-lng": {
    "checked": "2027-01-01T01:56:20+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "incheon-lng": {
    "checked": "2027-01-01T01:56:26+00:00",
-   "failed": false,
+   "failed": true,
    "count": 6
   },
   "pyeongtaek-lng": {
    "checked": "2027-01-01T01:56:32+00:00",
-   "failed": false,
+   "failed": true,
    "count": 3
   },
   "samcheok-lng": {
    "checked": "2027-01-01T01:56:38+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "tongyeong-lng": {
    "checked": "2027-01-01T01:56:43+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "9737187": {
@@ -700,17 +700,17 @@
   },
   "jp/-1": {
    "checked": "2027-01-01T01:58:47+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "jp/0": {
    "checked": "2027-01-01T01:58:48+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "jp/1": {
    "checked": "2027-01-01T01:58:50+00:00",
-   "failed": false,
+   "failed": true,
    "count": 0
   },
   "9629598": {
