@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Does Arctic ice improve gas forecasts? · GasPulse · Seasonal study</title>
+    <meta name="description" content="When the sea route north of Russia opens, and whether that moves freight or gas prices. Tested on satellite ice maps." />
+    <meta name="theme-color" content="#0f5f8c" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="water">
+      <div class="wrap">
+        <p class="name" style="max-width:none;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between"><a href="/" style="color:white">GasPulse</a> <a style="color:white" href="/arctic/#test">Experiment</a><a style="color:white" href="/arctic/#chain">Execution Analysis</a></p>
+        <h1 id="headline">Does Arctic ice improve gas forecasts?</h1>
+        <p id="subline" class="lead">Up to 17 summers of satellite ice maps, through 2026, tested against four prices.</p>
+        <ol id="stops" class="stops" aria-label="From ice to prices"></ol>
+      </div>
+      <div id="edge" class="edge" aria-hidden="true"></div>
+    </header>
+
+    <main class="wrap">
+      <section aria-labelledby="links-title" class="split">
+        <div>
+          <h2 id="links-title"></h2>
+          <div id="links-words"></div>
+        </div>
+        <div>
+          <div id="links"></div>
+          <ul class="legend" aria-label="Chart key">
+            <li><i class="dot"></i>Real season</li>
+            <li><i class="ring"></i>Our forecast</li>
+            <li><i class="band"></i>Could be luck</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="explore-title">
+        <h2 id="explore-title">When ships can get through</h2>
+        <p id="best-day"></p>
+        <div class="explore">
+          <figure class="map-side">
+            <figcaption id="map-title"></figcaption>
+            <div id="map"></div>
+            <ul class="legend" aria-label="Map colours">
+              <li><i class="c0"></i>Open water</li>
+              <li><i class="c2"></i>Broken ice</li>
+              <li><i class="c4"></i>Solid ice</li>
+              <li><i class="course"></i>A way through</li>
+            </ul>
+          </figure>
+          <figure class="calendar-side">
+            <figcaption>Open days, by summer</figcaption>
+            <div id="odds"></div>
+            <div id="calendar"></div>
+          </figure>
+          <div class="controls">
+            <button id="play" type="button">Play all years</button>
+            <button id="latest" type="button" hidden></button>
+            <div class="slider"><label for="year">Year</label><input id="year" type="range" step="1" /></div>
+            <p id="season-text" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="price-title" class="split">
+        <div>
+          <h2 id="price-title">Insuring a short season</h2>
+          <div id="price-words"></div>
+        </div>
+        <div id="prices"></div>
+      </section>
+
+      <section id="saved-section" aria-labelledby="saved-title" hidden>
+        <h2 id="saved-title">Saved forecasts</h2>
+        <div id="saved"></div>
+      </section>
+
+      <section aria-labelledby="more-title" class="more">
+        <h2 id="more-title">Behind the numbers</h2>
+        <details>
+          <summary>How prices were tested</summary>
+          <p>Each summer, we compared the price change from May to late summer with how long the season ran against its trend. The rules were fixed before any price was compared with the ice.</p>
+          <p>The real season came first. If prices ignore that, no forecast of it can help.</p>
+          <p>The smallest effect we would usually catch, for 10 extra open days:</p>
+          <ul id="effects"></ul>
+        </details>
+        <details id="record-details">
+          <summary>How good the season forecast is</summary>
+          <div id="record-words"></div>
+          <fieldset class="toggle">
+            <legend>Forecast made on</legend>
+            <label><input type="radio" name="issue" value="june" checked /> June 1</label>
+            <label><input type="radio" name="issue" value="july" /> July 1</label>
+          </fieldset>
+          <div id="record"></div>
+          <p>It is a straight line through the last 20 seasons, nudged by how much ice the four seas on the route hold in late spring. The opening date is a plain average, because three ways of reading it from the ice did worse. The biggest miss was 37 days, in 2020.</p>
+          <p id="saving"></p>
+        </details>
+        <details>
+          <summary>What counts as open, and limits</summary>
+          <p>A day is open when water with less than 15% ice, at least 25 km wide, runs from the Kara Sea to the Bering Strait.</p>
+          <p>This is a study, not sailing advice. Scattered ice can still damage a ship, and icebreakers sail on days we count as closed.</p>
+          <p>Nobody sells this contract. Its price leaves out profit and interest.</p>
+          <p>Only the route north of Russia is covered. The channels through Canada are too narrow for these maps.</p>
+        </details>
+        <details>
+          <summary>Every season</summary>
+          <div id="table"></div>
+        </details>
+        <details>
+          <summary>Sources</summary>
+          <ul>
+            <li>Ice: <a href="https://doi.org/10.7265/b18j-z797">NOAA/NSIDC sea ice record, version 6</a>, and its <a href="https://doi.org/10.7265/tm2n-1m33">daily version</a>.</li>
+            <li>Gas: IMF prices for <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">Europe</a> and <a href="https://fred.stlouisfed.org/series/PNGASJPUSDM">Japan</a>, from FRED.</li>
+            <li>Freight: <a href="https://fred.stlouisfed.org/series/IGREA">Dallas Fed bulk index</a> and <a href="https://fred.stlouisfed.org/series/PCU483111483111">US deep sea freight prices</a>, from FRED.</li>
+            <li>Crossings: <a href="https://chnl.no/news/key-results-of-nsr-transit-navigation-in-2026/">Centre for High North Logistics</a>.</li>
+            <li>World sea cargo: <a href="https://unctad.org/system/files/official-document/rmt2026ch1_en.pdf">UNCTAD, 2026</a>.</li>
+          </ul>
+        </details>
+      </section>
+
+      <footer><p id="updated"></p></footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

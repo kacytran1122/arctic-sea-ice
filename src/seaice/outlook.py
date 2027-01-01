@@ -123,7 +123,8 @@ def dashboard(rows, root=ROOT):
         )
         for r in rows[-800:]
     ]
-    feeds = {p.stem: read(p) for p in root.glob("*.json")}
+    # The independent paper ledger is published only at /data/gaspulse.json.
+    feeds = {p.stem: read(p) for p in sorted(root.glob("*.json")) if p.stem != "gaspulse"}
     return dict(ice=ice, issues=issues, ports=PORTS, feeds=feeds)
 
 

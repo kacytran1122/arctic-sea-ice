@@ -113,9 +113,13 @@ header .mast h1 {
   font-stretch: 112%;
   letter-spacing: 0;
 }
-header .mast h1 svg {
+header .mast h1 a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
   color: inherit;
-  stroke: currentColor;
+  text-decoration: none;
 }
 
 /* How every view opens. */

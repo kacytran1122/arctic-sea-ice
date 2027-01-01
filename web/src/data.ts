@@ -126,13 +126,14 @@ export function decodeCells(cells: string, expected: number): number[] {
   return values;
 }
 
-async function load<T>(name: string): Promise<T> {
-  const reply = await fetch(`${import.meta.env.BASE_URL}data/${name}.json`);
-  if (!reply.ok) throw new Error(`${name}.json: ${reply.status}`);
-  return (await reply.json()) as T;
-}
+type Snapshot = { site: SiteData; maps: MapData; observatory: import("./periods").Data };
 
-export async function loadAll(): Promise<{ site: SiteData; maps: MapData }> {
-  const [site, maps] = await Promise.all([load<SiteData>("site"), load<MapData>("maps")]);
-  return { site, maps };
+export async function loadAll(): Promise<Snapshot> {
+  const reply = await fetch(`${import.meta.env.BASE_URL}data/arctic.json`, { cache: "no-store" });
+  if (!reply.ok) throw new Error(`arctic.json: ${reply.status}`);
+  const bundle = (await reply.json()) as Snapshot;
+  const day = bundle.site.dataThrough;
+  if (!day || bundle.maps.latest?.day !== day || bundle.observatory.ice.at(-1)?.day !== day)
+    throw new Error("Arctic snapshot dates disagree");
+  return bundle;
 }

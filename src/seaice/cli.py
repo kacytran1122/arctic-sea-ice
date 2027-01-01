@@ -6,8 +6,7 @@ from datetime import UTC, date, datetime
 
 from seaice import map_store, outlook, paths, simulation
 from seaice.build import build_history, update
-from seaice.daily import read_table
-from seaice.download import list_daily_files
+from seaice.daily import read_table, write_table
 from seaice.ledger import due_now, load_all, missed, save
 from seaice.publish import (
     complete_open_days,
@@ -30,15 +29,18 @@ def cmd_build() -> None:
 
 def cmd_update(today: date) -> None:
     before = read_table(paths.DAILY_TABLE)[-1].day
-    table = update(today)
+    table, files = update(today)
     year = table[-1].day.year
-    files = list_daily_files(year)
     if not files:
         raise RuntimeError(f"NSIDC lists no ice files for {year}. Has the data moved?")
     blank = [r.day for r in table[-RECENT_DAYS:] if r.kara is None]
     if blank:
         print(f"::warning::{len(blank)} days without ice data lately, first {blank[0]}")
-    map_store.store(map_store.refresh(map_store.load(paths.MAPS), files), paths.MAPS)
+    maps = map_store.refresh(map_store.load(paths.MAPS), files)
+    if maps["latest"]["day"] != str(table[-1].day):
+        raise ValueError("Satellite listing does not cover the latest observation")
+    write_table(table, paths.DAILY_TABLE)
+    map_store.store(maps, paths.MAPS)
     print(f"data was through {before}, now through {table[-1].day}")
 
 
@@ -63,9 +65,20 @@ def cmd_site() -> None:
     price_test = json.loads(paths.PRICE_TEST.read_text())
     voyages = read_voyages(paths.VOYAGES)
     data = site_data(rows, all_seasons(rows), load_all(paths.FORECASTS), luck, price_test, voyages)
-    write_site(data, map_store.load(paths.MAPS))
+    maps = map_store.load(paths.MAPS)
+    observations = outlook.dashboard(rows)
+    if not (maps["latest"]["day"] == data["dataThrough"] == observations["ice"][-1]["day"]):
+        raise ValueError("Refusing to publish mismatched Arctic dates")
+    write_site(data, maps)
     (paths.SITE_DATA / "observatory.json").write_text(
-        json.dumps(outlook.dashboard(rows), allow_nan=False, separators=(",", ":"))
+        json.dumps(observations, allow_nan=False, separators=(",", ":"))
+    )
+    (paths.SITE_DATA / "arctic.json").write_text(
+        json.dumps(
+            dict(site=data, maps=maps, observatory=observations),
+            allow_nan=False,
+            separators=(",", ":"),
+        )
     )
     simulation.publish()
     (paths.SITE_DATA / "gas-spread.json").write_bytes(
@@ -73,6 +86,9 @@ def cmd_site() -> None:
     )
     (paths.SITE_DATA / "daily-ttf.json").write_bytes(
         (paths.ROOT / "data/observatory/daily-ttf.json").read_bytes()
+    )
+    (paths.SITE_DATA / "gaspulse.json").write_bytes(
+        (paths.ROOT / "data/observatory/gaspulse.json").read_bytes()
     )
     print(f"wrote {paths.SITE_DATA}")
 

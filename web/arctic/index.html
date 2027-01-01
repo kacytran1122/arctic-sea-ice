@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f5f8c" />
+    <title>Does Arctic ice improve gas forecasts? · GasPulse · Arctic research</title>
+    <link rel="icon" href="/gaspulse.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to results</a>
+    <header>
+      <div class="wrap">
+        <div class="mast">
+          <h1><a href="/"><img alt="" width="28" height="28" src="/gaspulse.svg" />GasPulse</a></h1>
+        </div>
+        <nav class="study-nav" aria-label="Research">
+          <a href="#test">Arctic research</a><a href="#chain">Execution Analysis</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <nav id="execution" aria-label="Execution Analysis" hidden>
+        <a href="#chain">Yamal</a><a href="#lab">Voyages</a><a href="#spread">Spread</a>
+      </nav>
+      <section id="chain" hidden aria-labelledby="lag-title"></section>
+      <section id="lab" hidden aria-label="LNG voyages and simulator">Loading voyages…</section>
+      <section id="spread" aria-label="JKM minus Dutch TTF" hidden>Loading gas spread…</section>
+      <section id="test" aria-labelledby="test-title">
+        <div class="test-top">
+          <div>
+            <p class="kicker">Dutch TTF gas, price direction</p>
+            <h2 class="question" id="test-title">Does Arctic ice improve gas forecasts?</h2>
+          </div>
+        <div id="frequency" class="switch" role="group" aria-label="Forecast series">
+          <button type="button" aria-pressed="true">Daily futures</button>
+          <button type="button" aria-pressed="false">Monthly spot</button>
+        </div>
+        </div>
+        <div id="daily-ttf"></div>
+        <div id="dated" hidden></div>
+        <section id="past-tests" aria-labelledby="past-title">
+        <h3 id="past-title">Earlier studies</h3>
+        <p>The same question, asked with other data and models. Open one for its charts, method and downloads.</p>
+        <details id="prior-control"><summary><b>Yamal &amp; revised data</b><span>2020–2025</span><em>Ice changed none of 36 calls</em></summary>
+          <div id="control-study"></div>
+        </details>
+        <details id="summer-models"><summary><b>Summer forecasts</b><span>2004–2026</span><em>No clear gain in nine comparisons</em></summary>
+        <div id="model-status" role="status">Comparing 23 summers…</div>
+        <div id="model-body" hidden>
+          <div id="model-mode" role="group" aria-label="Forecast combination">
+            <button value="blend" aria-pressed="true">Season + model</button>
+            <button value="alone" aria-pressed="false">Model alone</button>
+          </div>
+          <div id="model-chart"></div>
+          <details>
+            <summary>Gains, losses &amp; uncertainty</summary>
+            <div id="model-uncertainty"></div>
+            <p>
+              Each range shows the change in accuracy in percentage points. All include zero. We resampled 23
+              summers 100,000 times and adjusted for nine comparisons.
+            </p>
+          </details>
+          <details>
+            <summary>Methods &amp; monthly calls</summary>
+            <p>
+              Select a model and month to compare calls with
+              <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF European gas prices</a>. The scores compare consecutive monthly averages. We scored direction only. The calendar follows the
+              majority of the last five changes for that month.
+            </p>
+            <p>
+              Each model used gas history through the last completed month before the issue month. The second
+              run added the seven-day Arctic opening forecast relative to normal. We used revised prices.
+              Chronos-2 may have seen historical data during pretraining.
+            </p>
+            <p>
+              In the blend, each past year gets one vote and the model gets two. The model can overturn a 3–2
+              seasonal split only.
+            </p>
+            <div id="model-calls"></div>
+            <a
+              id="model-rules"
+              href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-blends.md"
+              >Models &amp; rules</a
+            >
+            · <a id="model-file" href="/gas-blends.json" download>Download calls</a>
+          </details>
+        </div>
+        </details>
+        <details id="past-gas">
+          <summary><b>Earlier 71% study</b><span>1999–2026 replay</span><em>Earlier years did not repeat it</em></summary>
+          <div id="gas-status" role="status">Checking 28 summers…</div>
+          <div id="gas-body" hidden>
+            <div id="gas-bars"></div>
+            <div id="gas-changes"></div>
+            <details>
+              <summary>Could it be luck?</summary>
+              <p id="gas-luck"></p>
+              <p>
+                The original result stood out among 96 tests. Its adjusted p-value was 0.57. The earlier years
+                cover a different gas market and predate Yamal LNG. Only three additional calls come from
+                2026.
+              </p>
+              <p>
+                The calendar uses the previous five years of same-month changes. We added the seven-day
+                opening probability minus normal to predict next month’s gas direction. This historical replay
+                uses revised monthly data and excludes trading costs.
+              </p>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gas-validation.md"
+                >Rules &amp; research</a
+              >
+              · <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">IMF via FRED</a>
+            </details>
+            <details>
+              <summary>All 84 calls · 1999–2026</summary>
+              <div id="gas-audit"></div>
+              <a href="/gas-validation.json" download>Download replay</a>
+            </details>
+          </div>
+        </details>
+        <details id="all-markets">
+          <summary><b>All markets &amp; ice models</b><span>96 comparisons</span><em>None passed</em></summary>
+          <div id="blend-status" role="status">Checking the calendar comparison…</div>
+          <div id="blend-body" hidden>
+            <div class="blend-tools">
+              <div id="blend-leads" role="group" aria-label="Ice forecast length">
+                <button value="1" aria-pressed="true">1 day</button
+                ><button value="3" aria-pressed="false">3 days</button
+                ><button value="7" aria-pressed="false">7 days</button
+                ><button value="14" aria-pressed="false">14 days</button>
+              </div>
+              <label><input type="checkbox" id="percent" /> Accuracy %</label>
+            </div>
+            <div id="blend-grid" aria-live="polite"></div>
+            <details>
+              <summary>How the forecasts combine</summary>
+              <p>
+                At each month-end, we used the calendar and ice forecasts to call the next month’s direction.
+                Each year contributes August, September and October.
+              </p>
+              <p>
+                The calendar uses past rises minus declines or flat months, divided by the number of years. We
+                add the change in opening probability versus normal, reversing its sign where more open water
+                should lower prices. Both averages the two ice signals first.
+              </p>
+              <p>
+                Bulk freight uses an activity proxy. Asia share measures recorded LNG destinations. We tested
+                directions, not investment returns. The blends were designed after seeing earlier results.
+              </p>
+              <a href="#backtest">Route forecast accuracy</a> · <a href="#outlook">Outlook</a><a href="#lng">Voyage history</a>
+            </details>
+            <details>
+              <summary>All scores &amp; luck checks</summary>
+              <p>
+                We shuffled ice years while keeping months together. A pass required better results in both
+                halves, over 50% correct and an adjusted p below 0.05 across all 96 tests.
+              </p>
+              <div id="blend-audit"></div>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/combined.md"
+                >Rules &amp; sources</a
+              >
+              · <a href="/combined.json" download>Download scores</a>
+            </details>
+          </div>
+        </details>
+        <div id="experiment-library">
+          <h3>Research archive</h3>
+          <ul>
+            <li><a href="#outlook">Outlook</a><span>Chance of an open route</span></li>
+            <li><a href="#lng">LNG shipping</a><span>Voyages and charter rates</span></li>
+            <li><a href="#yamal">Yamal markets</a><span>Shares, imports and port calls</span></li>
+            <li><a href="#signals">Freight &amp; gas</a><span>Monthly price direction</span></li>
+            <li><a href="#markets-panel">Market prices</a><span>Latest monthly indicators</span></li>
+            <li><a href="#live">Live accuracy</a><span>Forecasts scored as they settle</span></li>
+            <li><a href="#backtest">Ice history</a><span>Route forecasts replayed</span></li>
+            <li><a href="#traffic">Port traffic</a><span>Ice and port calls</span></li>
+            <li><a href="/seasonal/">Seasonal study</a><span>When the route opens</span></li>
+          </ul>
+        </div>
+        </section>
+      </section>
+      <section id="lng" aria-labelledby="ship-title">
+        <span class="period">Yamal LNG &nbsp; / &nbsp; Seasonal backtest</span>
+        <h2 id="ship-title" aria-live="polite">Loading voyages…</h2>
+        <div id="ship-body" hidden>
+          <div id="metric" role="group" aria-label="Voyage measure">
+            <button value="share" aria-pressed="true">Asia share</button>
+            <button value="departures" aria-pressed="false">Departures</button>
+          </div>
+          <div id="season-panel" aria-live="polite">Checking seasonal scores…</div>
+          <details id="season-details">
+            <summary>What about the original 80%?</summary>
+            <div id="context-score"></div>
+            <p>
+              For each summer, the calendar uses the other four years, including later years. This hindsight
+              check covers all 15 calls. The main test uses earlier years only, starting with 2020 as history.
+            </p>
+            <p>
+              Each August, September and October, the calendar predicts a rise if most earlier summers saw a
+              rise that month. Ties count as flat or down.
+            </p>
+            <div id="season-audit"></div>
+            <p>
+              We shuffled whole ice forecast years, keeping months together. With five summers and 16
+              comparisons, even the smallest possible adjusted p exceeds 0.05. No trading returns were tested.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/seasonal-voyages.md"
+              >Rules</a
+            >
+            · <a href="/seasonal-voyages.json" download>Scores</a>
+          </details>
+          <details id="voyage-history">
+            <summary>Voyage history · 2020–24</summary>
+            <div id="ship-chart" aria-live="polite"></div>
+            <div id="ship-scores"></div>
+            <div class="key-ships"><span>Correct</span><span>Missed</span>Aug–Oct × 5 years</div>
+            <p id="ship-note"></p>
+            <details>
+              <summary>Monthly data &amp; methods</summary>
+              <p>
+                Each summer we compared August, September and October with the previous month. Higher or equal
+                opening odds versus normal predicted a rise. Baseline uses the better constant guess in
+                hindsight.
+              </p>
+              <p>
+                LNG-T3 tracks inferred voyages. Gaps in vessel tracking can affect counts. Asia share measures
+                recorded destinations. Original bookings are unknown, so diversions cannot be confirmed.
+              </p>
+              <div id="ship-data"></div>
+              <p>
+                We shuffled five summers in 120 orders. With 16 comparisons, even the smallest possible
+                adjusted probability exceeds 5%. These scores are exploratory.
+              </p>
+              <div id="ship-audit"></div>
+              <a href="https://doi.org/10.5281/zenodo.19571058">LNG-T3 · Chuanlong Zhou</a> · Monthly
+              aggregation · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/vessels.md">Rules</a> ·
+              <a href="/vessels.json" download>Download</a>
+            </details>
+          </details>
+        </div>
+        <details id="rate-study">
+          <summary>Charter rates · 2019–25</summary>
+          <span class="period">LNG charter rates &nbsp; / &nbsp; 2019–2025</span>
+          <h2 id="charter-title" aria-live="polite">Loading the seven-year study…</h2>
+          <div id="charter-body" hidden>
+            <p id="conclusion"></p>
+            <div id="charter-grid"></div>
+            <p class="caption">
+              Each row uses a different ice forecast to predict the following month’s rate direction. We
+              tested August, September and October each year.
+            </p>
+            <details>
+              <summary>Annual scores and test rules</summary>
+              <p>
+                We tested global spot rates for steam turbine LNG carriers. Ice-class ships in the Arctic can
+                cost more or less. We measured direction only, without trading costs or profits.
+              </p>
+              <div id="charter-years"></div>
+              <p>
+                Each year contributes three calls. Above-normal opening odds predicted flat or falling rates.
+                Otherwise we predicted a rise. We chose the stronger constant guess in hindsight.
+              </p>
+              <p>
+                Seven summers give limited evidence. We shuffled whole years in all 5,040 orders and adjusted
+                for eight comparisons. The 2024–25 results were known before this extension.
+              </p>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/charters.md"
+                >Sources and methods</a
+              >
+              · <a href="/charters.json" download>Download results</a>
+            </details>
+          </div>
+        </details>
+        <details id="short-study">
+          <summary>CHNL voyage study · 2024–25</summary>
+          <h2 id="lng-title" aria-live="polite">Loading the shipping study…</h2>
+          <div id="lng-body" hidden>
+            <p>
+              We used 1–14 day ice forecasts to predict the next month’s direction. Two summers are too few to
+              trade on.
+            </p>
+            <article class="signal-panel">
+              <div class="row">
+                <h3>Correct calls out of 6</h3>
+                <div id="lng-leads" role="group" aria-label="Ice forecast length">
+                  <button value="1" aria-pressed="true">1 day</button
+                  ><button value="3" aria-pressed="false">3 days</button
+                  ><button value="7" aria-pressed="false">7 days</button
+                  ><button value="14" aria-pressed="false">14 days</button>
+                </div>
+              </div>
+              <div id="lng-grid" aria-live="polite"></div>
+              <p>
+                Baseline picks the better constant guess in hindsight. Charter rates never rose in these six
+                months, so calling flat or down every time scored 6/6.
+              </p>
+            </article>
+            <details>
+              <summary>What do the rates and cargo data measure?</summary>
+              <p>
+                We can measure the share of Sabetta LNG voyages bound for Asia. A higher share can reflect
+                planned deliveries. The records do not reveal which cargoes changed destination after
+                departure.
+              </p>
+              <p>
+                Departures count Yamal LNG voyages leaving Sabetta. Rates cover steam turbine LNG carriers
+                globally. Arctic ice-class charter prices may differ.
+              </p>
+            </details>
+            <details>
+              <summary>Scores by year, assumptions and sources</summary>
+              <p>
+                Above-normal opening odds predicted lower charter rates, more departures and a larger Asia
+                share. We scored each change against the previous month. Two summers cannot establish a
+                trading advantage.
+              </p>
+              <div id="lng-audit"></div>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/lng.md"
+                >Rules and source reports</a
+              >
+              · <a href="/lng.json" download>Download scores</a>
+            </details>
+          </div>
+        </details>
+      </section>
+      <div class="pair overview" id="outlook">
+        <article>
+          <h2>Chance of an open route</h2>
+          <p id="issued"></p>
+          <div id="leads"></div>
+          <p id="outlook-note"></p>
+          <details>
+            <summary>How the two forecasts work</summary>
+            <p id="basis"></p>
+            <p>
+              The original model checks similar dates and ice conditions over 20 years. Ice trend also
+              considers how fast ice is changing across four seas. The daily models look for a continuous path
+              through cells with less than 15% ice. The seasonal study smooths five days.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/live-comparison.md"
+              >Read the comparison rules</a
+            >
+          </details>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Latest ice map</h2>
+            <b id="state"></b>
+          </div>
+          <div id="satellite"></div>
+          <div class="legend">
+            <i class="c0"></i>Water<i class="c2"></i>Broken ice<i class="c4"></i>Solid ice<i
+              style="background: var(--ice-5)"
+            ></i
+            >Land / gaps
+          </div>
+        </article>
+      </div>
+      <section id="yamal" aria-labelledby="yamal-head">
+        <div class="signal-heading">
+          <div>
+            <span class="eyebrow">YAMAL LNG · AUG–OCT 2019–2025</span>
+            <h2 id="yamal-head">Did Arctic ice predict the market?</h2>
+          </div>
+          <b id="yamal-count">Checking results…</b>
+        </div>
+        <p id="yamal-verdict"></p>
+        <article class="signal-panel">
+          <div class="row">
+            <h3>Correct monthly calls out of 21</h3>
+            <div id="yamal-leads" role="group" aria-label="Yamal ice forecast length">
+              <button value="1" aria-pressed="true">1 day</button
+              ><button value="3" aria-pressed="false">3 days</button
+              ><button value="7" aria-pressed="false">7 days</button
+              ><button value="14" aria-pressed="false">14 days</button>
+            </div>
+          </div>
+          <p id="yamal-caption" aria-live="polite"></p>
+          <div id="yamal-rows"></div>
+          <p>
+            Baseline uses whichever guess scored higher over all 21 months, always up or always flat/down. We
+            picked that benchmark with hindsight. More correct calls alone can be luck.
+          </p>
+          <details>
+            <summary>What the markets measure and how we tested them</summary>
+            <p>
+              Dynagas and Mitsui O.S.K. Lines have carried Yamal LNG. TotalEnergies has a stake in the
+              project. We measured each stock from the first to last adjusted close of the month in local
+              currency. Other businesses, long charters and sanctions can all affect shares.
+            </p>
+            <p>
+              Eurostat covers EU imports of Russian LNG from all terminals. Euros per tonne measure average
+              import value. IMF PortWatch counts tanker visits at Sabetta. We compared each measure with the
+              previous month. These data cannot tell us spot LNG prices, charter rates or which ships used the
+              route.
+            </p>
+            <p>
+              At each month-end from July to September, above-normal opening odds predicted an increase except
+              for import tonnes, where we expected diversion to Asia. Below normal reversed the call. Ties
+              predicted up.
+            </p>
+            <p>
+              A pass required beating the baseline, getting more than half right in each period and an
+              adjusted probability below 5% in a year-shuffle test across 48 comparisons. Seven summers give
+              little power to detect small effects. We did not test profits or trading costs.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/yamal-test.md"
+              >Rules and sources</a
+            >
+            · <a href="/yamal.json" download>Download monthly directions and results</a>
+          </details>
+          <details>
+            <summary>All model scores and statistical checks</summary>
+            <div id="yamal-audit"></div>
+          </details>
+        </article>
+      </section>
+      <section id="signals" aria-labelledby="signals-head">
+        <div class="signal-heading">
+          <div>
+            <span class="eyebrow">FREIGHT &amp; GAS · HISTORICAL TEST</span>
+            <h2 id="signals-head">Checking the price results…</h2>
+          </div>
+          <b id="signals-count"></b>
+        </div>
+        <p>
+          We used July–September ice forecasts to predict whether the next month’s price or index would rise.
+          We tested direction only. Trading returns and costs were outside the test.
+        </p>
+        <article class="signal-panel">
+          <div class="row">
+            <h3>How often was the direction right?</h3>
+            <div id="price-leads" role="group" aria-label="Ice forecast length">
+              <button value="1" aria-pressed="true">1 day</button
+              ><button value="3" aria-pressed="false">3 days</button
+              ><button value="7" aria-pressed="false">7 days</button
+              ><button value="14" aria-pressed="false">14 days</button>
+            </div>
+          </div>
+          <p id="signal-caption" aria-live="polite"></p>
+          <div class="signal-row signal-key">
+            <span>Market</span><span>Calendar</span><span>Original</span><span>Ice trend</span>
+          </div>
+          <div id="signal-rows"></div>
+          <p class="explain">
+            The calendar predicts a rise if that month rose in at least three of the previous five years. The
+            other two columns use ice forecasts. Parentheses show how many more or fewer calls each model got
+            right.
+          </p>
+          <div class="callout">
+            <b>US freight at 14 days · Why 64.6% wasn’t enough</b>
+            <p>
+              The 14-day ice-trend forecast got US freight right 31 times out of 48, compared with 20 for the
+              calendar. Shuffling whole years matched or beat 31 correct calls about 14% of the time. That
+              result could be luck.
+            </p>
+          </div>
+          <details>
+            <summary>How we tested all 40 combinations</summary>
+            <p>
+              On July 31, August 31 and September 30 we compared each model’s chance of an open route with the
+              historical norm. We tested the next month’s level against the issue month’s level. The test used
+              monthly observations, so a 1-day ice forecast still has a monthly price target.
+            </p>
+            <p>
+              We expected unusually open conditions to point to higher European gas prices and lower Asian
+              LNG, Asia-to-Europe gas ratios and freight indicators. The bulk measure tracks global economic
+              activity using dry bulk shipping rates. The ratio divides the Asian LNG price by the European
+              gas price.
+            </p>
+            <p>
+              We used 16 summers for freight and 8 for gas. We kept the three months of each summer together
+              when shuffling years. A candidate needed over 50% correct calls, a win over the calendar in both
+              halves and overall, and a Holm-adjusted p-value below 0.05 across all 40 tests.
+            </p>
+            <div id="signal-audit"></div>
+            <p>
+              ¹ Extra correct calls versus the calendar in each half. Gaps use percentage points. Small
+              samples, changing markets and revised data limit this comparison. The ice replay assumes a
+              two-day satellite reporting delay. The test uses no transaction costs or real-time price
+              releases.
+            </p>
+            <p id="seasonal-price"></p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/monthly-signal.md"
+              >Registered rules</a
+            >
+            · <a href="/monthly-signal.json" download>Download results and ice inputs</a>
+          </details>
+        </article>
+      </section>
+      <section id="live">
+        <div class="row">
+          <h2>Live forecast accuracy</h2>
+          <div class="filters">
+            <select id="horizon" aria-label="Days ahead">
+              <option value="0">All forecasts</option>
+              <option value="1">1 day ahead</option>
+              <option value="3">3 days ahead</option>
+              <option value="7">7 days ahead</option>
+              <option value="14">14 days ahead</option>
+            </select>
+            <div id="accuracy-switch" role="group" aria-label="Accuracy interval">
+              <button aria-pressed="true">Daily</button><button aria-pressed="false">Weekly</button
+              ><button aria-pressed="false">Monthly</button>
+            </div>
+          </div>
+        </div>
+        <p id="score-note" role="status"></p>
+        <article class="scorecard">
+          <div id="live-table"></div>
+          <p class="note" id="live-help"></p>
+          <details>
+            <summary>Open days caught, false alarms &amp; probability errors</summary>
+            <div id="live-errors"></div>
+            <p>
+              At 50% or above, the model calls the route open. A false alarm means it called open and the
+              satellite showed closed. A lower Brier score means smaller probability errors. A dash means
+              there is no result to measure yet.
+            </p>
+          </details>
+          <details>
+            <summary>Forecast archive &amp; final outcomes</summary>
+            <div id="archive"></div>
+            <p>
+              Target dates use UTC. We score each forecast once, when the satellite record is final. Forecasts
+              for different horizons can share a target day. Accuracy can look high in winter simply because
+              the route stays closed.
+            </p>
+          </details>
+        </article>
+      </section>
+      <section id="markets-panel">
+        <h2>Monthly market indicators</h2>
+        <p>Each change is from the previous month. Publication dates vary.</p>
+        <div id="markets"></div>
+        <details>
+          <summary>Monthly price history</summary>
+          <div id="marketTable"></div>
+        </details>
+      </section>
+      <section id="backtest" aria-labelledby="history-heading">
+        <div class="row">
+          <h2 id="history-heading">Historical forecast accuracy</h2>
+          <div class="filters">
+            <select id="test-year" aria-label="Target year">
+              <option value="all">2006–2025</option>
+            </select>
+            <select id="test-period" aria-label="Target months">
+              <option value="season">June–November</option>
+              <option value="year">All months</option>
+            </select>
+          </div>
+        </div>
+        <p id="sample" role="status">Loading the historical replay…</p>
+        <article id="challenger">
+          <h3>Open days detected</h3>
+          <p>Original forecast vs. ice trend · Historical results only</p>
+          <div id="paired"></div>
+          <p id="verdict" aria-live="polite"></p>
+          <details>
+            <summary>Compare errors, false alarms &amp; uncertainty</summary>
+            <div id="paired-metrics"></div>
+            <p>
+              Precision is the share of predicted openings that were open. Lower Brier scores mean better
+              probability estimates. Both models use the same 50% cutoff.
+            </p>
+            <div id="uncertainty"></div>
+            <p>
+              We resampled whole years together for both models. The middle 95% of changes in detection across
+              those draws describes sensitivity to the years included. The ranges allow for neither dependence
+              between years nor testing four leads.
+            </p>
+            <p>
+              The experimental model combines recent ice changes in four seas with the route's recent open or
+              closed state. We knew the original model’s historical results before designing this comparison.
+              Live performance is unverified.
+            </p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/ice-trend-test.md"
+              >Registered comparison</a
+            >
+            · <a href="/ice-trend.json" download>Download experimental results</a>
+          </details>
+        </article>
+        <h3 class="current-label">Original model vs. repeating the last observation</h3>
+        <div id="comparison"></div>
+        <p id="finding" aria-live="polite"></p>
+        <details>
+          <summary>Probability scores, missed openings &amp; assumptions</summary>
+          <p>
+            The Brier score measures average squared probability error. Lower is better. Accuracy counts an
+            open prediction at 50% or higher. “Repeat” assumes the last observed state continues.
+          </p>
+          <div id="brier"></div>
+          <p id="base-rate"></p>
+          <p>
+            We replayed the daily model with archived maps, assuming a two-day reporting lag and an eight-day
+            delay for final training data. Original releases may have differed. Nearby dates share ice
+            conditions, and winter closures can inflate accuracy. Live scores are tracked separately above.
+          </p>
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/daily-backtest.md"
+            >Test protocol</a
+          >
+          · <a href="/daily-backtest.json" download>Download yearly counts</a>
+        </details>
+      </section>
+      <section id="traffic">
+        <div class="row">
+          <h2>Ice &amp; shipping activity</h2>
+          <div id="switch" role="group" aria-label="Observation interval">
+            <button aria-pressed="true">Daily</button><button aria-pressed="false">Weekly</button
+            ><button aria-pressed="false">Monthly</button>
+          </div>
+        </div>
+        <p id="range" aria-live="polite"></p>
+        <div class="pair">
+          <article>
+            <h3>Sea ice concentration</h3>
+            <div id="icePlot"></div>
+            <div id="seas"></div>
+          </article>
+          <article>
+            <h3>Port calls</h3>
+            <div id="portPlot"></div>
+            <div id="ports"></div>
+          </article>
+        </div>
+        <p id="coverage"></p>
+        <details>
+          <summary>Period totals &amp; forecast results</summary>
+          <div id="records"></div>
+          <p>
+            Forecast results are grouped by target date. Each lead shows the original model’s mean squared
+            probability error and number of scored targets.
+          </p>
+        </details>
+      </section>
+      <footer>
+        <p id="stamp" role="status">Loading satellite observations…</p>
+        <details>
+          <summary>Data sources &amp; limits</summary>
+          <p>
+            Ice maps are checked every six hours. Daily outlooks are frozen once per UTC day. Shipping and
+            market feeds are checked daily. Delays and revisions are possible.
+          </p>
+          <p>
+            <a href="https://nsidc.org/data/g10016/versions/4">NOAA/NSIDC near-real-time v4</a> and
+            <a href="https://nsidc.org/data/g02202/versions/6">final v6</a> · Meier et al. · 25 km grid.
+          </p>
+          <p>
+            <a href="https://portwatch.imf.org/">IMF PortWatch</a> counts vessel calls at five ports. These
+            can include local trips and repeat visits. The data cannot identify full route crossings or live
+            ship positions.
+          </p>
+          <p>
+            Monthly data via FRED from the US Bureau of Labor Statistics, Dallas Fed and IMF. Select an
+            indicator to see its source.
+          </p>
+          <a href="/data/observatory.json" download>Download observations and forecasts</a>
+        </details>
+        <p>Research only. Check official ice and navigation services before planning a voyage.</p>
+      </footer>
+    </main>
+    <script type="module" src="/src/observatory.ts"></script>
+  </body>
+</html>

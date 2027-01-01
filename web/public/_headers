@@ -4,3 +4,6 @@
   Referrer-Policy: no-referrer
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), geolocation=(), microphone=()
+
+/data/*
+  Cache-Control: no-store

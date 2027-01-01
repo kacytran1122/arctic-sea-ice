@@ -3,125 +3,503 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Does Arctic ice improve gas forecasts? · Seasonal study</title>
-    <meta name="description" content="When the sea route north of Russia opens, and whether that moves freight or gas prices. Tested on satellite ice maps." />
-    <meta name="theme-color" content="#0f5f8c" />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>GasPulse · Dutch TTF forecasts</title>
+    <meta
+      name="description"
+      content="How often do we get Dutch TTF gas prices right? See the latest call and past results."
+    />
+    <link rel="icon" href="/gaspulse.svg" />
   </head>
   <body>
-    <header class="water">
-      <div class="wrap">
-        <p class="name" style="max-width:none;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between">Arctic sea ice and shipping costs <a style="color:white" href="/observatory/#test">Experiment</a><a style="color:white" href="/observatory/#chain">Execution Analysis</a></p>
-        <h1 id="headline">Does Arctic ice improve gas forecasts?</h1>
-        <p id="subline" class="lead">Up to 17 summers of satellite ice maps, through 2026, tested against four prices.</p>
-        <ol id="stops" class="stops" aria-label="From ice to prices"></ol>
+    <header>
+      <div class="shell">
+        <a class="brand" href="/"><img alt="" src="/gaspulse.svg" width="34" height="34" />GasPulse</a>
+        <div class="switch" role="group" aria-label="Forecast view">
+          <button aria-pressed="true">Research</button><button>Archive</button><button>Horizons</button
+          ><button>Live</button>
+        </div>
       </div>
-      <div id="edge" class="edge" aria-hidden="true"></div>
     </header>
-
-    <main class="wrap">
-      <section aria-labelledby="links-title" class="split">
+    <main class="shell">
+      <div class="top">
         <div>
-          <h2 id="links-title"></h2>
-          <div id="links-words"></div>
+          <div class="kicker">Dutch TTF futures</div>
+          <h1>TTF direction · 7 sessions</h1>
         </div>
-        <div>
-          <div id="links"></div>
-          <ul class="legend" aria-label="Chart key">
-            <li><i class="dot"></i>Real season</li>
-            <li><i class="ring"></i>Our forecast</li>
-            <li><i class="band"></i>Could be luck</li>
-          </ul>
-        </div>
+      </div>
+      <section id="trial252" class="comparison paper" aria-label="252 forecast trial">
+        Checking forward ledger…
       </section>
+      <div id="forecastBanner" aria-live="polite"></div>
+      <div id="research">
+        <section id="paperStudy" class="comparison paper" aria-label="Historical paper trading"></section>
+        <section id="adaptiveView" class="comparison" aria-label="Model selection test">
+          <h2>Market conditions · 2020–26</h2>
+          <p>Switching 58.4% · Fixed reversal 58.8% · Adaptive 58.7% · Original 58.0%</p>
+          <a href="/data/gaspulse.json">Forecast log</a>
+        </section>
+        <details id="fixedStudy">
+          <summary>Fixed reversal by period</summary>
+          <section id="reverseView" class="comparison" aria-label="Reversal backtest">
+            <h2>50–55% reversal</h2>
+            <p>
+              Reversal accuracy fell from 59.9% in 2022–26 to 56.8% in the earlier test. The original model
+              scored 61.6% in 2020–21.
+            </p>
+            <a href="/data/gaspulse.json">Latest forecast log</a>
+          </section>
+        </details>
+        <details id="researchArchive">
+          <summary>Earlier experiments</summary>
+          <details id="confidenceHistory">
+            <summary>Confidence and accuracy</summary>
+            <section id="dailyReplay" class="comparison" aria-label="Daily forecast backtest"></section>
+            <details>
+              <summary>How we counted</summary>
+              <p>
+                The live estimate uses up to 126 past calls in similar markets. Here we count how often the
+                model showed the same confidence. We replayed 1,246 daily calls from 2022 to 2026. We used
+                only results known by each close. A match means the confidence rounded to 52.1%. We count each
+                date once.
+              </p>
+              <p>
+                Each window covers 252 trading days. The next one drops one day and adds one. We resampled
+                blocks of 21 days 10,000 times to estimate uncertainty.
+              </p>
+              <p id="matchCoverage"></p>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-daily-replay.md"
+                >Test rules</a
+              >
+            </details>
+          </details>
+          <details id="older">
+            <summary>Selective forecasts</summary>
+            <div class="board">
+              <section id="rolling" class="comparison" aria-label="Rolling historical accuracy"></section>
+              <section id="selectResult" aria-label="Selective forecast results"></section>
+            </div>
+            <section id="calPlot" aria-label="Confidence calibration"></section>
+            <details>
+              <summary>How the filters compare</summary>
+              <div id="selectStats"></div>
+              <p>
+                We check up to 126 past calls with the same direction, price trend and volatility. We need 30
+                matches and 60% confidence to issue a selective call.
+              </p>
+              <p>
+                We adjust confidence using past results in each 10-point range. The challenger flips the call
+                below 50%.
+                <a
+                  href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-calibration.md"
+                  >How we tested it</a
+                >
+              </p>
+              <p>
+                We count skipped dates in coverage only. Each 252-day window shares 251 dates with the next.
+              </p>
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-accuracy.md"
+                >Test rules</a
+              >
+              ·
+              <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/accuracy.json"
+                >Decision archive</a
+              >
+            </details>
+            <details>
+              <summary>All calls</summary>
+              <div class="board previous">
+                <section id="checkpoint" aria-label="Latest unfiltered simulation"></section>
+              </div>
+              <details>
+                <summary>Four separate 252-forecast periods</summary>
+                <div id="blocks"></div>
+                <p>Each call appears once. Seven-day moves can overlap at the edges.</p>
+              </details>
+              <details>
+                <summary>Sample coverage and uncertainty</summary>
+                <div id="coverage"></div>
+                <p>
+                  All dates include days with missing gas data. Matched dates include both models. The
+                  original test set the 57.2% target.
+                </p>
+                <p>
+                  We compare the starting close with the seventh close. Prices can change after publication.
+                </p>
+                <p>We resampled 21 forecasts at a time, 10,000 times. We track live results separately.</p>
+                <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-checkpoint.md"
+                  >Simulation protocol</a
+                >
+              </details>
+            </details>
+            <details>
+              <summary>When gas data changed the call</summary>
 
-      <section aria-labelledby="explore-title">
-        <h2 id="explore-title">When ships can get through</h2>
-        <p id="best-day"></p>
-        <div class="explore">
-          <figure class="map-side">
-            <figcaption id="map-title"></figcaption>
-            <div id="map"></div>
-            <ul class="legend" aria-label="Map colours">
-              <li><i class="c0"></i>Open water</li>
-              <li><i class="c2"></i>Broken ice</li>
-              <li><i class="c4"></i>Solid ice</li>
-              <li><i class="course"></i>A way through</li>
-            </ul>
-          </figure>
-          <figure class="calendar-side">
-            <figcaption>Open days, by summer</figcaption>
-            <div id="odds"></div>
-            <div id="calendar"></div>
-          </figure>
-          <div class="controls">
-            <button id="play" type="button">Play all years</button>
-            <button id="latest" type="button" hidden></button>
-            <div class="slider"><label for="year">Year</label><input id="year" type="range" step="1" /></div>
-            <p id="season-text" role="status"></p>
+              <div class="board">
+                <section
+                  id="gateChart"
+                  class="comparison"
+                  aria-label="Fundamental override criteria"
+                ></section>
+                <section id="gateResult" aria-label="Conditional forecast accuracy"></section>
+              </div>
+              <details>
+                <summary>When can fundamentals override price?</summary>
+                <p>
+                  We start with the 21-day price trend. When gas data points the other way, we check up to 60
+                  past disagreements in similar markets. We skip overlapping outcomes.
+                </p>
+                <p>
+                  To switch, we need 12 comparisons and a win rate whose 95% Wilson interval sits above 50%.
+                </p>
+                <p>
+                  The price model got 57.2% right across 1,051 calls. Five dates lacked ship data, leaving
+                  1,046.
+                </p>
+                <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-confidence.md"
+                  >Test rules</a
+                >
+                ·
+                <a
+                  href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/confidence.json"
+                  >Decision history</a
+                >
+              </details>
+            </details>
+            <details>
+              <summary>Earlier tests</summary>
+              <details>
+                <summary>Market regime model</summary>
+
+                <div class="board">
+                  <section class="comparison" id="regimeChart" aria-label="Accuracy by regime"></section>
+                  <section id="regimeResult" aria-label="Regime selection results"></section>
+                </div>
+                <details>
+                  <summary>Which model we used</summary>
+                  <div id="allocation"></div>
+                </details>
+                <details>
+                  <summary>By year</summary>
+                  <div id="regimeYears"></div>
+                </details>
+                <details>
+                  <summary>How we chose</summary>
+                  <p>
+                    We group days by the 21-day price trend and whether volatility exceeds its median over the
+                    prior 252 sessions.
+                  </p>
+                  <p>
+                    We check the last 60 disagreements in each group. Gas data wins the call if it leads by
+                    three correct calls after at least 12 comparisons. Otherwise we use price.
+                  </p>
+                  <p>
+                    We had ship data on 1,046 of 1,051 dates. We estimate uncertainty in blocks of 21 calls.
+                  </p>
+                  <p>Historical data can change. We keep live calls separate.</p>
+                  <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-regime.md"
+                    >Test rules</a
+                  >
+                  ·
+                  <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/regime.json"
+                    >Decision history</a
+                  >
+                </details>
+              </details>
+              <details>
+                <summary>Combined model</summary>
+
+                <div class="board">
+                  <section
+                    class="comparison"
+                    id="modelComparison"
+                    aria-label="Matched directional accuracy"
+                  ></section>
+                  <section id="hybridResult" aria-label="Combined model performance"></section>
+                </div>
+                <details>
+                  <summary>By year</summary>
+                  <div id="hybridYears"></div>
+                </details>
+                <details>
+                  <summary>What we tested</summary>
+                  <p>
+                    Six price signals track returns, volatility and distance from moving averages. We add EU
+                    gas stocks, Berlin heating demand, Dornum pipeline flows and LNG activity at Melkøya.
+                  </p>
+                  <p>
+                    We refit both models after each close using known results. Five dates lacked ship data. We
+                    compare the same 1,046 dates.
+                  </p>
+                  <p>
+                    We used estimated LNG arrivals through January 2025, then ship positions at the terminal.
+                    We resampled 21 calls at a time, 10,000 times.
+                  </p>
+                  <div id="increment"></div>
+                  <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-hybrid.md"
+                    >Test rules</a
+                  >
+                  ·
+                  <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/hybrid.json"
+                    >Forecast archive</a
+                  >
+                </details>
+              </details>
+              <details>
+                <summary>Fundamental indicators</summary>
+
+                <div class="board">
+                  <section class="comparison" id="fundChart" aria-label="Model comparison"></section>
+                  <section id="fundResult" aria-label="Fundamentals backtest"></section>
+                </div>
+                <details>
+                  <summary>By year</summary>
+                  <div id="fundYears"></div>
+                </details>
+                <details>
+                  <summary>Data and gaps</summary>
+                  <p>
+                    Each month we check 24 rules against 100 past results. We compare each indicator with its
+                    value 5, 10 or 21 readings earlier. We keep one rule per indicator. Three of four must
+                    point higher.
+                  </p>
+                  <p>
+                    The price model got 57.1% right on the 1,046 shared dates and 57.2% across all 1,051. We
+                    use blocks of 21 to estimate uncertainty.
+                  </p>
+                  <ul>
+                    <li>
+                      <a
+                        href="https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_gasm/default/table?lang=en"
+                        >Eurostat</a
+                      >
+                      · EU closing gas stocks, three-month lag
+                    </li>
+                    <li>
+                      <a
+                        href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/"
+                        >DWD</a
+                      >
+                      · Berlin heating degree days, 18°C base
+                    </li>
+                    <li>
+                      <a href="https://transparency.entsog.eu/">ENTSOG</a> · Weekly change in gas inflows at
+                      Dornum, Germany
+                    </li>
+                    <li>
+                      <a href="https://kystdatahuset.kystverket.no/">Kystverket</a> · LNG carriers at Melkøya,
+                      Norway. Reported arrival estimates through January 2025, then AIS detections at the
+                      export terminal. Cargo volumes and discharge destinations are unverified.
+                    </li>
+                  </ul>
+                  <a
+                    href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-fundamentals.md"
+                    >Test rules</a
+                  >
+                  ·
+                  <a
+                    href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/fundamentals.json"
+                    >Forecast archive</a
+                  >
+                </details>
+              </details>
+              <details>
+                <summary>Price-based models</summary>
+
+                <div class="board">
+                  <section class="comparison" id="searchChart" aria-label="Annual comparison"></section>
+                  <section id="searchResult" aria-label="Discovery results"></section>
+                </div>
+                <details>
+                  <summary>Monthly calibration</summary>
+                  <p>
+                    We rank 120 price rules on 504 past results. Three rules from different groups vote on
+                    direction. They track returns, volatility, rising days and how directly prices moved.
+                  </p>
+                  <p>We use only results known at the time. The 57.2% target comes from this same history.</p>
+                  <a
+                    href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-discovery.md"
+                    >Rules</a
+                  >
+                  ·
+                  <a
+                    href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/discovery.json"
+                    >All selections</a
+                  >
+                </details>
+                <details>
+                  <summary>Adaptive model · six signals</summary>
+                  <div class="board">
+                    <section
+                      class="comparison"
+                      id="candidates"
+                      aria-label="Individual model backtests"
+                    ></section>
+                    <section id="decision" aria-label="Adaptive policy"></section>
+                  </div>
+                  <details>
+                    <summary>How we chose</summary>
+                    <p>
+                      We pick the model with the most hits over the last 126 calls. Ties go to unchanged or
+                      lower. Each model adds one price signal to the seasonal pattern.
+                    </p>
+                    <p>
+                      Return tracks price change. Volatility tracks how much returns vary. Gap tracks distance
+                      from the average log price.
+                    </p>
+                    <p>
+                      Testing six signals on the same data can make the winner look better by chance. We set
+                      the selection rule first.
+                    </p>
+                    <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-agent.md"
+                      >Six steps &amp; test rules</a
+                    >
+                    ·
+                    <a
+                      href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/agent.json"
+                      >Backtest log</a
+                    >
+                  </details>
+                </details>
+              </details>
+            </details>
+          </details>
+        </details>
+      </div>
+      <div id="five" hidden>
+        <div class="board">
+          <section class="comparison" id="annual" aria-label="Annual scores"></section>
+          <section id="verdict" aria-label="Five-year results"></section>
+        </div>
+        <details>
+          <summary>Short vs. long test</summary>
+          <p>
+            We started in July 2025. Accuracy on earlier dates was 47.3%. The longer test includes both
+            periods and trains from 2021.
+          </p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Score comparison">
+            <table>
+              <caption>
+                Correct direction · 95% intervals below each estimate
+              </caption>
+              <thead>
+                <tr>
+                  <th>Test</th>
+                  <th>N</th>
+                  <th>All five</th>
+                  <th>Seasonal</th>
+                  <th>Gain (points)</th>
+                  <th>Up only</th>
+                  <th>Flat or down</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown"></tbody>
+            </table>
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="price-title" class="split">
-        <div>
-          <h2 id="price-title">Insuring a short season</h2>
-          <div id="price-words"></div>
-        </div>
-        <div id="prices"></div>
-      </section>
-
-      <section id="saved-section" aria-labelledby="saved-title" hidden>
-        <h2 id="saved-title">Saved forecasts</h2>
-        <div id="saved"></div>
-      </section>
-
-      <section aria-labelledby="more-title" class="more">
-        <h2 id="more-title">Behind the numbers</h2>
-        <details>
-          <summary>How prices were tested</summary>
-          <p>Each summer, we compared the price change from May to late summer with how long the season ran against its trend. The rules were fixed before any price was compared with the ice.</p>
-          <p>The real season came first. If prices ignore that, no forecast of it can help.</p>
-          <p>The smallest effect we would usually catch, for 10 extra open days:</p>
-          <ul id="effects"></ul>
-        </details>
-        <details id="record-details">
-          <summary>How good the season forecast is</summary>
-          <div id="record-words"></div>
-          <fieldset class="toggle">
-            <legend>Forecast made on</legend>
-            <label><input type="radio" name="issue" value="june" checked /> June 1</label>
-            <label><input type="radio" name="issue" value="july" /> July 1</label>
-          </fieldset>
-          <div id="record"></div>
-          <p>It is a straight line through the last 20 seasons, nudged by how much ice the four seas on the route hold in late spring. The opening date is a plain average, because three ways of reading it from the ice did worse. The biggest miss was 37 days, in 2020.</p>
-          <p id="saving"></p>
+          <p>
+            We resampled blocks of 21 calls 10,000 times. The intervals leave out the effect of choosing the
+            model.
+          </p>
         </details>
         <details>
-          <summary>What counts as open, and limits</summary>
-          <p>A day is open when water with less than 15% ice, at least 25 km wide, runs from the Kara Sea to the Bering Strait.</p>
-          <p>This is a study, not sailing advice. Scattered ice can still damage a ship, and icebreakers sail on days we count as closed.</p>
-          <p>Nobody sells this contract. Its price leaves out profit and interest.</p>
-          <p>Only the route north of Russia is covered. The channels through Canada are too narrow for these maps.</p>
+          <summary>Signals &amp; sources</summary>
+          <p>
+            We track greenhouse lights, factory heat, LNG ships at anchor, changes in wind forecasts and
+            pipeline flows. Both models use the same dates.
+          </p>
+          <p>
+            Before April 2024 we used a different light sensor and noon wind forecasts. Through February we
+            counted completed anchorage visits. Missing flows ruled out 7 March to 17 July 2025.
+          </p>
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-five-years.md"
+            >Test rules and sources</a
+          >
+          ·
+          <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/seven.json"
+            >Forecast log</a
+          >
         </details>
-        <details>
-          <summary>Every season</summary>
-          <div id="table"></div>
+      </div>
+      <div id="standard" hidden>
+        <div id="status" role="status"></div>
+        <details id="allBooks">
+          <summary>All paper trades · Includes earlier calls</summary>
+          <section id="paperLive" class="comparison paper" aria-label="Live paper trading" hidden></section>
         </details>
-        <details>
-          <summary>Sources</summary>
-          <ul>
-            <li>Ice: <a href="https://doi.org/10.7265/b18j-z797">NOAA/NSIDC sea ice record, version 6</a>, and its <a href="https://doi.org/10.7265/tm2n-1m33">daily version</a>.</li>
-            <li>Gas: IMF prices for <a href="https://fred.stlouisfed.org/series/PNGASEUUSDM">Europe</a> and <a href="https://fred.stlouisfed.org/series/PNGASJPUSDM">Japan</a>, from FRED.</li>
-            <li>Freight: <a href="https://fred.stlouisfed.org/series/IGREA">Dallas Fed bulk index</a> and <a href="https://fred.stlouisfed.org/series/PCU483111483111">US deep sea freight prices</a>, from FRED.</li>
-            <li>Crossings: <a href="https://chnl.no/news/key-results-of-nsr-transit-navigation-in-2026/">Centre for High North Logistics</a>.</li>
-            <li>World sea cargo: <a href="https://unctad.org/system/files/official-document/rmt2026ch1_en.pdf">UNCTAD, 2026</a>.</li>
-          </ul>
+        <section class="comparison" id="selectLive" aria-label="Forecast history"></section>
+        <small id="legacyNote"></small>
+        <details id="liveArchive">
+          <summary>Other live models</summary>
+          <details id="gateLive">
+            <summary>All live calls</summary>
+            <section id="gateLedger" class="comparison" aria-label="Forward test"></section>
+          </details>
+          <details id="regimeLive">
+            <summary>Market regime model</summary>
+            <section id="regimeLedger" class="comparison" aria-label="Market regime forecasts"></section>
+          </details>
+          <details id="combinedLive">
+            <summary>Combined model</summary>
+            <section id="hybridLedger" class="comparison" aria-label="Combined forecast evaluation"></section>
+          </details>
+          <details id="physicalLive">
+            <summary>Fundamental indicators</summary>
+            <section
+              id="physicalLedger"
+              class="comparison"
+              aria-label="Live fundamentals forecasts"
+            ></section>
+          </details>
+          <details id="priceLive">
+            <summary>Price-based signal forecasts</summary>
+            <section id="discoveryLedger" class="comparison" aria-label="Discovery live results"></section>
+          </details>
         </details>
-      </section>
-
-      <footer><p id="updated"></p></footer>
+        <details class="legacy">
+          <summary>Price and gas signals</summary>
+          <section id="ledger" class="comparison" hidden></section>
+          <div class="board">
+            <section class="comparison" aria-label="Combined model">
+              <div class="heading">
+                <h2 id="metric">Correct direction</h2>
+                <span id="range"></span>
+              </div>
+              <div id="rows"></div>
+              <div id="caption"></div>
+            </section>
+            <section id="plot" aria-live="polite" aria-label="Selected forecast horizon"></section>
+          </div>
+          <details id="individual">
+            <summary>Individual signals</summary>
+            <div id="singles"></div>
+            <div id="inspect" aria-live="polite"></div>
+          </details>
+          <details>
+            <summary>Method &amp; data</summary>
+            <p>
+              Will TTF close higher in 1, 3, 7 or 14 trading days? We count flat prices with declines. We
+              compare weekday and seasonal patterns with the same model plus five signals.
+            </p>
+            <p>
+              Both models train from April 2024 on complete dates with known results. Pipeline data can arrive
+              65 days late.
+            </p>
+            <p>Forecasts overlap. We score live calls separately.</p>
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/gaspulse-combined.md"
+              >Rules</a
+            >
+            ·
+            <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/data/gaspulse/replay.json"
+              >All backtests</a
+            >
+            · <a href="/data/gaspulse.json">Live log</a>
+          </details>
+        </details>
+      </div>
+      <footer>
+        <a href="https://finance.yahoo.com/quote/TTF%3DF/history/">TTF=F · Yahoo Finance</a
+        ><span id="checked">Checking feeds…</span><button id="retry" hidden>Retry</button>
+      </footer>
     </main>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/pulse.ts"></script>
   </body>
 </html>

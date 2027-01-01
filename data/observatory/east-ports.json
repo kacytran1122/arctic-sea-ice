@@ -64,7 +64,8 @@
    "2026-08-22T03:51:00+00:00 in dunkerque-lng": "BORIS DAVYDOV",
    "2026-08-16T07:42:00+00:00 out yamal-lng": "BORIS DAVYDOV",
    "2026-08-13T13:22:00+00:00 in yamal-lng": "BORIS DAVYDOV",
-   "2026-07-29T16:45:00+00:00 out montoir-lng": "BORIS DAVYDOV"
+   "2026-07-29T16:45:00+00:00 out montoir-lng": "BORIS DAVYDOV",
+   "2026-12-25T16:01:00+00:00 out zeebrugge-lng": "BORIS DAVYDOV"
   },
   "9768370": {
    "2026-12-15T20:21:00+00:00 in yamal-lng": "FEDOR LITKE",
@@ -108,7 +109,8 @@
    "2026-05-13T23:41:00+00:00 in yamal-lng": "BORIS VILKITSKY",
    "2026-05-06T17:49:00+00:00 out zeebrugge-lng": "BORIS VILKITSKY",
    "2026-05-05T17:25:00+00:00 in zeebrugge-lng": "BORIS VILKITSKY",
-   "2026-04-28T10:04:00+00:00 out yamal-lng": "BORIS VILKITSKY"
+   "2026-04-28T10:04:00+00:00 out yamal-lng": "BORIS VILKITSKY",
+   "2026-04-27T09:57:00+00:00 in yamal-lng": "BORIS VILKITSKY"
   },
   "9750672": {
    "2026-12-11T16:45:00+00:00 in yamal-lng": "YAKOV GAKKEL",
@@ -288,7 +290,8 @@
    "2026-05-06T22:51:00+00:00 out arctic-lng": "CHRIS. DE MARGERIE",
    "2026-05-05T16:38:00+00:00 in arctic-lng": "CHRIS. DE MARGERIE",
    "2026-04-24T21:14:00+00:00 out arctic-lng": "CHRIS. DE MARGERIE",
-   "2026-04-23T13:43:00+00:00 in arctic-lng": "CHRIS. DE MARGERIE"
+   "2026-04-23T13:43:00+00:00 in arctic-lng": "CHRIS. DE MARGERIE",
+   "2026-12-27T21:18:00+00:00 out arctic-lng": "CHRIS. DE MARGERIE"
   },
   "9750658": {
    "2026-12-25T11:44:00+00:00 out zeebrugge-lng": "VLADIMIR VIZE",
@@ -415,7 +418,8 @@
    "2026-10-23T08:46:00+00:00 in yamal-lng": "AEOLUS"
   },
   "9779238": {
-   "2026-12-29T00:40:00+00:00 in higashi-ohgishima-lng": "DIAMOND GAS ROSE"
+   "2026-12-29T00:40:00+00:00 in higashi-ohgishima-lng": "DIAMOND GAS ROSE",
+   "2026-12-30T02:02:00+00:00 out higashi-ohgishima-lng": "DIAMOND GAS ROSE"
   }
  },
  "estimates": {
@@ -423,6 +427,14 @@
    {
     "eta": "2026-12-29T01:00:00+00:00",
     "seen": "2026-12-28T11:15:30+00:00"
+   },
+   {
+    "eta": "2027-01-05T23:00:00+00:00",
+    "seen": "2026-12-30T10:41:46+00:00"
+   },
+   {
+    "eta": "2027-01-06T23:00:00+00:00",
+    "seen": "2026-12-31T17:11:36+00:00"
    }
   ],
   "9308479 dapeng-lng": [
@@ -435,6 +447,10 @@
    {
     "eta": "2026-12-30T19:00:00+00:00",
     "seen": "2026-12-28T11:15:52+00:00"
+   },
+   {
+    "eta": "2027-01-22T06:00:00+00:00",
+    "seen": "2027-01-01T01:56:26+00:00"
    }
   ],
   "9967330 incheon-lng": [
@@ -447,6 +463,10 @@
    {
     "eta": "2027-01-03T06:00:00+00:00",
     "seen": "2026-12-28T11:15:52+00:00"
+   },
+   {
+    "eta": "2027-01-02T21:00:00+00:00",
+    "seen": "2026-12-31T10:48:08+00:00"
    }
   ],
   "9750220 incheon-lng": [
@@ -465,6 +485,10 @@
    {
     "eta": "2027-01-14T09:00:00+00:00",
     "seen": "2026-12-28T11:15:52+00:00"
+   },
+   {
+    "eta": "2027-01-14T07:00:00+00:00",
+    "seen": "2026-12-29T10:55:26+00:00"
    }
   ],
   "9338797 pyeongtaek-lng": [
@@ -478,216 +502,234 @@
     "eta": "2027-01-07T01:00:00+00:00",
     "seen": "2026-12-28T11:15:54+00:00"
    }
+  ],
+  "9373010 pyeongtaek-lng": [
+   {
+    "eta": "2027-01-28T06:01:00+00:00",
+    "seen": "2026-12-29T10:55:32+00:00"
+   }
+  ],
+  "9018555 incheon-lng": [
+   {
+    "eta": "2026-12-31T23:00:00+00:00",
+    "seen": "2026-12-31T01:44:47+00:00"
+   }
+  ],
+  "9972957 pyeongtaek-lng": [
+   {
+    "eta": "2027-01-07T15:01:00+00:00",
+    "seen": "2026-12-31T01:44:52+00:00"
+   }
   ]
  },
  "checks": {
   "yamal-lng": {
-   "checked": "2026-12-29T02:20:27+00:00",
-   "failed": false,
-   "count": 20
+   "checked": "2027-01-01T01:54:59+00:00",
+   "failed": true,
+   "count": 16
   },
   "beihai-lng": {
-   "checked": "2026-12-29T02:20:33+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:55:05+00:00",
+   "failed": true,
    "count": 0
   },
   "dalian-lng": {
-   "checked": "2026-12-29T02:20:39+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:55:11+00:00",
+   "failed": true,
    "count": 1
   },
   "dapeng-lng": {
-   "checked": "2026-12-29T02:20:45+00:00",
-   "failed": false,
-   "count": 1
+   "checked": "2027-01-01T01:55:17+00:00",
+   "failed": true,
+   "count": 2
   },
   "rudong-lng": {
-   "checked": "2026-12-29T02:20:50+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:55:22+00:00",
+   "failed": true,
    "count": 0
   },
   "tianjin-lng": {
-   "checked": "2026-12-29T02:20:56+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:55:28+00:00",
+   "failed": true,
    "count": 0
   },
   "yangshan-lng": {
-   "checked": "2026-12-29T02:21:01+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:55:34+00:00",
+   "failed": true,
    "count": 0
   },
   "zhuhai-lng": {
-   "checked": "2026-12-29T02:21:07+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:55:40+00:00",
+   "failed": true,
    "count": 0
   },
   "futtsu-lng": {
-   "checked": "2026-12-29T02:21:13+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:55:46+00:00",
+   "failed": true,
    "count": 0
   },
   "higashi-ohgishima-lng": {
-   "checked": "2026-12-29T02:21:19+00:00",
-   "failed": false,
-   "count": 25
+   "checked": "2027-01-01T01:55:51+00:00",
+   "failed": true,
+   "count": 23
   },
   "negishi-lng": {
-   "checked": "2026-12-29T02:21:24+00:00",
-   "failed": false,
-   "count": 10
+   "checked": "2027-01-01T01:55:57+00:00",
+   "failed": true,
+   "count": 8
   },
   "senboku-lng": {
-   "checked": "2026-12-29T02:21:30+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:56:03+00:00",
+   "failed": true,
    "count": 0
   },
   "shin-minato-lng": {
-   "checked": "2026-12-29T02:21:36+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:56:09+00:00",
+   "failed": true,
    "count": 0
   },
   "sodegaura-lng": {
-   "checked": "2026-12-29T02:21:42+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:56:15+00:00",
+   "failed": true,
    "count": 0
   },
   "tobata-lng": {
-   "checked": "2026-12-29T02:21:47+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:56:20+00:00",
+   "failed": true,
    "count": 0
   },
   "incheon-lng": {
-   "checked": "2026-12-29T02:21:53+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:56:26+00:00",
+   "failed": true,
    "count": 6
   },
   "pyeongtaek-lng": {
-   "checked": "2026-12-29T02:21:59+00:00",
-   "failed": false,
-   "count": 2
+   "checked": "2027-01-01T01:56:32+00:00",
+   "failed": true,
+   "count": 3
   },
   "samcheok-lng": {
-   "checked": "2026-12-29T02:22:05+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:56:38+00:00",
+   "failed": true,
    "count": 0
   },
   "tongyeong-lng": {
-   "checked": "2026-12-29T02:22:10+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:56:43+00:00",
+   "failed": true,
    "count": 0
   },
   "9737187": {
-   "checked": "2026-12-29T00:05:31+00:00",
+   "checked": "2027-01-01T01:57:07+00:00",
    "failed": false,
-   "count": 17
+   "count": 18
   },
   "9750658": {
-   "checked": "2026-12-29T00:05:36+00:00",
+   "checked": "2027-01-01T01:57:13+00:00",
    "failed": false,
    "count": 17
   },
   "9750660": {
-   "checked": "2026-12-29T00:05:42+00:00",
+   "checked": "2027-01-01T01:57:19+00:00",
    "failed": false,
    "count": 11
   },
   "9750672": {
-   "checked": "2026-12-29T00:05:48+00:00",
+   "checked": "2027-01-01T01:57:25+00:00",
    "failed": false,
    "count": 20
   },
   "9750696": {
-   "checked": "2026-12-29T00:05:54+00:00",
+   "checked": "2027-01-01T01:57:30+00:00",
    "failed": false,
    "count": 19
   },
   "9750701": {
-   "checked": "2026-12-29T00:06:00+00:00",
+   "checked": "2027-01-01T01:57:36+00:00",
    "failed": false,
    "count": 13
   },
   "9750713": {
-   "checked": "2026-12-29T00:06:06+00:00",
+   "checked": "2027-01-01T01:57:42+00:00",
    "failed": false,
    "count": 20
   },
   "9750725": {
-   "checked": "2026-12-29T00:06:12+00:00",
+   "checked": "2027-01-01T01:57:48+00:00",
    "failed": false,
    "count": 20
   },
   "9750737": {
-   "checked": "2026-12-29T00:06:17+00:00",
+   "checked": "2027-01-01T01:57:54+00:00",
    "failed": false,
    "count": 19
   },
   "9750749": {
-   "checked": "2026-12-29T00:06:23+00:00",
+   "checked": "2027-01-01T01:58:00+00:00",
    "failed": false,
    "count": 19
   },
   "9768368": {
-   "checked": "2026-12-29T00:06:29+00:00",
+   "checked": "2027-01-01T01:58:05+00:00",
    "failed": false,
    "count": 20
   },
   "9768370": {
-   "checked": "2026-12-29T00:06:35+00:00",
+   "checked": "2027-01-01T01:58:11+00:00",
    "failed": false,
    "count": 20
   },
   "9768382": {
-   "checked": "2026-12-29T00:06:42+00:00",
+   "checked": "2027-01-01T01:58:17+00:00",
    "failed": false,
    "count": 20
   },
   "9768394": {
-   "checked": "2026-12-29T00:06:47+00:00",
+   "checked": "2027-01-01T01:58:23+00:00",
    "failed": false,
    "count": 20
   },
   "9768526": {
-   "checked": "2026-12-29T00:06:53+00:00",
+   "checked": "2027-01-01T01:58:29+00:00",
    "failed": false,
    "count": 20
   },
   "9958303": {
-   "checked": "2026-12-29T00:07:05+00:00",
+   "checked": "2027-01-01T01:58:40+00:00",
    "failed": false,
    "count": 4
   },
   "jp/-1": {
-   "checked": "2026-12-29T02:22:17+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:58:47+00:00",
+   "failed": true,
    "count": 0
   },
   "jp/0": {
-   "checked": "2026-12-29T02:22:20+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:58:48+00:00",
+   "failed": true,
    "count": 0
   },
   "jp/1": {
-   "checked": "2026-12-29T02:22:21+00:00",
-   "failed": false,
+   "checked": "2027-01-01T01:58:50+00:00",
+   "failed": true,
    "count": 0
   },
   "9629598": {
-   "checked": "2026-12-29T00:05:14+00:00",
+   "checked": "2027-01-01T01:56:49+00:00",
    "failed": false,
    "count": 3
   },
   "9637507": {
-   "checked": "2026-12-29T00:05:19+00:00",
+   "checked": "2027-01-01T01:56:55+00:00",
    "failed": false,
    "count": 13
   },
   "9655456": {
-   "checked": "2026-12-29T00:05:25+00:00",
+   "checked": "2027-01-01T01:57:01+00:00",
    "failed": false,
    "count": 9
   },
   "9958298": {
-   "checked": "2026-12-29T00:06:59+00:00",
+   "checked": "2027-01-01T01:58:35+00:00",
    "failed": false,
    "count": 1
   }

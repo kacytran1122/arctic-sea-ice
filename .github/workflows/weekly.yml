@@ -6,6 +6,11 @@ on:
     - cron: "17 3 * * *"
     - cron: "17 9,15,21 * * *"
   workflow_dispatch:
+    inputs:
+      publish_only:
+        description: Publish the latest committed data without refreshing feeds
+        type: boolean
+        default: false
 
 concurrency:
   group: weekly
@@ -16,6 +21,7 @@ permissions:
 
 jobs:
   data:
+    if: github.event_name != 'workflow_dispatch' || !inputs.publish_only
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -52,49 +58,36 @@ jobs:
       - name: Save any forecast that is due
         run: uv run --no-dev seaice forecast
       - run: uv run --no-dev python -m seaice.monitor --record
+      - name: Validate and save the Arctic snapshot
+        run: |
+          uv run --no-dev seaice site
+          cp web/public/data/{arctic,lab}.json data/published/
       - name: Commit the new data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ims-route.json data/daily.csv data/maps.json data/planning data/observatory forecasts
+          git add data/published data/ims-route.json data/daily.csv data/maps.json data/planning forecasts
+          git add data/observatory ':!data/observatory/gaspulse.json'
           if git diff --cached --quiet; then
             echo "nothing new"
             exit 0
           fi
           git commit -m "data: update Arctic observations and archive outlook"
-          git pull --rebase
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
 
-  # A separate job, so that the web packages never run with permission to change the repo.
   page:
     needs: data
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      CAN_DEPLOY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: main # the commit the first job just made
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
-      - run: uv sync --locked --no-dev
-      - run: uv run --no-dev seaice site
-      - run: npm --prefix web ci
-      - run: npm --prefix web run build
-      - name: Put the page online
-        if: env.CAN_DEPLOY == 'true'
-        run: web/node_modules/.bin/wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - name: Require deployment credentials
-        if: env.CAN_DEPLOY != 'true'
-        run: |
-          echo "::error::Missing Cloudflare token or account ID. Check Actions secrets."
-          exit 1
-      - name: Check public page after publishing
-        run: uv run --no-dev python -m seaice.monitor --after-update
+    if: >-
+      always() && !cancelled() && (needs.data.result == 'success' ||
+      (github.event_name == 'workflow_dispatch' && inputs.publish_only))
+    uses: ./.github/workflows/publish.yml
+    with:
+      gas: false
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

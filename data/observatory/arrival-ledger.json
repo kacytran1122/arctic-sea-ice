@@ -9,10 +9,11 @@
    "imo": "9981439",
    "eta": "2026-12-29T04:58",
    "actual": null,
-   "berth": null,
+   "berth": "2026-12-29T07:45",
    "seen": "2026-12-28T10:52:48+00:00",
    "status": "waiting",
-   "changes": []
+   "changes": [],
+   "berthSeen": "2026-12-29T10:53:52+00:00"
   },
   {
    "key": "FR-45679",
@@ -22,11 +23,14 @@
    "link": "/show/448?elt=45679&k=4cc5d85aff78f897d2a71add08b47e0bd84979b4345e6e111c2741f38e842fcd",
    "imo": "9953262",
    "eta": "2026-12-31T06:00",
-   "actual": null,
-   "berth": null,
+   "actual": "2026-12-31T04:49",
+   "berth": "2026-12-31T07:50",
    "seen": "2026-12-28T10:52:48+00:00",
-   "status": "waiting",
-   "changes": []
+   "status": "arrived",
+   "changes": [],
+   "actualSeen": "2026-12-31T10:46:36+00:00",
+   "minutes": -71,
+   "berthSeen": "2026-12-31T10:46:36+00:00"
   },
   {
    "key": "FR-45680",
@@ -51,7 +55,12 @@
    "actual": null,
    "seen": "2026-12-28T10:53:20+00:00",
    "status": "waiting",
-   "changes": []
+   "changes": [
+    {
+     "seen": "2026-12-29T17:15:25+00:00",
+     "eta": "2027-01-02T16:00"
+    }
+   ]
   },
   {
    "key": "UK-NEW APEX-114949-South Hook",
@@ -62,7 +71,20 @@
    "actual": null,
    "seen": "2026-12-28T10:53:20+00:00",
    "status": "waiting",
-   "changes": []
+   "changes": [
+    {
+     "seen": "2026-12-29T17:15:25+00:00",
+     "eta": "2027-01-01T00:01"
+    },
+    {
+     "seen": "2027-01-01T01:54:52+00:00",
+     "eta": "2027-01-01T08:01"
+    },
+    {
+     "seen": "2027-01-01T10:59:19+00:00",
+     "eta": "2027-01-01T20:01"
+    }
+   ]
   },
   {
    "key": "UK-CELSIUS GRANADA-119063-South Hook",
@@ -70,10 +92,33 @@
    "name": "CELSIUS GRANADA",
    "origin": "Gibraltar, Gibraltar",
    "eta": "2027-01-03T00:01",
-   "actual": null,
+   "actual": "2026-12-31T21:45",
    "seen": "2026-12-28T10:53:20+00:00",
-   "status": "waiting",
-   "changes": []
+   "status": "arrived",
+   "changes": [
+    {
+     "seen": "2026-12-29T17:15:25+00:00",
+     "eta": "2026-12-30T10:00"
+    },
+    {
+     "seen": "2026-12-30T16:59:53+00:00",
+     "eta": "2026-12-30T20:30"
+    },
+    {
+     "seen": "2026-12-31T01:43:16+00:00",
+     "eta": "2026-12-31T08:01"
+    },
+    {
+     "seen": "2026-12-31T10:46:37+00:00",
+     "eta": "2026-12-31T20:01"
+    },
+    {
+     "seen": "2026-12-31T17:11:13+00:00",
+     "eta": "2026-12-31T19:30"
+    }
+   ],
+   "actualSeen": "2027-01-01T01:54:52+00:00",
+   "minutes": -3016
   },
   {
    "key": "UK-LNG SOKOTO-114354-Dragon",
@@ -85,16 +130,59 @@
    "seen": "2026-12-28T10:53:20+00:00",
    "status": "waiting",
    "changes": []
+  },
+  {
+   "key": "UK-MARVEL SWALLOW-115625-Dragon",
+   "port": "UK",
+   "name": "MARVEL SWALLOW",
+   "origin": "Plaquemine, United States of America",
+   "eta": "2027-01-01T00:01",
+   "actual": null,
+   "seen": "2026-12-29T17:15:25+00:00",
+   "status": "waiting",
+   "changes": [
+    {
+     "seen": "2026-12-31T17:11:13+00:00",
+     "eta": "2026-12-31T23:59"
+    },
+    {
+     "seen": "2027-01-01T01:54:52+00:00",
+     "eta": "2027-01-01T08:45"
+    },
+    {
+     "seen": "2027-01-01T10:59:19+00:00",
+     "eta": "2027-01-01T15:30"
+    }
+   ]
+  },
+  {
+   "key": "FR-45693",
+   "port": "FR",
+   "name": "SAINT BARBARA",
+   "origin": "Plaquemine",
+   "link": "/show/448?elt=45693&k=9fc632e4fe509dcbce0da1a6dc0785286632a3aef4567e163572387cca9d21c3",
+   "imo": "9946386",
+   "eta": "2027-01-07T00:01",
+   "actual": null,
+   "berth": null,
+   "seen": "2026-12-31T01:43:14+00:00",
+   "status": "waiting",
+   "changes": [
+    {
+     "seen": "2026-12-31T17:11:11+00:00",
+     "eta": "2027-01-06T10:00"
+    }
+   ]
   }
  ],
  "sources": {
   "FR": {
-   "checked": "2026-12-29T02:20:20+00:00",
+   "checked": "2027-01-01T10:59:17+00:00",
    "failed": false
   },
   "UK": {
    "failed": false,
-   "checked": "2026-12-29T02:20:22+00:00"
+   "checked": "2027-01-01T10:59:19+00:00"
   }
  }
 }

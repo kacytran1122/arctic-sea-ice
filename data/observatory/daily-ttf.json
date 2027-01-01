@@ -1,5 +1,5 @@
 {
- "blocked": 0,
+ "blocked": 3,
  "calls": {
   "2026-12-28": {
    "anchor": "8d47c6cbbd52c935a5517a92cb720500b4ada2ab66ceb4e858228acd821f3740",
@@ -27,12 +27,102 @@
     }
    },
    "issued": "2026-12-29T02:18:17.326558+00:00"
+  },
+  "2026-12-29": {
+   "anchor": "2743ab5f63c0d62191302bd4731bf8bf215384190a8d1776502ce8ba9919d006",
+   "chart": "2026-12-22",
+   "directions": {
+    "1": {
+     "base": false,
+     "ice": false,
+     "n": 2309
+    },
+    "14": {
+     "base": false,
+     "ice": false,
+     "n": 2296
+    },
+    "3": {
+     "base": false,
+     "ice": false,
+     "n": 2307
+    },
+    "7": {
+     "base": false,
+     "ice": false,
+     "n": 2303
+    }
+   },
+   "issued": "2026-12-30T10:49:22.867707+00:00"
+  },
+  "2026-12-30": {
+   "anchor": "2510c82837c4e846c8694e8284cd35725ce15562fa1d7c72bd78eda040b5b74a",
+   "chart": "2026-12-23",
+   "directions": {
+    "1": {
+     "base": true,
+     "ice": true,
+     "n": 2310
+    },
+    "14": {
+     "base": false,
+     "ice": false,
+     "n": 2297
+    },
+    "3": {
+     "base": false,
+     "ice": false,
+     "n": 2308
+    },
+    "7": {
+     "base": false,
+     "ice": false,
+     "n": 2304
+    }
+   },
+   "issued": "2026-12-31T01:47:15.753022+00:00"
+  },
+  "2026-12-31": {
+   "anchor": "8eb87796a2a67a5d31441be01bafaac7b88bf6eb2f50d5d120f366dfc2ae72b0",
+   "chart": "2026-12-24",
+   "directions": {
+    "1": {
+     "base": false,
+     "ice": false,
+     "n": 2311
+    },
+    "14": {
+     "base": false,
+     "ice": false,
+     "n": 2298
+    },
+    "3": {
+     "base": false,
+     "ice": false,
+     "n": 2309
+    },
+    "7": {
+     "base": false,
+     "ice": false,
+     "n": 2305
+    }
+   },
+   "issued": "2027-01-01T01:58:57.872570+00:00"
   }
  },
- "checked": "2026-12-29T02:22:37.591931+00:00",
- "close": "2026-12-28",
+ "checked": "2027-01-01T11:07:59.895055+00:00",
+ "close": "2026-12-31",
  "failed": false,
  "scores": {
-  "2026-12-28": {}
+  "2026-12-28": {},
+  "2026-12-29": {
+   "1": {
+    "actual": false,
+    "checked": "2026-12-31T01:47:15.753022+00:00",
+    "end": "2026-12-30"
+   }
+  },
+  "2026-12-30": {},
+  "2026-12-31": {}
  }
 }
