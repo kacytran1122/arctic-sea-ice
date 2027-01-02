@@ -5,6 +5,8 @@ import checks from "../../data/observatory/route-status.json";
 import outcomes from "../../data/observatory/route-results.json";
 import original from "../data/dated-ttf.json";
 import expanded from "../data/extended-ttf.json";
+import { accuracyTable } from "./accuracyTable";
+import { answer } from "./viewHead";
 import "./dated.css";
 
 const name = (d: string) =>
@@ -56,7 +58,7 @@ function live() {
   const scored = log.filter((c) => settled[c.target]);
   const hits = (key: "ice" | "base") => scored.filter((c) => c[key] === settled[c.target]!.actual).length;
   return `<div class="rt-live"><div><strong>${name(current.target)} · Locked</strong><a href="#spread">Daily spread</a></div>
- <div><span>Without ice</span><b>${dir(current.base)}</b><span>Route ice</span><b>${dir(current.ice)}</b></div>
+ <div><span>Without ice</span><b>${dir(current.base)}</b><span>With ice</span><b>${dir(current.ice)}</b></div>
  <small>Saved ${date(current.issued.slice(0, 10)).slice(0, -5)} · ${checks.failed ? "Check failed" : checks.review ? "GME report needs review" : "GME checked " + date(checks.checked.slice(0, 10))}</small>
  <small>${scored.length ? `Live hits · ${hits("base")}/${scored.length} baseline · ${hits("ice")}/${scored.length} route` : "Awaiting published monthly averages"}</small></div>`;
 }
@@ -66,13 +68,23 @@ export function showDated(root: HTMLElement, mode = 0) {
   const nsr = mode < 2;
   const label = (r: Row) => (mode === 1 && !r.gap ? (r.ice === r.actual ? "Correct" : "Missed") : impact(r));
   const legend = mode === 1 ? ["Correct", "Missed", "Pending"] : ["Helped", "Hurt", "Same", "Gap"];
-  const pct = (n: number) => ((100 * n) / result.n).toFixed(1) + "%";
   const file = ["route", "route-2026", "extended", "dated"][mode];
   const method = nsr ? "route-ttf" : mode === 2 ? "ttf-gap-audit" : "dated-ttf";
-  root.innerHTML = `<div class="dt-switch"><p class="dt-answer">${["One extra correct call. No clear edge.", result.wins + result.losses === 0 ? "Both models made the same calls." : "Route ice vs. the baseline.", "Four fewer correct calls.", "Six fewer correct calls."][mode]}</p>
- <div role="group" aria-label="Replay">${["Route", "2026", "Arctic", "Original"].map((v, i) => `<button aria-pressed="${i === mode}">${v}</button>`).join("")}</div></div>
- <div class="dt-scores">${(["base", "ice"] as const).map((key, i) => `<div><span>${i ? (nsr ? "With route ice" : "Arctic-wide ice") : "Without ice"}</span><strong>${pct(result[key])}</strong><span>${result[key]} / ${result.n} correct</span><div><i style="width:${pct(result[key])}"></i></div></div>`).join("")}</div>
- <div class="dt-tools"><h3>${mode === 1 ? "2026 replay" : "2015–2025"}</h3><span>${mode === 1 ? "Northern Sea Route" : nsr ? "Northern Sea Route · mid-month ice" : "Arctic-wide · monthly mean"}</span></div>
+  const findings = [
+    "One extra correct call. No clear edge.",
+    result.wins + result.losses === 0 ? "Both models made the same calls." : "Route ice vs. the baseline.",
+    "Four fewer correct calls.",
+    "Six fewer correct calls.",
+  ];
+  const place = nsr ? (mode === 0 ? "Northern Sea Route, mid-month ice" : "Northern Sea Route") : "Arctic-wide, monthly mean";
+  root.innerHTML = `<div class="view-head">${answer({
+    verdict: findings[mode]!,
+    note: `${place}. With ice, ${result.ice} of ${result.n} calls were right. Without it, ${result.base}.`,
+  })}</div>
+ <section class="ac-block" aria-labelledby="dt-title"><div class="block-head"><h3 id="dt-title">Share of calls that were right</h3>
+ <div class="switch dt-switch" role="group" aria-label="Replay">${["Route", "2026", "Arctic", "Original"].map((v, i) => `<button type="button" aria-pressed="${i === mode}">${v}</button>`).join("")}</div></div>
+ ${accuracyTable("dt-title", [{ label: "Next month", n: result.n, base: result.base, ice: result.ice, p: mode === 1 ? null : result.p }])}</section>
+ <div class="block-head dt-months"><h3>${mode === 1 ? "Every month of the 2026 replay" : "Every month, 2015–2025"}</h3></div>
  <div class="dt-layout">
  <div>
  <div class="dt-grid"><span></span>${"JFMAMJJASOND"

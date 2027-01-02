@@ -1,13 +1,5 @@
-:root {
-  --ink: #102f38;
-  --ink-soft: #52676e;
-  --line: #cedad9;
-  --leaf: #00685f;
-  --sea: #00685f;
-  --mist: #eef5f3;
-}
 body {
-  background: #fafbf9;
+  background: var(--surface);
   color: var(--ink);
   font-family: "Encode Sans Variable", system-ui, sans-serif;
 }
@@ -21,45 +13,11 @@ header .mast {
   min-height: 66px;
 }
 .mast h1 {
-  font-size: 19px;
+  font-size:var(--t-l);
   letter-spacing: -0.045em;
-}
-.mast a {
-  position: absolute;
-  right: 0;
-  font-size: 12px;
 }
 header .wrap {
   position: relative;
-}
-nav.links {
-  margin-right: 150px;
-  border: 0;
-  gap: 24px;
-}
-nav.links a,
-nav.links summary {
-  font-size: 14px;
-  min-height: 66px;
-}
-#lab .picker {
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 0;
-  background: none;
-}
-#lab .picker button {
-  border-radius: 3px;
-  box-shadow: none;
-  color: var(--ink-soft);
-}
-#lab .picker button[aria-pressed="true"] {
-  color: white;
-  background: var(--ink);
-}
-#lab .labhead h2 {
-  font-size: 26px;
-  font-weight: 620;
 }
 #lab .labhead {
   margin: 0 0 22px;
@@ -80,13 +38,13 @@ nav.links summary {
   align-items: center;
   color: var(--ink);
   font-weight: 550;
-  font-size: 14px;
+  font-size:var(--t-m);
   padding: 14px 2px;
 }
 #lab [data-view="ports"] > details > summary:after {
   content: "+";
   color: var(--sea);
-  font: 20px/1 system-ui;
+  font: var(--t-l)/1 var(--sans);
 }
 #lab [data-view="ports"] > details[open] > summary:after {
   content: "−";
@@ -107,22 +65,8 @@ nav.links summary {
   header .wrap {
     display: block;
   }
-  .mast a {
-    position: static;
-  }
-  nav.links {
-    margin: 0;
-    border-top: 1px solid var(--line);
-    gap: 18px;
-  }
-  nav.links a,
-  nav.links summary {
-    min-height: 42px;
-    font-size: 13px;
-  }
 }
-#lab .delivery-line,
-.reference-test {
+#lab .delivery-line {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
   align-items: center;
@@ -130,63 +74,51 @@ nav.links summary {
   padding: 21px 24px;
 }
 #lab .delivery-line {
-  color: white;
-  background: #10333c;
+  border-radius: var(--radius);
+  background: var(--wash);
   grid-template-columns: 1fr auto auto;
 }
-#lab .delivery-line h3,
-#lab .reference-test h3 {
+#lab .delivery-line h3 {
   margin: 4px 0;
-  font-size: 21px;
+  font-size:var(--t-l);
   font-weight: 550;
   line-height: 1.25;
 }
-#lab .delivery-line h3 {
-  color: white;
-}
 #lab .delivery-line span {
-  color: #a7e7db;
-  text-transform: uppercase;
-  font:
-    600 11px ui-monospace,
-    monospace;
-  letter-spacing: 0.085em;
+  color: var(--ink-soft);
+  font-size: var(--t-s);
 }
 .delivery-line > div + div {
-  font-size: 13px;
+  font-size:var(--t-s);
   display: flex;
   gap: 9px;
   align-items: center;
-  border-left: 1px solid #ffffff38;
+  border-left: 1px solid var(--season-light);
   padding-left: 25px;
 }
 #lab .delivery-line strong {
-  color: white;
-  font-size: 31px;
+  color: var(--ink);
+  font-size:var(--t-xl);
   line-height: 1;
   font-weight: 540;
 }
 #lab .delivery-line > div:nth-child(2) strong {
-  color: #ffb378;
+  color: var(--miss);
 }
 .delivery-notes {
-  font-size: 13px;
+  font-size:var(--t-s);
   padding: 12px 0 18px;
-}
-.reference-test {
-  border-bottom: 1px solid var(--line);
-  background: #fff;
 }
 #lab .expedition {
   display: grid;
   grid-template-columns: 1.48fr 1fr;
-  background: white;
+  background: var(--panel);
   border: 1px solid var(--line);
   align-items: start;
 }
 .sea-chart {
   position: relative;
-  background: #102e42;
+  background: var(--deep);
 }
 .sea-chart img {
   display: block;
@@ -198,79 +130,75 @@ nav.links summary {
   right: 14px;
   bottom: 10px;
   font:
-    11px ui-monospace,
-    monospace;
-  color: #ccdeea;
+    var(--t-xs) var(--sans);
+  color: var(--on-deep-soft);
 }
 .port-track {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: #0b2433;
+  background: var(--deep);
 }
 .port-track a {
   display: block;
   font-weight: 600;
-  color: white;
-  font-size: 14px;
+  color: var(--on-deep);
+  font-size:var(--t-m);
   text-decoration: none;
   padding: 13px 16px;
-  border-right: 1px solid #264251;
+  border-right: 1px solid var(--deep-line);
 }
 .port-track a:hover,
 .port-track a:focus-visible {
-  background: #245067;
+  background: var(--ice);
 }
 .port-track span {
   display: block;
   font:
-    12px/1.8 ui-monospace,
-    monospace;
-  color: #acc9d9;
+    var(--t-xs)/1.8 var(--sans);
+  color: var(--on-deep-soft);
 }
 .dispatch {
   padding: clamp(18px, 2.4vw, 32px);
 }
 .kicker {
   font:
-    600 11px/1.5 ui-monospace,
-    monospace;
+    600 var(--t-xs)/1.5 var(--sans);
   text-transform: uppercase;
   letter-spacing: 0.095em;
-  color: #44646e;
+  color: var(--ink-soft);
 }
 #lab .dispatch h3 {
   font:
-    normal clamp(26px, 2.75vw, 36px)/1.1 Georgia,
-    serif;
+    650 var(--t-xxl)/1.1 var(--sans);
   letter-spacing: -0.04em;
   margin: 19px 0 14px;
-  color: #102e42;
+  color: var(--ink);
 }
 #lab .dispatch p,
 #lab .old-study p,
 #lab .register p {
-  color: #445966;
-  font-size: 15px;
+  color: var(--ink-soft);
+  font-size:var(--t-m);
   line-height: 1.55;
   margin: 0;
 }
 #lab .dispatch p strong {
-  color: #a14418;
+  color: var(--miss);
 }
 .distance {
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 .gauge {
-  background: #ebefef;
+  background: var(--wash);
   position: relative;
 }
 .gauge span {
   display: block;
-  background: #116862;
-  color: white;
+  background: var(--ice);
+  color: var(--on-deep);
   padding: 6px 10px;
-  font-size: 14px;
+  font-size:var(--t-m);
   text-align: right;
   font-weight: 640;
 }
@@ -278,10 +206,10 @@ nav.links summary {
   position: absolute;
   top: -4px;
   bottom: -4px;
-  border-left: 2px solid #203e52;
+  border-left: 2px solid var(--ink);
 }
 .gauge .cut {
-  border-color: #b6511c;
+  border-color: var(--miss);
   border-left-style: dashed;
 }
 .gauge-notes {
@@ -290,23 +218,23 @@ nav.links summary {
   gap: 6px 12px;
   justify-content: space-between;
   margin-top: 13px;
-  font-size: 12px;
+  font-size:var(--t-xs);
 }
 .gauge-notes span:before {
   content: "";
-  border-left: 2px solid #203e52;
+  border-left: 2px solid var(--ink);
   margin-right: 6px;
 }
 .gauge-notes span + span:before {
-  border-left: 2px dashed #b6511c;
+  border-left: 2px dashed var(--miss);
 }
 #lab .dispatch summary {
-  font-size: 14px;
+  font-size:var(--t-m);
   padding-bottom: 0;
   color: var(--leaf);
 }
 #lab .dispatch details p {
-  font-size: 13px;
+  font-size:var(--t-s);
   margin: 10px 0;
 }
 .rates > div > div {
@@ -316,11 +244,11 @@ nav.links summary {
 }
 .rates em {
   height: 17px;
-  background: #d7e1e0;
+  background: var(--line);
   flex: 1;
 }
 .rates .ink {
-  background: #116862;
+  background: var(--ice);
 }
 .old-study {
   display: grid;
@@ -332,15 +260,14 @@ nav.links summary {
 }
 #lab .old-study h3 {
   font:
-    normal 23px/1.2 Georgia,
-    serif;
+    650 var(--t-l)/1.2 var(--sans);
   letter-spacing: -0.025em;
   margin: 6px 0;
 }
 .rates > div {
   display: grid;
   grid-template-columns: 86px 1fr 50px;
-  font-size: 13px;
+  font-size:var(--t-s);
   align-items: center;
   gap: 10px;
   margin: 14px 0;
@@ -352,7 +279,7 @@ nav.links summary {
   gap: 2px;
 }
 .rates > div + div .ink {
-  background: #b85c28;
+  background: var(--miss);
 }
 .filter-row {
   display: flex;
@@ -363,11 +290,11 @@ nav.links summary {
 }
 .filter-row input,
 .filter-row select {
-  font: 14px system-ui;
-  background: white;
+  font: var(--t-m) var(--sans);
+  background: var(--panel);
   color: var(--ink);
   padding: 9px 10px;
-  border: 1px solid #93a8ae;
+  border: 1px solid var(--season-light);
   min-width: 0;
   border-radius: 3px;
 }
@@ -383,7 +310,7 @@ nav.links summary {
   display: grid;
   grid-template-columns: 12% 33% 26% auto;
   align-items: center;
-  font-size: 13px;
+  font-size:var(--t-s);
   font-weight: 450;
   color: var(--ink);
   border-top: 1px solid var(--line);
@@ -406,7 +333,7 @@ nav.links summary {
 #lab .register .record summary:hover,
 .record[open],
 .record-head {
-  background: #eff4f4;
+  background: var(--wash);
 }
 .record > div {
   padding: 0 8px 14px;
@@ -440,18 +367,15 @@ nav.links summary {
   #lab .labhead {
     margin-bottom: 14px;
   }
-  #lab .labhead h2 {
-    font-size: 21px;
-  }
   .port-track a {
     padding: 9px;
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
   .port-track span {
-    font: 10px/1.6 system-ui;
+    font: var(--t-xs)/1.6 var(--sans);
   }
   .sea-chart > span {
-    font-size: 9px;
+    font-size:var(--t-xs);
     bottom: 5px;
     right: 6px;
   }
@@ -461,18 +385,15 @@ nav.links summary {
   #lab .labhead {
     margin-bottom: 14px;
   }
-  #lab .labhead h2 {
-    font-size: 21px;
-  }
   .port-track a {
     padding: 9px;
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
   .port-track span {
-    font: 10px/1.6 system-ui;
+    font: var(--t-xs)/1.6 var(--sans);
   }
   .sea-chart > span {
-    font-size: 9px;
+    font-size:var(--t-xs);
     bottom: 5px;
     right: 6px;
   }
@@ -518,38 +439,25 @@ nav.links summary {
     padding: 0;
   }
   #lab .delivery-line strong {
-    font-size: 21px;
+    font-size:var(--t-l);
   }
   header .mast {
     min-height: 54px;
   }
   .mast h1 {
-    font-size: 16px;
-  }
-  .mast a {
-    font-size: 11px;
+    font-size:var(--t-b);
   }
 }
 @media (max-width: 400px) {
   .mast h1 {
-    font-size: 15px;
+    font-size:var(--t-m);
     gap: 4px;
   }
   .mast h1 svg {
     width: 24px;
   }
-  .mast a {
-    font-size: 10px;
-  }
-  nav.links {
-    gap: 12px;
-  }
-  nav.links a,
-  nav.links summary {
-    font-size: 12px;
-  }
   #lab .dispatch p {
-    font-size: 14px;
+    font-size:var(--t-m);
   }
   .port-track a {
     padding: 8px 5px;
@@ -562,14 +470,14 @@ nav.links summary {
   box-shadow: none;
 }
 #lab .port-track a {
-  color: white;
+  color: var(--on-deep);
 }
 #lab .port-track a:hover {
   text-decoration: underline;
 }
 #lab .dispatch h3 {
   text-wrap: balance;
-  font-size: clamp(31px, 3.2vw, 42px);
+  font-size:var(--t-xxl);
 }
 #lab .dispatch details[open] summary {
   padding-bottom: 6px;
@@ -579,39 +487,31 @@ nav.links summary {
 }
 @media (max-width: 740px) {
   #lab .dispatch h3 {
-    font-size: 30px;
+    font-size:var(--t-xl);
   }
   #lab .port-track a {
-    font-size: 13px;
+    font-size:var(--t-s);
   }
   .port-track span {
     white-space: nowrap;
-    font-size: 10px;
+    font-size:var(--t-xs);
   }
   .sea-chart > span {
-    font-size: 8px;
+    font-size:var(--t-xs);
   }
 }
 .pilot {
   display: grid;
   grid-template-columns: 1fr 1.12fr;
   align-items: stretch;
-  background: #fff;
+  background: var(--panel);
   border: 1px solid var(--line);
 }
 .reading {
   padding: clamp(18px, 2vw, 32px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-}
-#lab .reading h3 {
-  font:
-    normal clamp(23px, 2.22vw, 34px)/1.14 Georgia,
-    serif;
-  letter-spacing: -0.037em;
-  margin: 10px 0 16px;
-  color: #0b3040;
+  justify-content: center;
 }
 .comparisons button {
   display: block;
@@ -628,15 +528,11 @@ nav.links summary {
   cursor: pointer;
 }
 .comparisons button:hover {
-  background: #f6faf8;
+  background: var(--surface);
 }
 .comparisons button[aria-pressed="true"] {
-  background: #edf5f3;
-  box-shadow: inset 3px 0 #00685f;
-}
-.comparisons button:focus-visible {
-  outline: 3px solid #2f6586;
-  outline-offset: 1px;
+  background: var(--wash);
+  box-shadow: inset 3px 0 var(--ice);
 }
 .shipname,
 .reading-note,
@@ -646,29 +542,29 @@ nav.links summary {
   justify-content: space-between;
 }
 .shipname {
-  font-size: 15px;
+  font-size:var(--t-m);
   font-weight: 610;
 }
 .reading-note {
-  font-size: 12px;
-  color: #42616b;
+  font-size:var(--t-xs);
+  color: var(--ink-soft);
 }
 #lab .reading-note strong {
-  color: #086458;
+  color: var(--ice);
 }
 #lab .comparisons button[data-error="true"] strong {
-  color: #a23e14;
+  color: var(--miss);
 }
 .ruler {
   display: block;
   position: relative;
   height: 7px;
-  background: #dae5e5;
+  background: var(--line);
   margin: 11px 0;
 }
 #lab .ruler i {
   display: block;
-  background: #13796c;
+  background: var(--ice);
   height: 100%;
 }
 .ruler em {
@@ -676,13 +572,13 @@ nav.links summary {
   width: 2px;
   top: -4px;
   bottom: -4px;
-  background: #082936;
+  background: var(--deep);
 }
 #lab .comparisons button[data-error="true"] .ruler i {
-  background: #bf5725;
+  background: var(--miss);
 }
 #lab .visit-score {
-  font-size: 14px;
+  font-size:var(--t-m);
   padding-top: 16px;
   color: var(--ink-soft);
 }
@@ -692,20 +588,19 @@ nav.links summary {
   font-variant-numeric: tabular-nums;
 }
 .marine {
-  background: #102f3d;
+  background: var(--deep);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 .plot-key {
   padding: 13px 17px;
-  color: white;
+  color: var(--on-deep);
   font:
-    12px ui-monospace,
-    monospace;
+    var(--t-xs) var(--sans);
 }
 .plot-key span {
-  color: #bcd5df;
+  color: var(--on-deep-soft);
 }
 .plot-window {
   position: relative;
@@ -718,10 +613,10 @@ nav.links summary {
 .plot-window svg {
   position: absolute;
   inset: 0;
-  fill: #fff;
-  font: 600 23px system-ui;
+  fill: var(--panel);
+  font: 600 var(--t-l) var(--sans);
   paint-order: stroke;
-  stroke: #12394b;
+  stroke: var(--ink);
   stroke-width: 4;
   stroke-linejoin: round;
 }
@@ -732,27 +627,27 @@ nav.links summary {
   flex: 1;
   display: block;
   padding: 12px;
-  color: white;
-  font-size: 14px;
+  color: var(--on-deep);
+  font-size:var(--t-m);
   font-weight: 590;
   text-decoration: none;
-  border-right: 1px solid #345763;
+  border-right: 1px solid var(--deep-line);
 }
 #lab .visit-dates a:hover,
 #lab .visit-dates a:focus-visible {
-  background: #204d5e;
+  background: var(--deep-line);
   text-decoration: underline;
 }
 #lab .visit-dates small {
   display: block;
-  font-size: 12px;
+  font-size:var(--t-xs);
   font-weight: 410;
-  color: #bad5dd;
+  color: var(--on-deep-soft);
   margin-bottom: 3px;
 }
 .scope {
-  font-size: 14px;
-  background: #e9f0ef;
+  font-size:var(--t-m);
+  background: var(--wash);
   padding: 13px 17px;
   line-height: 1.5;
 }
@@ -766,7 +661,7 @@ nav.links summary {
 }
 #lab .ais-calendar b {
   font-weight: 450;
-  color: #45616a;
+  color: var(--ink-soft);
   margin-left: 5px;
 }
 .months {
@@ -774,8 +669,7 @@ nav.links summary {
   gap: 10px;
   flex: 1;
   font:
-    12px ui-monospace,
-    monospace;
+    var(--t-xs) var(--sans);
 }
 .months > span {
   flex: 1;
@@ -789,14 +683,14 @@ nav.links summary {
   display: block;
   flex: 1;
   height: 10px;
-  background: #cbd6da;
+  background: var(--line);
 }
 #lab .hatch .read {
-  background: #00685f;
+  background: var(--ice);
 }
 #lab .ais-calendar p,
 #lab .visit-notes p {
-  font-size: 14px;
+  font-size:var(--t-m);
   margin: 0 0 14px;
   max-width: 70ch;
   line-height: 1.55;
@@ -823,11 +717,11 @@ nav.links summary {
     width: 100%;
   }
   #lab .visit-dates a {
-    font-size: 12px;
+    font-size:var(--t-xs);
     padding: 12px 6px;
   }
   #lab .visit-dates small {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
 }
 @media (max-width: 740px) {
@@ -835,14 +729,8 @@ nav.links summary {
     grid-template-columns: 1fr;
   }
   .plot-key {
-    font-size: 11px;
+    font-size:var(--t-xs);
     padding: 12px 9px;
-  }
-  #lab .reading h3 {
-    font-size: clamp(22px, 6.1vw, 29px);
-  }
-  .reading .kicker {
-    font-size: 10px;
   }
   #lab .ais-calendar summary {
     display: grid;
@@ -861,16 +749,16 @@ nav.links summary {
     height: 6px;
   }
   #lab .visit-dates a {
-    font-size: 11.5px;
+    font-size:var(--t-xs);
   }
   .shipname {
-    font-size: 14px;
+    font-size:var(--t-m);
   }
   .reading-note {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   #lab .visit-score {
-    font-size: 13px;
+    font-size:var(--t-s);
   }
 }
 
@@ -880,14 +768,11 @@ nav.links summary {
 #lab [data-view="ports"] > .ais-calendar > summary {
   gap: 18px;
 }
-#lab .reading .kicker {
-  letter-spacing: 0.06em;
-}
 #lab .pilot {
   margin: 0;
 }
 #lab .shipname b {
-  font-size: 17px;
+  font-size:var(--t-b);
 }
 #lab .reading {
   gap: 0;
@@ -902,14 +787,11 @@ nav.links summary {
     display: grid;
     gap: 8px;
   }
-  #lab .reading .kicker {
-    letter-spacing: 0.03em;
-  }
 }
 .legend26 {
   display: grid;
   gap: 5px;
-  font-size: 13px;
+  font-size:var(--t-s);
 }
 .legend26 span:before {
   content: "";
@@ -917,10 +799,10 @@ nav.links summary {
   width: 9px;
   height: 9px;
   margin-right: 7px;
-  background: #00685f;
+  background: var(--ice);
 }
 .legend26 span + span:before {
-  background: #41679a;
+  background: var(--season);
 }
 .satline {
   display: flex;
@@ -928,19 +810,19 @@ nav.links summary {
   margin-top: 4px;
 }
 #lab .satline i {
-  background: #d1dadd;
+  background: var(--line);
   height: 10px;
   flex: 1;
 }
 #lab .satline .seen {
-  background: #41679a;
+  background: var(--season);
 }
 @media (max-width: 740px) {
   .legend26 {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   .satline {
     gap: 0;

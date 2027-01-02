@@ -14,12 +14,12 @@
   align-items: center;
   text-align: right;
   color: var(--ink);
-  font: 14px system-ui;
+  font: var(--t-m) var(--sans);
   width: 100%;
   border: none;
   border-radius: 0;
   padding: 0 5px;
-  background: white;
+  background: var(--panel);
 }
 #lab #imp .ir > :first-child {
   text-align: left;
@@ -30,33 +30,33 @@
   cursor: pointer;
 }
 #lab #imp button.ir:is(:hover, [aria-pressed="true"]) {
-  background: #eff5ef;
-  box-shadow: inset 3px 0 #276848;
+  background: var(--wash);
+  box-shadow: inset 3px 0 var(--ice);
 }
 #lab #imp button.ir span:nth-child(4) {
-  color: #156688;
+  color: var(--ice);
   font-weight: 600;
 }
 #imp .ir-bars i {
   display: block;
   height: 6px;
-  background: #94a59e;
+  background: var(--season-light);
 }
 #imp .ir-bars i + i {
-  background: #196c91;
+  background: var(--ice);
   margin-top: 3px;
 }
 #lab #imp .ih {
   padding-bottom: 5px;
 }
 #lab #imp .im {
-  color: #9b4213;
+  color: var(--miss);
 }
 #imp .ip {
-  color: #286442;
+  color: var(--ice);
 }
 #lab #imp small {
-  font-size: 12px;
+  font-size:var(--t-xs);
 }
 #lab #imp .i-cells {
   display: grid;
@@ -67,7 +67,7 @@
 #lab #imp .i-cells button {
   border-radius: 3px;
   border: none;
-  font: 13px system-ui;
+  font: var(--t-s) var(--sans);
   height: 24px;
   min-height: 0;
   min-width: 0;
@@ -75,18 +75,18 @@
   cursor: pointer;
 }
 #lab #imp .i-hit {
-  background: #286442;
-  color: white;
+  background: var(--ice);
+  color: var(--on-deep);
 }
 #lab #imp .i-miss {
-  background: #fae8db;
-  color: #943f10;
+  background: var(--miss-wash);
+  color: var(--miss);
 }
 #imp .i-cells button:is(:hover, [aria-pressed="true"]) {
-  outline: 2px solid #173943;
+  outline: 2px solid var(--ink);
 }
 #i-read {
-  font-size: 13px;
+  font-size:var(--t-s);
   border-top: 1px solid var(--line);
   padding-top: 6px;
   margin-top: 6px;
@@ -110,11 +110,11 @@
 @media (max-width: 500px) {
   #lab #imp .ir {
     grid-template-columns: 92px 1fr 41px 41px 39px;
-    font-size: 12px;
+    font-size:var(--t-xs);
     gap: 3px;
   }
   #lab #imp .ih small {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   #lab #imp button.ir {
     min-height: 36px;
@@ -135,7 +135,7 @@
   grid-template-columns: 20% 40% 40%;
   width: 100%;
   padding: 6px 8px;
-  font: 14px system-ui;
+  font: var(--t-m) var(--sans);
   color: var(--ink);
   text-align: left;
   align-items: center;
@@ -143,12 +143,12 @@
   border: none;
 }
 #lab #replay div.voyage-pair {
-  font-size: 12px;
-  color: #516673;
+  font-size:var(--t-xs);
+  color: var(--ink-soft);
 }
 #lab #replay button[aria-pressed="true"] {
-  background: #edf5fa;
-  box-shadow: inset 3px 0 #28669c;
+  background: var(--wash);
+  box-shadow: inset 3px 0 var(--ice);
 }
 #replay .voyage-pair > span {
   display: flex;
@@ -157,16 +157,16 @@
 }
 #replay .voyage-meter {
   height: 9px;
-  background: #dce4e9;
+  background: var(--line);
   width: 70%;
 }
 #replay .voyage-meter i {
   display: block;
-  background: #236c9c;
+  background: var(--ice);
   height: 100%;
 }
 #replay .voyage-pair > span:last-child i {
-  background: #b55a26;
+  background: var(--hatch);
 }
 #lab #replay details {
   margin: 4px 0;
@@ -177,7 +177,7 @@
 }
 @media (max-width: 540px) {
   #lab #replay .voyage-pair {
-    font-size: 12px;
+    font-size:var(--t-xs);
     padding: 6px 4px;
     grid-template-columns: 25% 36% 39%;
   }
@@ -185,6 +185,6 @@
     width: 48%;
   }
   #lab #replay div.voyage-pair {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
 }

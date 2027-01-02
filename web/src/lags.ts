@@ -1,4 +1,5 @@
 import data from "../data/yamal-lags.json";
+import { viewHead } from "./viewHead";
 import "./lags.css";
 
 type Group = keyof typeof data;
@@ -24,10 +25,14 @@ function plot(group: Group, key: Series, adjusted: boolean) {
    .join("")}</div>`;
 }
 export function lagStudy(root: HTMLElement) {
-  root.innerHTML = `<small>Yamal LNG &nbsp; / &nbsp; 2020–2025</small>
- <h2 id="lag-title">Does Asia-bound LNG tighten EU supply?</h2>
- <div class="lag-lead"><strong>${data.voyages.filter((r) => r.supported).length} of 3</strong><span>No clear evidence of lower imports and higher prices at any lag.</span></div>
- <div class="lag-tools"><div role="group" aria-label="Shipment measure">
+  root.innerHTML = `${viewHead({
+   id: "lag-title",
+   kicker: "Yamal LNG, 2020–2025",
+   question: "Does Asia-bound LNG tighten EU supply?",
+   verdict: `${data.voyages.filter((r) => r.supported).length} of 3 lags support it.`,
+   note: "No clear evidence of lower imports and higher prices at any lag.",
+ })}
+ <div class="lag-tools"><div class="switch" role="group" aria-label="Shipment measure">
  <button type="button" aria-pressed="true">Voyages</button><button type="button" aria-pressed="false">Volume</button></div>
  <label><input type="checkbox" checked> Adjust for six tests</label></div>
  <div class="lag-results" aria-live="polite"></div>

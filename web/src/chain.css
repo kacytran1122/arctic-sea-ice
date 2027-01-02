@@ -1,62 +1,29 @@
 #chain {
   font:
-    15px/1.4 "Encode Sans Variable",
-    system-ui,
-    sans-serif;
+    var(--t-m)/1.4 var(--sans);
   font-variant-numeric: tabular-nums;
-  color: #0e323c;
+  color: var(--ink);
   --rh: 58px;
   --head: 40px;
 }
 #chain small {
   margin: 0;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 650;
-  color: #4c686d;
+  font-size:var(--t-xs);
+  font-weight: 600;
+  color: var(--ink-soft);
 }
-#chain .ch-deck {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 6px 0 24px;
-}
-#chain h2 {
-  font:
-    normal clamp(29px, 3.15vw, 42px)/1.07 Georgia,
-    serif;
-  letter-spacing: -0.036em;
-  margin: 9px 0 12px;
-  text-wrap: balance;
-}
-#chain p {
+#chain p:not([class]),
+#chain .ch-note {
   margin: 0;
-  color: #3e585e;
-  font-size: 15px;
-  max-width: 66ch;
-}
-.ch-total {
-  flex: none;
-  color: #43616a;
-  font-size: 13px;
-  border-left: 1px solid #c7d5d4;
-  padding-left: 28px;
-}
-.ch-total strong {
-  display: block;
-  color: #103640;
-  font:
-    normal 40px Georgia,
-    serif;
-  letter-spacing: -0.03em;
+  color: var(--ink-soft);
+  font-size: var(--t-m);
+  max-width: 74ch;
 }
 .ch-layout {
   display: grid;
   grid-template-columns: 1.9fr 1fr;
   gap: 34px;
-  border-top: 1px solid #a8bcbf;
+  border-top: 1px solid var(--season-light);
   padding-top: 20px;
 }
 .ch-grid {
@@ -74,14 +41,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid #d7e3e1;
+  border-bottom: 1px solid var(--line);
 }
 #chain .ch-labels > * {
   align-items: flex-start;
 }
 .ch-labels span {
-  color: #4a6469;
-  font-size: 12px;
+  color: var(--ink-soft);
+  font-size:var(--t-xs);
 }
 #chain b {
   font-weight: 580;
@@ -100,17 +67,16 @@
   min-width: 0;
 }
 #chain .ch-grid button:hover {
-  background: #eaf1f0;
+  background: var(--wash);
 }
 #chain .ch-grid button[aria-pressed="true"] {
-  background: #dfedeb;
+  background: var(--wash);
 }
 #chain .ch-grid button[aria-pressed="true"] b {
-  color: white;
-  background: #103943;
+  color: var(--on-deep);
+  background: var(--ice);
 }
 #chain .ch-grid button:focus-visible {
-  outline: 3px solid #ae581c;
   z-index: 1;
 }
 .ch-grid button b:before {
@@ -118,7 +84,7 @@
 }
 #chain .ch-grid button b {
   flex-direction: row;
-  font-size: 13px;
+  font-size:var(--t-s);
 }
 .ch-grid i,
 .ch-key i {
@@ -127,25 +93,25 @@
   height: 18px;
 }
 .ch-s0 {
-  background: #00786c;
+  background: var(--ice);
   border-radius: 50%;
 }
 .ch-s1 {
-  background: repeating-linear-gradient(135deg, #ac451f 0 2px, transparent 2px 4px);
-  border: 1px solid #ac451f;
+  background: repeating-linear-gradient(135deg, var(--miss) 0 2px, transparent 2px 4px);
+  border: 1px solid var(--miss);
 }
 #chain .ch-s2 {
   height: 2px;
   width: 11px;
-  background: #90a5a7;
+  background: var(--season);
 }
 .ch-key,
 .ch-key span {
   display: flex;
   gap: 18px;
   align-items: center;
-  font-size: 13px;
-  color: #39545d;
+  font-size:var(--t-s);
+  color: var(--ink-soft);
 }
 .ch-key {
   padding-top: 16px;
@@ -158,17 +124,17 @@
   height: 12px;
 }
 #chain aside {
-  background: #103541;
-  color: white;
+  background: var(--wash);
+  color: var(--ink);
   padding: 14px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
   min-width: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius);
   margin: 0;
-  font-size: 15px;
+  font-size: var(--t-m);
 }
 #chain aside div {
   display: grid;
@@ -179,29 +145,28 @@
 }
 #chain aside span {
   text-align: left;
-  color: #d7e6e8;
-  font-size: 14px;
+  color: var(--ink-soft);
+  font-size:var(--t-m);
 }
 #chain aside strong {
   grid-column: 2/4;
   font-weight: 560;
 }
 #chain aside small {
-  border-top: 1px solid #39606a;
+  border-top: 1px solid var(--line);
   padding: 12px 0 3px;
-  color: #90dacf;
+  color: var(--ink-soft);
 }
 #chain aside .ch-head {
-  border-bottom: 1px solid #39606a;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 6px;
 }
 #chain .ch-head span {
-  color: #90dacf;
+  color: var(--ink);
   font-weight: 650;
 }
 #chain .ch-note {
   margin: 16px 0;
-  font-size: 13px;
 }
 #chain details {
   border-top: 1px solid var(--line);
@@ -209,7 +174,7 @@
 }
 #chain details p {
   margin: 12px 0;
-  font-size: 14px;
+  font-size:var(--t-m);
 }
 @media (max-width: 880px) {
   .ch-layout {
@@ -231,22 +196,6 @@
     display: block;
     padding-top: 10px;
   }
-  #chain .ch-deck {
-    display: block;
-    padding-bottom: 14px;
-  }
-  .ch-total {
-    border: none;
-    padding: 0;
-    margin-top: 10px;
-  }
-  .ch-total strong {
-    display: inline;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 640;
-    margin-right: 5px;
-  }
   #chain aside {
     margin-top: 16px;
     padding: 12px 18px;
@@ -254,24 +203,21 @@
   #chain {
     --rh: 51px;
     --head: 34px;
-    font-size: 13px;
+    font-size:var(--t-s);
   }
   .ch-grid {
     grid-template-columns: minmax(116px, 1fr) repeat(6, 9%) 10%;
   }
   #chain .ch-grid small {
-    font-size: 10px;
+    font-size:var(--t-xs);
     letter-spacing: 0;
   }
   .ch-labels span {
-    font-size: 11px;
+    font-size:var(--t-xs);
   }
   .ch-grid i {
     width: 14px;
     height: 14px;
-  }
-  #chain .ch-deck p {
-    font-size: 14px;
   }
 }
 @media (max-width: 370px) {
@@ -280,7 +226,7 @@
   }
   #chain .ch-grid button b,
   .ch-labels b {
-    font-size: 12px;
+    font-size:var(--t-xs);
   }
   .ch-key {
     gap: 12px;

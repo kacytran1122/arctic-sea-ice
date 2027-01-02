@@ -3,21 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f5f8c" />
     <title>Does Arctic ice improve gas forecasts? · GasPulse · Arctic research</title>
     <link rel="icon" href="/gaspulse.svg" />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to results</a>
     <header>
       <div class="wrap">
         <div class="mast">
-          <a href="/" style="display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;text-decoration:none;color:#083b38"><img alt="" width="34" height="34" src="/gaspulse.svg">GasPulse</a>
+          <h1><a href="/"><img alt="" width="28" height="28" src="/gaspulse.svg" />GasPulse</a></h1>
         </div>
         <nav class="study-nav" aria-label="Research">
           <a href="#test">Arctic research</a><a href="#chain">Execution Analysis</a>
         </nav>
       </div>
     </header>
-    <main class="wrap">
+    <main class="wrap" id="main" tabindex="-1">
       <nav id="execution" aria-label="Execution Analysis" hidden>
         <a href="#chain">Yamal</a><a href="#lab">Voyages</a><a href="#spread">Spread</a>
       </nav>
@@ -25,19 +27,25 @@
       <section id="lab" hidden aria-label="LNG voyages and simulator">Loading voyages…</section>
       <section id="spread" aria-label="JKM minus Dutch TTF" hidden>Loading gas spread…</section>
       <section id="test" aria-labelledby="test-title">
-        <span class="period">Dutch TTF &nbsp; / &nbsp; Price direction</span>
-        <h2 id="test-title">Does Arctic ice improve gas forecasts?</h2>
-        <div id="frequency" role="group" aria-label="Forecast series">
+        <div class="test-top">
+          <div>
+            <p class="kicker">Dutch TTF gas, price direction</p>
+            <h2 class="question" id="test-title">Does Arctic ice improve gas forecasts?</h2>
+          </div>
+        <div id="frequency" class="switch" role="group" aria-label="Forecast series">
           <button type="button" aria-pressed="true">Daily futures</button>
           <button type="button" aria-pressed="false">Monthly spot</button>
         </div>
+        </div>
         <div id="daily-ttf"></div>
         <div id="dated" hidden></div>
-        <details id="past-tests"><summary>Earlier studies</summary>
-        <details id="prior-control"><summary>Yamal &amp; revised data · 2020–2025</summary>
+        <section id="past-tests" aria-labelledby="past-title">
+        <h3 id="past-title">Earlier studies</h3>
+        <p>The same question, asked with other data and models. Open one for its charts, method and downloads.</p>
+        <details id="prior-control"><summary><b>Yamal &amp; revised data</b><span>2020–2025</span><em>Ice changed none of 36 calls</em></summary>
           <div id="control-study"></div>
         </details>
-        <details id="summer-models"><summary>Summer forecasts · 2004–2026</summary>
+        <details id="summer-models"><summary><b>Summer forecasts</b><span>2004–2026</span><em>No clear gain in nine comparisons</em></summary>
         <div id="model-status" role="status">Comparing 23 summers…</div>
         <div id="model-body" hidden>
           <div id="model-mode" role="group" aria-label="Forecast combination">
@@ -80,7 +88,7 @@
         </div>
         </details>
         <details id="past-gas">
-          <summary>Earlier 71% study · 1999–2026 replay</summary>
+          <summary><b>Earlier 71% study</b><span>1999–2026 replay</span><em>Earlier years did not repeat it</em></summary>
           <div id="gas-status" role="status">Checking 28 summers…</div>
           <div id="gas-body" hidden>
             <div id="gas-bars"></div>
@@ -111,7 +119,7 @@
           </div>
         </details>
         <details id="all-markets">
-          <summary>All markets &amp; ice models</summary>
+          <summary><b>All markets &amp; ice models</b><span>96 comparisons</span><em>None passed</em></summary>
           <div id="blend-status" role="status">Checking the calendar comparison…</div>
           <div id="blend-body" hidden>
             <div class="blend-tools">
@@ -155,14 +163,21 @@
             </details>
           </div>
         </details>
-        <details id="experiment-library"><summary>Research archive</summary>
-          <div><a href="#outlook">Outlook</a><a href="#lng">LNG shipping</a><a href="#yamal">Yamal markets</a
-              ><a href="#signals">Freight &amp; gas</a><a href="#markets-panel">Market prices</a
-              ><a href="#live">Live accuracy</a><a href="#backtest">Ice history</a
-              ><a href="#traffic">Port traffic</a>
-            <a href="/seasonal/">Seasonal study</a></div>
-        </details>
-        </details>
+        <div id="experiment-library">
+          <h3>Research archive</h3>
+          <ul>
+            <li><a href="#outlook">Outlook</a><span>Chance of an open route</span></li>
+            <li><a href="#lng">LNG shipping</a><span>Voyages and charter rates</span></li>
+            <li><a href="#yamal">Yamal markets</a><span>Shares, imports and port calls</span></li>
+            <li><a href="#signals">Freight &amp; gas</a><span>Monthly price direction</span></li>
+            <li><a href="#markets-panel">Market prices</a><span>Latest monthly indicators</span></li>
+            <li><a href="#live">Live accuracy</a><span>Forecasts scored as they settle</span></li>
+            <li><a href="#backtest">Ice history</a><span>Route forecasts replayed</span></li>
+            <li><a href="#traffic">Port traffic</a><span>Ice and port calls</span></li>
+            <li><a href="/seasonal/">Seasonal study</a><span>When the route opens</span></li>
+          </ul>
+        </div>
+        </section>
       </section>
       <section id="lng" aria-labelledby="ship-title">
         <span class="period">Yamal LNG &nbsp; / &nbsp; Seasonal backtest</span>

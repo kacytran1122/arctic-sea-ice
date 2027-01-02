@@ -1,0 +1,268 @@
+/* The observatory's shared look, taken from the homepage: cold white, sea blue, condensed Encode Sans.
+   Loaded last. Views should use these tokens instead of raw colours or sizes. */
+:root {
+  --sans: "Encode Sans Variable", system-ui, sans-serif;
+
+  --surface: #f7fbfc;
+  --panel: #ffffff;
+  --wash: #e9f1f5;
+  --line: #cfdbe0;
+  --ink: #0e2a36;
+  --ink-soft: #4a626c;
+
+  /* With ice, and anything you can act on. */
+  --ice: #0f5f8c;
+  --ice-light: #8ccbea;
+  /* The seasonal baseline that ice has to beat. */
+  --season: #7a8d97;
+  --season-light: #a9bac2;
+  /* Missed calls and losses. Fills also carry a hatch. */
+  --miss: #a84714;
+  --miss-light: #f2b48c;
+  --miss-wash: #fbeadf;
+
+  /* Maps only. */
+  --deep: #0e2a36;
+  --deep-line: #35525f;
+  --on-deep: #ffffff;
+  --on-deep-soft: #c5dae4;
+
+  /* Names the older views use. */
+  --open: var(--ice);
+  --leaf: var(--ice);
+  --sea: var(--ice);
+  --mist: var(--wash);
+
+  --t-xs: 0.75rem;
+  --t-s: 0.8125rem;
+  --t-m: 0.9375rem;
+  --t-b: 1.0625rem;
+  --t-l: 1.25rem;
+  --t-xl: clamp(1.4rem, 2.4vw, 1.75rem);
+  --t-xxl: clamp(2.1rem, 5.2vw, 3.5rem);
+
+  --radius: 6px;
+  --hatch: repeating-linear-gradient(135deg, var(--miss) 0 2px, var(--miss-light) 2px 5px);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 1rem;
+}
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 var(--t-m) / 1.5 var(--sans);
+  touch-action: manipulation;
+}
+body .wrap,
+body:has(#test:not([hidden])) .wrap,
+body:has(#lng:not([hidden])) .wrap {
+  max-width: 1128px;
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+main.wrap {
+  padding-block: 0 3rem;
+}
+main:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--course);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ice);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* Masthead: the same sea blue the homepage opens with. */
+body > header {
+  border: 0;
+  background: var(--ice);
+  color: var(--on-deep);
+}
+body > header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+}
+header .mast {
+  min-height: 3.5rem;
+}
+header .mast h1 {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+  font-size: var(--t-b);
+  font-weight: 650;
+  font-stretch: 112%;
+  letter-spacing: 0;
+}
+header .mast h1 a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* How every view opens. */
+.view-head {
+  margin: 0 0 1.75rem;
+}
+main .kicker {
+  max-width: none;
+  margin: 0 0 0.35rem;
+  color: var(--ink-soft);
+  font: 400 var(--t-m) / 1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+main .question,
+main #test .question {
+  max-width: 52ch;
+  text-wrap: balance;
+  margin: 0;
+  color: var(--ink);
+  font: 600 var(--t-l) / 1.3 var(--sans);
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+main .verdict {
+  max-width: 20ch;
+  margin: 0.6rem 0 0;
+  color: var(--ice);
+  font: 680 var(--t-xxl) / 1 var(--sans);
+  font-stretch: 78%;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+main .verdict-note {
+  max-width: 74ch;
+  margin: 0.85rem 0 0;
+  color: var(--ink);
+  font-size: var(--t-b);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+main h3 {
+  color: var(--ink);
+  font: 650 var(--t-l) / 1.25 var(--sans);
+  font-stretch: 88%;
+  letter-spacing: 0;
+}
+main a {
+  color: var(--ice);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+main a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* One control for switching between a few views of the same thing. */
+.switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: calc(var(--radius) + 3px);
+  background: var(--wash);
+}
+main .switch button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: none;
+  background: none;
+  color: var(--ink-soft);
+  font: 600 var(--t-m) / 1.2 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: 120ms;
+}
+main .switch button:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+main .switch button[aria-pressed="true"] {
+  background: var(--ice);
+  color: var(--on-deep);
+}
+
+main select,
+main input[type="search"] {
+  min-height: 2.5rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--season);
+  border-radius: var(--radius);
+  background-color: var(--panel);
+  color: var(--ink);
+  font: 500 var(--t-m) / 1.2 var(--sans);
+}
+main input[type="checkbox"] {
+  accent-color: var(--ice);
+}
+
+main details {
+  border-color: var(--line);
+}
+main summary {
+  color: var(--ink);
+}
+main summary:hover {
+  color: var(--ice);
+}
+
+@media (pointer: coarse) {
+  main .switch button,
+  main select,
+  main input[type="search"],
+  main summary {
+    min-height: 2.75rem;
+  }
+  main #lab details summary {
+    padding-block: 0.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+/* Views with their own switch: it sits level with the opening lines. */
+main .view-switch {
+  float: right;
+  margin: 0 0 1rem 2rem;
+}
+main #lab .part {
+  margin: 2.5rem 0 1rem;
+}
+@media (max-width: 860px) {
+  main .view-switch {
+    float: none;
+    display: flex;
+    width: fit-content;
+    margin: 0 0 1.25rem;
+  }
+}

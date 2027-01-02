@@ -1,3 +1,4 @@
+import { viewHead } from "./viewHead";
 import "./impact.css";
 const labels = {
   duration: "Slow voyages",
@@ -96,6 +97,15 @@ function comparison(t: Test, f: Filter) {
  <p>Slow means over two days longer than usual. No booked ETAs. The filter checks Arc7 class, ice thickness, wind and eastward current near Vilkitsky Strait two days before departure. Revised weather and ocean data. Missing thickness on 22 trips kept alerts unchanged.</p>
  <p>Five departures followed a recent icebreaker report. Individual escorts and actual routes are unknown.</p>
  <a href="https://github.com/kacytran1122/arctic-sea-ice/blob/main/docs/voyage-alerts.md">Rules &amp; sources</a> · <a href="/voyage-alerts.json">Trip data</a></details></section>`;
+}
+export function impactHead({ duration: t }: Impact): string {
+  return viewHead({
+    id: "impact-title",
+    kicker: `Yamal to Asia, ${t.years[0]}–${t.years.at(-1)}, ${t.rows.length} trips`,
+    question: "Can sea ice predict slow trips?",
+    verdict: `Caught ${t.detected} of ${t.slow}. Raised ${t.falseAlarms} false alarms.`,
+    note: `Overall, ice got ${t.hits} trips right. Assuming every trip is ordinary got ${t.base}.`,
+  });
 }
 export function impact(data: Impact, filter: Filter | null, audit: Audit | null) {
   return `${audit ? overview(data.duration, audit) : ""}<div id="imp"><div class="labgrid">${filter ? comparison(data.duration, filter) : ""}<div id="i-detail"></div></div>

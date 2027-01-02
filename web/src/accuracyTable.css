@@ -1,0 +1,184 @@
+/* The coin-flip line runs unbroken through every row, so each score is read against it. */
+.ac-table {
+  --coin: 16.667%;
+  margin: 0;
+  font-size: var(--t-m);
+}
+.ac-table :is(th, td) {
+  position: static;
+  padding: 0.7rem 0 0.7rem 1.25rem;
+  border-color: var(--line);
+  background: none;
+  text-align: right;
+  vertical-align: middle;
+}
+.ac-table :is(th:first-child, .ac-cell) {
+  padding-left: 0;
+  text-align: left;
+}
+.ac-table thead th {
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+  font-weight: 500;
+  vertical-align: bottom;
+}
+.ac-table tbody th {
+  font-weight: 650;
+}
+.ac-table tbody td {
+  font-weight: 600;
+}
+.ac-table small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+  font-weight: 400;
+}
+.ac-table td.ac-up,
+.ac-table td.ac-down {
+  font-size: var(--t-l);
+  font-stretch: 88%;
+}
+.ac-table td.ac-up {
+  color: var(--ice);
+}
+.ac-table td.ac-down {
+  color: var(--miss);
+}
+.ac-table .ac-cell {
+  position: relative;
+  width: 44%;
+}
+.ac-track {
+  position: relative;
+  height: 1.5rem;
+}
+.ac-table .ac-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--coin);
+  border-left: 1.5px dashed var(--ink-soft);
+}
+.ac-table thead .ac-cell::before {
+  top: auto;
+  height: 0.55rem;
+}
+.ac-axis :is(b, span) {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.ac-axis b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.ac-gap {
+  position: absolute;
+  top: calc(50% - 1.5px);
+  height: 3px;
+  background: var(--season-light);
+}
+.ac-track i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 240ms ease-out;
+}
+i.ac-season,
+i.ac-ice {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+i.ac-season {
+  border: 3px solid var(--season);
+  background: var(--panel);
+}
+i.ac-ice {
+  width: 10px;
+  height: 10px;
+  background: var(--ice);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.ac-key {
+  display: flex;
+  gap: 1.25rem;
+  max-width: none;
+  margin: 0 0 0.25rem;
+  color: var(--ink-soft);
+  font-size: var(--t-s);
+}
+.ac-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+/* The 55% label would run into "Coin flip 50%" on a short scale. */
+@media (max-width: 960px) {
+  .ac-axis span:first-of-type {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .ac-table,
+  .ac-table :is(thead, tbody) {
+    display: block;
+  }
+  .ac-table tr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0.8rem 0 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .ac-table thead tr {
+    padding: 0;
+  }
+  .ac-table thead .ac-cell {
+    padding-bottom: 0.65rem;
+    margin-bottom: 0;
+  }
+  .ac-table thead th:not(.ac-cell) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ac-table :is(th, td) {
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .ac-table tbody th {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .ac-table .ac-cell {
+    grid-column: 1 / -1;
+    width: auto;
+    margin-block: 0.15rem 0.45rem;
+  }
+  .ac-table tbody .ac-cell::before {
+    inset-block: -0.2rem;
+  }
+  .ac-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--t-xs);
+    font-weight: 400;
+    font-stretch: 100%;
+  }
+  .ac-table td.ac-up,
+  .ac-table td.ac-down {
+    font-size: var(--t-m);
+    font-stretch: 100%;
+  }
+  .ac-table td small {
+    font-size: var(--t-xs);
+  }
+}

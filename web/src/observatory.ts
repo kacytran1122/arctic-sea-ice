@@ -19,6 +19,9 @@ import "./observatory.css";
 import "./journal.css";
 import "./ocean.css";
 import "./logbook.css";
+import "./theme.css";
+import "./nav.css";
+import "./studies.css";
 import { logbook, bindLog } from "./logbook";
 import * as Plot from "@observablehq/plot";
 import { iceMap } from "./charts/map";
@@ -292,7 +295,7 @@ function draw(data: Data, mode: Mode) {
       Plot.barY(visible, {
         x: "day",
         y: "count",
-        fill: "#106b82",
+        fill: "var(--ice)",
         rx: 2,
         title: (r) => label(r.day) + " · " + r.count + " port calls",
       }),
@@ -433,7 +436,20 @@ function navigate() {
   window.scrollTo(0,0);
 }
 navigate();
-window.addEventListener("hashchange",navigate);
+/** Browsers drop focus when a link changes the view. Put it at the start of the new one. */
+function keepFocus() {
+  const at = document.activeElement;
+  if (!at || at === document.body || at.closest("[hidden]")) byId("main").focus({ preventScroll: true });
+}
+window.addEventListener("hashchange", () => {
+  navigate();
+  keepFocus();
+});
+// The address holds the current view, so skipping must not change it.
+document.querySelector<HTMLAnchorElement>(".skip")!.onclick = (event) => {
+  event.preventDefault();
+  byId("main").focus();
+};
 showModels().catch(() => txt("model-status", "Model study unavailable. Refresh to retry."));
 showGas().catch(() => txt("gas-status", "Gas replay unavailable. Refresh to retry."));
 showCombined().catch(() => txt("blend-status", "Comparison unavailable. Refresh to retry."));
