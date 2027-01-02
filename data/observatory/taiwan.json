@@ -79,26 +79,44 @@
     }
    ],
    "actual": null
+  },
+  "TXG-ATXG115021879-9991927": {
+   "port": "TXG",
+   "imo": "9991927",
+   "name": "SERI DAYANG",
+   "origins": [
+    {
+     "name": "AUBWB Barrow Island",
+     "sabetta": false
+    }
+   ],
+   "estimates": [
+    {
+     "seen": "2027-01-02T01:59:25+00:00",
+     "time": "2027-01-03T06:00:00+08:00"
+    }
+   ],
+   "actual": null
   }
  },
  "feeds": {
   "KHH-5": {
-   "checked": "2027-01-01T17:23:37+00:00",
+   "checked": "2027-01-02T01:59:24+00:00",
    "failed": false,
    "lng": 0
   },
   "KHH-6": {
-   "checked": "2027-01-01T17:23:38+00:00",
+   "checked": "2027-01-02T01:59:24+00:00",
    "failed": false,
    "lng": 0
   },
   "TXG-5": {
-   "checked": "2027-01-01T17:23:39+00:00",
+   "checked": "2027-01-02T01:59:25+00:00",
    "failed": false,
-   "lng": 0
+   "lng": 1
   },
   "TXG-6": {
-   "checked": "2027-01-01T17:23:40+00:00",
+   "checked": "2027-01-02T01:59:26+00:00",
    "failed": false,
    "lng": 0
   }
